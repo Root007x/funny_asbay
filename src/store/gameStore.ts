@@ -19,6 +19,8 @@ export interface RibbonState {
 /** What the interface shows. It changes a few times a second at most; motion goes through FrameValues. */
 export interface GameSnapshot {
   scene: SceneName;
+  /** The player's model is still on its way. */
+  loading: boolean;
   /** Whether to show phone controls and hints. */
   touch: boolean;
   muted: boolean;
@@ -51,6 +53,7 @@ export type GameStore = Store<GameSnapshot>;
 export const createGameStore = (initial: Pick<GameSnapshot, 'touch' | 'muted'>): GameStore =>
   createStore<GameSnapshot>({
     scene: 'title',
+    loading: true,
     score: 0,
     tags: 0,
     best: 0,

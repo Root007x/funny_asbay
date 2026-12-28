@@ -1,6 +1,8 @@
 import type * as THREE from 'three';
 import { CAST } from './characters/cast';
+import { ModelLoader } from './assets/ModelLoader';
 import { PersonPool } from './characters/PersonPool';
+import { lacks, PLAYER_MODEL, playerFigure } from './characters/playerModel';
 import { SoundSystem } from './audio/SoundSystem';
 import { DEFAULT_SEED, tune } from './config/tuning';
 import { CameraRig } from './core/CameraRig';
@@ -40,6 +42,8 @@ import { createGameStore, type FrameValues, type GameStore } from '../store/game
 
 /** Decoration has its own chances, so puffs and paint never change the chase. */
 const DECOR_SEED = 99;
+/** Nobody waits longer than this for the player's model. It can still come later, in the middle of the game. */
+const MODEL_PATIENCE = 8000;
 
 export interface GameHosts {
   /** Holds the canvas. */
@@ -70,6 +74,7 @@ export class Game implements GameContext {
   readonly nav: NavGrid;
   readonly input: InputController;
   readonly people: PersonPool;
+  readonly models = new ModelLoader();
   readonly particles: Particles;
   readonly bubbles: SpeechBubbles;
   readonly events: RandomEventManager;
@@ -83,6 +88,9 @@ export class Game implements GameContext {
   run: RunState = newRun(settings.best);
 
   private scene: SceneName = 'title';
+  private disposed = false;
+  /** The start was asked for before the player's model was here. */
+  private startWanted = false;
   private readonly scenes: Record<SceneName, GameScene>;
   private readonly sweep: BroomSweep;
   private readonly trail: BroomTrail;
@@ -158,8 +166,12 @@ export class Game implements GameContext {
 
   // ---- For the interface
 
-  /** Starts a new run. */
+  /** Starts a new run, or as soon as the player's model is here. */
   start(): void {
+    if (this.store.get().loading) {
+      this.startWanted = true;
+      return;
+    }
     this.reset();
     this.sound.click();
     this.go('play');
@@ -201,10 +213,13 @@ export class Game implements GameContext {
   }
 
   dispose(): void {
+    this.disposed = true;
     this.loop.stop();
     this.input.dispose();
     this.sound.dispose();
     this.bubbles.dispose();
+    this.people.dispose();
+    this.models.dispose();
     this.stage.dispose();
   }
 
@@ -333,6 +348,8 @@ export class Game implements GameContext {
       .catch(() => {
         // The phone's own Bengali font stays.
       });
+    this.people.hide('player', true);
+    void this.loadPlayer();
     // Compiled now, so nothing stutters when an event first shows its things.
     stage.renderer.compile(stage.scene, stage.camera);
     this.reset();
@@ -340,6 +357,34 @@ export class Game implements GameContext {
     this.go(wanted && wanted in this.scenes ? (wanted as SceneName) : 'title');
     if (options.manual) this.draw(1);
     else this.loop.start();
+  }
+
+  /** Gives the player the looks from the model file. Without it a simple figure plays, and everything else works. */
+  private async loadPlayer(): Promise<void> {
+    const { stage } = this;
+    const patience = setTimeout(() => this.finishLoading(), MODEL_PATIENCE);
+    try {
+      const model = await this.models.load(PLAYER_MODEL);
+      if (this.disposed) return;
+      const missing = lacks(model);
+      if (missing.length) throw new Error(`It lacks ${missing.join(', ')}.`);
+      this.people.dress('player', () => playerFigure(model, stage.shadows));
+      stage.renderer.compile(stage.scene, stage.camera);
+    } catch (error) {
+      if (this.disposed) return;
+      console.warn(`${PLAYER_MODEL} cannot be used, so a simple figure plays.`, error);
+    } finally {
+      clearTimeout(patience);
+    }
+    this.finishLoading();
+  }
+
+  private finishLoading(): void {
+    if (this.disposed || !this.store.get().loading) return;
+    this.people.hide('player', false);
+    this.store.set({ loading: false });
+    if (this.options.manual) this.draw(1);
+    if (this.startWanted) this.start();
   }
 
   private placeBody(o: Moving & { yaw: number }, root: THREE.Object3D, alpha: number, lift = 0): void {

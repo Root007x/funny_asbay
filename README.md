@@ -57,7 +57,9 @@ movement or rules it fails by design: look at the change, then run `npm run test
 | `src/hooks`, `src/store` | How React reads the game                                  |
 | `src/game`               | The game itself, without React                            |
 | `src/styles`             | The style sheets                                          |
-| `public`                 | Files served as they are: the Bengali font                |
+| `public`                 | Files served as they are: the font and the player's model |
+| `tools/character`        | Makes the player's model                                  |
 | `tests`                  | `unit` and `e2e`                                          |
 
-[docs/architecture.md](docs/architecture.md) explains how the parts work together.
+[docs/architecture.md](docs/architecture.md) explains how the parts work together, and
+[docs/player-model.md](docs/player-model.md) the player's model and how to replace it.

@@ -2,7 +2,8 @@
   "extends": "./tsconfig.app.json",
   "compilerOptions": {
     "types": ["node", "vite/client"],
+    "allowImportingTsExtensions": true,
     "tsBuildInfoFile": "node_modules/.cache/tsconfig.node.tsbuildinfo"
   },
-  "include": ["tests", "src", "vite.config.ts", "playwright.config.ts"]
+  "include": ["tests", "tools", "src", "vite.config.ts", "playwright.config.ts"]
 }

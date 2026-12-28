@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "build:character": "node tools/character/build.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:record": "RECORD_TRACES=1 playwright test replay",

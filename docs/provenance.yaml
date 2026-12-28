@@ -21,3 +21,9 @@
   licence: {id: OFL-1.1}
   date: 2026-12-28
   ships: true
+- path: public/models/jharu-bhai.glb
+  origin: code
+  tool: "tools/character/build.ts (npm run build:character)"
+  model: "claude-opus-5-6"
+  date: 2026-12-28
+  ships: true

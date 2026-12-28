@@ -99,7 +99,7 @@ export class Player implements PlayerBody {
 
   /** Celebrates for a moment. */
   rejoice(cheerSeconds: number, gladSeconds: number): void {
-    this.person.overlay('cheer', cheerSeconds);
+    this.person.overlay('cheer', cheerSeconds, { fade: 0.08 });
     this.person.mood('happy');
     this.glad = gladSeconds;
   }
@@ -160,6 +160,7 @@ export class Player implements PlayerBody {
     particles.puff(this.x, 0.1, this.z, 6, DUST, 1.6, 0.2, 0.45);
     sound.step(true);
     this.stride = STRIDE;
+    this.animation.land(this.person);
   }
 
   /** Dust and footsteps, by the ground covered. */

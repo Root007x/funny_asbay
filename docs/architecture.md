@@ -31,7 +31,8 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | `scenes` | Title, play, pause, and `figures` for looking at the models |
 | `input`, `player`, `npc` | The keys and stick, the player, everybody who runs away |
 | `world` | The street by district, walls, path finding |
-| `characters` | The cast, their bodies, faces and animation clips |
+| `assets` | Loads models from files |
+| `characters` | The cast, their bodies, faces and animation clips. The player's comes from a file: [player-model.md](player-model.md) |
 | `events/engine` | One random event at a time: choice, phases, lines, rewards |
 | `events/definitions` | The twelve events, one file each |
 | `events/props` | The things that events bring |
@@ -114,7 +115,8 @@ the heavy one hits everybody in front of the player within `heavy_attack_reach`:
 points, and `npc/flight.ts` lets them fly, as far as `attack.power` takes them. A shot takes aim at somebody near and in
 front. Both attacks count as a swing in the random events.
 
-**To give an attack its own animation,** add a clip to `characters/clips.ts` and name it in `ATTACK_CLIPS` in
+**To give an attack its own animation,** add a clip to `tools/character/animations.ts`, and one for the simple figure to
+`characters/clips.ts`. Name it in `NEEDED` in `characters/playerModel.ts` and in `ATTACK_CLIPS` in
 `PlayerAnimation.ts`. It is stretched to the attack's length and laid over the run. The light one plays `swing`. The
 heavy one is a cricket shot of three clips, each starting in the last pose of the one before: `backlift` while it
 charges, `ready` at full power, and `six` when the button is let go. `effects/BroomTrail.ts` draws the streak along the

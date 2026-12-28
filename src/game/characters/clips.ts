@@ -64,6 +64,11 @@ export const CLIPS = {
     'hips.position[y]': [-0.12, 0.1, 0.08, -0.06],
     'head.rotation[x]': [0.1, -0.2, 0.1, 0.1],
   }),
+  land: clip('land', 0.24, {
+    'hips.position[y]': [-0.06, -0.16, 0],
+    'hips.rotation[x]': [0.2, 0.3, 0.05],
+    'head.rotation[x]': [0.1, 0.15, 0],
+  }),
   waddle: clip('waddle', 0.44, {
     'legL.rotation[x]': [0.9, -0.9, 0.9],
     'legR.rotation[x]': [-0.9, 0.9, -0.9],

@@ -14,7 +14,7 @@ export function watchErrors(page: Page): () => void {
 export async function openManual(page: Page, query: string): Promise<void> {
   await page.goto(`/?manual=1&render=cheap&${query}`);
   // The game starts as the page loads, so a missing handle means that it failed.
-  await page.waitForFunction(() => window.game !== undefined, null, { timeout: 15_000 });
+  await page.waitForFunction(() => window.game?.game.store.get().loading === false, null, { timeout: 15_000 });
 }
 
 /** Clicks the street until the browser has given the game the mouse. The click is also a light attack. */

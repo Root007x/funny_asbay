@@ -23,6 +23,7 @@ const TAPS = [
 export function TitleScreen() {
   const game = useGame();
   const touch = useGameState((s) => s.touch);
+  const loading = useGameState((s) => s.loading);
   const card = useRef<HTMLDivElement>(null);
   useLayoutReport('titleRight', card, (e) => e.getBoundingClientRect().right);
 
@@ -32,8 +33,8 @@ export function TitleScreen() {
         <PaintedBand />
         <h1>APA ASHBE!</h1>
         <p className="tagline">আপা আসবে!</p>
-        <button type="button" className="go" onClick={() => game.start()}>
-          Start Game
+        <button type="button" className="go" aria-busy={loading} onClick={() => game.start()}>
+          {loading ? 'Loading…' : 'Start Game'}
         </button>
         <div className="row">
           <MuteButton />
