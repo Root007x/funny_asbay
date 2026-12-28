@@ -123,3 +123,25 @@ test('a browser without 3D graphics gets a message, not a blank page', async ({ 
   await page.goto('/');
   await expect(page.getByRole('alert')).toContainText('cannot show 3D graphics');
 });
+
+test('when the graphics card drops the picture the game waits, and draws again after', async ({ page }) => {
+  const noErrors = watchErrors(page);
+  await page.goto('/?debug=1&scene=play&render=cheap');
+  await page.waitForFunction(() => window.game?.game.store.get().loading === false);
+  const state = () =>
+    page.evaluate(() => {
+      const { game } = window.game!;
+      return { scene: game.sceneName, calls: game.stage.renderer.info.render.calls };
+    });
+  await page.evaluate(() => {
+    const lose = window.game!.game.stage.renderer.getContext().getExtension('WEBGL_lose_context')!;
+    lose.loseContext();
+    setTimeout(() => lose.restoreContext(), 300);
+  });
+  await expect.poll(async () => (await state()).scene).toBe('pause');
+  await page.waitForTimeout(600);
+  await page.getByRole('button', { name: 'Keep chasing' }).click();
+  await expect.poll(async () => (await state()).calls).toBeGreaterThan(20);
+  expect((await state()).scene).toBe('play');
+  noErrors();
+});

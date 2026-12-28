@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import { disposeTree } from '../core/disposeTree';
 import type { CharacterKind } from './cast';
 import type { Figure } from './Figure';
 import { Person } from './Person';
@@ -49,7 +50,11 @@ export class PersonPool {
   }
 
   dispose(): void {
-    for (const person of this.everybody) person.dispose();
+    for (const person of this.everybody) {
+      // Those who wait for their next part are not in the scene, so nobody else would free them.
+      disposeTree(person.root);
+      person.dispose();
+    }
   }
 
   private all(kind: CharacterKind): Person[] {

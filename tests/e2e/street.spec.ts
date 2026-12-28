@@ -170,6 +170,12 @@ test.describe('the street', () => {
     const left = await page.evaluate(() => {
       const { game } = window.game!;
       const { memory } = game.stage.renderer.info;
+      // Somebody of every kind has been out, and waits for the next part.
+      const { x, z } = game.player;
+      for (const kind of ['neta', 'chamcha', 'chakhor', 'mic', 'selfie', 'guard'] as const)
+        game.crowd.add(kind, { x, z });
+      window.game!.step(2);
+      game.crowd.clear();
       const before = { ...memory };
       game.dispose();
       return { before, after: { ...memory } };

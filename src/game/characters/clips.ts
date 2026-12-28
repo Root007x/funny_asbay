@@ -18,6 +18,19 @@ function clip(name: string, duration: number, tracks: Record<string, number[]>, 
   );
 }
 
+const emptyHanded = new Map<THREE.AnimationClip, THREE.AnimationClip>();
+
+/** The same clip for somebody without a broom. three.js warns about a clip that moves what is not there. */
+export function withoutBroom(clip: THREE.AnimationClip): THREE.AnimationClip {
+  let bare = emptyHanded.get(clip);
+  if (!bare) {
+    const tracks = clip.tracks.filter((t) => !t.name.startsWith('broom.'));
+    bare = tracks.length === clip.tracks.length ? clip : new THREE.AnimationClip(clip.name, clip.duration, tracks);
+    emptyHanded.set(clip, bare);
+  }
+  return bare;
+}
+
 /** One turn in eighths. */
 const HEAD_OVER_HEELS = Array.from({ length: 9 }, (_, i) => (TAU * i) / 8);
 

@@ -115,11 +115,20 @@ test.describe('the player controller', () => {
     expect((await step(page, 6)).grounded).toBe(false);
   });
 
-  test('losing the window lets go of every key, and the keys work again after', async ({ page }) => {
+  test('losing the window pauses and lets go of every key, and the keys work again after', async ({ page }) => {
     await page.keyboard.down('KeyD');
     await page.keyboard.down('ShiftLeft');
     expect((await step(page, 30)).speed).toBeGreaterThan(8);
     await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    const { scene, t } = await page.evaluate(() => {
+      const { game } = window.game!;
+      const { t } = game.run;
+      window.game!.step(60);
+      return { scene: game.sceneName, t: game.run.t - t };
+    });
+    expect(scene).toBe('pause');
+    expect(t).toBe(0);
+    await page.evaluate(() => window.game!.game.resume());
     expect((await step(page, 60)).speed).toBeLessThan(0.05);
 
     await page.keyboard.up('KeyD');

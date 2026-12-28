@@ -110,6 +110,7 @@ export class Game implements GameContext {
       cheap: options.cheap,
       touchDevice,
       adaptive: !options.cheap && !options.manual,
+      onLost: () => this.pause(),
     });
     const { scene, shadows } = this.stage;
     const decor = mulberry(DECOR_SEED);
@@ -133,7 +134,7 @@ export class Game implements GameContext {
         onGesture: () => this.sound.start(),
         canSteer: () => this.scene === 'play',
         onFirstTouch: () => this.store.set({ touch: true }),
-        onHidden: () => this.pause(),
+        onAway: () => this.pause(),
         onMouseLost: () => this.pause(),
       },
       this.stage.renderer.domElement,

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { CAST, type CastMember, type CharacterKind } from './cast';
-import { CLIPS } from './clips';
+import { CLIPS, withoutBroom } from './clips';
 import type { Figure } from './Figure';
 import { figureGeometry } from './figureGeometry';
 import { ghostPlayer, ghostRunner, inkMat, skinMat } from './materials';
@@ -76,7 +76,7 @@ export function simpleFigure(kind: CharacterKind, shadows: boolean): Figure {
   root.add(ghost);
   return {
     ...{ root, eyes, mouth, ghost, broom, blends: false },
-    clips: (name) => CLIPS[name],
+    clips: (name) => (broom ? CLIPS[name] : withoutBroom(CLIPS[name])),
     height: cast.leg + s.neck + (HEADROOM[kind] ?? 1.1),
     // The shapes are shared by everybody of this kind.
     dispose: () => {},

@@ -136,7 +136,7 @@ export function buildResidential(s: StreetBuilder): void {
   // The pitch: three stumps, a bat, and the window it is always about.
   for (const z of [-0.14, 0, 0.14]) put(box(0.06, 0.85, 0.06), '#e8c98a', -8, 0.42, -25 + z, small);
   blockRound(-8, -25, 0.2);
-  put(box(0.16, 0.7, 0.07), '#d9a45a', -7.4, 0.42, -25.6, { rz: 0.9, ...small });
+  put(box(0.16, 0.7, 0.07), '#d9a45a', -7.4, 0.05, -25.6, { rx: Math.PI / 2, rz: 0.6, ...small });
   put(ball(0.09, 8, 6), '#b5232f', 3.4, 0.09, -25.2, small);
   put(box(0.5, 0.36, 0.3), '#8f95a3', 5.6, 0.18, -25, small);
   block(5.6, -25, 0.5, 0.3, { top: 0.36 });

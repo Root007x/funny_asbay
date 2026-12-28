@@ -49,7 +49,7 @@ export class GameLoop {
     const now = seconds();
     const gap = now - this.last;
     this.last = now;
-    this.pending += Math.min(gap, MAX_GAP);
+    this.pending = Math.min(this.pending + gap, MAX_GAP);
     this.handlers.frame(gap * 1000);
     while (this.pending >= STEP) {
       this.handlers.step(STEP);

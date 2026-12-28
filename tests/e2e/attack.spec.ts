@@ -285,11 +285,24 @@ test.describe('the mouse attacks', () => {
   test('losing the window forgets a click', async ({ page }) => {
     await page.mouse.down();
     await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    await page.evaluate(() => window.game!.game.resume());
     expect((await step(page, 5)).calls).toBe('');
     await page.mouse.up();
     await page.mouse.down();
     expect((await step(page, 5)).state).toBe('LIGHT_ATTACK');
     await page.mouse.up();
+  });
+
+  test('losing the window calls a charge off instead of batting', async ({ page }) => {
+    await page.mouse.down({ button: 'right' });
+    expect((await step(page, 20)).state).toBe('HEAVY_CHARGE');
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    await step(page, 60);
+    await page.mouse.up({ button: 'right' });
+    await page.evaluate(() => window.game!.game.resume());
+    const after = await step(page, 60);
+    expect(after.state).toBe('IDLE');
+    expect(after.calls).not.toContain('strike');
   });
 });
 

@@ -163,6 +163,7 @@ export function rickshaw(
   put(bow(0.64, 0.03, 0.12, 0.5, Math.PI - 0.3), '#ffd23c', 1.35, wheel, 0, small);
 
   // Frame, saddle, pedals, handlebar with bell and tassels.
+  rod(put, [0.98, 1.28, 0], [0.94, 1.44, 0], 0.028, CHROME, small);
   rod(put, [axle, wheel, 0], [0.2, 0.62, 0], 0.035, frame);
   rod(put, [0.2, 0.62, 0], [0.02, 1.22, 0], 0.035, frame, small);
   rod(put, [0.2, 0.62, 0], [0.98, 1.2, 0], 0.035, frame, small);
@@ -180,6 +181,7 @@ export function rickshaw(
         s * 0.38,
         small,
       );
+    rod(put, [0.2, 0.62, 0], [0.2 + s * 0.14, 0.62 - s * 0.12, s * 0.12], 0.022, CHROME, small);
     put(box(0.18, 0.04, 0.12), TYRE, 0.2 + s * 0.14, 0.62 - s * 0.12, s * 0.16, small);
   }
   put(ball(0.06, 8, 6), CHROME, 0.9, 1.5, 0.12, small);

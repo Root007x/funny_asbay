@@ -49,6 +49,10 @@ A system gets the others through `GameContext`. Events see only `EventWorld`, a 
 - Decoration (puffs, street details) has its own generator, so it cannot disturb a run.
 - Movement happens in `step`, never in `draw`.
 
+There is one loop (`core/GameLoop.ts`). In a step of the chase (`PlayScene.update`) come, in this order: input, looking
+around, the player with their attack and animation, the camera, the crowd, the event. Then the frame is drawn between the
+last two steps. `core/disposeTree.ts` frees whatever a tree of objects keeps in the graphics card.
+
 ## Adding a random event
 
 1. Add its id to `EventId` in `events/types.ts`. The compiler then asks for its opening sound.
@@ -92,6 +96,7 @@ Running is relative to `cameraRig.heading`, a yaw in Three.js terms (0 looks alo
 - Only things built with a `top` can be jumped onto or over: benches, flower beds, rails, tree rings. Everything else
   stops the player at any height, chairs and baskets too.
 - Phones cannot jump or sprint until they have buttons for it.
+- Only the stick of a phone, pushed a little, makes the player walk. Keys always run.
 - A light attack still turns the player to the nearest person at once; the broom's spin covers it.
 
 ## Collision, ground and the edge of the world
@@ -164,6 +169,12 @@ way the broom really goes.
 **The mouse** belongs to the game only on the canvas and only during the chase. Starting, resuming or clicking the street
 captures it (Pointer Lock). When the browser takes it back, as on Escape, the game pauses. Where Pointer Lock is refused,
 looking works with the free pointer.
+
+The game also pauses when its tab is hidden, when its window loses the focus, and when the graphics card drops the
+picture. A charged shot is called off by any pause.
+
+In Firefox, Shift with the right button always opens the browser's menu; a page cannot prevent that. So do not make
+players sprint and bat with exactly those two there.
 
 While the game holds the mouse there is no cursor, so on a desktop Esc or P pauses, not the button on the screen.
 

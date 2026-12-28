@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { disposeTree } from '../core/disposeTree';
 import type { Game } from '../Game';
 import { PLAYER_HEIGHT, PLAYER_RADIUS } from '../player/movement';
 import { AREAS, type AreaKind } from '../world/areas';
@@ -127,13 +128,8 @@ export class CollisionDebug {
     if (!group || !capsule) return;
     group.removeFromParent();
     capsule.removeFromParent();
-    for (const root of [group, capsule])
-      root.traverse((o) => {
-        if (!(o instanceof THREE.Mesh || o instanceof THREE.LineSegments)) return;
-        (o.geometry as THREE.BufferGeometry).dispose();
-        (o.material as THREE.Material).dispose();
-        if (o instanceof THREE.InstancedMesh) o.dispose();
-      });
+    disposeTree(group);
+    disposeTree(capsule);
     this.group = this.capsule = this.rings = null;
   }
 

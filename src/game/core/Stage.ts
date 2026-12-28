@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { HAZE } from '../world/sky';
+import { disposeTree } from './disposeTree';
 
 /** The lens of the scenes that only show people: the title and the line-up. */
 export const SHOW_LENS = { fov: 42, near: 0.5 } as const;
@@ -15,6 +16,8 @@ export interface StageOptions {
   touchDevice: boolean;
   /** Whether to lower the quality on slow devices. */
   adaptive: boolean;
+  /** The graphics card dropped the picture, as after a driver restart. three.js draws again once it is back. */
+  onLost(): void;
 }
 
 /** The renderer, camera and lights, and how sharp they may be on this device. */
@@ -45,6 +48,7 @@ export class Stage {
     this.renderer.shadowMap.enabled = this.shadows;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.domElement.className = 'game-canvas';
+    this.renderer.domElement.addEventListener('webglcontextlost', () => options.onLost());
     container.append(this.renderer.domElement);
 
     this.scene.background = new THREE.Color(HAZE);
@@ -106,16 +110,7 @@ export class Stage {
 
   dispose(): void {
     removeEventListener('resize', this.resize);
-    this.scene.traverse((o) => {
-      if (!(o instanceof THREE.Mesh)) return;
-      const mesh = o as THREE.Mesh;
-      mesh.geometry.dispose();
-      for (const m of [mesh.material].flat()) {
-        if ('map' in m && m.map instanceof THREE.Texture) m.map.dispose();
-        m.dispose();
-      }
-      if (mesh instanceof THREE.InstancedMesh) mesh.dispose();
-    });
+    disposeTree(this.scene);
     this.sun.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();

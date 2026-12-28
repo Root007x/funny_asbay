@@ -6,8 +6,8 @@ import { MouseInput, type MouseHandlers } from './MouseInput';
 import { TouchInput, type TouchHandlers } from './TouchInput';
 
 export interface InputHandlers extends TouchHandlers, MouseHandlers {
-  /** The page was hidden. */
-  onHidden(): void;
+  /** The player is somewhere else: another tab, another window. */
+  onAway(): void;
 }
 
 /** What the player wants, seen from the screen: x to the right, z toward the viewer. */
@@ -52,17 +52,19 @@ export class InputController {
     this.looks = [this.mouse, this.drag];
 
     const { signal } = this.listeners;
-    // A key let go in another window is never reported here.
-    addEventListener('blur', () => this.releaseAll(), { signal });
+    // A key let go in another window is never reported here, and nobody should be chased who is not looking.
+    const onAway = () => {
+      this.releaseAll();
+      handlers.onAway();
+    };
+    addEventListener('blur', onAway, { signal });
     const onContextMenu = (e: MouseEvent) => {
       // The right button attacks. On a phone, holding the broom button would open the menu too.
       if (e.target === street || (this.touching && handlers.canSteer())) e.preventDefault();
     };
     addEventListener('contextmenu', onContextMenu, { signal });
     const onVisibility = () => {
-      if (!document.hidden) return;
-      this.releaseAll();
-      handlers.onHidden();
+      if (document.hidden) onAway();
     };
     document.addEventListener('visibilitychange', onVisibility, { signal });
   }
