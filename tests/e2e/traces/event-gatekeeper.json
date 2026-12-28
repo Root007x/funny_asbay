@@ -1,0 +1,60 @@
+{
+ "query": "seed=3&event=gatekeeper",
+ "inputs": "10x5 8x70 24x1 10x2 9x3 1x8 9x1 1x85 17x1 1x4 5x24 4x18 5x2 2x19 6x7 2x6 6x3 2x2 6x2 2x3 6x2 2x2 6x2 2x2 6x1 2x1 6x1 2x2 6x2 2x2 6x2 2x3 6x3 2x4 6x3 2x3 6x3 2x4 6x3 2x3 6x2 2x2 6x2 2x3 6x3 2x4 6x3 2x2 6x1 2x2 6x2 2x2 6x2 2x3 6x3 2x4 6x3 2x3 6x3 2x4 6x3 2x3 6x2 2x2 6x2 2x3 6x3 2x2 0x38 4x17 5x4 0x15 8x1 0x54 9x32 0x10 4x1 0x27 5x2 10x96 8x16 9x6 8x5 9x2 8x1 9x4 8x1 9x3 8x1 9x4 8x2 9x7 8x1 9x1 8x1 9x4 24x1 9x26 1x13",
+ "samples": [
+  "-21.895,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.896,-7.024,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.23,peek,sly # gatekeeper;announce;0;34;দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # অ্যাঁ!|দরজা আছে, দেয়াল নাই। তবু পাসওয়ার্ড!",
+  "-17.093,-10.271,-4.712,8.392,-0.012,run,happy # 10,1,1,1,7.333,-16.314,-10.274,42,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.525,peek,sly # gatekeeper;announce;0;34;দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # আপা আসবে! আপা আসবে!|দরজা আছে, দেয়াল নাই। তবু পাসওয়ার্ড!|+10|শশশ... চুপ!",
+  "-9.254,-10.272,1.764,11.295,-0.566,run,angry # 30,2,2,2,8,-8.382,-10.281,74,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,-0.319,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,twirl,dizzy|neta,hiding,-31.4,-11.5,1.486,peek,sly # gatekeeper;announce;0;34;দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # আমি রাজনীতি করি না!|দরজা আছে, দেয়াল নাই। তবু পাসওয়ার্ড!|আপা আসবে! আপা আসবে!|আজকে আবহাওয়াটা ভালো!|+20 (x2)",
+  "-7.96,-5.256,-1.513,-7.848,0.403,run,happy # 30,2,2,2,7,-8.463,-5.223,100,0 # chakhor,innocent,-2,-6.1,-0.847,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,twirl,dizzy|neta,hiding,-31.4,-11.5,1.342,peek,sly|chamcha,hiding,-11.7,-19.2,0.115,peek,sly # gatekeeper;active;0;33.717;দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # আমি রাজনীতি করি না!|দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?|ছবিটা এডিট করা!|আজকে আবহাওয়াটা ভালো!",
+  "-15.249,-2.653,-1.256,-7.389,2.441,run,calm # 30,2,2,2,6,-15.939,-2.613,113,0 # chakhor,innocent,-2,-6.1,0.121,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,twirl,dizzy|neta,hiding,-32.4,-11.5,1.143,peek,sly|chamcha,hiding,-10.8,-19.6,-0.176,peek,sly # gatekeeper;active;0;32.717;দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?|ছবিটা এডিট করা!",
+  "-22.528,0.053,-1.317,-7.558,2.032,run,calm # 30,2,2,2,5,-23.221,0.093,134,0 # chakhor,innocent,-2,-6.1,0.199,sip,innocent|neta,hiding,-32.4,-11.5,0.792,peek,sly|chamcha,hiding,-10.8,-19.6,-0.492,peek,sly # gatekeeper;active;0;31.717;দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # শশশ... চুপ!|দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?|ছবিটা এডিট করা!",
+  "-26.4,1.508,-1.246,-0.017,0.006,idle,calm # 30,2,2,2,4,-26.43,1.51,138,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-31.4,-11.5,0.381,peek,sly|chamcha,hiding,-11.3,-19.378,-0.629,peek,sly # gatekeeper;active;0;30.717;দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # শশশ... চুপ!|দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?",
+  "-26.006,4.148,0.968,0.006,-0.038,idle,calm # 30,2,2,2,7.083,-25.998,4.149,10,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-31.4,-11.5,0.332,peek,sly|chamcha,hiding,-11.7,-19.2,-0.552,peek,sly # gatekeeper;active;1;29.717;দৌড়ে পালায়, পায়ে একটাই স্যান্ডেল। কে?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # হুম... ঠিক আছে!",
+  "-24.115,2.255,2.349,5.867,-5.867,run,calm # 30,2,2,2,6.083,-23.621,2.177,12,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-32.324,-11.5,0.441,peek,sly|chamcha,hiding,-10.8,-19.6,-0.553,peek,sly # gatekeeper;active;1;28.717;গরম পানি, দুধ, চিনি, আর অনেক রাজনীতি। কী?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # গরম পানি, দুধ, চিনি, আর অনেক রাজনীতি। কী?",
+  "-23.407,0.548,3.747,-5.079,-5.079,run,happy # 125,2,2,2,7.767,-23.673,0.505,62,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-32.4,-11.5,0.645,peek,sly|chamcha,hiding,-10.8,-19.6,-0.536,peek,sly # gatekeeper;won;2;27.95;গরম পানি, দুধ, চিনি, আর অনেক রাজনীতি। কী?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # যান! ভিতরে কিছুই নাই!",
+  "-29.275,-5.321,3.927,-5.94,-5.94,run,calm # 125,2,2,2,6.767,-29.838,-5.409,76,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,detected,-31.4,-11.5,0.367,shock,shock|chamcha,hiding,-10.85,-19.578,-0.844,peek,sly # gatekeeper;won;2;27.95;গরম পানি, দুধ, চিনি, আর অনেক রাজনীতি। কী?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # যান! ভিতরে কিছুই নাই!|খাইছে!",
+  "-31.182,-12.136,2.606,3.936,-6.763,run,calm # 125,2,2,2,5.767,-30.919,-12.241,88,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,running,-30.155,-14.87,2.666,waddle,scared|chamcha,hiding,-11.7,-19.2,-1.171,peek,sly # gatekeeper;won;2;27.95;গরম পানি, দুধ, চিনি, আর অনেক রাজনীতি। কী?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # যান! ভিতরে কিছুই নাই!|ওরে বাবা রে!",
+  "-26.076,-17.647,1.661,8.004,-0.96,run,happy # 155,3,3,3,7.467,-25.409,-17.697,116,1 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,caught,-28.581,-17.088,1.566,beg,scared|chamcha,hiding,-11.139,-19.449,-1.423,peek,sly # gatekeeper;won;2;27.95;গরম পানি, দুধ, চিনি, আর অনেক রাজনীতি। কী?;2;door:-23:-3 pad:-26.1:1.4 pad:-23:1.4 pad:-19.9:1.4;guard,,-20,-2.6,-0.2,salute,angry # শশশ... চুপ!|আপা আসবে! আপা আসবে!|+30 (x3)",
+  "-25.67,-17.681,1.618,8.172,-0.554,run,happy # 155,3,3,3,7.417,-24.971,-17.718,117,1 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,caught,-28.581,-17.088,1.636,beg,scared|chamcha,hiding,-11.019,-19.502,-1.429,peek,sly #  # শশশ... চুপ!|আপা আসবে! আপা আসবে!|+30 (x3)"
+ ],
+ "sounds": {
+  "step": 54,
+  "talk": 18,
+  "gasp": 3,
+  "opening:gatekeeper": 1,
+  "swing": 3,
+  "tag": 3,
+  "poof": 2,
+  "act:beep": 6,
+  "act:right": 2,
+  "prize": 1
+ },
+ "log": [
+  {
+   "t": 1,
+   "event": "gatekeeper",
+   "phase": "announce"
+  },
+  {
+   "t": 1.267,
+   "tag": "neta",
+   "pts": 10
+  },
+  {
+   "t": 2.867,
+   "tag": "chamcha",
+   "pts": 20
+  },
+  {
+   "t": 9.633,
+   "event": "gatekeeper",
+   "phase": "won",
+   "pts": 95
+  },
+  {
+   "t": 12.267,
+   "tag": "neta",
+   "pts": 30
+  }
+ ]
+}

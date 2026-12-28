@@ -1,0 +1,124 @@
+import { expect, test, type Page } from '@playwright/test';
+import { watchErrors } from './helpers';
+
+/** The real loop, the real buttons: everything the stepped tests go around. */
+const look = (page: Page) =>
+  page.evaluate(() => {
+    const { game } = window.game!;
+    return {
+      scene: game.sceneName,
+      frames: game.stage.renderer.info.render.frame,
+      x: game.player.x,
+      drawnX: game.player.person.root.position.x,
+      beat: game.sound.beat,
+      muted: game.sound.muted,
+      musicVolume: game.sound.volumeOf('music'),
+    };
+  });
+
+const STARTS: Record<string, (page: Page) => Promise<void>> = {
+  key: (page) => page.keyboard.press('Enter'),
+  click: (page) => page.getByRole('button', { name: 'Start Game' }).click(),
+  tap: (page) => page.getByRole('button', { name: 'Start Game' }).tap(),
+};
+
+for (const [name, start] of Object.entries(STARTS)) {
+  test.describe(`started by ${name}`, () => {
+    test.use({ hasTouch: name === 'tap', isMobile: name === 'tap' });
+
+    test('runs, draws, plays music, pauses and resumes', async ({ page }) => {
+      const noErrors = watchErrors(page);
+      await page.goto('/?debug=1&render=cheap&seed=1');
+      await page.waitForFunction(() => window.game !== undefined, null, { timeout: 15_000 });
+      await start(page);
+      await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+
+      const before = await look(page);
+      await page.keyboard.down('KeyD');
+      await expect.poll(async () => (await look(page)).x).toBeGreaterThan(before.x + 3);
+      await page.keyboard.up('KeyD');
+      await expect.poll(async () => (await look(page)).beat).toBeGreaterThan(before.beat);
+      await expect
+        .poll(async () => {
+          const now = await look(page);
+          return Math.abs(now.x - now.drawnX);
+        })
+        .toBeLessThan(0.3);
+      expect((await look(page)).frames).toBeGreaterThan(before.frames + 5);
+
+      await page.keyboard.press('KeyP');
+      await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+      const paused = await look(page);
+      await page.waitForTimeout(500);
+      expect((await look(page)).beat).toBe(paused.beat);
+      expect((await look(page)).x).toBe(paused.x);
+
+      await page.getByRole('slider', { name: 'Music' }).fill('0.2');
+      expect((await look(page)).musicVolume).toBeCloseTo(0.2);
+      await page.getByRole('button', { name: 'Sound: on' }).click();
+      expect((await look(page)).muted).toBe(true);
+      await page.getByRole('button', { name: 'Sound: off' }).click();
+      expect((await look(page)).muted).toBe(false);
+
+      await page.getByRole('button', { name: 'Keep chasing' }).click();
+      await expect.poll(async () => (await look(page)).beat).toBeGreaterThan(paused.beat);
+      noErrors();
+    });
+  });
+}
+
+test.describe('on a phone', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 412, height: 860 } });
+
+  test('the thumb stick runs and the broom button swings', async ({ page }) => {
+    const noErrors = watchErrors(page);
+    await page.goto('/?debug=1&render=cheap&seed=1');
+    await page.getByRole('button', { name: 'Start Game' }).tap();
+    const broom = page.getByRole('button', { name: 'Swing the broom' });
+    await expect(broom).toBeVisible();
+
+    const before = await look(page);
+    const thumb = { pointerId: 9, pointerType: 'touch', isPrimary: true, bubbles: true };
+    await page.dispatchEvent('.game-canvas', 'pointerdown', { ...thumb, clientX: 120, clientY: 600 });
+    await expect(page.locator('.stick')).toBeVisible();
+    await page.dispatchEvent('.game-canvas', 'pointermove', { ...thumb, clientX: 220, clientY: 600 });
+    await expect.poll(async () => (await look(page)).x).toBeGreaterThan(before.x + 2);
+    await page.dispatchEvent('.game-canvas', 'pointerup', { ...thumb, clientX: 220, clientY: 600 });
+    await expect(page.locator('.stick')).toBeHidden();
+
+    await page.evaluate(() => {
+      const { sound } = window.game!.game;
+      const swing = sound.swing.bind(sound);
+      sound.swing = () => {
+        document.body.dataset.swung = 'yes';
+        swing();
+      };
+    });
+    await broom.tap();
+    await expect(page.locator('body')).toHaveAttribute('data-swung', 'yes');
+    noErrors();
+  });
+});
+
+test('the best score, the mute and the volumes are still there after a reload', async ({ page }) => {
+  await page.goto('/?debug=1&render=cheap&seed=1');
+  await page.getByRole('button', { name: 'Sound: on' }).click();
+  await page.getByRole('button', { name: 'Start Game' }).click();
+  await page.evaluate(() => window.game!.game.addScore(70));
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('slider', { name: 'Voices' }).fill('0.35');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Sound: off' })).toBeVisible();
+  await page.getByRole('button', { name: 'Start Game' }).click();
+  await expect(page.locator('.score-board .best b')).toHaveText('70');
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByRole('slider', { name: 'Voices' })).toHaveValue('0.35');
+});
+
+test('a browser without 3D graphics gets a message, not a blank page', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/');
+  await expect(page.getByRole('alert')).toContainText('cannot show 3D graphics');
+});

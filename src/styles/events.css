@@ -1,0 +1,85 @@
+.ribbon {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  width: max-content;
+  max-width: 94vw;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 0.3em 1.6em 0.4em;
+  background: var(--plum);
+  color: #fff;
+  border-color: var(--ink);
+}
+.ribbon.won,
+.ribbon.lost {
+  top: 15%;
+}
+.ribbon.won {
+  background: var(--teal);
+}
+.ribbon.lost {
+  background: #5b4a57;
+}
+.ribbon small {
+  display: block;
+  font-size: 1.15em;
+  font-weight: 800;
+  color: var(--sun);
+}
+.ribbon b {
+  display: block;
+  font-size: 2.3em;
+  line-height: 1.35;
+  font-weight: 900;
+}
+.ribbon span {
+  display: block;
+  font-size: 1.05em;
+}
+.event-card {
+  position: absolute;
+  left: max(0.9em, var(--safe-left));
+  top: calc(max(0.8em, var(--safe-top)) + 5em);
+  width: 19em;
+  max-width: calc(100vw - 1.8em);
+  padding: 0.4em 0.85em 0.6em;
+}
+.event-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6em;
+  color: var(--plum);
+  font-weight: 900;
+  font-size: 1.12em;
+}
+.event-card header b {
+  white-space: nowrap;
+  color: var(--red);
+  font-size: 1.2em;
+}
+.event-card p {
+  margin: 0.1em 0 0.45em;
+  font-weight: 700;
+}
+.event-card .time-bar {
+  display: block;
+  height: 0.6em;
+  background: #d9c6a0;
+  border: 0.12em solid var(--ink);
+  border-radius: 0.4em;
+  overflow: hidden;
+}
+.event-card .time-bar span {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+  transform-origin: left;
+}
+.event-card.late .time-bar span {
+  background: var(--red);
+}
+.has-ribbon .cheer {
+  top: 45%;
+}

@@ -1,0 +1,47 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { readLaunchOptions } from '../game/core/launchOptions';
+import { installDebugHandle } from '../game/debug/debugHandle';
+import { Game } from '../game/Game';
+import { GameContext } from '../hooks/useGame';
+import '../styles/index.css';
+import { App } from './App';
+import { Unsupported } from './Unsupported';
+
+function element(id: string): HTMLElement {
+  const found = document.getElementById(id);
+  if (!found) throw new Error(`index.html has no #${id}.`);
+  return found;
+}
+
+/** The game is made once, outside React, so rendering can never restart it. */
+function createGame(): Game | null {
+  const options = readLaunchOptions(location.search);
+  try {
+    const game = new Game({ stage: element('stage'), bubbles: element('bubbles') }, options);
+    if (options.manual || options.debug) installDebugHandle(game);
+    return game;
+  } catch (error) {
+    console.error('The game could not start.', error);
+    return null;
+  }
+}
+
+const game = createGame();
+const root = createRoot(element('root'));
+root.render(
+  <StrictMode>
+    {game ? (
+      <GameContext value={game}>
+        <App />
+      </GameContext>
+    ) : (
+      <Unsupported />
+    )}
+  </StrictMode>,
+);
+
+import.meta.hot?.dispose(() => {
+  root.unmount();
+  game?.dispose();
+});

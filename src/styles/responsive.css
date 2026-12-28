@@ -1,0 +1,49 @@
+@media (max-width: 620px) {
+  :root {
+    --unit: 14px;
+  }
+  .stat {
+    min-width: 4.3em;
+    padding: 0.2em 0.6em;
+  }
+  .score-board .best {
+    display: none;
+  }
+  .combo {
+    left: auto;
+    right: max(4.6em, 60px);
+    transform: none;
+    min-width: 6.6em;
+    padding: 0.2em 0.7em 0.45em;
+  }
+  .combo b {
+    font-size: 1.7em;
+  }
+  .menu {
+    align-items: flex-start;
+  }
+  .title-menu .card {
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 3em;
+  }
+  .cheer {
+    font-size: 2.6em;
+  }
+}
+@media (max-height: 520px) {
+  :root {
+    --unit: 12.5px;
+  }
+  .card dl {
+    margin-top: 0.5em;
+  }
+  .band {
+    height: 1.6em;
+    margin-bottom: 0.5em;
+  }
+  h1 {
+    font-size: 2.6em;
+  }
+}

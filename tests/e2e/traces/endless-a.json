@@ -1,0 +1,881 @@
+{
+ "query": "seed=2",
+ "inputs": "10x1 8x74 24x1 10x2 9x3 1x31 9x2 1x12 5x6 1x45 25x1 5x20 4x24 5x6 1x6 9x12 1x1 17x1 1x10 9x16 8x29 9x5 8x10 9x2 8x27 9x6 25x1 5x36 4x12 6x6 4x6 5x6 4x18 5x58 4x10 5x5 4x4 5x2 4x2 5x2 4x2 5x1 4x1 5x1 4x1 5x1 4x15 20x1 6x42 4x10 6x6 4x3 6x7 22x1 9x30 8x10 9x5 8x4 9x3 8x4 9x3 8x3 9x3 8x4 9x3 8x3 9x2 8x2 9x2 8x3 9x3 8x4 9x4 8x5 9x4 8x4 9x2 8x2 9x2 8x2 9x2 8x3 9x2 8x1 9x1 8x2 9x1 8x1 9x2 8x3 9x2 8x2 9x2 8x3 9x3 8x11 24x1 5x27 1x6 9x12 1x6 5x12 1x6 9x12 1x6 5x12 1x6 9x12 1x6 5x12 1x6 9x18 8x60 10x61 26x1 9x4 5x42 10x24 2x6 6x12 2x6 10x12 2x6 6x12 2x100 18x1 2x1 1x54 5x3 4x75 21x1 5x5 6x6 2x12 10x6 2x42 10x36 2x6 6x6 2x36 6x3 2x2 18x1 10x30 2x6 10x3 2x1 10x3 2x1 10x3 2x1 10x3 2x1 10x3 2x1 10x6 2x1 10x16 26x1 10x4 9x30 1x80 17x1 1x205 9x3 1x10 9x2 1x2 9x2 1x3 9x2 1x2 9x1 1x1 9x1 1x2 9x1 1x1 9x1 1x2 9x2 17x1 9x5 6x36 4x6 5x6 4x72 6x48 2x6 10x6 6x17 4x25 6x6 4x2 6x7 4x1 6x8 4x12 6x35 4x4 20x1 2x39 10x6 2x6 10x3 2x3 10x2 2x1 18x1 6x1 5x18 1x60 9x12 1x85 9x4 25x1 10x36 8x9 2x4 6x12 2x8 6x5 2x5 6x4 2x5 6x4 2x4 6x3 2x3 6x2 2x2 6x1 2x1 6x1 2x1 6x1 2x1 6x1 2x2 6x2 2x2 6x1 2x1 6x1 2x1 6x1 2x2 6x2 2x2 6x1 2x1 6x1 2x1 6x1 2x2 6x2 2x2 6x2 2x1 18x1 8x5 10x30 2x6 6x6 2x6 10x6 8x65 9x7 8x6 9x4 8x3 9x2 8x3 9x3 8x4 9x1 8x17 24x1 8x4 5x30 1x96 9x12 10x16 8x7 10x8 8x6 10x7 8x2 10x24 8x1 10x12 9x1 10x12 8x12 9x6 10x17 2x43 10x1 2x3 10x1 2x9 10x1 2x5 10x1 2x7 18x1 2x41 6x7 2x5 6x3 2x3 6x3 2x4 6x3 2x1 18x1 4x34 6x7 4x5 6x3 4x3 6x2 4x2 6x2 4x3 6x3 4x4 22x1 10x23 2x66 10x4 8x51 9x27 1x7 17x1 2x32 10x4 6x9 1x25 6x26 4x6 5x12 4x6 6x6 4x24 5x7 4x44 5x8 4x6 5x4 4x2 20x3 21x3 16x96 20x4 16x95 21x7 20x1 5x2 10x1 4x23 6x7 4x5 6x3 4x2 6x1 4x2 6x3 4x4 6x3 4x3 6x2 4x2 6x1 4x1 6x1 4x1 6x1 4x1 6x1 4x2 6x2 4x2 6x1 4x1 6x1 4x1 6x1 4x2 6x2 4x2 22x1 10x79 8x1 10x1 8x40 10x1 8x2 10x1 8x14 10x2 8x4 24x1 10x2 8x12 9x26 8x10 9x2 8x2 9x3 8x1 9x2 8x6 9x3 25x1 9x46 1x75 17x1 9x2 5x12 6x12 4x111 6x6 4x6 6x2 4x68 6x7 4x4 6x12 4x6 6x24 2x35 6x1 2x5 6x11 2x39 18x1 6x4 9x34 8x66 10x13 8x9 10x4 8x1 9x41 8x6 10x12 8x6 9x6 8x17 10x11 8x11 10x4 8x17 10x71 2x28 18x1 10x2 6x12 5x12 4x12 6x6 4x24 5x14 4x1 5x2 4x1 5x24 1x85 9x4 1x14 9x4 5x1 9x2 1x1 5x3 9x9 1x29 17x1 9x51 8x24 9x4 1x51 17x1 9x4 5x6 1x18 9x6 1x6 5x6 1x42 5x17 1x10 5x15 1x1 5x4 1x1 5x6 1x10 5x2 1x44 17x1 5x3 6x12 2x18 6x48 2x11 6x5 2x11 18x1 6x2 5x12 1x12 9x6 1x12 5x12 4x6 6x54 2x6 10x6 6x23 4x68 5x12 4x17 5x1 21x1 6x4 10x30 8x18 9x6 8x12 10x6 8x18 10x42 8x11 10x6 8x5 10x3 8x3 10x3 8x11 10x13 8x73 10x6 26x1 8x16 9x13 25x1 1x14 5x10 1x7 5x5 1x5 5x3 1x4 5x3 1x5 5x3 1x4 5x3 1x5 5x3 1x4 5x3 1x3 5x10 21x1 1x14 5x4 1x5 5x3 1x3 5x2 1x3 5x1 1x1 5x2 1x4 5x3 1x4 5x2 1x2 5x1 1x1 5x1 1x2 5x1 1x1 5x1 1x2 5x2 1x3 5x2 1x3 5x1 21x1 5x1 10x44 6x29 4x11 6x6 4x5 6x3 4x3 6x3 4x4 6x3 4x3 6x2 20x1 10x3 8x18 10x30 8x6 9x6 8x18 10x6 2x55 18x1 2x85 18x1 2x8 6x30 4x30 6x24 2x6 10x6 2x16 22x1 2x19 5x24 4x24 5x5 1x75 5x7 1x3 4x20 5x7 4x5 5x3 4x3 5x2 4x2 5x2 9x50 5x68 1x6 5x3 1x12 5x5 1x5 5x2 1x2 5x1 1x1 5x1 1x3 5x3 1x5 5x1 1x9 5x11 1x3 5x8 1x2 5x1 1x13 5x1 1x8 17x1 5x1 10x48 9x36 8x6 10x6 8x42 9x18 8x24 10x6 9x18 1x2 9x16 1x12 9x3 8x28 24x1 2x150 6x8 2x7 6x5 2x98 6x1 2x1 18x1 2x74 6x12 2x8 6x4 2x4 6x4 2x29 6x1 2x35 6x1 2x4 18x1 6x12 10x40 2x57 10x5 26x1 10x5 5x31 1x9 5x77 1x5 17x1 5x26 1x1 17x3 5x9 1x6 9x6 1x26 17x1 1x38 17x1 10x18 8x12 10x59 2x44 6x6 2x3 6x5 8x1 6x2 2x3 6x1 2x2 6x107 4x73 20x1 6x5 5x98 1x82 9x10 8x8 9x5 25x1 8x18 10x27 8x10 10x5 8x3 9x3 6x72 4x6 5x6 6x3 2x21 18x1 6x5 1x6 9x6 1x12 9x8 8x8 1x77 5x20 1x11 5x4 1x4 5x3 1x4 5x2 1x3 5x3 1x5 5x3 1x3 5x2 1x3 5x2 1x3 5x2 17x1 9x3 10x30 2x12 1x24 9x73 1x10 9x6 1x6 9x4 1x4 25x1 9x33 8x12 9x1 5x36 1x12 9x6 1x18 5x3 4x48 5x7 4x5 5x2 21x1 10x24 8x6 9x12 8x6 9x96 8x6 10x12 8x6 9x6 8x18 10x5 2x25 18x1 2x5 10x24 8x12 9x6 8x42 10x6 2x47 10x1 5x6 1x48 5x32 4x1 5x2 4x2 5x1 4x3 5x1 4x3 5x1 4x3 5x2 4x2 5x2 4x2 5x1 4x2 5x2 4x2 5x2 4x2 5x2 4x2 5x2 4x2 5x1 4x3 5x2 4x2 5x1 4x2 5x3 4x1 5x2 4x2 5x1 4x3 5x1 4x6 5x5 4x5 5x3 4x43 0x10 9x1 8x1 0x119 4x8 5x6 4x2 0x157 8x10 10x7 8x3 0x154 5x2 6x36 2x12 10x6 2x86 6x3 2x1 6x3 2x1 6x2 2x7 6x4 2x5 6x16 2x2 6x5 2x1 6x1 2x1 6x5 2x5 6x3 2x4 6x2 2x3 6x3 2x5 6x2 2x18 6x1 2x10 6x1 2x3 18x1 9x19 8x26 9x3 5x96 1x6 9x6 1x27 21x1 1x2 10x48 5x42 9x12 1x6 5x6 1x123 17x1 1x2 10x108 2x6 10x84 2x74 10x8 26x1 2x1 10x4 8x34 10x8 8x6 10x4 8x4 10x2 8x2 10x2 8x3 10x2 8x4 10x3 8x5 10x9 8x1 10x30 2x19 18x1 6x57 2x10 6x2 22x1 6x33 4x6 6x3 4x2 6x3 4x4 6x34 10x6 26x1 6x25 4x6 6x24 4x11 6x5 4x5 6x9 4x2 6x4 4x4 6x1 4x1 6x2 4x4 6x9 4x2 6x6 4x2 6x45 4x8 6x12 4x2 6x5 4x2 6x5 4x1 20x1 8x45 4x5 5x48 9x12 1x6 5x54 1x1 5x1 1x6 17x1 5x3 10x36 2x6 1x24 9x36 8x90 9x42 1x12 9x32 1x20 9x3 1x1 9x2 1x2 9x2 1x12 9x5 1x4 9x19 1x6 9x23 8x18 24x1 9x30 25x1 9x5 6x18 2x6 10x6 2x10 1x119 9x6 1x6 9x4 1x6 9x4 1x11 9x1 1x19 9x1 1x16 9x1 1x17 9x1 1x11 9x2 1x1 9x1 1x2 9x1 1x1 9x1 1x2 9x2 1x3 25x1 6x56 22x1 2x5 10x30 2x12 6x6 2x60 6x7 4x29 5x6 4x42 5x12 4x9 5x5 4x4 5x3 4x4 5x3 4x3 5x1 21x1 4x3 6x10 4x2 20x5 22x1 16x5 6x7 22x7 16x12 1x11 5x7 1x6 5x3 1x2 5x2 1x1 17x1 9x16 17x6 16x4 6x30 2x12 10x6 2x10 6x7 2x51 6x4 2x51 10x6 2x7 10x3 2x8 10x5 2x5 10x9 2x2 10x6 2x2 10x7 2x2 10x1 2x2 10x2 2x4 10x3 2x4 10x2 2x3 10x2 2x2 10x1 2x1 10x1 2x3 10x3 2x5 10x2 2x12 10x5 2x6 10x3 2x3 10x2 2x3 10x2 2x3 10x2 2x3 10x2 2x2 10x1 2x2 10x2 2x3 10x2 2x3 10x2 2x3 10x2 2x3 10x2 2x2 10x1 2x2 10x2 2x2 10x5 2x1 10x3 2x1 10x23 26x1 8x7 9x16 2x1 9x12 8x11 9x39 8x6 9x58 25x1 1x28 5x8 1x5 5x2 1x2 5x2 1x2 5x2 1x3 5x3 1x4 5x3 1x3 5x2 17x1 4x7 6x17 4x10 6x6 4x5 6x3 4x3 6x2 4x2 6x2 4x3 6x3 4x3 6x16 22x1 8x2 6x18 4x11 5x55 4x10 5x5 4x4 5x92 1x3 5x6 1x6 21x1 5x11 4x6 6x18 2x6 10x6 2x56 18x1 2x9 6x12 2x6 10x12 2x12 10x6 2x41 18x1 6x36 2x6 10x12 2x18 10x5 26x1 1x6 5x12 1x6 9x6 1x24 9x30 1x6 5x6 1x24 5x2 1x26 17x1 5x1 1x11 9x19 1x42 5x8 1x13 5x1 1x3 5x1 1x10 5x3 1x3 5x2 1x2 5x1 1x2 5x2 1x3 5x2 1x3 5x2 1x2 5x1 1x2 5x2 1x3 5x2 1x3 5x2 1x3 5x2 1x2 21x1 5x4 10x24 2x12 6x6 2x42 10x24 2x6 6x12 2x6 10x6 2x57 22x1 2x2 9x24 8x12 10x6 8x120 9x96 10x6 9x20 1x60 5x1 21x1 9x2 5x6 4x6 6x12 4x24 8x30 10x6 2x12 6x6 2x30 10x6 2x12 6x20 2x10 22x1 6x5 4x6 5x12 4x12 6x6 4x63 5x15 4x2 5x8 4x2 5x9 4x2 5x2 4x1 5x1 4x3 5x2 4x3 5x2 4x3 5x5 4x2 5x7 20x1 9x56 1x10 9x6 1x6 9x4 1x4 9x3 1x3 9x3 1x4 9x3 1x3 9x2 1x2 9x2 1x3 9x3 1x4 9x3 1x3 9x3 1x4 9x3 1x3 9x2 1x2 9x2 1x3 9x3 1x4 9x3 1x3 9x3 1x4 25x1 4x3 10x18 2x48 10x2 8x66 24x1 10x14 2x4 10x2 2x2 10x1 2x10 10x3 2x21 10x19 2x6 18x1 10x4 6x24 2x6 6x84 22x1 2x63 10x7 2x1 10x31 26x1 6x28 4x18 6x34 4x106 6x4 5x14 4x18 5x16 4x12 5x6 1x104 8x16 10x2 8x2 10x1 8x36 24x1 2x77 18x1 8x64 25x1 10x1 9x11 1x7 9x125 8x7 24x1 9x5 5x36 1x12 5x18 1x6 9x12 1x6 5x11 1x5 5x2 9x61 8x13 24x1 9x3 5x12 4x66 5x3 1x53 17x1 5x82 4x11 5x5 4x6 5x3 4x35 5x8 4x2 5x5 4x3 5x1 4x2 5x2 4x3 5x2 4x1 5x18 4x6 5x17 1x59 17x1 5x13 1x12 9x8 8x10",
+ "samples": [
+  "-21.499,-7.063,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.499,-7.188,14,0 # neta,detected,-22.124,-11.505,0.128,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-7.8,-10.2,-1.24,peek,sly #  # সর্বনাশ!",
+  "-16.769,-10.471,-4.637,8.142,-0.615,run,happy # 10,1,1,1,7.333,-16.014,-10.484,42,1 # neta,caught,-22.225,-11.579,0.309,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.547,peek,sly #  # আপা আসবে! আপা আসবে!|+10",
+  "-8.923,-9.945,1.961,10.708,-2.113,run,angry # 30,2,2,2,8,-8.062,-9.965,74,1 # neta,caught,-22.225,-11.579,0.309,faint,dizzy|chakhor,innocent,-2,-6.1,-0.499,sip,innocent|chamcha,caught,-6.655,-10.878,-1.18,twirl,dizzy|neta,innocent,0.79,-19.57,0.196,whistle,innocent #  # আমি বাসের হেলপার!|আপা আসবে! আপা আসবে!|+20 (x2)|আমি তো পথচারী!",
+  "-5.129,-4.909,2.068,6.27,-3.215,run,happy # 30,2,2,2,7.033,-4.619,-4.884,106,0 # chakhor,detected,-2,-6.1,-1.061,shock,shock|chamcha,caught,-6.655,-10.878,-1.18,twirl,dizzy|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,10.9,3.4,-1.721,peek,sly #  # আমি বাসের হেলপার!|খাইছে!|আমি রাজনীতি করি না!",
+  "-1.079,-10.249,3.139,0.052,-8.377,run,happy # 60,3,3,3,7.2,-1.02,-10.37,1,0 # chakhor,caught,-2,-6.1,-1.307,fly,dizzy|chamcha,caught,-6.655,-10.878,-1.18,twirl,dizzy|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,10.9,3.4,-2.35,peek,sly|chakhor,hiding,5.1,11.5,2.388,peek,sly #  # আপা আসবে! আপা আসবে!|আমি রাজনীতি করি না!|+30 (x3)",
+  "0.137,-17.569,2.077,5.496,-4.585,run,angry # 100,4,4,4,7.967,0.413,-17.709,49,1 # chakhor,caught,-2,-6.1,-1.307,fly,dizzy|neta,caught,0.79,-19.57,-0.356,beg,scared|chamcha,hiding,10.9,3.4,-2.62,peek,sly|chakhor,hiding,4.6,12.3,3.307,peek,sly #  # আমি তো দর্শক ছিলাম!|আপা আসবে! আপা আসবে!|আমি রাজনীতি করি না!|+40 (x4)",
+  "3.161,-11.815,0.53,3.548,6.567,run,happy # 100,4,4,4,6.967,3.231,-11.71,64,0 # neta,caught,0.79,-19.57,0.325,beg,scared|chamcha,hiding,10,3.6,-2.745,peek,sly|chakhor,hiding,4.6,12.3,3.203,peek,sly|neta,hiding,-15,-17.3,1.234,peek,sly #  # আমি তো দর্শক ছিলাম!|আমাকে ছেড়ে দেন!",
+  "6.781,-5.057,0.785,5.937,5.941,run,calm # 100,4,4,4,5.967,7.339,-4.969,77,0 # neta,caught,0.79,-19.57,0.365,beg,scared|chamcha,hiding,10.355,3.521,-2.724,peek,sly|chakhor,hiding,4.747,12.064,3.08,peek,sly|neta,hiding,-16.2,-17.6,1.088,peek,sly #  # আমাকে ছেড়ে দেন!|আমি এখানে নাই!",
+  "10.016,2.003,0.031,0.342,8.258,run,calm # 100,4,4,4,4.967,10.139,2.12,104,0 # chamcha,running,10.9,4.489,-0.169,flail,scared|chakhor,hiding,5.1,11.5,2.737,peek,sly|neta,hiding,-16.2,-17.6,0.961,peek,sly #  # আমি এখানে নাই!|আমাকে ছেড়ে দেন!|খাইছে!",
+  "6.266,8.46,-0.493,-3.542,6.933,run,happy # 150,5,5,5,7.133,5.982,8.566,135,0 # chamcha,caught,10.9,4.866,-2.782,faint,dizzy|chakhor,detected,5.1,11.5,2.778,shock,shock|neta,hiding,-16.2,-17.6,0.752,peek,sly|chamcha,hiding,13.205,-8.186,-0.331,peek,sly #  # সর্বনাশ!|আপা আসবে! আপা আসবে!|+50 (x5)",
+  "7.741,6.528,2.785,2.729,-7.262,run,happy # 210,6,6,6,7.283,8.022,6.425,27,0 # chamcha,caught,10.9,4.866,-2.782,faint,dizzy|chakhor,caught,4.559,12.245,2.616,beg,scared|neta,hiding,-15,-17.3,0.726,peek,sly|chamcha,hiding,13.3,-8.4,-0.362,peek,sly|chakhor,hiding,24.6,-8.9,0.419,peek,sly #  # আপা আসবে! আপা আসবে!|আমি তো দর্শক ছিলাম!|+60 (x6)",
+  "10.457,-0.747,2.864,2.216,-7.482,run,calm # 210,6,6,6,6.283,10.719,-0.855,51,0 # chakhor,caught,4.559,12.245,2.711,beg,scared|neta,hiding,-15.327,-17.382,0.948,peek,sly|chamcha,hiding,13.3,-8.4,-0.357,peek,sly|chakhor,hiding,24,-8.9,-0.979,peek,sly #  # ভাই, ফোনটা ধরেন!|আমি তো দর্শক ছিলাম!",
+  "12.756,-7.394,1.469,4.115,-0.843,run,angry # 280,7,7,7,7.917,12.989,-7.506,94,1 # neta,hiding,-16.2,-17.6,1.19,peek,sly|chamcha,caught,13.3,-9.371,-0.336,faint,dizzy|chakhor,hiding,24,-8.9,-1.348,peek,sly #  # ভাই, ফোনটা ধরেন!|আপা আসবে! আপা আসবে!|+70 (x7)",
+  "19.142,-5.822,1.377,7.644,1.696,run,happy # 280,7,7,7,6.917,19.795,-5.785,110,0 # neta,hiding,-16.2,-17.6,1.248,peek,sly|chamcha,caught,13.3,-9.371,-0.336,faint,dizzy|chakhor,detected,24,-8.9,-1.059,shock,shock|chamcha,hiding,21.6,14.2,3.282,peek,sly #  # খাইছে!|আমি রাজনীতি করি না!",
+  "25.914,-6.557,1.052,6.507,3.398,run,calm # 280,7,7,7,5.917,26.564,-6.559,126,0 # neta,hiding,-15,-17.3,1.304,peek,sly|chamcha,caught,13.3,-9.371,-0.336,faint,dizzy|chakhor,running,27.878,-12.585,-3.781,hop,scared|chamcha,hiding,21.6,14.2,2.998,peek,sly #  # আমি রাজনীতি করি না!",
+  "29.666,-10.969,3.14,0.025,-8.389,run,calm # 280,7,7,7,4.917,29.702,-11.09,14,0 # neta,hiding,-15,-17.3,1.397,peek,sly|chakhor,running,28.575,-18.505,-3.057,hop,scared|chamcha,hiding,21.6,13.936,2.819,peek,sly #  # ওরে বাবা রে!",
+  "27.189,-18.341,3.926,-5.915,-5.95,run,calm # 280,7,7,7,3.917,26.66,-18.431,28,0 # neta,hiding,-16.2,-17.6,1.561,peek,sly|chakhor,running,24.78,-22.14,-1.889,hop,scared|chamcha,hiding,21.6,13,2.926,peek,sly #  # ",
+  "25.213,-20.216,0.77,5.762,5.777,run,angry # 360,8,8,8,7.6,25.616,-20.152,58,2 # neta,hiding,-16.2,-17.6,1.649,peek,sly|chakhor,caught,21.847,-22.635,1.094,fly,dizzy|chamcha,hiding,21.6,13.943,3.053,peek,sly #  # আপা আসবে! আপা আসবে!|+80 (x8)",
+  "23.575,-19.563,-0.859,-6.116,5.068,run,calm # 360,8,8,8,6.6,22.981,-19.533,76,1 # neta,hiding,-15.243,-17.361,1.627,peek,sly|chakhor,caught,21.847,-22.635,1.094,fly,dizzy|chamcha,hiding,21.6,14.2,3.051,peek,sly|chakhor,hiding,12.926,-7.558,2.306,peek,sly #  # আমি কিছু করি নাই!",
+  "16.346,-19.7,-1.567,-8.372,0.063,run,calm # 360,8,8,8,5.6,15.574,-19.64,88,0 # neta,hiding,-15,-17.3,1.644,peek,sly|chamcha,hiding,21.6,14.2,3.251,peek,sly|chakhor,hiding,13.3,-8.4,2.763,peek,sly|chakhor,hiding,3.2,-19.8,1.498,peek,sly #  # আমি কিছু করি নাই!",
+  "7.948,-19.7,-1.571,-8.4,0,run,calm # 360,8,8,8,4.6,7.152,-19.7,102,0 # neta,hiding,-16.2,-17.6,1.655,peek,sly|chamcha,hiding,21.6,13,3.493,peek,sly|chakhor,hiding,13.3,-8.4,3.457,peek,sly|chakhor,detected,3.2,-19.8,1.551,shock,shock #  # অ্যাঁ!",
+  "9.396,-19.712,-4.712,8.385,0,run,happy # 450,9,9,9,7.35,10.155,-19.712,128,1 # neta,hiding,-16.2,-17.6,1.658,peek,sly|chamcha,hiding,21.6,13.16,3.535,peek,sly|chakhor,hiding,12.9,-7.5,3.536,peek,sly|chakhor,caught,3.132,-19.822,1.549,beg,scared #  # আপা আসবে! আপা আসবে!|+90 (x9)",
+  "12.067,-13.811,-6.283,0.002,8.398,run,calm # 450,9,9,9,6.35,12.075,-13.687,5,0 # neta,hiding,-16.037,-17.559,1.492,peek,sly|chamcha,hiding,21.6,14.2,3.456,peek,sly|chakhor,detected,12.9,-7.5,3.265,shock,shock|chakhor,caught,3.132,-19.822,1.062,beg,scared|chakhor,hiding,-7.8,-10.2,1.804,peek,sly #  # আমি তো দর্শক ছিলাম!|খাইছে!",
+  "10.031,-8.187,-2.119,-6.561,-3.695,run,happy # 550,10,10,10,7.583,9.441,-8.18,46,1 # neta,hiding,-15,-17.3,1.246,peek,sly|chamcha,hiding,21.6,14.2,3.576,peek,sly|chakhor,caught,12.991,-7.221,-2.76,twirl,dizzy|chakhor,hiding,-7.029,-10.628,1.467,peek,sly #  # আমি তো দর্শক ছিলাম!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "2.309,-9.465,-2.34,-6.03,-5.721,run,calm # 550,10,10,10,6.583,1.693,-9.552,59,0 # neta,hiding,-15.843,-17.511,1.144,peek,sly|chamcha,hiding,21.6,13,3.824,peek,sly|chakhor,caught,12.991,-7.221,-2.76,twirl,dizzy|chakhor,hiding,-6.9,-10.7,1.391,peek,sly|neta,hiding,15.2,10.5,3.672,peek,sly #  # আমি শুধু চা খাইতে আসছিলাম!",
+  "-4.911,-11.128,-1.57,-8.392,0.014,run,calm # 550,10,10,10,5.583,-5.697,-11.126,87,0 # neta,hiding,-16.2,-17.6,1.101,peek,sly|chamcha,hiding,21.6,13,3.943,peek,sly|chakhor,running,-7.571,-10.482,-0.896,hop,scared|neta,hiding,15.2,10.671,3.848,peek,sly #  # আমি শুধু চা খাইতে আসছিলাম!|অ্যাঁ!|আমি একটা গাছ!",
+  "-11.561,-13.674,-2.069,-6.828,-3.796,run,happy # 650,11,11,11,7.267,-12.204,-13.764,123,0 # neta,detected,-16.2,-17.6,0.88,shock,shock|chamcha,hiding,21.6,14.2,4.007,peek,sly|chakhor,caught,-8.869,-10.219,1.872,fly,dizzy|neta,hiding,15.2,11.4,3.948,peek,sly|chakhor,hiding,0.121,-19.793,0.297,peek,sly #  # সর্বনাশ!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-13.686,-18.918,-3.918,5.769,-5.965,run,calm # 750,12,12,12,7.6,-13.279,-19.01,18,1 # neta,caught,-16.598,-18.148,1.565,beg,scared|chamcha,hiding,21.6,14.2,3.985,peek,sly|chakhor,caught,-8.869,-10.219,1.872,fly,dizzy|neta,hiding,15.2,11.4,3.932,peek,sly|chakhor,hiding,0.7,-19.6,-1.436,peek,sly #  # আপা আসবে! আপা আসবে!|ভাই, ভুল বুঝতেছেন!|+100 (x10)",
+  "-5.75,-20.006,-4.712,8.4,0,run,calm # 750,12,12,12,6.6,-4.954,-20.006,38,0 # neta,caught,-16.598,-18.148,1.759,beg,scared|chamcha,hiding,21.6,13.618,3.846,peek,sly|neta,hiding,15.2,10.5,3.773,peek,sly|chakhor,detected,0.266,-19.745,-1.611,shock,shock|chakhor,hiding,11.9,-19.9,-1.522,peek,sly #  # আমি তো দর্শক ছিলাম!|ভাই, ভুল বুঝতেছেন!|ওরে বাবা!",
+  "2.332,-19.98,1.571,8.414,0.002,run,happy # 850,13,13,13,7.517,3.143,-19.98,85,1 # chamcha,hiding,21.6,13,3.706,peek,sly|neta,hiding,15.2,10.5,3.585,peek,sly|chakhor,caught,0.476,-19.745,-1.677,twirl,dizzy|chakhor,running,12.034,-19.9,-3.156,hop,scared #  # আমি তো দর্শক ছিলাম!|আপা আসবে! আপা আসবে!|সর্বনাশ!|+100 (x10)",
+  "10.733,-19.98,1.571,8.4,0,run,calm # 850,13,13,13,6.517,11.53,-19.98,103,0 # chamcha,hiding,21.6,14.2,3.496,peek,sly|neta,hiding,15.2,11.4,3.333,peek,sly|chakhor,caught,0.476,-19.745,-1.677,twirl,dizzy|chakhor,running,19.202,-20.29,-4.666,hop,scared|chamcha,hiding,-10.906,-19.553,1.559,peek,sly #  # ভাই, ফোনটা ধরেন!",
+  "19.133,-19.98,1.571,8.4,0,run,calm # 850,13,13,13,5.517,19.93,-19.98,132,0 # chamcha,hiding,21.6,14.2,3.26,peek,sly|neta,hiding,15.2,11.4,3.068,peek,sly|chakhor,running,25.02,-20.436,-4.623,hop,scared|chamcha,hiding,-10.8,-19.6,1.584,peek,sly #  # আজকে আর মিটিং করব না!|ভাই, ফোনটা ধরেন!",
+  "27.445,-20.194,1.698,7.984,-1.005,run,calm # 850,13,13,13,4.517,28.203,-20.208,7,0 # chamcha,hiding,21.6,14.2,3.017,peek,sly|neta,hiding,15.2,10.908,2.813,peek,sly|chakhor,running,30.788,-21.408,-4.599,hop,scared|chamcha,hiding,-10.8,-19.6,1.583,peek,sly #  # ",
+  "30.381,-19.754,-0.77,-5.752,5.817,run,happy # 950,14,14,14,7.583,29.992,-19.684,36,1 # chamcha,hiding,21.6,13,2.871,peek,sly|neta,hiding,15.2,10.5,2.673,peek,sly|chakhor,caught,33.642,-22.096,-1.01,beg,scared|chamcha,hiding,-11.7,-19.2,1.601,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "29.311,-12.306,0,0.004,8.397,run,calm # 950,14,14,14,6.583,29.316,-12.183,47,0 # chamcha,hiding,21.6,13.455,2.863,peek,sly|neta,hiding,15.2,11.4,2.626,peek,sly|chakhor,caught,33.642,-22.096,-0.463,beg,scared|chamcha,hiding,-11.502,-19.288,1.442,peek,sly|chakhor,hiding,20.2,3.5,2.606,peek,sly #  # আমি কিছু করি নাই!",
+  "27.421,-4.689,-0.781,-5.867,5.97,run,calm # 950,14,14,14,5.583,26.927,-4.597,72,0 # chamcha,hiding,21.6,14.2,2.821,peek,sly|neta,hiding,15.2,11.4,2.493,peek,sly|chamcha,hiding,-10.8,-19.6,1.235,peek,sly|chakhor,hiding,20.2,3.5,2.428,peek,sly #  # আমি কিছু করি নাই!",
+  "21.579,-0.38,-0.18,-1.653,7.605,run,calm # 950,14,14,14,4.583,21.183,-0.294,85,0 # chamcha,hiding,21.6,14.2,3.088,peek,sly|neta,hiding,15.2,11.4,2.626,peek,sly|chamcha,hiding,-10.8,-19.6,1.069,peek,sly|chakhor,running,20.2,3.635,1.383,hop,scared #  # আমি এখানে নাই!|খাইছে!|আমি এখানে নাই!",
+  "19.465,7,-0.586,-4.167,6.674,run,calm # 950,14,14,14,3.583,19.113,7.102,106,0 # chamcha,detected,21.6,13,3.441,shock,shock|neta,detected,15.2,10.5,2.293,shock,shock|chamcha,hiding,-11.7,-19.2,0.902,peek,sly|chakhor,running,17.336,10.054,-0.628,hop,scared #  # খাইছে!|ওরে বাবা!|ওরে বাবা রে!",
+  "13.787,11.31,-1.56,-8.311,0.18,run,angry # 1050,15,15,15,7.633,13.042,11.355,3,1 # chamcha,running,24.928,15.037,1.176,flail,scared|neta,running,10.497,10.492,4.699,waddle,scared|chamcha,hiding,-11.7,-19.2,0.728,peek,sly|chakhor,caught,15.596,12.789,2.785,fly,dizzy #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "10.122,11.372,1.328,7.236,1.783,run,angry # 1150,16,16,16,7.65,10.526,11.451,48,2 # chamcha,running,31.362,14.674,1.88,flail,scared|neta,caught,6.989,9.481,1.04,beg,scared|chamcha,hiding,-10.8,-19.6,0.593,peek,sly|chakhor,caught,15.596,12.789,2.785,fly,dizzy|chakhor,hiding,24,-8.9,-0.57,peek,sly #  # ভাই, ফোনটা ধরেন!|আপা আসবে! আপা আসবে!|আমি তো দর্শক ছিলাম!|+100 (x10)",
+  "18.248,10.984,2.142,6.759,-3.963,run,happy # 1150,16,16,16,6.65,18.985,10.963,71,1 # chamcha,returning,34.935,11.976,3.14,tired,sly|neta,caught,6.989,9.481,1.407,beg,scared|chamcha,hiding,-10.8,-19.6,0.729,peek,sly|chakhor,hiding,24,-8.9,-0.345,peek,sly|neta,innocent,-11.68,10.43,0.186,whistle,innocent #  # হাঁপায়ে গেছি!|ভাই, ফোনটা ধরেন!|আমি তো দর্শক ছিলাম!",
+  "26.266,10.062,1.571,8.4,0,run,calm # 1150,16,16,16,5.65,27.062,10.062,103,0 # chamcha,detected,33.34,9.102,4.307,shock,shock|chamcha,hiding,-11.47,-19.302,0.88,peek,sly|chakhor,hiding,24.431,-8.9,0.025,peek,sly|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,hiding,12.9,-7.5,0.565,peek,sly #  # খাইছে!|ভাই, ফোনটা ধরেন!",
+  "30.493,7.965,3.902,-5.544,-5.914,run,angry # 1250,17,17,17,7.667,30.206,7.882,130,1 # chamcha,caught,33.409,8.731,-1.093,twirl,dizzy|chamcha,hiding,-11.7,-19.2,0.986,peek,sly|chakhor,hiding,24.6,-8.9,0.334,peek,sly|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,hiding,13.3,-8.4,0.791,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "24.832,6.84,5.143,-7.062,3.211,run,happy # 1250,17,17,17,6.667,24.163,6.881,1,0 # chamcha,caught,33.409,8.731,-1.093,twirl,dizzy|chamcha,hiding,-10.8,-19.6,0.962,peek,sly|chakhor,hiding,24,-8.9,0.129,peek,sly|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,hiding,13.3,-8.4,0.713,peek,sly|chakhor,innocent,15.2,10.41,0.185,sip,innocent #  # আজকে আর মিটিং করব না!|আমি এখানে নাই!",
+  "17.553,9.544,5.087,-7.224,2.838,run,calm # 1250,17,17,17,5.667,16.866,9.585,30,0 # chamcha,hiding,-10.8,-19.6,0.804,peek,sly|chakhor,hiding,24,-8.9,-0.272,peek,sly|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,hiding,12.931,-7.569,0.33,peek,sly|chakhor,detected,15.2,10.41,1.965,shock,shock #  # আজকে আর মিটিং করব না!|খাইছে!",
+  "11.297,7.096,-2.104,-6.547,-3.596,run,happy # 1350,18,18,18,7.083,10.636,7.076,58,0 # chamcha,hiding,-10.8,-19.6,0.716,peek,sly|chakhor,hiding,24,-8.9,-0.611,peek,sly|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,hiding,12.9,-7.5,-0.021,peek,sly|chakhor,caught,15.2,10.41,3.885,beg,scared|chakhor,innocent,-0.21,-10.15,0.121,sip,innocent #  # +100 (x10)|কেউ দেখে নাই তো?",
+  "10.755,-0.906,-3.142,0,-8.4,run,calm # 1350,18,18,18,6.083,10.754,-1.031,69,0 # chamcha,hiding,-11.7,-19.2,0.847,peek,sly|chakhor,hiding,24.6,-8.9,-0.968,peek,sly|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,hiding,13.3,-8.4,-0.275,peek,sly|chakhor,caught,15.2,10.41,3.551,beg,scared|chakhor,innocent,-0.21,-10.15,0.199,sip,innocent #  # আমি নিরপেক্ষ, কসম!|কেউ দেখে নাই তো?",
+  "12.431,-8.052,2.782,1.133,-11.135,run,angry # 1450,19,19,19,8,12.514,-8.219,112,1 # chamcha,hiding,-11.276,-19.389,1.08,peek,sly|chakhor,hiding,24.334,-8.9,-1.385,peek,sly|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,caught,13.3,-10.363,-0.36,faint,dizzy|chakhor,innocent,-0.21,-10.15,0.2,sip,innocent #  # আমি নিরপেক্ষ, কসম!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "18.999,-6.007,1.57,8.39,0.024,run,happy # 1450,19,19,19,7,19.781,-6.002,128,0 # chamcha,hiding,-10.8,-19.6,1.126,peek,sly|chakhor,detected,24,-8.9,-1.083,shock,shock|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,caught,13.3,-10.363,-0.36,faint,dizzy|chakhor,innocent,-0.21,-10.15,0.2,sip,innocent|mic,innocent,0.79,-19.57,0.144,whistle,innocent #  # ওরে বাবা!|আমি তো দর্শক ছিলাম!",
+  "27.399,-6.005,1.571,8.4,0,run,calm # 1450,19,19,19,6,28.195,-6.005,5,0 # chamcha,hiding,-10.8,-19.6,1.214,peek,sly|chakhor,running,26.276,-12.799,2.946,hop,scared|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,caught,13.3,-10.363,-0.36,faint,dizzy|chakhor,innocent,-0.21,-10.15,0.2,sip,innocent|mic,innocent,0.79,-19.57,0.199,whistle,innocent #  # আমি তো দর্শক ছিলাম!",
+  "27.601,-11.333,3.723,-4.218,-6.65,run,calm # 1450,19,19,19,5,27.297,-11.436,32,0 # chamcha,hiding,-11.7,-19.2,1.344,peek,sly|chakhor,running,24.78,-18.828,3.621,hop,scared|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,innocent,-0.21,-10.15,0.2,sip,innocent|mic,innocent,0.79,-19.57,0.2,whistle,innocent #  # আজকে আর মিটিং করব না!|আমি তো দর্শক ছিলাম!",
+  "22.558,-17.564,3.349,-1.9,-7.582,run,calm # 1450,19,19,19,4,22.17,-17.662,47,0 # chamcha,hiding,-11.69,-19.205,1.49,peek,sly|chakhor,running,19.787,-21.912,4.395,hop,scared|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,innocent,-0.21,-10.15,0.2,sip,innocent|mic,innocent,0.79,-19.57,0.2,whistle,innocent #  # ",
+  "17.667,-21.308,4.711,-8.39,-0.02,run,calm # 1450,19,19,19,3,16.889,-21.313,61,0 # chamcha,hiding,-10.8,-19.6,1.623,peek,sly|chakhor,running,13.845,-22.566,4.712,hop,scared|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,innocent,-0.21,-10.15,0.2,sip,innocent|mic,innocent,0.79,-19.57,0.2,whistle,innocent #  # ",
+  "9.78,-21.786,-1.585,-8.565,-0.089,run,angry # 1550,20,20,20,7.75,8.933,-21.794,90,1 # chamcha,hiding,-10.8,-19.6,1.666,peek,sly|chakhor,caught,9.811,-22.566,1.198,fly,dizzy|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,innocent,-0.21,-10.15,0.2,sip,innocent|mic,innocent,0.79,-19.57,0.2,whistle,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)|ভাই, কয়টা বাজে?",
+  "2.623,-20.065,-0.511,-4.855,6.027,run,angry # 1650,21,21,21,7.933,1.925,-20,130,1 # chamcha,hiding,-11.684,-19.207,1.656,peek,sly|chakhor,caught,9.811,-22.566,1.198,fly,dizzy|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,innocent,-0.21,-10.15,0.2,sip,innocent|mic,caught,0.79,-19.57,1.926,faint,dizzy|mic,hiding,24.6,-8.9,-1.857,peek,sly #  # ছবিটা এডিট করা!|আপা আসবে! আপা আসবে!|আমি রাজনীতি করি না!|শশশ... চুপ!|+100 (x10)",
+  "0.683,-12.499,-0.211,-1.746,7.677,run,happy # 1650,21,21,21,6.933,0.439,-12.39,12,0 # chamcha,hiding,-11.7,-19.2,1.18,peek,sly|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,detected,-0.21,-10.15,-3.435,shock,shock|mic,caught,0.79,-19.57,1.926,faint,dizzy|mic,hiding,24.397,-8.9,-1.78,peek,sly|chakhor,hiding,-15,-17.3,1.258,peek,sly #  # ছবিটা এডিট করা!|খাইছে!|আমি কিছু করি নাই!|শশশ... চুপ!",
+  "-5.871,-12.9,-1.571,-8.397,-0.007,run,happy # 1750,22,22,22,7.083,-6.66,-12.916,43,0 # chamcha,hiding,-10.8,-19.6,0.768,peek,sly|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,caught,-0.21,-10.15,2.776,twirl,dizzy|mic,caught,0.79,-19.57,1.926,faint,dizzy|mic,hiding,24,-8.9,-1.711,peek,sly|chakhor,hiding,-16.2,-17.6,1.184,peek,sly|chamcha,innocent,-19.14,-9.38,0.121,whistle,innocent #  # আমি কিছু করি নাই!|+100 (x10)",
+  "-11.158,-16.244,-3.138,-0.061,-8.355,run,calm # 1750,22,22,22,6.083,-11.227,-16.36,77,0 # chamcha,running,-10.8,-21.277,-3.067,flail,scared|neta,innocent,-11.68,10.43,0.2,whistle,innocent|chakhor,caught,-0.21,-10.15,2.776,twirl,dizzy|mic,hiding,24,-8.9,-1.74,peek,sly|chakhor,detected,-16.2,-17.6,1.23,shock,shock|chamcha,innocent,-19.14,-9.38,0.199,whistle,innocent # leaderCall;announce;0;26;Catch the phone and hit it to answer. 3 calls!;0;phone:-9:-4; # আমি তো দর্শক ছিলাম!|সর্বনাশ!|অ্যাঁ!|ফোন ধরেন! ফোন পালাইতেছে!",
+  "-8.018,-22.995,1.812,10.676,-2.076,run,angry # 1850,23,23,23,8,-7.315,-23.064,127,1 # chamcha,caught,-5.64,-23.58,-1.33,faint,dizzy|neta,innocent,-11.68,10.43,0.2,whistle,innocent|mic,hiding,24.6,-8.9,-1.945,peek,sly|chakhor,running,-22.954,-18.023,-1.686,hop,scared|chamcha,innocent,-19.14,-9.38,0.2,whistle,innocent # leaderCall;announce;0;26;Catch the phone and hit it to answer. 3 calls!;0;phone:-9:-4; # আমি তো দর্শক ছিলাম!|আপা আসবে! আপা আসবে!|+100 (x10)|ফোন ধরেন! ফোন পালাইতেছে!",
+  "-10.859,-22.694,7.756,7.469,0.269,run,happy # 1850,23,23,23,7.067,-10.522,-22.68,2,0 # chamcha,caught,-5.64,-23.58,-1.33,faint,dizzy|neta,innocent,-11.68,10.43,0.2,whistle,innocent|mic,hiding,24.6,-8.9,-1.943,peek,sly|chakhor,running,-28.505,-16.856,-1.257,hop,scared|chamcha,innocent,-19.14,-9.38,0.2,whistle,innocent|neta,hiding,0.7,-19.6,-1.106,peek,sly # leaderCall;announce;0;26;Catch the phone and hit it to answer. 3 calls!;0;phone:-9:-4; # ওরে বাবা রে!|ওইটা আমার যমজ ভাই!",
+  "-10.5,-17.863,6.477,1.687,7.641,run,calm # 1850,23,23,23,6.067,-10.179,-17.762,18,0 # chamcha,caught,-5.64,-23.58,-1.33,faint,dizzy|neta,innocent,-11.68,10.43,0.2,whistle,innocent|mic,hiding,24,-8.9,-1.857,peek,sly|chakhor,running,-33.695,-19.678,-2.199,hop,scared|chamcha,innocent,-19.14,-9.38,0.2,whistle,innocent|neta,hiding,-0.2,-19.9,-1.501,peek,sly # leaderCall;active;0;25.15;Catch the phone and hit it to answer. 3 calls!;0;phone:-9:-4; # ওইটা আমার যমজ ভাই!",
+  "-10.273,-10.057,6.287,0.063,8.374,run,calm # 1850,23,23,23,5.067,-10.231,-9.935,45,0 # neta,innocent,-11.68,10.43,0.2,whistle,innocent|mic,hiding,24,-8.9,-1.649,peek,sly|chakhor,returning,-31.539,-19.294,1.569,tired,sly|chamcha,innocent,-19.14,-9.38,1.016,whistle,innocent|neta,hiding,-0.2,-19.9,-0.894,peek,sly # leaderCall;active;0;24.15;Catch the phone and hit it to answer. 3 calls!;0;phone:-9:-4; # আর পারি না!|ওইটা আমার যমজ ভাই!|আমি রাজনীতি করি না!",
+  "-8.809,-3.452,0.494,0.313,0.645,idle,angry # 1850,23,23,23,7.7,-8.695,-3.409,66,0 # neta,innocent,-11.68,10.43,0.2,whistle,innocent|mic,hiding,24.517,-8.9,-1.43,peek,sly|chakhor,returning,-27.881,-19.294,1.571,tired,sly|chamcha,innocent,-19.14,-9.38,0.278,whistle,innocent|neta,hiding,-0.2,-19.9,-0.517,peek,sly # leaderCall;active;1;23.15;Catch the phone and hit it to answer. 3 calls!;0;phone:-8.297:-1.96; # 1 / 3|হ্যালো? নেটওয়ার্ক নাই!|আমি রাজনীতি করি না!|কেউ দেখে নাই তো?",
+  "-8.783,-3.398,0.326,0,0,idle,angry # 1850,23,23,23,6.7,-8.783,-3.398,71,0 # neta,innocent,-11.68,10.43,0.2,whistle,innocent|mic,hiding,24.6,-8.9,-1.408,peek,sly|chakhor,returning,-24.384,-19.682,1.571,tired,sly|chamcha,innocent,-19.14,-9.38,0.201,whistle,innocent|neta,hiding,0.7,-19.6,-0.529,peek,sly # leaderCall;active;1;22.15;Catch the phone and hit it to answer. 3 calls!;0;phone:-8.297:-1.96; # হ্যালো? নেটওয়ার্ক নাই!",
+  "-8.783,-2.839,0.423,0,0.01,idle,angry # 1850,23,23,23,7.433,-8.783,-2.837,85,0 # neta,innocent,-11.68,10.43,0.2,whistle,innocent|mic,hiding,24,-8.9,-1.39,peek,sly|chakhor,returning,-20.726,-19.682,1.571,tired,sly|chamcha,innocent,-19.14,-9.38,0.2,whistle,innocent|neta,hiding,0.103,-19.799,-0.503,peek,sly # leaderCall;active;2;21.15;Catch the phone and hit it to answer. 3 calls!;0;phone:-8.027:-1.164; # 2 / 3|হ্যালো? টাকা আছে ফোনে?",
+  "-8.783,-2.838,0.424,0,0,idle,calm # 1850,23,23,23,6.433,-8.783,-2.838,90,0 # neta,innocent,-11.68,10.43,0.2,whistle,innocent|mic,hiding,24,-8.9,-1.388,peek,sly|chakhor,returning,-17.068,-19.682,1.571,tired,sly|chamcha,innocent,-19.14,-9.38,0.2,whistle,innocent|neta,hiding,-0.2,-19.9,-0.466,peek,sly # leaderCall;active;2;20.15;Catch the phone and hit it to answer. 3 calls!;0;phone:-7.904:-0.891; # হ্যালো? টাকা আছে ফোনে?",
+  "-9.121,3.51,-0.413,-3.095,7.117,run,happy # 1940,23,23,23,7.167,-9.381,3.617,138,0 # neta,innocent,-11.68,10.43,-1.538,whistle,innocent|mic,hiding,24.232,-8.9,-1.246,peek,sly|chakhor,returning,-13.41,-19.682,1.571,tired,sly|chamcha,innocent,-19.14,-9.38,0.2,whistle,innocent|neta,hiding,-0.2,-19.9,-0.367,peek,sly # leaderCall;won;3;19.983;Catch the phone and hit it to answer. 3 calls!;0;phone:-7.696:-0.393; # হ্যালো! আমি নিজেই নিজেকে খুঁজতেছি!|আমি শুধু চা খাইতে আসছিলাম!",
+  "-12.442,7.613,-2.316,-5.866,-5.353,run,angry # 2040,24,24,24,7.7,-12.95,7.582,33,1 # neta,caught,-11.68,10.43,3.19,beg,scared|mic,hiding,24.6,-8.9,-1.139,peek,sly|chakhor,returning,-9.996,-19.682,1.571,tired,sly|chamcha,innocent,-19.14,-9.38,0.2,whistle,innocent|neta,hiding,0.7,-19.6,-0.416,peek,sly # leaderCall;won;3;19.983;Catch the phone and hit it to answer. 3 calls!;0;phone:-7.696:-0.393; # হ্যালো! আমি নিজেই নিজেকে খুঁজতেছি!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-18.317,1.698,-2.608,-4.255,-6.637,run,happy # 2040,24,24,24,6.7,-18.844,1.607,51,0 # neta,caught,-11.68,10.43,3.781,beg,scared|mic,hiding,24.028,-8.9,-1.295,peek,sly|chakhor,returning,-6.338,-19.682,1.571,tired,sly|chamcha,innocent,-19.14,-9.38,0.2,whistle,innocent|neta,hiding,0.676,-19.608,-0.674,peek,sly|neta,innocent,-14.88,-17.27,0.183,whistle,innocent # leaderCall;won;3;19.983;Catch the phone and hit it to answer. 3 calls!;0;phone:-7.696:-0.393; # হ্যালো! আমি নিজেই নিজেকে খুঁজতেছি!|আমাকে ছেড়ে দেন!",
+  "-18.934,-6.447,-2.913,-1.587,-7.742,run,calm # 2040,24,24,24,5.7,-19.004,-6.567,84,0 # mic,hiding,24,-8.9,-1.477,peek,sly|chakhor,returning,-2.68,-19.682,1.571,tired,sly|chamcha,detected,-19.14,-9.38,0.178,shock,shock|neta,hiding,-0.2,-19.9,-0.895,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent #  # ওরে বাবা!|আমাকে ছেড়ে দেন!",
+  "-16.359,-13.344,-3.558,3.012,-7.152,run,happy # 2140,25,25,25,7.133,-16.109,-13.453,121,0 # mic,hiding,24,-8.9,-1.646,peek,sly|chakhor,returning,0.734,-19.682,1.571,tired,sly|chamcha,caught,-19.14,-9.38,0.057,fly,dizzy|neta,hiding,-0.2,-19.9,-1.13,peek,sly|neta,innocent,-14.88,-17.27,0.327,whistle,innocent|chamcha,hiding,-11.6,10.5,-2.338,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-11.666,-19.497,2.356,5.939,-5.941,run,happy # 2240,26,26,26,7.3,-11.106,-19.586,26,0 # mic,hiding,24.6,-8.9,-1.819,peek,sly|chakhor,returning,4.148,-19.682,1.571,tired,sly|chamcha,caught,-19.14,-9.38,0.057,fly,dizzy|neta,hiding,0.698,-19.601,-1.471,peek,sly|neta,caught,-14.88,-17.27,-0.361,twirl,dizzy|chamcha,hiding,-10.8,11.2,-3.068,peek,sly|selfie,hiding,-0.3,-10.2,0.376,peek,sly #  # আপা আসবে! আপা আসবে!|ভাই, একটু কথা শুনেন!|+100 (x10)|শশশ... চুপ!",
+  "-3.47,-19.989,1.571,8.4,0,run,calm # 2240,26,26,26,6.3,-2.674,-19.989,49,0 # mic,hiding,24.526,-8.9,-1.929,peek,sly|chakhor,returning,7.806,-19.682,1.571,tired,sly|neta,detected,0.7,-19.6,-1.656,shock,shock|neta,caught,-14.88,-17.27,-0.361,twirl,dizzy|chamcha,hiding,-10.8,11.2,-3.323,peek,sly|selfie,hiding,-0.737,-10.443,-2.69,peek,sly #  # আমাকে ছেড়ে দেন!|ভাই, একটু কথা শুনেন!|ওরে বাবা!",
+  "-0.478,-15.94,-0.013,-0.167,8.306,run,happy # 2340,27,27,27,7.333,-0.535,-15.826,102,1 # mic,hiding,24,-8.9,-1.902,peek,sly|chakhor,hiding,11.9,-19.9,1.571,peek,sly|neta,caught,1.192,-19.6,-0.564,beg,scared|chamcha,hiding,-11.565,10.531,-3.508,peek,sly|selfie,running,-0.869,-8.446,-6.098,sprint,scared #  # আমাকে ছেড়ে দেন!|আপা আসবে! আপা আসবে!|+100 (x10)|ভাই, আমাকে বাঁচান!",
+  "-0.492,-7.548,0,0,8.4,run,calm # 2340,27,27,27,6.333,-0.492,-7.424,121,0 # mic,hiding,24,-8.9,-1.581,peek,sly|chakhor,hiding,11.9,-19.9,-0.842,peek,sly|neta,caught,1.192,-19.6,-0.153,beg,scared|chamcha,hiding,-11.6,10.5,-3.658,peek,sly|selfie,running,-2.265,-0.256,-6.597,sprint,scared|neta,hiding,-22.469,-11.531,1.457,peek,sly #  # আমি শুধু চা খাইতে আসছিলাম!|ভাই, আমাকে বাঁচান!|কেউ দেখে নাই তো?",
+  "-1.263,0.532,-0.023,-0.253,8.295,run,calm # 2340,27,27,27,5.333,-1.352,0.651,10,0 # mic,hiding,24.6,-8.9,-1.272,peek,sly|chakhor,hiding,11.924,-19.888,-0.603,peek,sly|chamcha,hiding,-10.8,11.2,-3.826,peek,sly|selfie,running,-3.171,6.625,-6.066,sprint,scared|neta,hiding,-23.4,-11.6,1.128,peek,sly #  # শশশ... চুপ!|আমি শুধু চা খাইতে আসছিলাম!",
+  "-1.483,8.841,-0.52,-3.565,6.923,run,calm # 2340,27,27,27,4.333,-1.596,8.958,23,0 # mic,hiding,24.6,-8.9,-1.014,peek,sly|chakhor,hiding,12.7,-19.5,-0.483,peek,sly|chamcha,hiding,-10.8,11.2,-4.332,peek,sly|selfie,running,-3.451,13.405,-6.907,sprint,scared|neta,hiding,-23.4,-11.6,0.865,peek,sly #  # শশশ... চুপ!|রিকশা! এই রিকশা!",
+  "-6.237,14.558,-1.512,-8.122,0.66,run,calm # 2340,27,27,27,3.333,-6.925,14.597,41,0 # mic,hiding,24,-8.9,-0.905,peek,sly|chakhor,hiding,12.079,-19.81,-0.478,peek,sly|chamcha,detected,-10.8,11.2,-5.297,shock,shock|selfie,running,-10.061,15.844,-7.7,sprint,scared|neta,hiding,-22.05,-11.5,0.597,peek,sly #  # সর্বনাশ!",
+  "-14.126,15.789,-1.561,-8.345,0.133,run,calm # 2340,27,27,27,2.333,-14.89,15.802,61,0 # mic,hiding,24,-8.9,-0.981,peek,sly|chakhor,hiding,11.9,-19.9,-0.604,peek,sly|chamcha,running,-15.271,5.879,-8.955,flail,scared|selfie,running,-17.221,15.875,-7.854,sprint,scared|neta,hiding,-22.05,-11.5,0.335,peek,sly #  # আমার স্যান্ডেল!",
+  "-14.771,13.157,-3.65,4.093,-6.687,run,happy # 2440,28,28,28,7.4,-14.313,12.915,95,1 # mic,hiding,24.387,-8.9,-1.049,peek,sly|chakhor,hiding,11.9,-19.9,-0.682,peek,sly|chamcha,running,-15.74,-0.236,-9.425,flail,scared|selfie,caught,-19.363,15.875,1.602,faint,dizzy|neta,hiding,-23.4,-11.6,0.293,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)|আপা আসবে! আপা আসবে!",
+  "-14.432,4.899,-3.142,0,-8.4,run,calm # 2440,28,28,28,6.4,-14.431,4.775,112,0 # mic,hiding,24.6,-8.9,-1.196,peek,sly|chakhor,hiding,12.7,-19.5,-0.806,peek,sly|chamcha,running,-18.238,-5.963,-8.797,flail,scared|selfie,caught,-19.363,15.875,1.602,faint,dizzy|neta,hiding,-23.4,-11.6,0.462,peek,sly|selfie,hiding,-13.1,-9.3,-0.074,peek,sly #  # আমি তো দর্শক ছিলাম!|আপা আসবে! আপা আসবে!",
+  "-13.732,-1.818,-3.925,5.896,-5.946,run,calm # 2440,28,28,28,5.4,-13.227,-1.907,1,0 # mic,hiding,24,-8.9,-1.361,peek,sly|chakhor,hiding,12.6,-19.55,-0.967,peek,sly|chamcha,running,-21.555,-11.326,-8.509,flail,scared|neta,hiding,-22.064,-11.501,0.64,peek,sly|selfie,hiding,-14.589,-9.499,-0.07,peek,sly #  # আমি তো দর্শক ছিলাম!|কেউ দেখে নাই তো?",
+  "-12.677,-8.783,-2.999,-0.869,-7.918,run,calm # 2440,28,28,28,4.4,-12.645,-8.901,22,0 # mic,hiding,24,-8.9,-1.527,peek,sly|chakhor,hiding,11.9,-19.9,-1.1,peek,sly|chamcha,running,-26.549,-15.482,-8.57,flail,scared|neta,hiding,-22.05,-11.5,1.154,peek,sly|selfie,running,-14.61,-12.93,3.148,sprint,scared #  # রিকশা! এই রিকশা!",
+  "-15.442,-16.028,-2.372,-5.726,-6.028,run,calm # 2440,28,28,28,3.4,-15.88,-16.124,40,0 # mic,hiding,24.09,-8.9,-1.72,peek,sly|chakhor,hiding,11.9,-19.9,-1.379,peek,sly|chamcha,running,-31.657,-18.647,-8.441,tired,dizzy|neta,hiding,-23.4,-11.6,1.92,peek,sly|selfie,running,-17.229,-20.478,3.971,sprint,scared #  # হাঁপায়ে গেছি!|আমার স্যান্ডেল!",
+  "-21.118,-21.699,-1.743,-7.718,-1.646,run,calm # 2440,28,28,28,2.4,-21.754,-21.76,62,0 # mic,hiding,24.6,-8.9,-1.832,peek,sly|chakhor,hiding,12.7,-19.5,-1.607,peek,sly|chamcha,running,-35.353,-21.536,-8.577,tired,dizzy|neta,hiding,-23.4,-11.6,2.769,peek,sly|selfie,running,-24.024,-22.347,4.701,sprint,scared #  # হাঁপায়ে গেছি!|আমার স্যান্ডেল!",
+  "-24.92,-18.701,0.049,0.502,8.114,run,happy # 2540,29,29,29,7.433,-24.825,-18.597,99,1 # mic,hiding,24.17,-8.9,-1.79,peek,sly|chakhor,hiding,12.7,-19.5,-1.582,peek,sly|chamcha,running,-37.58,-23.58,-8.782,tired,dizzy|neta,detected,-22.92,-11.564,3.346,shock,shock|selfie,caught,-26.549,-22.348,0.509,beg,scared #  # আপা আসবে! আপা আসবে!|+100 (x10)|অ্যাঁ!",
+  "-23.176,-11.522,0.767,5.741,6.022,run,calm # 2540,29,29,29,6.433,-22.689,-11.429,123,0 # mic,hiding,24,-8.9,-1.65,peek,sly|chakhor,hiding,11.9,-19.9,-1.375,peek,sly|chamcha,running,-33.412,-23.58,-10.996,tired,dizzy|neta,running,-21.373,-8.763,6.733,waddle,scared|selfie,caught,-26.549,-22.348,0.264,beg,scared|selfie,detected,-19,-9.4,-2.069,shock,shock #  # আমি বাসের হেলপার!|ওরে বাবা!|আপা আসবে! আপা আসবে!",
+  "-15.424,-10.099,1.571,8.4,0.001,run,calm # 2540,29,29,29,5.433,-14.629,-10.098,24,0 # mic,hiding,24,-8.9,-1.601,peek,sly|chakhor,hiding,11.9,-19.9,-1.244,peek,sly|chamcha,running,-37.58,-23.548,-7.927,tired,dizzy|neta,running,-18.961,-2.583,6.227,waddle,scared|selfie,running,-11.723,-9.942,-4.699,sprint,scared #  # আমি বাসের হেলপার!|রিকশা! এই রিকশা!|আপা আসবে! আপা আসবে!",
+  "-7.268,-10.653,1.792,6.884,-1.67,run,calm # 2540,29,29,29,4.433,-6.536,-10.674,48,0 # mic,hiding,24.6,-8.9,-1.617,peek,sly|chakhor,hiding,12.549,-19.576,-1.152,peek,sly|chamcha,returning,-36.17,-22.004,-5.498,tired,sly|neta,running,-23.009,1.594,5.341,waddle,scared|selfie,running,-4.546,-11.69,-4.459,sprint,scared #  # আজকে আর মিটিং করব না!|হাঁপায়ে গেছি!",
+  "-0.202,-12.315,2.315,6.637,-5.28,run,angry # 2640,30,30,30,7.817,0.552,-12.369,87,1 # mic,hiding,24.557,-8.9,-1.681,peek,sly|chakhor,hiding,12.7,-19.5,-1.077,peek,sly|chamcha,returning,-32.845,-21.788,-4.712,tired,sly|neta,running,-26.682,5.762,5.613,waddle,scared|selfie,caught,0.655,-12.389,-1.236,fly,dizzy #  # আপা আসবে! আপা আসবে!|শশশ... চুপ!|+100 (x10)",
+  "3.4,-18.983,3.137,0.073,-8.37,run,happy # 2640,30,30,30,6.817,3.525,-19.103,120,0 # mic,hiding,24,-8.9,-1.963,peek,sly|chakhor,hiding,11.9,-19.9,-1.323,peek,sly|chamcha,returning,-29.187,-21.788,-4.712,tired,sly|neta,returning,-24.711,3.917,8.639,tired,sly|selfie,caught,0.655,-12.389,-1.236,fly,dizzy|selfie,hiding,26.6,-17.4,-1.503,peek,sly #  # ভাই, একটু কথা শুনেন!|শশশ... চুপ!|একটু পানি খাই?",
+  "10.326,-20.08,1.497,11.34,0.216,run,angry # 2740,31,31,31,8,11.196,-20.077,25,1 # mic,hiding,24,-8.9,-2.205,peek,sly|chakhor,caught,12.776,-19.9,-1.644,twirl,dizzy|chamcha,returning,-26.201,-20.753,-5.489,tired,sly|neta,returning,-22.297,1.503,8.639,tired,sly|selfie,hiding,26.6,-17.4,-1.719,peek,sly #  # ভাই, একটু কথা শুনেন!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "18.167,-19.7,1.56,8.333,0.13,run,happy # 2740,31,31,31,7,18.929,-19.651,49,0 # mic,hiding,24.6,-8.9,-2.524,peek,sly|chakhor,caught,12.776,-19.9,-1.644,twirl,dizzy|chamcha,returning,-22.936,-19.805,-4.713,tired,sly|neta,returning,-19.711,-1.083,8.639,tired,sly|selfie,hiding,26.6,-17.4,-1.805,peek,sly|chakhor,hiding,2.3,-19.5,1.118,peek,sly #  # আজকে আর মিটিং করব না!|কেউ দেখে নাই তো?",
+  "25.665,-17.538,0.885,6.34,4.973,run,calm # 2740,31,31,31,6,26.322,-17.485,78,0 # mic,hiding,24.6,-8.9,-3.122,peek,sly|chakhor,caught,12.776,-19.9,-1.644,twirl,dizzy|chamcha,returning,-19.278,-19.805,-4.712,tired,sly|neta,returning,-19.323,-4.581,9.425,tired,sly|selfie,running,28.934,-16.258,-5.207,sprint,scared|chakhor,hiding,3.2,-19.8,1.498,peek,sly #  # আজকে আর মিটিং করব না!|খাইছে!",
+  "33.157,-15.345,1.57,8.396,0.01,run,calm # 2740,31,31,31,5,33.948,-15.342,115,0 # mic,hiding,24,-8.9,-3.986,peek,sly|chamcha,returning,-15.62,-19.805,-4.712,tired,sly|neta,returning,-19.323,-8.239,9.425,tired,sly|selfie,running,36.35,-15.718,-4.648,sprint,scared|chakhor,hiding,3.2,-19.8,1.418,peek,sly #  # আজকে আর মিটিং করব না!|আমার স্যান্ডেল!",
+  "31.895,-13.977,-0.842,-6.193,5.302,run,happy # 2840,32,32,32,7.317,31.269,-13.896,13,0 # mic,hiding,24,-8.9,-4.156,peek,sly|chamcha,returning,-12.206,-19.805,-4.712,tired,sly|neta,returning,-17.641,-10.956,8.64,tired,sly|selfie,caught,37.58,-15.924,-1.326,faint,dizzy|chakhor,hiding,3.2,-19.8,1.395,peek,sly|selfie,hiding,20.2,3.5,0.733,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "25.328,-9.553,-1.475,-8.029,0.895,run,calm # 2840,32,32,32,6.317,24.615,-9.522,48,0 # mic,running,22.594,-8.674,-1.853,stomp,scared|chamcha,returning,-8.548,-19.805,-4.712,tired,sly|neta,returning,-15.789,-13.847,9.392,tired,sly|selfie,caught,37.58,-15.924,-1.326,faint,dizzy|chakhor,hiding,2.3,-19.5,1.199,peek,sly|selfie,detected,21.1,3.7,2.806,shock,shock #  # ভাই, আমাকে বাঁচান!|আমি তো দর্শক ছিলাম!|সর্বনাশ!",
+  "29.494,-8.273,0.847,6.19,5.235,run,happy # 2940,33,33,33,7.133,30.137,-8.228,100,0 # mic,caught,22.494,-8.953,1.812,twirl,dizzy|chamcha,returning,-5.134,-19.805,-4.712,tired,sly|neta,hiding,-16.2,-17.6,8.923,peek,sly|chakhor,hiding,2.622,-19.607,1.174,peek,sly|selfie,running,20.611,9.792,6.282,sprint,scared|mic,hiding,12.208,-19.746,0.826,peek,sly #  # আপা আসবে! আপা আসবে!|আমি তো দর্শক ছিলাম!|+100 (x10)",
+  "25.153,-2.146,-0.785,-5.939,5.94,run,calm # 2940,33,33,33,6.133,24.593,-2.057,125,0 # mic,caught,22.494,-8.953,1.812,twirl,dizzy|chamcha,returning,-1.476,-19.805,-4.712,tired,sly|neta,hiding,-16.2,-17.6,7.537,peek,sly|chakhor,hiding,3.2,-19.8,0.949,peek,sly|selfie,returning,18.909,14.998,3.827,tired,sly|mic,hiding,11.9,-19.9,0.712,peek,sly #  # ওইটা আমার যমজ ভাই!|হাঁপায়ে গেছি!",
+  "20.956,2.836,-0.004,-0.061,8.373,run,calm # 2940,33,33,33,5.133,20.893,2.955,17,0 # chamcha,returning,2.182,-19.805,-4.712,tired,sly|neta,hiding,-15.948,-17.537,7.385,peek,sly|chakhor,hiding,3.2,-19.8,0.706,peek,sly|selfie,returning,21.578,12.973,2.354,tired,sly|mic,hiding,11.9,-19.9,0.414,peek,sly #  # ওইটা আমার যমজ ভাই!|হাঁপায়ে গেছি!",
+  "21.964,10.814,0.246,2.112,7.525,run,calm # 2940,33,33,33,4.133,22.264,10.919,39,0 # chamcha,returning,5.84,-19.805,-4.712,tired,sly|neta,hiding,-15,-17.3,7.222,peek,sly|chakhor,hiding,2.3,-19.5,0.582,peek,sly|selfie,running,22.851,13.667,0.416,sprint,scared|mic,hiding,12.7,-19.5,0.295,peek,sly #  # অ্যাঁ!",
+  "19.522,9.561,-3.083,-0.654,-8.12,run,happy # 3040,34,34,34,7.3,19.285,9.456,70,0 # chamcha,returning,9.254,-19.805,-4.712,tired,sly|neta,hiding,-15.931,-17.533,7.184,peek,sly|chakhor,hiding,2.3,-19.5,0.531,peek,sly|selfie,caught,23.193,14.932,-2.498,beg,scared|mic,hiding,12.7,-19.5,0.239,peek,sly|selfie,hiding,12.9,-7.5,-0.186,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "18.931,1.987,-2.414,-5.297,-6.205,run,calm # 3040,34,34,34,6.3,18.59,1.884,89,0 # chamcha,returning,12.912,-19.805,-4.712,tired,sly|neta,hiding,-16.2,-17.6,7.323,peek,sly|chakhor,hiding,3.2,-19.8,0.614,peek,sly|selfie,caught,23.193,14.932,-2.834,beg,scared|mic,hiding,11.9,-19.9,0.314,peek,sly|selfie,hiding,13.004,-7.734,0.54,peek,sly #  # আমাকে ছেড়ে দেন!",
+  "14.7,-4.661,-2.703,-3.218,-7.067,run,calm # 3040,34,34,34,5.3,14.437,-4.768,120,0 # chamcha,returning,16.57,-19.805,-4.712,tired,sly|neta,hiding,-16.2,-17.6,7.428,peek,sly|chakhor,hiding,3.2,-19.8,0.631,peek,sly|mic,hiding,11.9,-19.9,0.198,peek,sly|selfie,detected,13.3,-8.4,0.358,shock,shock #  # আমাকে ছেড়ে দেন!|অ্যাঁ!|আমি এখানে নাই!",
+  "13.048,-12.377,-3.141,-0.009,-8.396,run,calm # 3040,34,34,34,4.3,13.032,-12.5,6,0 # chamcha,returning,20.228,-19.805,-4.712,tired,sly|neta,hiding,-15,-17.3,7.628,peek,sly|chakhor,hiding,2.3,-19.5,0.876,peek,sly|mic,detected,12.7,-19.5,0.06,shock,shock|selfie,running,13.3,-16.781,3.142,sprint,scared #  # আমি এখানে নাই!|খাইছে!",
+  "12.295,-20.13,-3.093,-0.768,-8.498,run,angry # 3140,35,35,35,7.817,12.113,-20.264,37,1 # chamcha,hiding,21.4,-19.8,-7.669,peek,sly|neta,hiding,-15.149,-17.337,7.899,peek,sly|chakhor,hiding,2.3,-19.5,1.485,peek,sly|mic,caught,11.478,-20.634,0.531,twirl,dizzy|selfie,running,13.51,-23.58,2.941,sprint,scared #  # আমি এখানে নাই!|আপা আসবে! আপা আসবে!|শশশ... চুপ!|ওরে বাবা রে!|+100 (x10)",
+  "18.193,-20.988,1.187,7.205,2.878,run,happy # 3240,36,36,36,7.317,18.878,-20.949,73,0 # chamcha,running,21.477,-19.775,-9.367,flail,scared|neta,hiding,-16.2,-17.6,7.97,peek,sly|chakhor,hiding,3.2,-19.8,1.693,peek,sly|mic,caught,11.478,-20.634,0.531,twirl,dizzy|selfie,caught,14.884,-23.58,-0.782,faint,dizzy|selfie,innocent,25.83,-16.85,-0.119,whistle,innocent|mic,hiding,-0.2,-19.9,0.686,peek,sly #  # আপা আসবে! আপা আসবে!|ভাই, একটু কথা শুনেন!|অ্যাঁ!|+100 (x10)",
+  "25.037,-18.207,1.344,8.299,2.51,run,angry # 3340,37,37,37,7.9,25.773,-18.131,114,1 # chamcha,running,28.579,-16.971,-11.412,flail,scared|neta,hiding,-16.2,-17.6,7.888,peek,sly|chakhor,hiding,3.2,-19.8,1.531,peek,sly|mic,caught,11.478,-20.634,0.531,twirl,dizzy|selfie,caught,14.884,-23.58,-0.782,faint,dizzy|selfie,caught,25.83,-16.85,-2.403,fly,dizzy|mic,hiding,-0.2,-19.9,1.523,peek,sly #  # আমার নেতা কোথায়?|ভাই, একটু কথা শুনেন!|আজকে আর মিটিং করব না!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "32.51,-15.781,1.146,7.118,3.096,run,happy # 3340,37,37,37,6.9,33.208,-15.744,24,0 # chamcha,running,35.001,-14.861,-11.31,flail,scared|neta,hiding,-15,-17.3,7.829,peek,sly|chakhor,hiding,3.156,-19.785,1.445,peek,sly|selfie,caught,25.83,-16.85,-2.403,fly,dizzy|mic,hiding,-0.2,-19.9,1.455,peek,sly|selfie,innocent,12.78,-19.46,0.162,whistle,innocent #  # আমার নেতা কোথায়?|আজকে আর মিটিং করব না!|আমি শুধু চা খাইতে আসছিলাম!",
+  "29.328,-18.217,5.318,-5.938,4.041,run,happy # 3440,38,38,38,7.15,28.778,-18.256,55,0 # chamcha,caught,35.428,-14.722,-2.148,beg,scared|neta,hiding,-15,-17.3,7.87,peek,sly|chakhor,hiding,2.3,-19.5,1.518,peek,sly|selfie,caught,25.83,-16.85,-2.403,fly,dizzy|mic,hiding,0.7,-19.6,1.515,peek,sly|selfie,innocent,12.78,-19.46,0.199,whistle,innocent|chamcha,innocent,24.66,-8.9,0.097,whistle,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)|আমি শুধু চা খাইতে আসছিলাম!",
+  "25.639,-11.502,6.029,-2.037,7.556,run,calm # 3440,38,38,38,6.15,25.386,-11.394,74,0 # chamcha,caught,35.428,-14.722,-1.331,beg,scared|neta,hiding,-16.2,-17.6,7.743,peek,sly|chakhor,hiding,2.856,-19.685,1.294,peek,sly|mic,hiding,0.7,-19.6,1.312,peek,sly|selfie,innocent,12.78,-19.46,0.2,whistle,innocent|chamcha,detected,24.66,-8.9,-3.393,shock,shock #  # ভাই, ভুল বুঝতেছেন!|ওরে বাবা!",
+  "22.4,-15.877,-2.928,-1.969,-7.583,run,happy # 3540,39,39,39,7.117,21.98,-15.975,120,0 # neta,hiding,-16.2,-17.6,7.781,peek,sly|chakhor,hiding,3.2,-19.8,1.323,peek,sly|mic,hiding,-0.2,-19.9,1.353,peek,sly|selfie,innocent,12.78,-19.46,0.2,whistle,innocent|chamcha,caught,24.66,-8.9,2.785,fly,dizzy|chamcha,hiding,21.1,3.7,2.202,peek,sly #  # ভাই, ভুল বুঝতেছেন!|+100 (x10)",
+  "18.742,-20.211,-1.572,-8.382,-0.028,run,calm # 3540,39,39,39,6.117,17.977,-20.217,134,0 # neta,hiding,-15.84,-17.51,7.921,peek,sly|chakhor,hiding,3.2,-19.8,1.585,peek,sly|mic,hiding,-0.2,-19.9,1.578,peek,sly|selfie,innocent,12.78,-19.46,1.906,whistle,innocent|chamcha,caught,24.66,-8.9,2.785,fly,dizzy|chamcha,hiding,20.809,3.635,3.171,peek,sly #  # ভাই, কয়টা বাজে?|আমি বাসের হেলপার!",
+  "10.673,-20.139,-1.57,-8.411,0.004,run,happy # 3640,40,40,40,7.5,9.865,-20.138,29,1 # neta,hiding,-15,-17.3,7.958,peek,sly|chakhor,hiding,2.3,-19.5,1.634,peek,sly|mic,hiding,0.107,-19.798,1.593,peek,sly|selfie,caught,12.78,-19.46,1.884,twirl,dizzy|chamcha,hiding,20.2,3.5,3.463,peek,sly #  # আপা আসবে! আপা আসবে!|আমি বাসের হেলপার!|কেউ দেখে নাই তো?|+100 (x10)|আমি একটা গাছ!",
+  "3.038,-20.131,-1.506,-10.436,0.204,run,calm # 3840,42,42,42,8,2.135,-20.126,83,2 # neta,hiding,-15.719,-17.48,7.992,peek,sly|chakhor,caught,0.945,-19.893,1.671,fly,dizzy|mic,caught,0.457,-19.374,1.856,beg,scared|selfie,caught,12.78,-19.46,1.884,twirl,dizzy|chamcha,hiding,20.2,3.5,3.72,peek,sly|selfie,innocent,-7.89,-10.15,0.189,whistle,innocent # suitcase;announce;0;32;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:15:-1 case1:6:-4 case2:2:-5 case3:9:4 case4:7:2;chamcha,,12,-5,0,weep,dizzy # আমার নেতা কোথায়?|আপা আসবে! আপা আসবে!|আমার বেগুনি স্যুটকেস!|আপা আসবে! আপা আসবে!|+100 (x10)|+100 (x10)",
+  "-0.5,-13.837,-0.001,-0.024,8.39,run,happy # 3840,42,42,42,7.033,-0.55,-13.715,120,0 # neta,hiding,-16.2,-17.6,7.713,peek,sly|chakhor,caught,0.945,-19.893,1.671,fly,dizzy|mic,caught,0.457,-19.374,-0.202,beg,scared|chamcha,hiding,21.1,3.7,3.981,peek,sly|selfie,innocent,-7.89,-10.15,1.549,whistle,innocent|chakhor,innocent,-12.95,-9.28,0.144,sip,innocent|mic,hiding,-26,-17.4,0.897,peek,sly # suitcase;announce;0;32;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:15:-1 case1:6:-4 case2:2:-5 case3:9:4 case4:7:2;chamcha,,12,-5,0,weep,dizzy # আমার নেতা কোথায়?|আমাকে ছেড়ে দেন!|আমার বেগুনি স্যুটকেস!|ছবিটা এডিট করা!|আমি একটা গাছ!",
+  "-6.325,-11.236,-1.302,-9.535,1.296,run,angry # 3940,43,43,43,7.95,-7.169,-11.215,18,1 # neta,hiding,-16.2,-17.6,7.346,peek,sly|chakhor,caught,0.945,-19.893,1.671,fly,dizzy|mic,caught,0.457,-19.374,-0.616,beg,scared|chamcha,hiding,21.1,3.7,4.185,peek,sly|selfie,caught,-7.89,-10.15,2.086,faint,dizzy|chakhor,innocent,-12.95,-9.28,1.729,sip,innocent|mic,hiding,-26,-17.4,1.285,peek,sly # suitcase;announce;0;32;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:15:-1 case1:6:-4 case2:2:-5 case3:9:4 case4:7:2;chamcha,,12,-5,0,weep,dizzy # আপা আসবে! আপা আসবে!|আমাকে ছেড়ে দেন!|+100 (x10)|ছবিটা এডিট করা!|আমি একটা গাছ!",
+  "-6.662,-6.086,0.004,0.071,8.369,run,happy # 3940,43,43,43,6.95,-6.576,-5.966,46,0 # neta,hiding,-15,-17.3,6.995,peek,sly|chamcha,hiding,20.2,3.5,4.325,peek,sly|selfie,caught,-7.89,-10.15,2.086,faint,dizzy|chakhor,innocent,-12.95,-9.28,2.045,sip,innocent|mic,hiding,-24.8,-17.6,1.065,peek,sly|selfie,innocent,2.21,-19.47,0.154,whistle,innocent # suitcase;active;0;31.117;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:15:-1 case1:6:-4 case2:2:-5 case3:9:4 case4:7:2;chamcha,,12,-5,0,weep,dizzy # ওইটা আমার যমজ ভাই!|আমাকে ছেড়ে দেন!|ছবিটা এডিট করা!|আমি রাজনীতি করি না!",
+  "0.843,-4.898,1.571,8.4,0,run,calm # 3940,43,43,43,5.95,1.638,-4.897,67,0 # neta,hiding,-15,-17.3,7.135,peek,sly|chamcha,hiding,20.2,3.5,4.329,peek,sly|selfie,caught,-7.89,-10.15,2.086,faint,dizzy|chakhor,innocent,-12.95,-9.28,0.293,sip,innocent|mic,hiding,-24.8,-17.6,1.084,peek,sly|selfie,innocent,2.21,-19.47,0.199,whistle,innocent # suitcase;active;0;30.117;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:15:-1 case1:6:-4 case2:2:-5 case3:9:4 case4:7:2;chamcha,,12,-5,0,weep,dizzy # ওইটা আমার যমজ ভাই!|শুধু স্যান্ডেল!|আমি রাজনীতি করি না!",
+  "5.937,-0.9,0.322,2.507,7.35,run,calm # 3940,43,43,43,4.95,6.188,-0.795,100,0 # neta,hiding,-16.2,-17.6,7.235,peek,sly|chamcha,hiding,20.663,3.603,4.348,peek,sly|chakhor,innocent,-12.95,-9.28,0.202,sip,innocent|mic,hiding,-26,-17.4,1.115,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent # suitcase;active;0;29.117;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:15:-1 case1:6:-4 case3:9:4 case4:7:2;chamcha,,12,-5,0,weep,dizzy # শুধু স্যান্ডেল!|ভিতরে আরেকটা স্যুটকেস!|কেউ দেখে নাই তো?",
+  "10.9,-2.681,2.356,5.939,-5.937,run,calm # 3940,43,43,43,7.233,11.461,-2.767,116,0 # neta,hiding,-16.2,-17.6,7.302,peek,sly|chamcha,hiding,21.1,3.7,4.267,peek,sly|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-26,-17.4,1.155,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent # suitcase;active;1;28.117;Got it! Take it back to the crying man.;0;case0:15:-1 case3:9:4 case4:10.9:-2.681;chamcha,,12,-5,0,weep,dizzy # 1 / 2|ভিতরে আরেকটা স্যুটকেস!|কেউ দেখে নাই তো?|এইটাই! এইটাই!",
+  "16.839,1.483,0.785,5.94,5.939,run,happy # 4055,43,43,43,7.067,17.403,1.571,22,0 # neta,hiding,-15,-17.3,7.335,peek,sly|chamcha,detected,20.796,3.632,4.191,shock,shock|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-24.8,-17.6,1.154,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent # suitcase;won;2;28.05;Got it! Take it back to the crying man.;0;case0:15:-1 case3:9:4 case4:13.2:-4.7;chamcha,,12,-5,0,cheer,happy # ওরে বাবা!|গামছা পাইছি! আর কিছু দেখেন নাই তো?",
+  "23.985,4.511,1.369,7.713,1.659,run,calm # 4055,43,43,43,6.067,24.69,4.545,37,0 # neta,hiding,-15,-17.3,7.337,peek,sly|chamcha,running,27.392,5.775,1.257,flail,scared|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-24.8,-17.6,1.142,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent # suitcase;won;2;28.05;Got it! Take it back to the crying man.;0;case0:15:-1 case3:9:4 case4:13.2:-4.7;chamcha,,12,-5,0,cheer,happy # গামছা পাইছি! আর কিছু দেখেন নাই তো?",
+  "31.295,6.805,1.202,11.053,1.315,run,angry # 4155,44,44,44,8,32.129,6.836,66,1 # neta,hiding,-16.2,-17.6,7.369,peek,sly|chamcha,caught,33.592,7.692,-1.939,twirl,dizzy|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-25.665,-17.456,1.157,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent # suitcase;won;2;28.05;Got it! Take it back to the crying man.;0;case0:15:-1 case3:9:4 case4:13.2:-4.7;chamcha,,12,-5,0,cheer,happy # আপা আসবে! আপা আসবে!|গামছা পাইছি! আর কিছু দেখেন নাই তো?|+100 (x10)",
+  "28.561,1.763,2.473,4.624,-5.939,run,happy # 4155,44,44,44,7.05,28.629,1.676,78,0 # neta,hiding,-16.2,-17.6,7.426,peek,sly|chamcha,caught,33.592,7.692,-1.939,twirl,dizzy|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-26,-17.4,1.216,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent|chamcha,hiding,36.4,-14.8,-0.072,peek,sly #  # আমি কিছু করি নাই!",
+  "30.729,-5.204,3.144,-0.041,-8.377,run,calm # 4155,44,44,44,6.05,30.711,-5.326,89,0 # neta,hiding,-15.525,-17.431,7.566,peek,sly|chamcha,caught,33.592,7.692,-1.939,twirl,dizzy|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-24.8,-17.6,1.327,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent|chamcha,hiding,36.098,-14.843,-0.469,peek,sly #  # আমি কিছু করি নাই!",
+  "32.502,-12.867,3.137,0.07,-8.371,run,calm # 4155,44,44,44,5.05,32.563,-12.987,115,0 # neta,hiding,-15,-17.3,7.729,peek,sly|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-24.8,-17.6,1.462,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent|chamcha,running,35.143,-15.196,-2.556,flail,scared #  # আমি কিছু করি নাই!|ওরে বাবা!",
+  "37.192,-17.805,2.533,4.156,-5.219,run,calm # 4155,44,44,44,4.05,37.818,-17.851,130,0 # neta,hiding,-16.2,-17.6,7.847,peek,sly|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-24.916,-17.581,1.563,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent|chamcha,running,37.58,-21.125,-3.15,flail,scared #  # আমার নেতা কোথায়?",
+  "33.999,-22.111,4.71,-8.365,-0.046,run,happy # 4255,45,45,45,7.5,33.253,-22.122,19,1 # neta,hiding,-16.2,-17.6,7.937,peek,sly|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-26,-17.4,1.643,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent|chamcha,caught,37.528,-23.58,-0.012,faint,dizzy #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "25.602,-22.115,4.712,-8.4,0,run,calm # 4255,45,45,45,6.5,24.805,-22.115,31,0 # neta,hiding,-16.2,-17.6,7.958,peek,sly|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-25.204,-17.533,1.659,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent|chamcha,caught,37.528,-23.58,-0.012,faint,dizzy|chamcha,hiding,12.331,-19.685,1.726,peek,sly #  # ছবিটা এডিট করা!",
+  "17.26,-21.975,5.168,-7.121,3.087,run,calm # 4255,45,45,45,5.5,16.497,-21.962,59,0 # neta,hiding,-15,-17.3,7.995,peek,sly|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-24.8,-17.6,1.674,peek,sly|selfie,innocent,2.21,-19.47,0.2,whistle,innocent|chamcha,detected,11.9,-19.9,1.929,shock,shock #  # ছবিটা এডিট করা!|অ্যাঁ!",
+  "9.335,-20.828,4.712,-8.399,0.001,run,calm # 4255,45,45,45,4.5,8.54,-20.828,77,0 # neta,hiding,-15.756,-17.489,7.986,peek,sly|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-24.8,-17.6,1.662,peek,sly|selfie,running,0.478,-20.033,4.317,sprint,scared|chamcha,running,5.946,-19.9,4.712,flail,scared #  # ভাই, আমাকে বাঁচান!|অ্যাঁ!",
+  "1.372,-20.786,-1.201,-10.861,1.753,run,angry # 4355,46,46,46,8,0.515,-20.765,114,1 # neta,hiding,-16.2,-17.6,8.022,peek,sly|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-26,-17.4,1.689,peek,sly|selfie,running,-7.86,-22.515,4.597,sprint,scared|chamcha,caught,-0.917,-19.9,1.94,fly,dizzy #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-7.092,-20.641,-1.571,-8.4,0,run,happy # 4355,46,46,46,7.017,-7.889,-20.641,137,0 # neta,hiding,-16.2,-17.6,8.135,peek,sly|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-25.968,-17.405,1.728,peek,sly|selfie,running,-15.288,-22.537,4.712,sprint,scared|chamcha,caught,-0.917,-19.9,1.94,fly,dizzy|chamcha,hiding,12.7,-19.5,-1.136,peek,sly #  # আমি রাজনীতি করি না!|কেউ দেখে নাই তো?|আজকে আর মিটিং করব না!",
+  "-14.678,-18.676,-1.557,-8.328,0.174,run,calm # 4355,46,46,46,6.017,-15.438,-18.662,23,0 # neta,running,-17.585,-17.6,10.889,waddle,scared|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,hiding,-24.8,-17.6,1.681,peek,sly|selfie,running,-22.851,-22.537,4.712,sprint,scared|chamcha,caught,-0.917,-19.9,1.94,fly,dizzy|chamcha,hiding,11.9,-19.9,-1.533,peek,sly #  # আমি রাজনীতি করি না!|অ্যাঁ!|শশশ... চুপ!|আজকে আবহাওয়াটা ভালো!",
+  "-22.49,-18.412,-1.053,-9.44,2.845,run,angry # 4455,47,47,47,7.967,-23.36,-18.386,65,1 # neta,caught,-24.459,-17.6,1.943,faint,dizzy|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,running,-25.073,-17.108,-0.052,stomp,scared|selfie,running,-29.917,-22.537,4.712,sprint,scared|chamcha,hiding,11.9,-19.9,-1.529,peek,sly #  # আমি রাজনীতি করি না!|ভাই, আমাকে বাঁচান!|আপা আসবে! আপা আসবে!|+100 (x10)|আজকে আবহাওয়াটা ভালো!",
+  "-28.709,-21.9,-1.609,-8.211,-0.456,run,happy # 4555,48,48,48,7.1,-29.422,-21.932,102,0 # neta,caught,-24.459,-17.6,1.943,faint,dizzy|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,caught,-25.132,-17.002,2.072,twirl,dizzy|selfie,running,-36.97,-22.656,4.576,sprint,scared|chamcha,hiding,11.9,-19.9,-1.608,peek,sly|mic,innocent,-19.14,-9.38,0.136,whistle,innocent|neta,hiding,-15,-17.3,-0.98,peek,sly #  # ওইটা আমার যমজ ভাই!|+100 (x10)",
+  "-35.808,-22.321,0.002,1.048,2.188,run,angry # 4655,49,49,49,7.883,-36.272,-22.343,136,1 # neta,caught,-24.459,-17.6,1.943,faint,dizzy|chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|mic,caught,-25.132,-17.002,2.072,twirl,dizzy|selfie,caught,-37.58,-23.242,1.115,beg,scared|chamcha,hiding,12.7,-19.5,-1.626,peek,sly|mic,innocent,-19.14,-9.38,0.198,whistle,innocent|neta,hiding,-16.2,-17.6,-1.804,peek,sly #  # ওইটা আমার যমজ ভাই!|আমি কিছু করি নাই!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-29.905,-17.58,0.788,5.957,5.899,run,happy # 4655,49,49,49,6.883,-29.328,-17.498,36,0 # chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|selfie,caught,-37.58,-23.242,0.948,beg,scared|chamcha,hiding,12.395,-19.653,-1.548,peek,sly|mic,innocent,-19.14,-9.38,0.2,whistle,innocent|neta,hiding,-16.2,-17.6,-1.633,peek,sly|selfie,innocent,-21.915,-11.49,0.165,whistle,innocent #  # ওইটা আমার যমজ ভাই!|আমি কিছু করি নাই!|ভাই, ভুল বুঝতেছেন!",
+  "-24.151,-12.206,1.261,10.265,2.837,run,angry # 4755,50,50,50,8,-23.459,-12.127,67,1 # chakhor,innocent,-12.95,-9.28,0.2,sip,innocent|selfie,caught,-37.58,-23.242,0.877,beg,scared|chamcha,hiding,11.9,-19.9,-1.39,peek,sly|mic,innocent,-19.14,-9.38,-1.094,whistle,innocent|neta,hiding,-15.442,-17.41,-1.131,peek,sly|selfie,caught,-21.915,-11.49,-1.881,faint,dizzy #  # কেউ দেখে নাই তো?|আপা আসবে! আপা আসবে!|ভাই, ভুল বুঝতেছেন!|+100 (x10)",
+  "-17.421,-9.814,1.61,8.206,-0.377,run,happy # 4855,51,51,51,7.517,-16.682,-9.822,116,1 # chakhor,innocent,-12.95,-9.28,-0.843,sip,innocent|chamcha,hiding,11.9,-19.9,-1.253,peek,sly|mic,caught,-19.14,-9.38,-1.891,fly,dizzy|neta,hiding,-15,-17.3,-0.468,peek,sly|selfie,caught,-21.915,-11.49,-1.881,faint,dizzy|selfie,innocent,-7.89,-10.15,0.121,whistle,innocent #  # আমি রাজনীতি করি না!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-9.963,-9.847,2.5,5.923,-2.122,run,angry # 5055,53,53,53,7.967,-9.134,-9.858,43,2 # chakhor,caught,-12.95,-9.28,-4.32,beg,scared|chamcha,hiding,12.7,-19.5,-1.179,peek,sly|mic,caught,-19.14,-9.38,-1.891,fly,dizzy|neta,running,-15.591,-18.114,-2.291,waddle,scared|selfie,caught,-21.915,-11.49,-1.881,faint,dizzy|selfie,caught,-7.89,-10.15,-1.416,twirl,dizzy|mic,hiding,-16.2,13.9,2.879,peek,sly #  # আমার নেতা কোথায়?|আপা আসবে! আপা আসবে!|অ্যাঁ!|+100 (x10)|আমি শুধু চা খাইতে আসছিলাম!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-13.631,-15.963,3.927,-5.932,-5.943,run,happy # 5055,53,53,53,6.967,-14.18,-16.052,83,0 # chakhor,caught,-12.95,-9.28,-3.158,beg,scared|chamcha,hiding,12.7,-19.5,-1.386,peek,sly|neta,running,-21.672,-22.407,-1.716,waddle,scared|selfie,caught,-7.89,-10.15,-1.416,twirl,dizzy|mic,hiding,-16.2,13.9,3.015,peek,sly|chakhor,innocent,-11.68,10.43,0.195,sip,innocent|selfie,hiding,-26,-17.4,1.012,peek,sly #  # আমার নেতা কোথায়?|আজকে আর মিটিং করব না!|আমাকে ছেড়ে দেন!|আমি শুধু চা খাইতে আসছিলাম!",
+  "-20.884,-18.732,4.712,-8.397,-0.007,run,calm # 5055,53,53,53,5.967,-21.674,-18.734,119,0 # chamcha,hiding,11.9,-19.9,-1.531,peek,sly|neta,running,-28.002,-22.431,-1.571,waddle,scared|selfie,caught,-7.89,-10.15,-1.416,twirl,dizzy|mic,hiding,-15.752,13.866,3.239,peek,sly|chakhor,innocent,-11.68,10.43,0.2,sip,innocent|selfie,detected,-24.8,-17.6,1.826,shock,shock #  # আমার স্যান্ডেল!|আজকে আর মিটিং করব না!|আমাকে ছেড়ে দেন!|ওরে বাবা!",
+  "-27.543,-15.007,5.497,-5.945,5.923,run,calm # 5055,53,53,53,4.967,-28.112,-14.922,12,0 # chamcha,hiding,11.9,-19.9,-1.471,peek,sly|neta,running,-34.261,-22.923,-1.865,waddle,scared|mic,hiding,-14.9,13.8,3.509,peek,sly|chakhor,innocent,-11.68,10.43,0.2,sip,innocent|selfie,running,-31.453,-12.524,-0.653,sprint,scared #  # আমাকে ছেড়ে দেন!|ভাই, আমাকে বাঁচান!",
+  "-33.524,-9.133,5.498,-5.94,5.94,run,calm # 5055,53,53,53,3.967,-34.084,-9.041,32,0 # chamcha,hiding,12.359,-19.671,-1.36,peek,sly|neta,running,-36.261,-23.58,-4.625,waddle,scared|mic,hiding,-16.2,13.9,3.748,peek,sly|chakhor,innocent,-11.68,10.43,0.2,sip,innocent|selfie,running,-35.764,-6.166,-0.411,sprint,scared #  # আমার নেতা কোথায়?",
+  "-35.698,-1.634,6.283,-0.002,8.399,run,calm # 5055,53,53,53,2.967,-35.706,-1.51,53,0 # chamcha,hiding,12.7,-19.5,-1.246,peek,sly|neta,running,-29.922,-23.58,-4.712,waddle,scared|mic,hiding,-16.2,13.9,3.992,peek,sly|chakhor,innocent,-11.68,10.43,0.2,sip,innocent|selfie,running,-36.724,1.323,0,sprint,scared #  # আমার নেতা কোথায়?|আমার নেতা কোথায়?",
+  "-33.968,5.617,0.779,5.847,5.994,run,happy # 5155,54,54,54,7.583,-33.487,5.713,87,1 # chamcha,hiding,11.9,-19.9,-1.097,peek,sly|neta,returning,-27.004,-22.846,-6.999,tired,sly|mic,hiding,-16.2,13.9,4.24,peek,sly|chakhor,innocent,-11.68,10.43,0.2,sip,innocent|selfie,caught,-36.323,5.086,1.732,beg,scared #  # একটু পানি খাই?|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-28.036,11.561,0.785,5.94,5.94,run,calm # 5155,54,54,54,6.583,-27.473,11.649,103,0 # chamcha,hiding,11.9,-19.9,-0.935,peek,sly|neta,returning,-29.8,-20.778,-7.076,tired,sly|mic,hiding,-14.9,13.8,4.484,peek,sly|chakhor,innocent,-11.68,10.43,0.2,sip,innocent|selfie,caught,-36.323,5.086,0.922,beg,scared|selfie,innocent,-21.915,-11.49,0.189,whistle,innocent #  # একটু পানি খাই?|ভাই, ভুল বুঝতেছেন!|আমি একটা গাছ!",
+  "-20.414,13.439,1.571,8.399,0.001,run,calm # 5155,54,54,54,5.583,-19.619,13.439,138,0 # chamcha,hiding,11.9,-19.9,-0.794,peek,sly|neta,returning,-31.18,-17.691,-6.287,tired,sly|mic,detected,-14.9,13.8,4.651,shock,shock|chakhor,innocent,-11.68,10.43,0.2,sip,innocent|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent #  # সর্বনাশ!|ভাই, ভুল বুঝতেছেন!|আমি শুধু চা খাইতে আসছিলাম!",
+  "-13.742,11.62,2.094,6.923,-7.924,run,angry # 5255,55,55,55,8,-13.301,11.502,36,1 # chamcha,hiding,12.7,-19.5,-0.704,peek,sly|neta,returning,-31.18,-14.033,-6.283,tired,sly|mic,running,-13.656,8.395,3.029,stomp,scared|chakhor,caught,-11.68,10.43,-1.048,faint,dizzy|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-15.614,5.392,3.691,-3.938,-6.768,run,happy # 5355,56,56,56,7.367,-15.896,5.286,70,1 # chamcha,hiding,12.461,-19.619,-0.812,peek,sly|neta,hiding,-31.4,-11.5,-5.664,peek,sly|mic,caught,-12.491,7.142,-0.275,twirl,dizzy|chakhor,caught,-11.68,10.43,-1.048,faint,dizzy|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.104,whistle,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-20.497,8.968,5.498,-5.939,5.939,run,calm # 5355,56,56,56,6.367,-21.058,9.056,85,0 # chamcha,hiding,11.9,-19.9,-0.845,peek,sly|neta,hiding,-31.4,-11.5,-5.728,peek,sly|mic,caught,-12.491,7.142,-0.275,twirl,dizzy|chakhor,caught,-11.68,10.43,-1.048,faint,dizzy|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.198,whistle,innocent|chakhor,innocent,-27.23,13.61,1.079,sip,innocent #  # ছবিটা এডিট করা!|আমাকে ছেড়ে দেন!",
+  "-25.022,12.993,-1.204,-10.249,1.733,run,angry # 5455,57,57,57,7.983,-25.804,13.02,0,1 # chamcha,hiding,11.9,-19.9,-0.83,peek,sly|neta,hiding,-32.21,-11.5,-5.96,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,-27.23,13.61,1.836,fly,dizzy #  # ছবিটা এডিট করা!|আমাকে ছেড়ে দেন!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-19.832,10.745,1.589,8.223,-0.193,run,happy # 5455,57,57,57,6.983,-19.142,10.725,18,0 # chamcha,hiding,12.7,-19.5,-0.832,peek,sly|neta,hiding,-32.4,-11.5,-5.82,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,-27.23,13.61,1.836,fly,dizzy|chakhor,hiding,-11.6,10.5,-1.52,peek,sly #  # আমি রাজনীতি করি না!",
+  "-11.483,10.818,1.195,7.359,2.513,run,calm # 5455,57,57,57,5.983,-10.709,10.827,40,0 # chamcha,hiding,12.7,-19.5,-0.705,peek,sly|neta,hiding,-31.4,-11.5,-5.591,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,-27.23,13.61,1.836,fly,dizzy|chakhor,running,-8.843,11.99,0.978,hop,scared #  # আমি রাজনীতি করি না!|অ্যাঁ!",
+  "-4.387,13.965,1.199,7.255,2.765,run,calm # 5455,57,57,57,4.983,-3.688,14.002,56,0 # chamcha,hiding,11.9,-19.9,-0.488,peek,sly|neta,hiding,-31.4,-11.5,-5.486,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,running,-1.725,14.953,1.257,hop,scared #  # আমি রাজনীতি করি না!|ভাই, ফোনটা ধরেন!",
+  "-5.582,12.6,4.654,-8.119,-0.653,run,happy # 5555,58,58,58,7.317,-6.251,12.38,84,0 # chamcha,hiding,11.9,-19.9,-0.461,peek,sly|neta,hiding,-31.55,-11.5,-5.447,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,-0.241,15.435,-1.928,faint,dizzy|chakhor,innocent,9.91,3.62,0,sip,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "0.179,9.532,2.356,5.943,-5.932,run,calm # 5555,58,58,58,6.317,0.746,9.446,95,0 # chamcha,hiding,12.558,-19.571,-0.41,peek,sly|neta,hiding,-32.4,-11.5,-5.325,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,-0.241,15.435,-1.928,faint,dizzy|chakhor,innocent,9.91,3.62,0.196,sip,innocent #  # ভাই, একটু কথা শুনেন!",
+  "6.646,4.865,1.855,7.497,-2.181,run,calm # 5555,58,58,58,5.317,7.338,4.826,121,0 # chamcha,hiding,12.7,-19.5,-0.288,peek,sly|neta,hiding,-31.504,-11.5,-5.14,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,detected,9.91,3.62,-0.871,shock,shock #  # ভাই, একটু কথা শুনেন!|সর্বনাশ!",
+  "11.644,0.031,1.373,4.477,1.38,run,happy # 5655,59,59,59,7.2,11.942,-0.029,13,0 # chamcha,hiding,11.9,-19.9,-0.05,peek,sly|neta,hiding,-31.4,-11.5,-4.998,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,9.91,3.62,-1.207,fly,dizzy|chakhor,innocent,21.6,12.88,0.075,sip,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "18.259,2.556,1.612,8.208,-0.415,run,calm # 5655,59,59,59,6.2,18.993,2.543,28,0 # chamcha,hiding,11.9,-19.9,0.214,peek,sly|neta,hiding,-31.4,-11.5,-4.998,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,9.91,3.62,-1.207,fly,dizzy|chakhor,innocent,21.6,12.88,0.198,sip,innocent #  # ভাই, ফোনটা ধরেন!",
+  "20.164,9.226,0.375,2.513,7.359,run,calm # 5655,59,59,59,5.2,20.222,9.346,41,0 # chamcha,hiding,12.032,-19.834,0.288,peek,sly|neta,hiding,-32.4,-11.5,-5.063,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,innocent,21.6,12.88,-1.957,sip,innocent #  # ভাই, ফোনটা ধরেন!|আজকে আবহাওয়াটা ভালো!",
+  "20.216,7.235,-3.335,1.688,-7.637,run,happy # 5755,60,60,60,7.267,20.442,7.136,70,0 # chamcha,hiding,12.7,-19.5,0.253,peek,sly|neta,hiding,-32.327,-11.5,-5.076,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,21.6,12.88,-2.798,beg,scared|chakhor,hiding,24.543,-8.9,0.446,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "25.803,1.154,-3.927,5.94,-5.94,run,calm # 5755,60,60,60,6.267,26.366,1.066,83,0 # chamcha,hiding,12.115,-19.792,0.51,peek,sly|neta,hiding,-31.4,-11.5,-4.954,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,21.6,12.88,-3.446,beg,scared|chakhor,hiding,24.6,-8.9,0.021,peek,sly #  # ভাই, ভুল বুঝতেছেন!",
+  "28.871,-4.804,-2.948,-1.685,-7.642,run,calm # 5755,60,60,60,5.267,28.655,-4.906,109,0 # chamcha,hiding,11.9,-19.9,0.811,peek,sly|neta,hiding,-31.4,-11.5,-4.844,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,detected,24,-8.9,0.833,shock,shock #  # ভাই, ভুল বুঝতেছেন!|ওরে বাবা!",
+  "25.704,-9.05,-1.747,-10.72,-0.572,run,angry # 5855,61,61,61,7.983,24.866,-9.07,137,1 # chamcha,hiding,11.9,-19.9,0.94,peek,sly|neta,hiding,-32.4,-11.5,-4.758,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,23.526,-9.565,1.352,faint,dizzy # press;announce;0;26;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:32:0;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # সব প্রশ্ন সিলেবাসের বাইরে!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "22.977,-15.489,-3.153,0.138,-8.336,run,happy # 5855,61,61,61,6.983,23.026,-15.609,11,0 # chamcha,hiding,12.7,-19.5,1.084,peek,sly|neta,hiding,-32.4,-11.5,-4.667,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,23.526,-9.565,1.352,faint,dizzy|chakhor,hiding,10,3.6,-3.188,peek,sly # press;announce;0;26;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:32:0;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # সব প্রশ্ন সিলেবাসের বাইরে!|আমাকে ছেড়ে দেন!|আমি একটা গাছ!",
+  "18.889,-20.131,-1.572,-8.382,-0.028,run,calm # 5855,61,61,61,5.983,18.124,-20.138,26,0 # chamcha,detected,12.7,-19.5,1.661,shock,shock|neta,hiding,-31.4,-11.5,-4.551,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,23.526,-9.565,1.352,faint,dizzy|chakhor,hiding,10.9,3.4,-3.524,peek,sly # press;announce;0;26;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:32:0;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # সব প্রশ্ন সিলেবাসের বাইরে!|আমাকে ছেড়ে দেন!|খাইছে!",
+  "20.655,-19.7,1.57,8.39,0.005,run,calm # 5855,61,61,61,4.983,21.425,-19.694,51,0 # chamcha,running,7.072,-19.976,4.71,flail,scared|neta,hiding,-31.4,-11.5,-4.551,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.9,3.4,-3.487,peek,sly # press;active;0;25.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:32:0;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # ভাই, আমাকে বাঁচান!|আমাকে ছেড়ে দেন!",
+  "26.555,-15.135,0.199,1.664,7.71,run,calm # 5855,61,61,61,3.983,26.846,-15.03,67,0 # chamcha,running,-0.308,-21.923,4.398,flail,scared|neta,hiding,-32.157,-11.5,-4.627,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.174,3.561,-3.797,peek,sly # press;active;0;24.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:32:0;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # ভাই, আমাকে বাঁচান!",
+  "29.067,-7.776,0.335,2.413,7.401,run,calm # 5855,61,61,61,2.983,29.257,-7.664,80,0 # chamcha,returning,-2.119,-21.388,7.065,tired,sly|neta,hiding,-32.4,-11.5,-4.75,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10,3.6,-4.112,peek,sly # press;active;0;23.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:32:0;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # একটু পানি খাই?",
+  "29.86,-0.08,0,0,2.796,run,calm # 5855,61,61,61,1.983,29.862,0.012,99,0 # chamcha,hiding,-0.2,-19.9,7.277,peek,sly|neta,hiding,-31.4,-11.5,-4.876,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.9,3.4,-4.468,peek,sly # press;active;0;22.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:30.001:-0.3;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # আমি তো চা খাচ্ছিলাম!",
+  "29.959,-0.088,0.982,0,0,idle,calm # 5855,61,61,61,0.983,29.96,-0.088,99,0 # chamcha,hiding,-0.2,-19.9,7.273,peek,sly|neta,hiding,-31.4,-11.5,-4.896,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.9,3.4,-4.531,peek,sly # press;active;0;21.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:30:-0.3;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # ",
+  "29.959,-0.088,0.982,0,0,idle,calm # 5855,61,0,61,-0.017,29.959,-0.088,99,0 # chamcha,hiding,0.7,-19.6,7.267,peek,sly|neta,hiding,-31.671,-11.5,-4.896,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.608,3.465,-4.531,peek,sly # press;active;0;20.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:30:-0.3;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # ",
+  "30.553,1.906,0.401,0.002,0.005,idle,calm # 5855,61,0,61,-0.017,30.558,1.908,119,0 # chamcha,hiding,0.7,-19.6,7.231,peek,sly|neta,hiding,-32.4,-11.5,-4.921,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10,3.6,-4.627,peek,sly # press;active;1;19.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:30.4:1.6;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # ক্লিক! একটু হাসেন!",
+  "30.553,1.906,0.401,0,0,idle,calm # 5855,61,0,61,-0.017,30.553,1.906,119,0 # chamcha,hiding,-0.2,-19.9,7.237,peek,sly|neta,hiding,-31.4,-11.5,-4.924,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.9,3.4,-4.634,peek,sly # press;active;1;18.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:30.4:1.6;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # ",
+  "30.553,1.84,1.365,0,-2.578,run,calm # 5855,61,0,61,-0.017,30.553,1.833,135,0 # chamcha,hiding,-0.2,-19.9,7.237,peek,sly|neta,hiding,-31.4,-11.5,-4.925,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.9,3.4,-4.636,peek,sly # press;active;2;17.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:30.246:0.867;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # 2 / 3|ক্লিক! চোখ বন্ধ ছিল!",
+  "29.861,-0.607,3.426,-0.001,-0.003,idle,calm # 5855,61,0,61,-0.017,29.857,-0.608,137,0 # chamcha,hiding,0.589,-19.637,7.279,peek,sly|neta,hiding,-31.4,-11.5,-4.889,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.9,3.4,-4.507,peek,sly # press;active;2;16.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:30:-0.3;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # ক্লিক! চোখ বন্ধ ছিল!",
+  "29.86,-0.607,3.426,0,0,idle,calm # 5855,61,0,61,-0.017,29.86,-0.607,137,0 # chamcha,hiding,0.7,-19.6,7.277,peek,sly|neta,hiding,-32.4,-11.5,-4.886,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10,3.6,-4.504,peek,sly # press;active;2;15.267;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:30:-0.3;neta,,32,-3.9,0,orate,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # ",
+  "29.742,-0.193,4.68,-3.356,4.569,run,happy # 5975,61,0,61,-0.017,29.66,-0.161,39,0 # chamcha,hiding,-0.2,-19.9,7.28,peek,sly|neta,hiding,-31.887,-11.5,-4.888,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.51,3.487,-4.509,peek,sly # press;won;3;14.4;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:32.613:1.314;neta,,32,-3.9,0,shock,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # কালকের পত্রিকায় ঝাড়ু ভাই!",
+  "23.221,2.595,4.671,-8.208,-0.415,run,happy # 5975,61,0,61,-0.017,22.486,2.583,49,0 # chamcha,hiding,-0.2,-19.9,7.116,peek,sly|neta,hiding,-31.4,-11.5,-4.96,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,hiding,10.9,3.4,-4.66,peek,sly # press;won;3;14.4;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:33.4:1.8;neta,,32,-3.9,0,shock,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # কালকের পত্রিকায় ঝাড়ু ভাই!|শশশ... চুপ!",
+  "14.836,2.561,4.712,-8.4,0,run,calm # 5975,61,0,61,-0.017,14.04,2.561,61,0 # chamcha,hiding,0.162,-19.779,6.917,peek,sly|neta,hiding,-31.4,-11.5,-4.999,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,detected,10.9,3.4,-4.522,shock,shock # press;won;3;14.4;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:33.4:1.8;neta,,32,-3.9,0,shock,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # কালকের পত্রিকায় ঝাড়ু ভাই!|ওরে বাবা!",
+  "7.51,5.153,5.311,-6.511,4.561,run,calm # 5975,61,0,61,-0.017,6.894,5.221,77,0 # chamcha,hiding,0.7,-19.6,6.609,peek,sly|neta,hiding,-32.4,-11.5,-5.081,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,running,3.842,6.545,-7.237,hop,scared # press;won;3;14.4;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:32:-2.9 camera:35.5:1.6 ring:33.4:1.8;neta,,32,-3.9,0,shock,happy|selfie,,28.6,-0.2,1.6,snap,happy|mic,,35.6,-1.2,-1.8,snap,shock # ",
+  "0.065,7.459,4.796,-8.142,0.624,run,calm # 5975,61,0,61,-0.017,-0.704,7.47,90,0 # chamcha,hiding,-0.2,-19.9,6.338,peek,sly|neta,hiding,-32.352,-11.5,-5.218,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,running,-2.612,8.435,-7.846,hop,scared #  # ঝাড়ু! ঝাড়ু!",
+  "-0.905,2.883,-3.518,2.537,-7.345,run,happy # 5985,62,1,61,7.267,-0.829,2.766,122,0 # chamcha,hiding,-0.2,-19.9,6.249,peek,sly|neta,hiding,-31.4,-11.5,-5.192,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,-3.87,8.436,1.933,fly,dizzy|chakhor,innocent,15.2,12.88,0.036,sip,innocent #  # আপা আসবে! আপা আসবে!|+10",
+  "4.753,7.722,-5.498,5.94,5.939,run,calm # 5985,62,1,61,6.267,5.316,7.81,138,0 # chamcha,hiding,-0.2,-19.9,6.425,peek,sly|neta,hiding,-31.4,-11.5,-5.189,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,-3.87,8.436,1.933,fly,dizzy|chakhor,innocent,15.2,12.88,0.197,sip,innocent #  # ছবিটা এডিট করা!",
+  "11.238,11.19,-4.674,8.188,-0.366,run,calm # 5985,62,1,61,5.267,11.961,11.192,11,0 # chamcha,hiding,0.7,-19.6,6.572,peek,sly|neta,hiding,-32.4,-11.5,-5.208,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,innocent,15.2,12.88,-1.078,sip,innocent #  # ছবিটা এডিট করা!",
+  "10.82,7.959,3.926,-5.929,-5.934,run,happy # 6005,63,2,61,7.333,10.284,7.873,42,1 # chamcha,hiding,0.43,-19.69,6.654,peek,sly|neta,hiding,-32.4,-11.5,-5.147,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,15.2,12.88,-2.425,beg,scared #  # আপা আসবে! আপা আসবে!|+20 (x2)",
+  "14.589,10.226,2.24,5.939,-4.624,run,calm # 6005,63,2,61,6.333,15.148,10.216,53,0 # chamcha,hiding,-0.2,-19.9,6.71,peek,sly|neta,hiding,-31.4,-11.5,-5.16,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,15.2,12.88,-2.69,beg,scared|chakhor,innocent,34.73,12.39,0.196,sip,innocent #  # আমি রাজনীতি করি না!",
+  "22.539,10.437,1.571,8.4,0.001,run,calm # 6005,63,2,61,5.333,23.334,10.438,75,0 # chamcha,hiding,-0.2,-19.9,6.891,peek,sly|neta,hiding,-31.4,-11.5,-5.109,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,innocent,34.73,12.39,0.2,sip,innocent #  # আমি রাজনীতি করি না!",
+  "30.939,10.437,1.571,8.4,0,run,calm # 6005,63,2,61,4.333,31.735,10.437,85,0 # chamcha,hiding,0.7,-19.6,7.045,peek,sly|neta,hiding,-31.963,-11.5,-5.058,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,innocent,34.73,12.39,-1.107,sip,innocent #  # আজকে আবহাওয়াটা ভালো!",
+  "30.56,7.16,-2.356,-5.929,-5.934,run,happy # 6035,64,3,61,7.333,30.025,7.074,114,1 # chamcha,hiding,0.7,-19.6,7.12,peek,sly|neta,hiding,-32.4,-11.5,-5.012,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,34.73,12.39,-2.47,twirl,dizzy #  # আপা আসবে! আপা আসবে!|+30 (x3)",
+  "24.621,1.221,-2.356,-5.94,-5.94,run,calm # 6035,64,3,61,6.333,24.058,1.133,127,0 # chamcha,hiding,-0.2,-19.9,7.145,peek,sly|neta,hiding,-31.4,-11.5,-4.948,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,34.73,12.39,-2.47,twirl,dizzy|chakhor,hiding,13.3,-8.4,0.859,peek,sly #  # আমি তো দর্শক ছিলাম!",
+  "18.429,-3.868,-2.356,-5.94,-5.939,run,calm # 6035,64,3,61,5.333,17.865,-3.956,15,0 # chamcha,hiding,-0.2,-19.9,7.14,peek,sly|neta,hiding,-31.4,-11.5,-4.882,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,detected,13.3,-8.4,0.842,shock,shock #  # আমি তো দর্শক ছিলাম!|সর্বনাশ!",
+  "11.707,-7.918,-1.575,-8.37,-0.073,run,calm # 6035,64,3,61,4.333,10.939,-7.929,27,0 # chamcha,hiding,0.682,-19.606,7.099,peek,sly|neta,hiding,-31.4,-11.5,-4.798,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,running,8.496,-8.38,-1.57,hop,scared #  # ",
+  "3.634,-8.377,-2.001,-9.093,-6.03,run,angry # 6075,65,4,61,8,2.882,-8.468,58,1 # chamcha,hiding,0.7,-19.6,6.642,peek,sly|neta,hiding,-32.4,-11.5,-4.804,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,1.4,-9.403,1.14,fly,dizzy #  # আমি একটা গাছ!|আপা আসবে! আপা আসবে!|+40 (x4)",
+  "1.745,-15.69,-2.919,-1.834,-7.64,run,happy # 6075,65,4,61,7.05,1.503,-15.799,79,0 # chamcha,detected,0.225,-19.758,6.638,shock,shock|neta,hiding,-31.943,-11.5,-4.631,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,1.4,-9.403,1.14,fly,dizzy|chakhor,hiding,12.7,-19.5,-0.706,peek,sly #  # খাইছে!|আমি বাসের হেলপার!",
+  "-2.37,-22.386,-2.357,-5.927,-5.945,run,calm # 6075,65,4,61,6.05,-2.917,-22.475,105,0 # chamcha,running,-4.932,-23.58,10.969,flail,scared|neta,hiding,-31.4,-11.5,-4.399,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,0.2,whistle,innocent|chakhor,caught,1.4,-9.403,1.14,fly,dizzy|chakhor,running,16.35,-20.216,-4.627,hop,scared #  # ভাই, আমাকে বাঁচান!|আমি বাসের হেলপার!|ভাই, আমাকে বাঁচান!",
+  "-8.972,-20.44,-0.786,-5.952,5.924,run,happy # 6125,66,5,61,7.45,-9.553,-20.357,3,1 # chamcha,caught,-7.684,-23.58,1.4,twirl,dizzy|neta,hiding,-31.4,-11.5,-4.315,peek,sly|selfie,innocent,-21.915,-11.49,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,1.96,whistle,innocent|chakhor,running,23.544,-20.343,-4.495,hop,scared #  # আপা আসবে! আপা আসবে!|আমি বাসের হেলপার!|ভাই, আমাকে বাঁচান!|+50 (x5)|আমি শুধু চা খাইতে আসছিলাম!",
+  "-15.21,-16.025,-0.788,-5.997,5.913,run,calm # 6185,67,6,61,7.617,-15.814,-15.94,46,1 # chamcha,caught,-7.684,-23.58,1.4,twirl,dizzy|neta,hiding,-32.4,-11.5,-4.419,peek,sly|selfie,innocent,-21.915,-11.49,1.197,whistle,innocent|mic,caught,-14.88,-17.27,1.943,fly,dizzy|chakhor,returning,22.686,-19.819,-7.849,tired,sly|chamcha,detected,-17.853,-9.564,-3.568,shock,shock #  # আপা আসবে! আপা আসবে!|একটু পানি খাই?|ভাই, একটু কথা শুনেন!|+60 (x6)|আমি তো পথচারী!|খাইছে!",
+  "-19.691,-9.681,-1.338,-5.934,2.295,run,happy # 6185,67,6,61,6.617,-20.245,-9.602,93,0 # neta,hiding,-32.4,-11.5,-4.772,peek,sly|selfie,detected,-21.915,-11.49,1.027,shock,shock|mic,caught,-14.88,-17.27,1.943,fly,dizzy|chakhor,returning,19.028,-19.819,-7.854,tired,sly|chamcha,running,-21.916,-7.573,-0.916,flail,scared|mic,innocent,2.21,-19.47,0.188,whistle,innocent #  # আমাকে ছেড়ে দেন!|অ্যাঁ!|ভাই, একটু কথা শুনেন!|আমি একটা গাছ!",
+  "-24.391,-5.351,-0.782,-5.891,5.959,run,happy # 6255,68,7,61,7.15,-24.931,-5.262,135,0 # neta,hiding,-31.4,-11.5,-5.273,peek,sly|selfie,caught,-21.915,-11.49,-0.311,beg,scared|chakhor,returning,15.614,-19.819,-7.854,tired,sly|chamcha,running,-25.912,-1.236,-0.436,flail,scared|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.097,whistle,innocent #  # আমাকে ছেড়ে দেন!|আপা আসবে! আপা আসবে!|আপা আসবে! আপা আসবে!|+70 (x7)|আমি একটা গাছ!",
+  "-27.621,1.711,-0.519,-3.95,6.764,run,calm # 6255,68,7,61,6.15,-27.988,1.812,17,0 # neta,hiding,-31.4,-11.5,-5.914,peek,sly|selfie,caught,-21.915,-11.49,-0.4,beg,scared|chakhor,returning,12.474,-18.569,-7.072,tired,sly|chamcha,running,-28.991,5.326,-0.574,flail,scared|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.198,whistle,innocent #  # আমার নেতা কোথায়?|আপা আসবে! আপা আসবে!",
+  "-32.784,7.972,-0.139,-1.37,7.832,run,calm # 6255,68,7,61,5.15,-33.142,8.074,52,0 # neta,hiding,-32.213,-11.5,-6.289,peek,sly|chakhor,returning,11.827,-15.179,-6.283,tired,sly|chamcha,running,-33.797,10.656,-0.444,flail,scared|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent #  # আমার নেতা কোথায়?",
+  "-35.157,8.637,-3.135,-0.026,-8.293,run,happy # 6335,69,8,61,7.533,-35.19,8.533,85,1 # neta,hiding,-32.4,-11.5,-6.406,peek,sly|chakhor,returning,11.827,-11.765,-6.283,tired,sly|chamcha,caught,-35.629,13.385,2.795,faint,dizzy|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent #  # আপা আসবে! আপা আসবে!|+80 (x8)",
+  "-31.493,10.496,0.785,5.937,5.938,run,calm # 6335,69,8,61,6.533,-30.938,10.582,101,0 # neta,hiding,-31.4,-11.5,-6.33,peek,sly|chakhor,returning,11.389,-8.289,-6.949,tired,sly|chamcha,caught,-35.629,13.385,2.795,faint,dizzy|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,innocent,-20.1,15.68,0.191,whistle,innocent #  # আমার নেতা কোথায়?",
+  "-25.358,13.492,0.786,5.942,5.93,run,calm # 6335,69,8,61,5.533,-24.781,13.57,130,0 # neta,hiding,-31.4,-11.5,-6.083,peek,sly|chakhor,returning,10.793,-4.877,-6.283,tired,sly|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,innocent,-20.1,15.68,-1.06,whistle,innocent #  # আমার নেতা কোথায়?",
+  "-24.011,13.476,3.923,-5.858,-5.904,run,happy # 6425,70,9,61,7.517,-24.473,13.396,25,1 # neta,hiding,-31.4,-11.5,-5.98,peek,sly|chakhor,returning,10.793,-1.463,-6.283,tired,sly|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,caught,-20.1,15.68,-1.988,beg,scared #  # আপা আসবে! আপা আসবে!|+90 (x9)",
+  "-20.684,10.693,2.352,5.967,-5.867,run,calm # 6425,70,9,61,6.517,-20.103,10.613,41,0 # neta,hiding,-32.4,-11.5,-5.855,peek,sly|chakhor,returning,10.793,2.195,-6.283,tired,sly|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,caught,-20.1,15.68,-2.844,beg,scared|chamcha,hiding,-14.6,-9.5,-0.304,peek,sly #  # আমি শুধু চা খাইতে আসছিলাম!",
+  "-19.002,2.995,3.142,0.001,-8.4,run,calm # 6425,70,9,61,5.517,-18.998,2.871,65,0 # neta,hiding,-31.68,-11.5,-5.599,peek,sly|chakhor,hiding,10.9,3.4,-7.797,peek,sly|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,hiding,-14.6,-9.5,-0.307,peek,sly #  # আমি শুধু চা খাইতে আসছিলাম!|আমি একটা গাছ!",
+  "-17.694,-4.863,2.372,5.721,-6.03,run,calm # 6425,70,9,61,4.517,-17.266,-4.96,79,0 # neta,hiding,-31.4,-11.5,-5.259,peek,sly|chakhor,hiding,10.9,3.4,-8.087,peek,sly|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,detected,-13.1,-9.3,-0.786,shock,shock #  # খাইছে!|কেউ দেখে নাই তো?",
+  "-11.265,-9.199,2.352,5.967,-5.875,run,calm # 6425,70,9,61,3.517,-10.682,-9.295,91,0 # neta,hiding,-31.4,-11.5,-4.885,peek,sly|chakhor,hiding,10,3.6,-8.341,peek,sly|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,-7.653,-11.07,1.885,flail,scared #  # ভাই, কয়টা বাজে?|কেউ দেখে নাই তো?",
+  "-3.843,-11.559,1.904,7.372,-2.481,run,calm # 6425,70,9,61,2.517,-3.131,-11.591,107,0 # neta,hiding,-32.4,-11.5,-4.726,peek,sly|chakhor,hiding,10.383,3.515,-8.619,peek,sly|mic,innocent,2.21,-19.47,0.2,whistle,innocent|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,-0.016,-13.021,1.951,flail,scared #  # ভাই, কয়টা বাজে?|আজকে আর মিটিং করব না!|আমি রাজনীতি করি না!",
+  "1.642,-16.323,3.094,0.55,-8.168,run,calm # 6425,70,9,61,1.517,1.872,-16.437,124,0 # neta,hiding,-32.166,-11.5,-4.608,peek,sly|chakhor,hiding,10.9,3.4,-8.932,peek,sly|mic,detected,2.21,-19.47,-0.018,shock,shock|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,2.912,-19.569,2.827,flail,scared #  # খাইছে!",
+  "3.325,-19.708,5.437,-5.45,5.427,run,angry # 6625,72,11,61,7.683,3.051,-19.671,32,1 # neta,hiding,-31.4,-11.5,-4.477,peek,sly|chakhor,hiding,10.9,3.4,-9.122,peek,sly|mic,caught,2.21,-19.47,-0.228,faint,dizzy|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,caught,5.353,-22.241,-0.622,twirl,dizzy|mic,innocent,25.83,-16.85,0.057,whistle,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "4.665,-19.852,1.572,8.384,-0.001,run,happy # 6625,72,11,61,6.683,5.425,-19.853,44,0 # neta,hiding,-31.4,-11.5,-4.476,peek,sly|chakhor,hiding,10,3.6,-9.139,peek,sly|mic,caught,2.21,-19.47,-0.228,faint,dizzy|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,caught,5.353,-22.241,-0.622,twirl,dizzy|mic,innocent,25.83,-16.85,0.197,whistle,innocent|chamcha,hiding,12.7,-19.5,-1.513,peek,sly #  # ওইটা আমার যমজ ভাই!|আজকে আর মিটিং করব না!",
+  "13.063,-19.852,1.571,8.4,0,run,calm # 6625,72,11,61,5.683,13.86,-19.852,90,0 # neta,hiding,-32.4,-11.5,-4.523,peek,sly|chakhor,hiding,10,3.6,-9.487,peek,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|mic,innocent,25.83,-16.85,0.2,whistle,innocent|chamcha,running,16.396,-20.278,-4.592,flail,scared #  # ওইটা আমার যমজ ভাই!|আজকে আর মিটিং করব না!",
+  "20.888,-21.241,1.725,7.916,-1.168,run,calm # 6625,72,11,61,4.683,21.629,-21.262,103,0 # neta,hiding,-32.4,-11.5,-4.532,peek,sly|chakhor,hiding,10.9,3.4,-9.761,peek,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|mic,innocent,25.83,-16.85,-1.198,whistle,innocent|chamcha,running,24.442,-22.543,-4.615,flail,scared #  # ঝাড়ু! ঝাড়ু!",
+  "29.137,-21.606,1.613,8.258,-0.344,run,calm # 6625,72,11,61,3.683,29.917,-21.612,119,0 # neta,hiding,-31.4,-11.5,-4.544,peek,sly|chakhor,hiding,10.9,3.4,-10.012,peek,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|mic,innocent,25.83,-16.85,-2.697,whistle,innocent|chamcha,running,31.782,-22.559,-4.712,flail,scared #  # ঝাড়ু! ঝাড়ু!|আমি রাজনীতি করি না!",
+  "29.926,-19.637,-0.784,-5.908,5.921,run,happy # 6725,73,12,61,7.433,29.418,-19.555,7,1 # neta,hiding,-31.4,-11.5,-4.567,peek,sly|chakhor,hiding,10.195,3.557,-10.123,peek,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|mic,innocent,25.83,-16.85,-3.347,whistle,innocent|chamcha,caught,34.267,-23.091,-0.933,beg,scared #  # আপা আসবে! আপা আসবে!|আমি রাজনীতি করি না!|+100 (x10)",
+  "24.013,-19.983,-1.784,-7.585,-1.961,run,happy # 6825,74,13,61,7.383,23.385,-20.043,45,1 # neta,hiding,-31.821,-11.5,-4.577,peek,sly|chakhor,hiding,10,3.6,-10.013,peek,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|mic,caught,25.83,-16.85,1.959,fly,dizzy|chamcha,caught,34.267,-23.091,-1.205,beg,scared|chamcha,hiding,13.3,-8.4,2.269,peek,sly # convoy;announce;0;26;Shoo 5 chickens off the road with your broom.;3;chicken:21.441:-0.256 chicken:19.628:2.619 chicken:16.677:-1.199 chicken:14.261:0.677 chicken:11.981:0.997 car:31.04:2.85 car:35.34:2.85 car:39.64:2.85; # আপা আসবে! আপা আসবে!|+100 (x10)|আমাকে ছেড়ে দেন!|রাস্তা ছাড়েন! ভিআইপি আসতেছে!",
+  "15.972,-19.7,-1.571,-8.4,0.001,run,calm # 6825,74,13,61,6.383,15.176,-19.697,78,0 # neta,hiding,-32.4,-11.5,-4.55,peek,sly|chakhor,hiding,10.9,3.4,-9.712,peek,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|mic,caught,25.83,-16.85,1.959,fly,dizzy|chamcha,hiding,13.3,-8.4,2.786,peek,sly|mic,innocent,0.79,-19.57,0.195,whistle,innocent # convoy;announce;0;26;Shoo 5 chickens off the road with your broom.;3;chicken:21.441:-0.256 chicken:19.628:2.619 chicken:16.677:-1.199 chicken:14.261:0.677 chicken:11.981:0.997 car:28.64:2.85 car:32.94:2.85 car:37.24:2.85; # ভাই, ভুল বুঝতেছেন!|আমাকে ছেড়ে দেন!|রাস্তা ছাড়েন! ভিআইপি আসতেছে!",
+  "13.386,-14.18,0.156,1.315,7.851,run,calm # 6825,74,13,61,5.383,13.545,-14.068,93,0 # neta,hiding,-31.4,-11.5,-4.622,peek,sly|chakhor,hiding,10.9,3.4,-9.545,peek,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,detected,12.9,-7.5,3.09,shock,shock|mic,innocent,0.79,-19.57,0.2,whistle,innocent # convoy;active;0;25.783;Shoo 5 chickens off the road with your broom.;3;chicken:21.441:-0.256 chicken:19.628:2.619 chicken:16.677:-1.199 chicken:14.261:0.677 chicken:11.981:0.997 car:26.24:2.85 car:30.54:2.85 car:34.84:2.85; # ভাই, ভুল বুঝতেছেন!|সর্বনাশ!",
+  "14.723,-6.334,0.429,3.098,7.117,run,calm # 6825,74,13,61,4.383,14.958,-6.225,105,0 # neta,hiding,-31.4,-11.5,-4.794,peek,sly|chakhor,hiding,10.791,3.424,-9.725,peek,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,11.965,-2.239,-0.305,flail,scared|mic,innocent,0.79,-19.57,0.2,whistle,innocent # convoy;active;0;24.783;Shoo 5 chickens off the road with your broom.;3;chicken:21.441:-0.256 chicken:19.628:2.619 chicken:16.677:-1.199 chicken:14.261:0.677 chicken:11.981:0.997 car:25.04:2.85 car:29.34:2.85 car:33.64:2.85; # পিইইপ! জানেন আমি কে?|কেউ দেখে নাই তো?",
+  "14.047,0.091,-0.762,-5.468,5.668,run,angry # 6825,74,13,61,7.783,13.664,0.17,16,0 # neta,hiding,-31.4,-11.5,-4.937,peek,sly|chakhor,detected,10,3.6,-10.274,shock,shock|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,6.108,2.761,-1.228,flail,scared|mic,innocent,0.79,-19.57,0.2,whistle,innocent # convoy;active;2;23.783;Shoo 5 chickens off the road with your broom.;3;chicken:21.441:-0.256 chicken:19.628:2.619 chicken:18.102:2.603 chicken:13.698:2.024 chicken:11.981:0.997 car:25.04:2.85 car:29.34:2.85 car:33.64:2.85; # ওরে বাবা রে!|ওরে বাবা!|1 / 5|কক! আমার ভোট আছে!|2 / 5|কক কক! আমিও ভিআইপি!",
+  "18.507,0.901,2.301,6.051,-5.301,run,angry # 6825,74,13,61,7.767,19.113,0.858,69,0 # neta,hiding,-32.4,-11.5,-4.964,peek,sly|chakhor,running,3.637,7.239,-7.526,hop,scared|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,-0.951,4.541,-1.258,flail,scared|mic,innocent,0.79,-19.57,0.2,whistle,innocent # convoy;active;4;22.783;Shoo 5 chickens off the road with your broom.;3;chicken:21.441:-0.256 chicken:21.092:3.16 chicken:11.387:7.561 chicken:7.265:2.171 car:25.04:2.85 car:29.34:2.85 car:33.64:2.85; # ভাই, আমাকে বাঁচান!|4 / 5|3 / 5|কক! আমার ভোট আছে!|কক কক! আমিও ভিআইপি!|কক কক! রাস্তা আমার!",
+  "13.122,2.981,-2.126,-6.666,-3.744,run,happy # 6980,74,13,61,7.2,13.133,2.915,132,0 # neta,hiding,-31.738,-11.5,-5.005,peek,sly|chakhor,running,-3.289,8.47,-7.852,hop,scared|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,returning,-7.934,6.81,-1.257,tired,sly|mic,innocent,0.79,-19.57,0.2,whistle,innocent # convoy;won;5;22.583;Shoo 5 chickens off the road with your broom.;3;chicken:26.123:-1.891 chicken:26.719:5.241 car:14.6:2.85 car:18.9:2.85 car:23.2:2.85; # ভাই, আমাকে বাঁচান!|একটু পানি খাই?|কক কক! আমিও ভিআইপি!|কক! আমার ভোট আছে!|ভিআইপি গেল চা খাইতে!",
+  "1.677,4.544,-1.571,-8.399,0.002,run,calm # 6980,74,13,61,6.2,0.991,4.37,16,0 # neta,hiding,-31.4,-11.5,-5.137,peek,sly|chakhor,running,-10.271,8.47,-7.854,hop,scared|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,returning,-5.985,4.547,-3.927,tired,sly|mic,innocent,0.79,-19.57,0.2,whistle,innocent # convoy;won;5;22.583;Shoo 5 chickens off the road with your broom.;3;car:1.6:2.85 car:5.9:2.85 car:10.2:2.85; # আজকে আর মিটিং করব না!|একটু পানি খাই?|ভিআইপি গেল চা খাইতে!",
+  "-6.56,4.946,-1.571,-8.4,0,run,calm # 6980,74,13,61,5.2,-7.355,4.946,38,0 # neta,hiding,-31.4,-11.5,-5.27,peek,sly|chakhor,running,-16.946,10.412,-7.54,hop,scared|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,-9.8,3.856,-1.857,flail,scared|mic,innocent,0.79,-19.57,0.2,whistle,innocent # convoy;won;5;22.583;Shoo 5 chickens off the road with your broom.;3;car:-11.4:2.85 car:-7.1:2.85 car:-2.8:2.85; # আজকে আর মিটিং করব না!",
+  "-13.771,2.077,-2.215,-6.413,-4.797,run,calm # 6980,74,13,61,4.2,-14.4,2.013,57,0 # neta,hiding,-32.4,-11.5,-5.338,peek,sly|chakhor,running,-23.298,13.134,-7.313,hop,scared|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,-17.717,0.577,-2.191,flail,scared|mic,innocent,0.79,-19.57,0.2,whistle,innocent #  # রিকশা! এই রিকশা!",
+  "-21.174,-0.33,-1.865,-7.556,-2.037,run,calm # 6980,74,13,61,3.2,-21.921,-0.349,76,0 # neta,hiding,-32.219,-11.5,-5.45,peek,sly|chakhor,running,-29.028,15.721,-7.573,tired,dizzy|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,-24.611,-1.651,-1.766,flail,scared|mic,innocent,0.79,-19.57,0.2,whistle,innocent #  # রিকশা! এই রিকশা!|হাঁপায়ে গেছি!|কেউ দেখে নাই তো?",
+  "-28.566,-2.764,-1.907,-7.351,-2.531,run,calm # 6980,74,13,61,2.2,-29.267,-2.8,94,0 # neta,hiding,-31.4,-11.5,-5.86,peek,sly|chakhor,returning,-32.432,15.788,-4.903,tired,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,running,-31.598,-3.892,-1.885,flail,scared|mic,innocent,0.79,-19.57,0.2,whistle,innocent #  # হাঁপায়ে গেছি!|কেউ দেখে নাই তো?",
+  "-33.127,-7.534,-3.799,4.484,-6.166,run,angry # 7080,75,14,61,7.767,-33.106,-7.632,134,1 # neta,running,-31.14,-11.858,-4.485,waddle,scared|chakhor,returning,-29.039,15.788,-4.712,tired,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,caught,-35.386,-6.927,1.162,twirl,dizzy|mic,innocent,0.79,-19.57,0.2,whistle,innocent #  # হাঁপায়ে গেছি!|অ্যাঁ!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-29.119,-13.852,-3.926,5.922,-5.947,run,happy # 7080,75,14,61,6.767,-28.574,-13.942,18,0 # neta,running,-26.779,-18.771,-3.483,waddle,scared|chakhor,returning,-26.357,13.425,-3.927,tired,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|chamcha,caught,-35.386,-6.927,1.162,twirl,dizzy|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.178,whistle,innocent #  # আমাকে ছেড়ে দেন!",
+  "-23.774,-20.039,-3.927,5.939,-5.94,run,calm # 7080,75,14,61,5.767,-23.214,-20.127,51,0 # neta,running,-21.89,-22.787,-4.494,waddle,scared|chakhor,returning,-22.949,12.821,-4.712,tired,sly|selfie,innocent,-11.79,-19.16,0.2,whistle,innocent|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent #  # আমাকে ছেড়ে দেন!|ভাই, ফোনটা ধরেন!",
+  "-16.858,-21.052,1.119,7.03,3.304,run,happy # 7180,76,15,61,7.283,-16.164,-21.016,87,0 # neta,caught,-20.558,-22.825,-0.91,faint,dizzy|chakhor,returning,-20.463,10.58,-3.927,tired,sly|selfie,innocent,-11.79,-19.16,-1.007,whistle,innocent|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent|neta,hiding,-18.475,-9.475,-1.302,peek,sly #  # আপা আসবে! আপা আসবে!|আমি শুধু চা খাইতে আসছিলাম!|+100 (x10)",
+  "-14.97,-16.495,-0.42,-3.013,7.131,run,happy # 7280,77,16,61,7.45,-15.178,-16.389,130,1 # neta,caught,-20.558,-22.825,-0.91,faint,dizzy|chakhor,returning,-18.049,8.166,-3.927,tired,sly|selfie,caught,-11.79,-19.16,-1.928,fly,dizzy|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent|neta,detected,-17.6,-9.6,-3.476,shock,shock #  # আপা আসবে! আপা আসবে!|আমাকে ছেড়ে দেন!|+100 (x10)|অ্যাঁ!",
+  "-18.835,-10.053,-0.786,-6.247,6.283,run,calm # 7380,78,17,61,7.833,-19.433,-9.945,46,1 # chakhor,returning,-15.635,5.751,-3.927,tired,sly|selfie,caught,-11.79,-19.16,-1.928,fly,dizzy|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent|neta,caught,-19.453,-9.46,2.353,twirl,dizzy|selfie,hiding,-36.556,-9.691,1.646,peek,sly #  # ভাই, ভুল বুঝতেছেন!|আমাকে ছেড়ে দেন!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-16.181,-3.634,0.785,5.937,5.941,run,happy # 7380,78,17,61,6.833,-15.627,-3.545,67,0 # chakhor,returning,-12.98,3.33,-4.33,tired,sly|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent|neta,caught,-19.453,-9.46,2.353,twirl,dizzy|selfie,hiding,-36.6,-9.8,1.32,peek,sly|neta,innocent,-14.77,13.79,0.171,whistle,innocent #  # ভাই, ভুল বুঝতেছেন!|আমি কিছু করি নাই!",
+  "-11.626,2.88,0.784,5.92,5.948,run,calm # 7380,78,17,61,5.833,-11.087,2.969,100,0 # chakhor,running,-9.78,5.94,-5.351,hop,scared|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent|selfie,hiding,-36.6,-9.8,1.124,peek,sly|neta,innocent,-14.77,13.79,0.199,whistle,innocent #  # আমি কিছু করি নাই!",
+  "-5.688,8.82,0.785,5.94,5.94,run,calm # 7380,78,17,61,4.833,-5.125,8.908,114,0 # chakhor,running,-3.014,9.9,-5.317,hop,scared|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent|selfie,hiding,-36.2,-8.8,1.059,peek,sly|neta,innocent,-14.77,13.79,0.2,whistle,innocent #  # ভাই, কয়টা বাজে?|রিকশা! এই রিকশা!",
+  "-4.033,13.554,-1.351,-7.479,1.995,run,happy # 7480,79,18,61,7.383,-4.543,13.621,5,1 # chakhor,caught,-1.319,11.129,-2.001,fly,dizzy|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent|selfie,hiding,-36.291,-9.027,0.994,peek,sly|neta,innocent,-14.77,13.79,0.2,whistle,innocent #  # ভাই, কয়টা বাজে?|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-12.11,13.125,-1.571,-8.4,0,run,calm # 7480,79,18,61,6.383,-12.906,13.125,28,0 # chakhor,caught,-1.319,11.129,-2.001,fly,dizzy|mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent|selfie,hiding,-36.6,-9.8,0.849,peek,sly|neta,detected,-14.77,13.79,1.844,shock,shock|chakhor,innocent,-27.23,13.61,0.195,sip,innocent #  # ওরে বাবা!|ভাই, ভুল বুঝতেছেন!",
+  "-19.091,13.497,-2.157,-6.675,-4.15,run,happy # 7580,80,19,61,7.117,-19.779,13.361,59,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,0.2,whistle,innocent|selfie,hiding,-36.6,-9.8,0.676,peek,sly|neta,caught,-14.77,13.79,-1.557,beg,scared|chakhor,innocent,-27.23,13.61,1.054,sip,innocent|neta,hiding,-13.1,-9.3,0.217,peek,sly #  # ভাই, ভুল বুঝতেছেন!|+100 (x10)|আজকে আবহাওয়াটা ভালো!",
+  "-26.623,14.127,-0.814,-6.35,5.525,run,angry # 7680,81,20,61,7.767,-27.335,14.186,90,1 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,innocent,-34.66,13.41,1.112,whistle,innocent|selfie,hiding,-36.2,-8.8,0.456,peek,sly|neta,caught,-14.77,13.79,-1.585,beg,scared|chakhor,caught,-27.23,13.61,1.759,twirl,dizzy|neta,hiding,-14.6,-9.5,-0.431,peek,sly #  # আমি কিছু করি নাই!|আপা আসবে! আপা আসবে!|আমি শুধু চা খাইতে আসছিলাম!|+100 (x10)",
+  "-33.536,15.61,-2.669,-8.08,-6.665,run,angry # 7780,82,21,61,8,-34.267,15.373,138,1 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,caught,-34.66,13.41,0.472,beg,scared|selfie,hiding,-36.2,-8.8,0.166,peek,sly|chakhor,caught,-27.23,13.61,1.759,twirl,dizzy|neta,hiding,-14.6,-9.5,-0.606,peek,sly|chakhor,hiding,-11.6,10.5,-1.332,peek,sly #  # আমি কিছু করি নাই!|আমি কিছু করি নাই!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-27.994,15.439,-4.14,6.75,-3.977,run,happy # 7780,82,21,61,7.067,-27.271,15.414,23,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,caught,-34.66,13.41,1.189,beg,scared|selfie,hiding,-36.6,-9.8,0.273,peek,sly|neta,hiding,-14.126,-9.437,-0.534,peek,sly|chakhor,hiding,-10.8,11.2,-1.33,peek,sly|chamcha,innocent,-14.77,13.79,0.126,whistle,innocent #  # আমি বাসের হেলপার!|আমি কিছু করি নাই!",
+  "-20.959,13.324,-4.715,8.377,0.041,run,calm # 7780,82,21,61,6.067,-20.184,13.327,36,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,caught,-34.66,13.41,1.579,beg,scared|selfie,hiding,-36.6,-9.8,0.547,peek,sly|neta,hiding,-13.1,-9.3,-0.392,peek,sly|chakhor,hiding,-10.8,11.2,-1.39,peek,sly|chamcha,innocent,-14.77,13.79,-0.659,whistle,innocent #  # আমি বাসের হেলপার!",
+  "-13.693,12.442,2.343,6.035,-5.757,run,happy # 7880,83,22,61,7.55,-13.063,12.362,84,1 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.435,-9.387,0.755,peek,sly|neta,hiding,-14.424,-9.477,-0.054,peek,sly|chakhor,running,-10.564,11.277,0.333,hop,scared|chamcha,caught,-14.77,13.79,-1.586,faint,dizzy #  # আমি বাসের হেলপার!|ভাই, আমাকে বাঁচান!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-5.807,12.727,1.497,8.097,0.73,run,calm # 7880,83,22,61,6.55,-5.074,12.742,100,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.2,-8.8,0.937,peek,sly|neta,hiding,-14.6,-9.5,0.321,peek,sly|chakhor,running,-2.411,13.926,1.257,hop,scared|chamcha,caught,-14.77,13.79,-1.586,faint,dizzy|chamcha,innocent,-22.37,12.59,0.191,whistle,innocent #  # আমার নেতা কোথায়?|ভাই, আমাকে বাঁচান!",
+  "1.811,14.614,1.152,7.134,3.055,run,calm # 7880,83,22,61,5.55,2.512,14.65,131,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.6,-9.8,1.001,peek,sly|neta,hiding,-14.6,-9.5,0.563,peek,sly|chakhor,running,4.326,15.548,1.257,hop,scared|chamcha,innocent,-22.37,12.59,0.2,whistle,innocent #  # আমার নেতা কোথায়?",
+  "-1.214,13.364,4.864,-7.821,1.248,run,happy # 7980,84,23,61,7.2,-1.901,13.381,16,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.6,-9.8,1.009,peek,sly|neta,hiding,-13.1,-9.3,0.53,peek,sly|chakhor,caught,5.1,15.799,-2.02,beg,scared|chamcha,innocent,-22.37,12.59,0.2,whistle,innocent|chakhor,hiding,21.6,13.106,3.834,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-8.783,11.578,3.931,-5.97,-5.867,run,calm # 7980,84,23,61,6.2,-9.375,11.501,30,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.6,-9.8,0.917,peek,sly|neta,hiding,-13.43,-9.344,0.251,peek,sly|chakhor,caught,5.1,15.799,-1.837,beg,scared|chamcha,innocent,-22.37,12.59,0.2,whistle,innocent|chakhor,hiding,21.6,13,4.689,peek,sly #  # আমি শুধু চা খাইতে আসছিলাম!",
+  "-16.244,11.687,4.712,-8.392,-0.014,run,calm # 7980,84,23,61,5.2,-17.031,11.685,51,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.2,-8.8,0.807,peek,sly|neta,hiding,-14.6,-9.5,-0.005,peek,sly|chamcha,innocent,-22.37,12.59,1.855,whistle,innocent|chakhor,hiding,21.6,14.2,4.649,peek,sly #  # আমি শুধু চা খাইতে আসছিলাম!|আমি রাজনীতি করি না!",
+  "-19.016,9.479,-3.349,1.879,-7.534,run,happy # 8080,85,24,61,7.533,-18.714,9.391,81,1 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.324,-9.11,0.714,peek,sly|neta,hiding,-14.6,-9.5,-0.238,peek,sly|chamcha,caught,-22.37,12.59,1.952,faint,dizzy|chakhor,hiding,21.6,14.2,4.622,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-19.455,1.397,-3.142,-0.001,-8.4,run,calm # 8080,85,24,61,6.533,-19.456,1.272,94,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.6,-9.8,0.933,peek,sly|neta,hiding,-13.1,-9.3,-0.462,peek,sly|chamcha,caught,-22.37,12.59,1.952,faint,dizzy|chakhor,hiding,21.6,13.882,4.448,peek,sly|chamcha,hiding,-17.6,-9.6,-0.164,peek,sly #  # আমি কিছু করি নাই!|আমি একটা গাছ!",
+  "-19.455,-7.003,-3.142,0,-8.4,run,calm # 8080,85,24,61,5.533,-19.455,-7.128,126,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.6,-9.8,1.322,peek,sly|neta,detected,-13.1,-9.3,-1.16,shock,shock|chakhor,hiding,21.6,13,4.291,peek,sly|chamcha,running,-17.384,-9.897,1.586,flail,scared #  # আমি কিছু করি নাই!|অ্যাঁ!|সর্বনাশ!",
+  "-15.195,-13.639,-3.927,5.939,-5.94,run,calm # 8080,85,24,61,4.533,-14.635,-13.727,5,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.2,-8.8,1.744,peek,sly|neta,running,-8.118,-6.456,0.945,waddle,scared|chakhor,hiding,21.6,14.2,4.109,peek,sly|chamcha,running,-11.871,-16.842,2.76,flail,scared #  # ঝাড়ু! ঝাড়ু!",
+  "-10.401,-19.578,-3.616,3.302,-5.94,run,calm # 8080,85,24,61,3.533,-10.138,-19.666,25,0 # mic,innocent,0.79,-19.57,0.2,whistle,innocent|selfie,hiding,-36.2,-8.8,1.933,peek,sly|neta,running,-3.831,-1.015,0.334,waddle,scared|chakhor,hiding,21.6,14.2,3.925,peek,sly|chamcha,running,-7.328,-21.734,1.893,flail,scared #  # ঝাড়ু! ঝাড়ু!|ভাই, ফোনটা ধরেন!",
+  "-2.997,-21.456,-4.712,8.399,-0.001,run,calm # 8080,85,24,61,2.533,-2.203,-21.457,45,0 # mic,innocent,0.79,-19.57,-1.104,whistle,innocent|selfie,hiding,-36.6,-9.8,1.92,peek,sly|neta,returning,-2.304,5.405,0.094,tired,sly|chakhor,hiding,21.6,14.2,3.775,peek,sly|chamcha,running,-0.21,-22.184,1.74,flail,scared #  # একটু পানি খাই?|আমি রাজনীতি করি না!",
+  "-0.5,-16.82,-0.014,-0.184,8.315,run,happy # 8280,87,26,61,7.333,-0.646,-16.704,105,2 # mic,caught,0.79,-19.57,-2.436,twirl,dizzy|selfie,hiding,-36.6,-9.8,1.8,peek,sly|neta,returning,-4.562,3.482,-2.356,tired,sly|chakhor,hiding,21.6,13,3.757,peek,sly|chamcha,caught,1.611,-22.261,-1.228,fly,dizzy #  # একটু পানি খাই?|আপা আসবে! আপা আসবে!|+100 (x10)|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-2.77,-19.806,-1.02,-6.595,3.714,run,calm # 8280,87,26,61,6.333,-3.385,-19.808,131,0 # mic,caught,0.79,-19.57,-2.436,twirl,dizzy|selfie,hiding,-36.204,-8.811,1.86,peek,sly|neta,returning,-7.149,0.896,-2.356,tired,sly|chakhor,hiding,21.6,13.405,3.761,peek,sly|chamcha,caught,1.611,-22.261,-1.228,fly,dizzy|chamcha,innocent,12.86,-7.41,0.196,whistle,innocent|mic,innocent,-14.88,-17.27,0.196,whistle,innocent #  # ছবিটা এডিট করা!|আমার নেতা কোথায়?",
+  "-10.465,-19.338,-0.847,-6.192,5.233,run,calm # 8280,87,26,61,5.333,-11.117,-19.295,21,0 # selfie,hiding,-36.2,-8.8,1.955,peek,sly|neta,returning,-9.735,-1.691,-2.356,tired,sly|chakhor,hiding,21.6,14.2,3.877,peek,sly|chamcha,innocent,12.86,-7.41,0.2,whistle,innocent|mic,innocent,-14.88,-17.27,2.452,whistle,innocent #  # আমি তো পথচারী!|ছবিটা এডিট করা!|আমার নেতা কোথায়?",
+  "-12.684,-14.077,-0.557,-3.781,6.671,run,happy # 8380,88,27,61,7.383,-12.754,-13.97,57,1 # selfie,hiding,-36.6,-9.8,1.806,peek,sly|neta,returning,-12.15,-4.105,-2.356,tired,sly|chakhor,hiding,21.6,14.2,3.999,peek,sly|chamcha,innocent,12.86,-7.41,0.2,whistle,innocent|mic,caught,-14.88,-17.27,1.948,twirl,dizzy #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-12.997,-5.82,0,0,8.4,run,calm # 8380,88,27,61,6.383,-12.998,-5.696,77,0 # selfie,hiding,-36.6,-9.8,1.471,peek,sly|neta,running,-12.122,-3.22,-5.894,waddle,scared|chakhor,hiding,21.6,13,4.176,peek,sly|chamcha,innocent,12.86,-7.41,0.2,whistle,innocent|mic,caught,-14.88,-17.27,1.948,twirl,dizzy|mic,hiding,0.7,-19.6,-0.83,peek,sly #  # আমি শুধু চা খাইতে আসছিলাম!|সর্বনাশ!",
+  "-9.196,1.005,0.422,3.106,7.114,run,calm # 8380,88,27,61,5.383,-8.919,1.112,105,0 # selfie,hiding,-36.458,-9.445,1.236,peek,sly|neta,running,-8.19,3.66,-5.91,waddle,scared|chakhor,hiding,21.6,13,4.311,peek,sly|chamcha,innocent,12.86,-7.41,0.2,whistle,innocent|mic,hiding,0.015,-19.828,-0.487,peek,sly #  # আমি শুধু চা খাইতে আসছিলাম!|আপা আসবে! আপা আসবে!",
+  "-4.102,-0.53,2.356,5.939,-5.934,run,happy # 8480,89,28,61,7.283,-3.54,-0.615,133,0 # selfie,hiding,-36.2,-8.8,1.278,peek,sly|neta,caught,-7.475,4.78,-2.8,faint,dizzy|chakhor,hiding,21.6,14.2,4.241,peek,sly|chamcha,innocent,12.86,-7.41,0.2,whistle,innocent|mic,hiding,-0.2,-19.9,-0.24,peek,sly|neta,innocent,2.21,-19.47,0.025,whistle,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "2.975,-3.723,2.012,7.059,-3.238,run,calm # 8480,89,28,61,6.283,3.664,-3.764,4,0 # selfie,hiding,-36.569,-9.723,1.411,peek,sly|neta,caught,-7.475,4.78,-2.8,faint,dizzy|chakhor,hiding,21.6,14.2,3.996,peek,sly|chamcha,innocent,12.86,-7.41,0.2,whistle,innocent|mic,hiding,-0.2,-19.9,0.109,peek,sly|neta,innocent,2.21,-19.47,0.197,whistle,innocent #  # আমাকে ছেড়ে দেন!|আমি রাজনীতি করি না!",
+  "10.245,-6.453,1.9,7.342,-2.554,run,calm # 8480,89,28,61,5.283,10.931,-6.494,30,0 # selfie,hiding,-36.6,-9.8,1.485,peek,sly|chakhor,hiding,21.6,13.168,3.717,peek,sly|chamcha,detected,12.86,-7.41,-1.128,shock,shock|mic,hiding,0.7,-19.6,0.54,peek,sly|neta,innocent,2.21,-19.47,0.2,whistle,innocent #  # আমাকে ছেড়ে দেন!|খাইছে!|কেউ দেখে নাই তো?",
+  "5.427,-8.3,4.712,-8.396,-0.008,run,happy # 8580,90,29,61,7.117,4.643,-8.313,58,0 # selfie,hiding,-36.6,-9.8,1.535,peek,sly|chakhor,hiding,21.6,13,3.744,peek,sly|chamcha,caught,12.86,-7.41,-1.207,twirl,dizzy|mic,hiding,0.7,-19.6,0.497,peek,sly|neta,innocent,2.21,-19.47,0.2,whistle,innocent|chamcha,hiding,21.1,3.7,-1.15,peek,sly #  # কেউ দেখে নাই তো?|+100 (x10)",
+  "2.854,-14.242,3.142,-0.002,-8.399,run,calm # 8580,90,29,61,6.117,2.847,-14.366,75,0 # selfie,hiding,-36.2,-8.8,1.668,peek,sly|chakhor,hiding,21.6,14.2,3.755,peek,sly|chamcha,caught,12.86,-7.41,-1.207,twirl,dizzy|mic,detected,-0.2,-19.9,0.461,shock,shock|neta,innocent,2.21,-19.47,0.702,whistle,innocent|chamcha,hiding,21.1,3.7,-2.295,peek,sly #  # আমি রাজনীতি করি না!|ভাই, কয়টা বাজে?|ওরে বাবা!",
+  "-0.815,-19.555,-1.78,-7.721,-1.628,run,happy # 8680,91,30,61,7.417,-1.515,-19.587,123,1 # selfie,hiding,-36.239,-8.896,1.843,peek,sly|chakhor,hiding,21.6,14.2,3.707,peek,sly|mic,running,-4.973,-19.972,-1.354,stomp,scared|neta,caught,2.21,-19.47,-1.412,beg,scared|chamcha,hiding,20.2,3.5,-2.422,peek,sly #  # আমি রাজনীতি করি না!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-7.73,-20.828,-0.852,-6.464,5.07,run,calm # 8780,92,31,61,7.8,-8.43,-20.798,14,1 # selfie,hiding,-36.6,-9.8,1.927,peek,sly|chakhor,hiding,21.6,14.2,3.812,peek,sly|mic,caught,-8.635,-21.696,1.466,twirl,dizzy|neta,caught,2.21,-19.47,-1.748,beg,scared|chamcha,hiding,20.2,3.5,-2.317,peek,sly|neta,hiding,-23.4,-11.6,2.065,peek,sly #  # ভাই, একটু কথা শুনেন!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "-13.986,-15.891,-0.785,-5.94,5.938,run,happy # 8780,92,31,61,6.8,-14.551,-15.802,43,0 # selfie,hiding,-36.6,-9.8,1.863,peek,sly|chakhor,hiding,21.6,13,3.995,peek,sly|mic,caught,-8.635,-21.696,1.466,twirl,dizzy|chamcha,hiding,20.761,3.625,-2.125,peek,sly|neta,hiding,-23.4,-11.6,2.039,peek,sly|mic,innocent,-19.14,-9.38,1.153,whistle,innocent #  # ভাই, একটু কথা শুনেন!|ভাই, ভুল বুঝতেছেন!",
+  "-19.959,-10.984,-1.499,-8.272,0.797,run,angry # 8880,93,32,61,7.783,-20.688,-10.932,91,1 # selfie,hiding,-36.2,-8.8,1.708,peek,sly|chakhor,hiding,21.6,13.507,4.158,peek,sly|chamcha,hiding,21.1,3.7,-1.941,peek,sly|neta,running,-23.735,-11.6,-0.616,waddle,scared|mic,caught,-19.14,-9.38,2.763,faint,dizzy #  # আপা আসবে! আপা আসবে!|ভাই, ভুল বুঝতেছেন!|ওরে বাবা!|+100 (x10)",
+  "-27.673,-12.11,-2.277,-6.266,-5.152,run,happy # 8880,93,32,61,6.783,-28.336,-12.159,109,0 # selfie,hiding,-36.2,-8.8,1.851,peek,sly|chakhor,hiding,21.6,14.2,4.219,peek,sly|chamcha,hiding,20.2,3.5,-1.884,peek,sly|neta,running,-31.231,-13.597,-2.423,waddle,scared|mic,caught,-19.14,-9.38,2.763,faint,dizzy|mic,hiding,-0.3,-10.2,-1.469,peek,sly #  # ভাই, ফোনটা ধরেন!|আমি এখানে নাই!",
+  "-32.75,-12.676,-0.216,-1.986,7.525,run,happy # 8980,94,33,61,7.5,-33.418,-12.591,17,1 # selfie,detected,-36.486,-9.515,2.319,shock,shock|chakhor,hiding,21.6,14.2,4.235,peek,sly|chamcha,hiding,20.2,3.5,-1.886,peek,sly|neta,caught,-32.149,-16.206,-0.08,beg,scared|mic,hiding,-1.2,-10.7,-1.663,peek,sly #  # ভাই, ফোনটা ধরেন!|আপা আসবে! আপা আসবে!|+100 (x10)|অ্যাঁ!",
+  "-36.082,-5.725,-0.038,-0.455,8.211,run,calm # 8980,94,33,61,6.5,-36.284,-5.613,36,0 # selfie,running,-37.134,-0.892,0,sprint,scared|chakhor,hiding,21.6,13,4.371,peek,sly|chamcha,hiding,20.2,3.5,-1.759,peek,sly|neta,caught,-32.149,-16.206,-0.366,beg,scared|mic,hiding,-1.2,-10.7,-1.468,peek,sly|neta,innocent,-14.88,-17.27,0.192,whistle,innocent #  # আমার নেতা কোথায়?|আজকে আর মিটিং করব না!",
+  "-36.12,2.66,0,0,8.4,run,calm # 8980,94,33,61,5.5,-36.12,2.784,66,0 # selfie,running,-36.324,7.12,0.458,sprint,scared|chakhor,hiding,21.6,13,4.508,peek,sly|chamcha,hiding,21.1,3.7,-1.617,peek,sly|mic,hiding,-0.629,-10.383,-1.252,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent #  # আমার নেতা কোথায়?|আজকে আর মিটিং করব না!",
+  "-35.166,10.312,0.083,0.839,8.021,run,calm # 8980,94,33,61,4.5,-34.967,10.429,79,0 # selfie,running,-34.048,14.693,0.395,sprint,scared|chakhor,hiding,21.6,14.2,4.622,peek,sly|chamcha,hiding,20.633,3.596,-1.478,peek,sly|mic,hiding,-0.3,-10.2,-1.074,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent # announce;announce;0;32;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # মাইক টেস্ট, ওয়ান, টু, থ্রি... চার... পাঁচ...",
+  "-31.527,15.972,1.551,8.244,0.246,run,calm # 8980,94,33,61,3.5,-30.818,15.993,93,0 # selfie,running,-26.806,16.534,1.57,sprint,scared|chakhor,hiding,21.6,14.2,4.736,peek,sly|chamcha,hiding,20.2,3.5,-1.348,peek,sly|mic,hiding,-1.2,-10.7,-0.883,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent # announce;announce;0;32;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # মাইক টেস্ট, ওয়ান, টু, থ্রি... চার... পাঁচ...",
+  "-23.14,15.992,1.571,8.4,0,run,calm # 8980,94,33,61,2.5,-22.344,15.992,108,0 # selfie,running,-18.744,16.534,1.571,sprint,scared|chakhor,hiding,21.6,13,4.768,peek,sly|chamcha,hiding,20.2,3.5,-1.299,peek,sly|mic,hiding,-1.2,-10.7,-0.722,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent # announce;announce;0;32;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # মাইক টেস্ট, ওয়ান, টু, থ্রি... চার... পাঁচ...|ভাই, ফোনটা ধরেন!",
+  "-19.087,12.043,3.158,-0.172,-8.305,run,calm # 8980,94,33,61,1.5,-19.11,11.927,122,0 # selfie,running,-11.435,16.534,1.571,tired,dizzy|chakhor,hiding,21.6,13,4.723,peek,sly|chamcha,hiding,21.1,3.7,-1.333,peek,sly|mic,hiding,-1.075,-10.631,-0.64,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent # announce;active;0;31.417;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # ঘোষণার আগে একটি ঘোষণা...|আর পারি না!",
+  "-23.447,7.996,-1.571,-8.389,-0.011,run,happy # 8980,94,33,61,7.4,-24.219,7.992,13,0 # selfie,running,-5.63,16.534,1.571,tired,dizzy|chakhor,hiding,21.6,14.2,4.577,peek,sly|chamcha,hiding,21.052,3.689,-1.468,peek,sly|mic,hiding,-0.3,-10.2,-0.867,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent # announce;active;1;30.417;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # ঘোষণার আগে একটি ঘোষণা...|আর পারি না!|1 / 3|ঘোষণা... ঘো... ফুস!",
+  "-29.996,6.145,-3.117,-0.31,-8.09,run,calm # 8980,94,33,61,7.7,-30.186,6.051,43,0 # selfie,returning,0.146,16.525,1.597,tired,sly|chakhor,hiding,21.6,14.2,4.576,peek,sly|chamcha,hiding,20.2,3.5,-1.497,peek,sly|mic,hiding,-1.096,-10.642,-1.021,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent # announce;active;2;29.417;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # যাহা বলিতেছিলাম... যাহা বলিতেছিলাম...|2 / 3|ঘোষণা... ঘো... ফুস!|আর পারি না!",
+  "-29.262,-1.826,2.251,5.675,-5.134,run,happy # 9155,94,33,61,7.783,-28.946,-1.926,100,0 # selfie,returning,-2.707,15.801,4.712,tired,sly|chakhor,hiding,21.6,13.428,4.44,peek,sly|chamcha,hiding,20.2,3.5,-1.65,peek,sly|mic,hiding,-1.2,-10.7,-1.228,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent # announce;won;3;28.633;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # যাহা বলিতেছিলাম... যাহা বলিতেছিলাম...|আহ! কী শান্তি!|আর পারি না!",
+  "-23.093,-7.072,2.356,5.94,-5.939,run,happy # 9155,94,33,61,6.783,-22.529,-7.16,113,0 # selfie,returning,-6.365,15.801,4.712,tired,sly|chakhor,hiding,21.6,13,4.32,peek,sly|chamcha,hiding,21.1,3.7,-1.781,peek,sly|mic,hiding,-1.2,-10.7,-1.369,peek,sly|neta,innocent,-14.88,-17.27,0.2,whistle,innocent # announce;won;3;28.633;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # আহ! কী শান্তি!",
+  "-17.145,-13.003,2.356,5.94,-5.94,run,calm # 9155,94,33,61,5.783,-16.582,-13.091,129,0 # selfie,returning,-10.023,15.801,4.712,tired,sly|chakhor,hiding,21.6,14.2,4.138,peek,sly|chamcha,hiding,21.1,3.7,-1.948,peek,sly|mic,hiding,-0.3,-10.2,-1.666,peek,sly|neta,innocent,-14.88,-17.27,0.159,whistle,innocent # announce;won;3;28.633;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # ভাই, কয়টা বাজে?|আহ! কী শান্তি!",
+  "-12.312,-12.947,0.786,5.936,5.918,run,happy # 9255,95,34,61,7.383,-11.756,-12.866,28,1 # selfie,returning,-13.437,15.801,4.712,tired,sly|chakhor,hiding,21.6,14.2,4.037,peek,sly|chamcha,hiding,20.2,3.5,-2.047,peek,sly|mic,hiding,-0.499,-10.31,-1.84,peek,sly|neta,caught,-14.88,-17.27,-0.344,fly,dizzy # announce;won;3;28.633;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-32:7 speaker:-29:-3 speaker:-20:6; # আপা আসবে! আপা আসবে!|+100 (x10)|শশশ... চুপ!",
+  "-5.435,-11.55,1.052,6.507,3.401,run,calm # 9255,95,34,61,6.383,-4.786,-11.551,53,0 # selfie,hiding,-16.2,13.9,3.125,peek,sly|chakhor,hiding,21.6,14.2,3.975,peek,sly|chamcha,hiding,20.2,3.5,-2.08,peek,sly|mic,running,-1.2,-10.7,-1.769,stomp,scared|neta,caught,-14.88,-17.27,-0.344,fly,dizzy|neta,hiding,-36.298,-9.045,1.647,peek,sly #  # আমি বাসের হেলপার!|ভাই, আমাকে বাঁচান!",
+  "0.819,-14.511,2.356,5.94,-5.938,run,calm # 9255,95,34,61,5.383,1.375,-14.631,70,0 # selfie,hiding,-16.2,13.9,2.62,peek,sly|chakhor,hiding,21.6,13,3.833,peek,sly|chamcha,hiding,20.862,3.647,-2.257,peek,sly|mic,running,3.123,-17.184,-3.42,stomp,scared|neta,hiding,-36.6,-9.8,1.672,peek,sly #  # আমি বাসের হেলপার!|ভাই, আমাকে বাঁচান!",
+  "3.4,-15.565,-6.263,0.191,8.225,run,happy # 9355,96,35,61,7.517,3.571,-15.466,98,1 # selfie,hiding,-15.583,13.853,2.579,peek,sly|chakhor,hiding,21.6,13.646,3.695,peek,sly|chamcha,hiding,21.1,3.7,-2.418,peek,sly|mic,caught,2.415,-20.01,0.256,beg,scared|neta,hiding,-36.6,-9.8,1.739,peek,sly #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "4.344,-7.982,-4.882,7.269,1.413,run,calm # 9355,96,35,61,6.517,4.757,-7.914,111,0 # selfie,hiding,-14.9,13.8,2.456,peek,sly|chakhor,hiding,21.6,14.2,3.799,peek,sly|chamcha,hiding,20.2,3.5,-2.213,peek,sly|mic,caught,2.415,-20.01,0.121,beg,scared|neta,hiding,-36.2,-8.8,1.571,peek,sly|mic,innocent,12.86,-7.41,-0.075,whistle,innocent #  # আমি নিরপেক্ষ, কসম!",
+  "12.015,-7.163,0.84,6.636,5.222,run,angry # 9455,97,36,61,7.817,12.771,-7.114,14,1 # selfie,hiding,-16.2,13.9,2.261,peek,sly|chakhor,hiding,21.6,14.2,3.61,peek,sly|chamcha,hiding,20.2,3.5,-2.431,peek,sly|neta,hiding,-36.2,-8.8,1.546,peek,sly|mic,caught,12.86,-7.41,-1.765,faint,dizzy #  # আমি নিরপেক্ষ, কসম!|আমি একটা গাছ!|আপা আসবে! আপা আসবে!|+100 (x10)",
+  "18.012,-1.283,0.785,5.94,5.94,run,happy # 9455,97,36,61,6.817,18.576,-1.195,31,0 # selfie,hiding,-16.2,13.9,2.03,peek,sly|chakhor,hiding,21.6,13,3.433,peek,sly|chamcha,detected,20.2,3.5,-2.686,shock,shock|neta,hiding,-36.6,-9.8,1.435,peek,sly|mic,caught,12.86,-7.41,-1.765,faint,dizzy|mic,innocent,21.4,-19.8,0.173,whistle,innocent #  # সর্বনাশ!|আমি তো দর্শক ছিলাম!|কেউ দেখে নাই তো?",
+  "19.988,6.299,0.001,0.019,8.392,run,calm # 9455,97,36,61,5.817,20.01,6.422,67,0 # selfie,hiding,-16.2,13.9,1.819,peek,sly|chakhor,running,23.568,14.418,0.978,hop,scared|chamcha,running,21.308,10.324,0.039,flail,scared|neta,hiding,-36.6,-9.8,1.319,peek,sly|mic,innocent,21.4,-19.8,0.2,whistle,innocent #  # ভাই, আমাকে বাঁচান!|আমি তো দর্শক ছিলাম!|সর্বনাশ!",
+  "22.75,13.289,0.212,1.937,7.598,run,calm # 9455,97,36,61,4.817,23.447,13.388,86,0 # selfie,hiding,-14.9,13.8,1.619,peek,sly|chakhor,running,31.508,16.185,1.567,hop,scared|chamcha,running,25.267,16.201,1.205,flail,scared|neta,hiding,-36.292,-9.029,1.221,peek,sly|mic,innocent,21.4,-19.8,0.2,whistle,innocent #  # ভাই, আমাকে বাঁচান!|আজকে আর মিটিং করব না!",
+  "29.808,15.619,1.571,8.399,0.002,run,calm # 9455,97,36,61,3.817,30.601,15.62,107,0 # selfie,hiding,-15.603,13.854,1.531,peek,sly|chakhor,running,37.58,16.556,1.351,hop,scared|chamcha,running,32.587,16.307,1.571,flail,scared|neta,hiding,-36.2,-8.8,1.209,peek,sly|mic,innocent,21.4,-19.8,0.2,whistle,innocent #  # রিকশা! এই রিকশা!|আজকে আর মিটিং করব না!",
+  "36.395,14.997,3.035,1.034,-7.767,run,happy # 9555,98,37,61,7.35,36.747,14.919,0,1 # selfie,hiding,-16.2,13.9,1.534,peek,sly|chakhor,running,37.58,10.521,3.142,hop,scared|chamcha,caught,34.545,16.307,-1.855,twirl,dizzy|neta,hiding,-36.6,-9.8,1.232,peek,sly|mic,innocent,21.4,-19.8,0.2,whistle,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)",
+  "36.395,14.997,3.035,1.034,-7.767,run,happy # 9555,98,37,61,7.35,36.747,14.919,0,1 # selfie,hiding,-16.2,13.9,1.534,peek,sly|chakhor,running,37.58,10.521,3.142,hop,scared|chamcha,caught,34.545,16.307,-1.855,twirl,dizzy|neta,hiding,-36.6,-9.8,1.232,peek,sly|mic,innocent,21.4,-19.8,0.2,whistle,innocent #  # আপা আসবে! আপা আসবে!|+100 (x10)"
+ ],
+ "sounds": {
+  "step": 1914,
+  "talk": 489,
+  "gasp": 111,
+  "swing": 111,
+  "tag": 98,
+  "poof": 75,
+  "arrive": 2,
+  "opening:leaderCall": 1,
+  "act:ring": 3,
+  "act:answer": 3,
+  "prize": 5,
+  "opening:suitcase": 1,
+  "act:open": 2,
+  "moo": 2,
+  "act:found": 1,
+  "opening:press": 1,
+  "act:beep": 12,
+  "act:flash": 4,
+  "lost": 1,
+  "opening:convoy": 1,
+  "act:honk": 1,
+  "act:cluck": 5,
+  "opening:announce": 1,
+  "act:drone": 2,
+  "act:unplug": 3
+ },
+ "log": [
+  {
+   "t": 1.267,
+   "tag": "neta",
+   "pts": 10
+  },
+  {
+   "t": 2.9,
+   "tag": "chamcha",
+   "pts": 20
+  },
+  {
+   "t": 4,
+   "tag": "chakhor",
+   "pts": 30
+  },
+  {
+   "t": 5.7,
+   "tag": "neta",
+   "pts": 40
+  },
+  {
+   "t": 8.8,
+   "tag": "chamcha",
+   "pts": 50
+  },
+  {
+   "t": 9.883,
+   "tag": "chakhor",
+   "pts": 60
+  },
+  {
+   "t": 12.45,
+   "tag": "chamcha",
+   "pts": 70
+  },
+  {
+   "t": 17.067,
+   "tag": "chakhor",
+   "pts": 80
+  },
+  {
+   "t": 20.75,
+   "tag": "chakhor",
+   "pts": 90
+  },
+  {
+   "t": 22.917,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 25.533,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 26.8,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 28.65,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 32.65,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 37.633,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 38.583,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 41.533,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 43.883,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 46.733,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 52.417,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 53.533,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 54.617,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 56.017,
+   "event": "leaderCall",
+   "phase": "announce"
+  },
+  {
+   "t": 57.533,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 64.633,
+   "event": "leaderCall",
+   "phase": "won",
+   "pts": 90
+  },
+  {
+   "t": 66.1,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 68.467,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 69.567,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 71.533,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 77.533,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 83.5,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 87.817,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 89.933,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 93.183,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 94.933,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 99.033,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 103.483,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 103.917,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 105.433,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 106.617,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 108.517,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 110.833,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 111.65,
+   "event": "suitcase",
+   "phase": "announce"
+  },
+  {
+   "t": 112.2,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 112.233,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 114.083,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 118.2,
+   "event": "suitcase",
+   "phase": "won",
+   "pts": 115
+  },
+  {
+   "t": 121.117,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 125.5,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 129.95,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 132.833,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 132.9,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 134.617,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 136.683,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 137.117,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 137.85,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 138.433,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 143.983,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 147.4,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 147.633,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 150.183,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 153.45,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 156.267,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 159.267,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 162.6,
+   "event": "press",
+   "phase": "announce"
+  },
+  {
+   "t": 162.917,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 176.8,
+   "event": "press",
+   "phase": "won",
+   "pts": 120
+  },
+  {
+   "t": 181.133,
+   "tag": "chakhor",
+   "pts": 10
+  },
+  {
+   "t": 184.133,
+   "tag": "chakhor",
+   "pts": 20
+  },
+  {
+   "t": 188.067,
+   "tag": "chakhor",
+   "pts": 30
+  },
+  {
+   "t": 192.717,
+   "tag": "chakhor",
+   "pts": 40
+  },
+  {
+   "t": 195.05,
+   "tag": "chamcha",
+   "pts": 50
+  },
+  {
+   "t": 196.15,
+   "tag": "mic",
+   "pts": 60
+  },
+  {
+   "t": 197.617,
+   "tag": "selfie",
+   "pts": 70
+  },
+  {
+   "t": 200.933,
+   "tag": "chamcha",
+   "pts": 80
+  },
+  {
+   "t": 203.85,
+   "tag": "chamcha",
+   "pts": 90
+  },
+  {
+   "t": 210.433,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 210.883,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 215.567,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 216.25,
+   "event": "convoy",
+   "phase": "announce"
+  },
+  {
+   "t": 216.45,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 222.267,
+   "event": "convoy",
+   "phase": "won",
+   "pts": 155
+  },
+  {
+   "t": 228.767,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 231.217,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 232.317,
+   "tag": "selfie",
+   "pts": 100
+  },
+  {
+   "t": 233.633,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 237.117,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 238.783,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 240.367,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 241.6,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 244.017,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 246.6,
+   "tag": "chakhor",
+   "pts": 100
+  },
+  {
+   "t": 249.867,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 255.6,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 255.6,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 258.583,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 261.417,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 264.183,
+   "tag": "chamcha",
+   "pts": 100
+  },
+  {
+   "t": 266.417,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 267.733,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 269.65,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 271.3,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 274.617,
+   "event": "announce",
+   "phase": "announce"
+  },
+  {
+   "t": 280.583,
+   "event": "announce",
+   "phase": "won",
+   "pts": 175
+  },
+  {
+   "t": 283.117,
+   "tag": "neta",
+   "pts": 100
+  },
+  {
+   "t": 286.183,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 288.417,
+   "tag": "mic",
+   "pts": 100
+  },
+  {
+   "t": 292.883,
+   "tag": "chamcha",
+   "pts": 100
+  }
+ ]
+}

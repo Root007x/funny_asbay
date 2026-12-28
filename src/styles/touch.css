@@ -1,0 +1,52 @@
+.touch-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.stick {
+  position: absolute;
+  width: 8.6em;
+  height: 8.6em;
+  border-radius: 50%;
+  border: 0.22em solid var(--ink);
+  background: rgba(255, 246, 223, 0.55);
+  transform: translate(-50%, -50%);
+}
+.stick span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3.8em;
+  height: 3.8em;
+  margin: -1.9em 0 0 -1.9em;
+  border-radius: 50%;
+  background: var(--sun);
+  border: 0.2em solid var(--ink);
+}
+.broom-button {
+  position: absolute;
+  right: max(1.3em, var(--safe-right));
+  bottom: max(1.3em, var(--safe-bottom));
+  width: 8em;
+  height: 8em;
+  border-radius: 50%;
+  background: var(--sun);
+  pointer-events: auto;
+  padding: 0;
+  touch-action: none;
+}
+.broom-button svg {
+  width: 74%;
+  height: 74%;
+  pointer-events: none;
+}
+.touch .news {
+  bottom: auto;
+  top: 7.4em;
+}
+.touch .has-event .news {
+  top: 15em;
+}
+.touch .hint {
+  bottom: 11.5em;
+}

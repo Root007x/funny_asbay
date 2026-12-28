@@ -1,0 +1,43 @@
+# APA ASHBE! (আপা আসবে!)
+
+An endless 3D cartoon chase through a Bangladeshi street. React and TypeScript for the interface, Three.js for the game.
+
+## Run it
+
+Needs Node 22 or newer.
+
+```sh
+npm install
+npm run dev        # play while you work on it
+npm run build      # the finished game, in dist/ (host that folder anywhere)
+npm run preview    # look at the build
+```
+
+The game no longer runs by opening `index.html` from the disk: it needs one of the servers above, or a host.
+
+## Check it
+
+```sh
+npm run check      # everything below, in one go
+npm run typecheck
+npm run lint
+npm test           # unit tests
+npm run test:e2e   # browser tests; needs Google Chrome
+```
+
+`tests/e2e/replay.spec.ts` replays recorded runs and compares them second by second. After a **wanted** change to
+movement or rules it fails by design: look at the change, then run `npm run test:record` and commit the new traces.
+
+## Where things are
+
+| Folder                   | What it holds                                             |
+| ------------------------ | --------------------------------------------------------- |
+| `src/app`                | The entry point and the choice of screens                 |
+| `src/components`         | The interface: `title`, `pause`, `hud`, `touch`, `common` |
+| `src/hooks`, `src/store` | How React reads the game                                  |
+| `src/game`               | The game itself, without React                            |
+| `src/styles`             | The style sheets                                          |
+| `public`                 | Files served as they are: the Bengali font                |
+| `tests`                  | `unit` and `e2e`                                          |
+
+[docs/architecture.md](docs/architecture.md) explains how the parts work together.

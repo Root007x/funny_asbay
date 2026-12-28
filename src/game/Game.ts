@@ -1,0 +1,343 @@
+import type * as THREE from 'three';
+import { CAST } from './characters/cast';
+import { PersonPool } from './characters/PersonPool';
+import { SoundSystem } from './audio/SoundSystem';
+import { DEFAULT_SEED, tune } from './config/tuning';
+import { CameraRig } from './core/CameraRig';
+import type { GameContext, LogEntry, SceneName } from './core/context';
+import { GameLoop, STEP } from './core/GameLoop';
+import { HudPresenter } from './core/HudPresenter';
+import type { LaunchOptions } from './core/launchOptions';
+import { lerp, type Moving } from './core/math';
+import { mulberry, SeededRandom } from './core/random';
+import { Feedback, newRun, type RunState } from './core/RunState';
+import { settings, type VolumeKey } from './core/settings';
+import { Stage } from './core/Stage';
+import { EVENT_LINES } from './dialogue/eventLines';
+import { BroomSweep } from './effects/BroomSweep';
+import { Particles } from './effects/Particles';
+import { SpeechBubbles, type ScreenBox, type Speaker } from './effects/SpeechBubbles';
+import { createEventWorld } from './events/createEventWorld';
+import { EVENT_DEFINITIONS } from './events/definitions';
+import { RandomEventManager } from './events/engine/RandomEventManager';
+import { stockEventProps } from './events/props';
+import type { PropStock } from './events/props/PropKit';
+import type { Prop } from './events/props/types';
+import { InputController } from './input/InputController';
+import { Crowd } from './npc/Crowd';
+import { Player, PLAYER_START } from './player/Player';
+import { FiguresScene } from './scenes/FiguresScene';
+import { PauseScene } from './scenes/PauseScene';
+import { PlayScene } from './scenes/PlayScene';
+import { TitleScene } from './scenes/TitleScene';
+import type { GameScene } from './scenes/types';
+import { buildStreet, type Street } from './world/buildStreet';
+import { FONT_FAMILY } from './world/fonts';
+import { NavGrid } from './world/NavGrid';
+import { BOUNDS } from './world/types';
+import { createGameStore, type FrameValues, type GameStore } from '../store/gameStore';
+
+/** Decoration has its own chances, so puffs and paint never change the chase. */
+const DECOR_SEED = 99;
+
+export interface GameHosts {
+  /** Holds the canvas. */
+  stage: HTMLElement;
+  /** Holds the speech bubbles, above the canvas and below the interface. */
+  bubbles: HTMLElement;
+}
+
+/** The parts of the interface that speech bubbles must not cover. */
+export interface InterfaceLayout {
+  eventCard: ScreenBox | null;
+  ribbon: ScreenBox | null;
+  /** The right edge of the title card on a wide screen. */
+  titleRight: number | null;
+}
+
+/**
+ * The whole game, apart from its interface. It owns the systems, the scenes and the loop.
+ * React reads `store` and calls the public methods; the game never imports React.
+ */
+export class Game implements GameContext {
+  readonly store: GameStore;
+  readonly layout: InterfaceLayout = { eventCard: null, ribbon: null, titleRight: null };
+
+  readonly stage: Stage;
+  readonly random: SeededRandom;
+  readonly street: Street;
+  readonly nav: NavGrid;
+  readonly input: InputController;
+  readonly people: PersonPool;
+  readonly particles: Particles;
+  readonly bubbles: SpeechBubbles;
+  readonly events: RandomEventManager;
+  readonly props: PropStock;
+  readonly cameraRig = new CameraRig();
+  readonly sound = new SoundSystem();
+  readonly feedback = new Feedback();
+  readonly player: Player = new Player(this);
+  readonly crowd: Crowd = new Crowd(this);
+  readonly log: LogEntry[] = [];
+  run: RunState = newRun(settings.best);
+
+  private scene: SceneName = 'title';
+  private readonly scenes: Record<SceneName, GameScene>;
+  private readonly sweep: BroomSweep;
+  private readonly marker: Prop<'marker'>;
+  private readonly hud: HudPresenter;
+  private readonly loop: GameLoop;
+  private readonly frameListeners = new Set<(values: FrameValues) => void>();
+
+  constructor(
+    hosts: GameHosts,
+    readonly options: LaunchOptions,
+  ) {
+    const touchDevice = matchMedia('(pointer: coarse)').matches;
+    this.random = new SeededRandom(this.seed);
+    this.stage = new Stage(hosts.stage, {
+      cheap: options.cheap,
+      touchDevice,
+      adaptive: !options.cheap && !options.manual,
+    });
+    const { scene, shadows } = this.stage;
+    const decor = mulberry(DECOR_SEED);
+    this.street = buildStreet(scene, shadows, decor);
+    this.nav = new NavGrid(BOUNDS, this.street.boxes);
+    this.nav.settle([...this.street.spots, this.street.tea], PLAYER_START);
+    this.particles = new Particles(scene, decor);
+    this.sweep = new BroomSweep(scene);
+    this.bubbles = new SpeechBubbles(hosts.bubbles);
+    this.people = new PersonPool(scene, shadows);
+    this.props = stockEventProps(scene, shadows);
+    this.marker = this.props.take('marker');
+
+    settings.loadVolumes();
+    this.sound.mute(settings.muted);
+    this.input = new InputController(
+      {
+        onGesture: () => this.sound.start(),
+        canSteer: () => this.scene === 'play',
+        onHidden: () => this.pause(),
+      },
+      touchDevice || options.touch,
+    );
+    this.store = createGameStore({ touch: this.input.touching, muted: settings.muted });
+    this.hud = new HudPresenter(this, this.store);
+    this.events = new RandomEventManager(
+      createEventWorld(this, this.props),
+      EVENT_DEFINITIONS,
+      EVENT_LINES,
+      tune,
+      this.random.next,
+    );
+
+    const play = new PlayScene(this);
+    this.scenes = {
+      title: new TitleScene(this),
+      play,
+      pause: new PauseScene(this, play),
+      figures: new FiguresScene(this, hosts.bubbles),
+    };
+    this.loop = new GameLoop({
+      frame: (ms) => this.stage.noteFrame(ms),
+      step: (dt) => this.step(dt),
+      draw: (alpha) => {
+        this.sound.updateMusic(this.scene === 'title' || this.scene === 'play');
+        this.draw(alpha);
+      },
+    });
+    this.open();
+  }
+
+  // ---- For the interface
+
+  /** Starts a new run. */
+  start(): void {
+    this.reset();
+    this.sound.click();
+    this.go('play');
+  }
+
+  pause(): void {
+    if (this.scene === 'play') this.go('pause');
+  }
+
+  resume(): void {
+    if (this.scene === 'pause') this.go('play');
+  }
+
+  /** The broom button on a phone. */
+  swingBroom(): void {
+    this.input.press('Space');
+  }
+
+  toggleMute(): void {
+    const muted = !this.sound.muted;
+    this.sound.mute(muted);
+    settings.muted = muted;
+    this.store.set({ muted });
+  }
+
+  /** Changes a volume and plays a sample of it. */
+  setVolume(key: VolumeKey, value: number): void {
+    settings.setVolume(key, value);
+    this.sound.levels();
+    if (key === 'voice_volume') this.sound.talk('আপা', 1, false);
+    else if (key === 'effects_volume') this.sound.click();
+  }
+
+  /** Calls back after every drawn frame with the values that move all the time. */
+  onFrame(listener: (values: FrameValues) => void): () => void {
+    this.frameListeners.add(listener);
+    listener(this.hud.frame);
+    return () => this.frameListeners.delete(listener);
+  }
+
+  dispose(): void {
+    this.loop.stop();
+    this.input.dispose();
+    this.sound.dispose();
+    this.bubbles.dispose();
+    this.stage.dispose();
+  }
+
+  // ---- For the systems
+
+  get sceneName(): SceneName {
+    return this.scene;
+  }
+
+  go(scene: SceneName): void {
+    this.scene = scene;
+    this.scenes[scene].enter();
+    this.store.set({ scene, touch: this.input.touching });
+    // A focused button would keep the keys from the game.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  }
+
+  say(who: Speaker, words: string, life = 1.8, style = '', panic = false): void {
+    // The bubble may have been lent to somebody else since.
+    if (who.bubble?.at === who.mouth) who.bubble.life = 0;
+    const { bubble, voice } = CAST[who.kind];
+    who.bubble = this.bubbles.show(`bubble ${style}`, words, who.mouth, life, bubble);
+    this.sound.talk(words, voice, panic);
+  }
+
+  addScore(points: number): void {
+    const { run } = this;
+    run.score += points;
+    if (run.score <= run.best) return;
+    run.best = run.score;
+    settings.best = run.best;
+  }
+
+  reset(): void {
+    this.clearStreet();
+    this.random.reseed(this.seed);
+    this.events.cooldown.reset();
+    // An event asked for in the address comes first; see PlayScene.
+    if (this.options.event && this.events.has(this.options.event)) this.events.cooldown.wait = 1e9;
+    this.run = newRun(settings.best);
+    this.player.enter(PLAYER_START, Math.PI);
+    this.player.person.play('idle', 0);
+    this.feedback.clear();
+    this.crowd.openingCast();
+    this.cameraRig.snapTo(this.player);
+  }
+
+  clearStreet(): void {
+    this.events.reset();
+    this.crowd.clear();
+    this.player.leave();
+    this.bubbles.hideAll();
+    this.feedback.clearWords();
+    this.particles.clear();
+  }
+
+  // ---- One step, one frame
+
+  step(dt = STEP): void {
+    if (this.input.pressed('KeyM')) this.toggleMute();
+    this.scenes[this.scene].update(dt);
+    this.input.endStep();
+  }
+
+  /** alpha: how far this frame lies between the last two steps. */
+  draw(alpha: number): void {
+    const { stage, player, events, run, layout } = this;
+    const scene = this.scenes[this.scene];
+    const chasing = this.scene === 'play' || this.scene === 'pause';
+
+    this.placeBody(player, player.person.root, alpha);
+    for (const n of this.crowd.npcs) {
+      this.placeBody(n, n.body.root, alpha);
+      n.mouth.set(n.body.root.position.x, n.body.height + 0.15, n.body.root.position.z);
+      if (chasing) n.body.ghost.visible = n.mode === 'running' || n.mode === 'detected';
+    }
+    for (const a of events.actors) {
+      const { root, height } = a.body;
+      this.placeBody(a, root, alpha, a.lift);
+      a.mouth.set(root.position.x, height * a.size + a.lift + 0.15, root.position.z);
+    }
+
+    scene.aimCamera(alpha);
+    const { x, z } = player.person.root.position;
+    this.sweep.draw(x, z, player.yaw, this.scene === 'title' ? -1 : player.swing);
+    events.now?.draw(alpha);
+    this.drawMarker();
+    this.street.update(run.t);
+    this.particles.draw();
+    stage.render();
+
+    const boxes = [layout.eventCard, layout.ribbon].filter((b) => b !== null);
+    const besideTitle = stage.camera.aspect >= 1 && layout.titleRight !== null;
+    this.bubbles.draw(stage.camera, boxes, besideTitle ? (layout.titleRight ?? 0) + 14 : 8);
+    if (chasing) this.hud.present();
+    scene.drawExtras?.();
+    for (const listener of this.frameListeners) listener(this.hud.frame);
+  }
+
+  // ---- Private
+
+  private get seed(): number {
+    return this.options.seed ?? DEFAULT_SEED;
+  }
+
+  private open(): void {
+    const { stage, options } = this;
+    // The signs are painted again once the game's own Bengali letters are here.
+    document.fonts
+      .load(`800 40px "${FONT_FAMILY}"`, 'আপা')
+      .then(() => {
+        this.street.repaint();
+        this.props.repaint();
+      })
+      .catch(() => {
+        // The phone's own Bengali font stays.
+      });
+    // Compiled now, so nothing stutters when an event first shows its things.
+    stage.renderer.compile(stage.scene, stage.camera);
+    this.reset();
+    const wanted = options.scene;
+    this.go(wanted && wanted in this.scenes ? (wanted as SceneName) : 'title');
+    if (options.manual) this.draw(1);
+    else this.loop.start();
+  }
+
+  private placeBody(o: Moving & { yaw: number }, root: THREE.Object3D, alpha: number, lift = 0): void {
+    root.position.set(lerp(o.px, o.x, alpha), lift, lerp(o.pz, o.z, alpha));
+    root.rotation.y = o.yaw;
+  }
+
+  /** A bouncing pointer over the next thing to hit or reach. */
+  private drawMarker(): void {
+    const { goal } = this.events;
+    const { group } = this.marker;
+    const { t } = this.run;
+    group.visible = goal !== null && (goal.act === 'swing' || goal.act === 'go');
+    if (!goal || !group.visible) return;
+    group.position.set(goal.x, (goal.y ?? 2.6) + Math.abs(Math.sin(t * 5)) * 0.5, goal.z);
+    group.rotation.set(-0.5, Math.sin(t * 2.5) * 0.35, 0);
+  }
+}

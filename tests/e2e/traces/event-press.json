@@ -1,0 +1,62 @@
+{
+ "query": "seed=3&event=press",
+ "inputs": "10x5 8x70 24x1 10x2 9x3 1x8 9x1 1x85 17x1 1x4 5x24 4x18 5x2 6x7 2x12 6x6 2x6 6x4 2x3 6x1 2x1 6x2 2x3 6x2 2x2 6x2 2x2 6x1 2x1 6x1 2x2 6x3 2x4 6x3 2x3 6x2 2x2 6x1 2x1 6x1 2x1 6x1 2x1 6x1 2x2 6x2 2x3 6x3 2x3 6x2 2x2 6x1 2x1 6x1 2x1 6x1 2x2 6x2 2x2 6x2 2x3 6x3 2x4 6x3 2x3 6x2 2x1 6x1 2x3 6x3 2x2 0x22 1x1 0x11 6x17 0x157 8x18 0x11 4x1 0x143 10x91 2x7 18x1 5x44 1x6 9x30 1x6 5x6 1x6",
+ "samples": [
+  "-21.895,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.896,-7.024,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.23,peek,sly # press;announce;0;26;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-23:1;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # অ্যাঁ!|সব প্রশ্ন সিলেবাসের বাইরে!",
+  "-17.093,-10.271,-4.712,8.392,-0.012,run,happy # 10,1,1,1,7.333,-16.314,-10.274,42,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.525,peek,sly # press;announce;0;26;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-23:1;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # আপা আসবে! আপা আসবে!|সব প্রশ্ন সিলেবাসের বাইরে!|+10|আমি একটা গাছ!",
+  "-9.254,-10.272,1.764,11.295,-0.566,run,angry # 30,2,2,2,8,-8.382,-10.281,74,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,-0.319,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,beg,scared|neta,hiding,-36.6,-9.8,1.579,peek,sly # press;announce;0;26;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-23:1;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # আমি কিছু করি নাই!|সব প্রশ্ন সিলেবাসের বাইরে!|আপা আসবে! আপা আসবে!|ভাই, কয়টা বাজে?|+20 (x2)",
+  "-7.701,-4.632,-1.426,-7.506,1.228,run,happy # 30,2,2,2,7,-8.137,-4.573,102,0 # chakhor,innocent,-2,-6.1,-0.792,sip,innocent|chamcha,caught,-6.841,-10.743,-0.045,beg,scared|neta,hiding,-36.6,-9.8,1.427,peek,sly|chamcha,hiding,12.7,-19.5,-0.624,peek,sly # press;active;0;25.717;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-23:1;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # আমি কিছু করি নাই!|আমার নেতা কোথায়?|ভাই, কয়টা বাজে?",
+  "-14.977,-1.995,-1.187,-7.213,2.865,run,calm # 30,2,2,2,6,-15.667,-1.955,113,0 # chakhor,innocent,-2,-6.1,0.124,sip,innocent|chamcha,caught,-6.841,-10.743,-0.709,beg,scared|neta,hiding,-36.363,-9.208,1.27,peek,sly|chamcha,hiding,12.436,-19.632,-0.993,peek,sly # press;active;0;24.717;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-23:1;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # আমার নেতা কোথায়?",
+  "-22.259,0.704,-1.233,-7.344,2.549,run,calm # 30,2,2,2,5,-22.953,0.742,134,0 # chakhor,innocent,-2,-6.1,0.199,sip,innocent|neta,hiding,-36.2,-8.8,1.037,peek,sly|chamcha,hiding,11.9,-19.9,-1.02,peek,sly # press;active;0;23.717;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-23:1;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # আমার নেতা কোথায়?",
+  "-24.7,2.608,-0.783,-2.267,2.27,run,calm # 30,2,2,2,7.633,-25.062,2.665,14,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-36.6,-9.8,0.828,peek,sly|chamcha,hiding,11.9,-19.9,-1.025,peek,sly # press;active;1;22.717;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-24.562:2.562;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # 1 / 3|ক্লিক! একটু হাসেন!",
+  "-24.888,2.796,-0.783,0,0,idle,calm # 30,2,2,2,6.633,-24.889,2.796,14,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-36.6,-9.8,0.75,peek,sly|chamcha,hiding,12.7,-19.5,-1.033,peek,sly # press;active;1;21.717;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-24.6:2.6;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # ক্লিক! একটু হাসেন!",
+  "-24.888,2.796,-0.783,0,0,idle,calm # 30,2,2,2,5.633,-24.888,2.796,14,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-36.563,-9.707,0.749,peek,sly|chamcha,hiding,12.7,-19.5,-1.035,peek,sly # press;active;1;20.717;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-24.6:2.6;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # ",
+  "-24.888,0.383,-3.094,0,-1.293,run,calm # 30,2,2,2,7.533,-24.888,0.326,34,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-36.2,-8.8,0.85,peek,sly|chamcha,hiding,11.9,-19.9,-1.052,peek,sly # press;active;2;19.717;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-24.996:0.717;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # 2 / 3|ক্লিক! প্রথম পাতায়!|কেউ দেখে নাই তো?",
+  "-24.888,0.416,-2.491,0,0,idle,calm # 30,2,2,2,6.533,-24.888,0.416,34,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-36.535,-9.639,0.873,peek,sly|chamcha,hiding,11.9,-19.9,-1.066,peek,sly # press;active;2;18.717;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-25:0.7;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # ক্লিক! প্রথম পাতায়!|কেউ দেখে নাই তো?",
+  "-24.888,0.416,-2.491,0,0,idle,calm # 30,2,2,2,5.533,-24.888,0.416,34,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-36.6,-9.8,0.854,peek,sly|chamcha,hiding,12.7,-19.5,-1.078,peek,sly # press;active;2;17.717;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-25:0.7;neta,,-23,-2.9,0,orate,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # ",
+  "-27.862,-2.558,-2.356,-5.93,-5.93,run,happy # 115,2,2,2,7.417,-28.406,-2.643,80,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-36.6,-9.8,0.869,peek,sly|chamcha,hiding,12.7,-19.5,-1.144,peek,sly # press;won;3;17.3;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-21.61:2.794;neta,,-23,-2.9,0,shock,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # কালকের পত্রিকায় ঝাড়ু ভাই!",
+  "-33.859,-8.357,-1.901,-7.218,-2.853,run,calm # 115,2,2,2,6.417,-34.456,-8.432,95,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,running,-36.461,-9.191,-0.357,waddle,scared|chamcha,hiding,11.9,-19.9,-1.297,peek,sly # press;won;3;17.3;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-21.6:2.8;neta,,-23,-2.9,0,shock,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # কালকের পত্রিকায় ঝাড়ু ভাই!|অ্যাঁ!",
+  "-30.391,-5.031,2.084,6.485,-3.305,run,happy # 145,3,3,3,7.133,-29.763,-5.016,120,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,caught,-36.691,-9.265,1.245,faint,dizzy|chamcha,hiding,11.9,-19.9,-1.249,peek,sly|neta,hiding,-15,-17.3,-0.212,peek,sly # press;won;3;17.3;Be in the yellow ring when the camera flashes. 3 photos!;1;podium:-23:-1.9 camera:-19.5:2.6 ring:-21.6:2.8;neta,,-23,-2.9,0,shock,happy|selfie,,-26.4,0.8,1.6,snap,happy|mic,,-19.4,-0.2,-1.8,snap,shock # কালকের পত্রিকায় ঝাড়ু ভাই!|আপা আসবে! আপা আসবে!|+30 (x3)",
+  "-25.847,-7.178,1.431,7.763,1.101,run,calm # 145,3,3,3,6.433,-25.176,-7.172,129,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,caught,-36.691,-9.265,1.245,faint,dizzy|chamcha,hiding,11.9,-19.9,-1.254,peek,sly|neta,hiding,-16.067,-17.567,-0.819,peek,sly #  # আমার নেতা কোথায়?"
+ ],
+ "sounds": {
+  "step": 46,
+  "talk": 17,
+  "gasp": 3,
+  "opening:press": 1,
+  "swing": 3,
+  "tag": 3,
+  "poof": 2,
+  "act:beep": 9,
+  "act:flash": 3,
+  "prize": 1
+ },
+ "log": [
+  {
+   "t": 1,
+   "event": "press",
+   "phase": "announce"
+  },
+  {
+   "t": 1.267,
+   "tag": "neta",
+   "pts": 10
+  },
+  {
+   "t": 2.867,
+   "tag": "chamcha",
+   "pts": 20
+  },
+  {
+   "t": 12.283,
+   "event": "press",
+   "phase": "won",
+   "pts": 85
+  },
+  {
+   "t": 13.933,
+   "tag": "neta",
+   "pts": 30
+  }
+ ]
+}

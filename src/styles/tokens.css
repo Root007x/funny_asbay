@@ -1,0 +1,26 @@
+/* The game's own Bengali letters, so every phone shapes them the same way. */
+@font-face {
+  font-family: 'Apa Bengali';
+  src: url('/fonts/NotoSansBengali-ExtraBold.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
+}
+
+:root {
+  --ink: #2a1626;
+  --cream: #fff6df;
+  --red: #e2283c;
+  --sun: #ffd23c;
+  --teal: #0b7f86;
+  --plum: #7a1f4d;
+  --font:
+    'Apa Bengali', 'Noto Sans Bengali', 'Hind Siliguri', 'Nirmala UI', 'Kohinoor Bangla', 'Bangla Sangam MN', 'Vrinda',
+    sans-serif;
+  /* The size everything else is measured in. */
+  --unit: clamp(13px, 1.55vmin + 0.25vw, 26px);
+  --safe-top: env(safe-area-inset-top);
+  --safe-right: env(safe-area-inset-right);
+  --safe-bottom: env(safe-area-inset-bottom);
+  --safe-left: env(safe-area-inset-left);
+}
