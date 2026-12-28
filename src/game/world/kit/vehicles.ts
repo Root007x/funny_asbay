@@ -134,7 +134,7 @@ export function bus(p: Place, { len, color, roof, name, words, route = 'হট�
         { ry: turn },
       );
   }
-  block(0, 0, len, w);
+  block(0.1, 0, len + 0.35, w, { as: 'vehicle' });
 }
 
 export interface RickshawPaint {
@@ -225,7 +225,7 @@ export function rickshaw(
   );
   for (const s of [-1, 1])
     sign({ words: '', bg: body, edge: '#ffd23c' }, -0.76, 0.8, s * 0.6, 0.9, 0.26, { ry: s > 0 ? 0 : Math.PI });
-  block(0.05, 0, 3, 1.5);
+  block(0.1, 0, 3.6, 1.6, { as: 'vehicle' });
 }
 
 /** The green three-wheeler that runs on gas, with a cage for its passengers. */
@@ -329,7 +329,7 @@ export function cng(p: Place, { words = 'মিটারে যাই না' }:
   sign({ kind: 'board', words: 'সিএনজি', bg: '#0f5c34', edge: '#ffd23c' }, 0.35, 0.82, -0.8, 0.8, 0.26, {
     ry: Math.PI,
   });
-  block(0, 0, 2.7, 1.6);
+  block(0, 0, 2.8, 1.85, { as: 'vehicle' });
 }
 
 export function motorcycle(p: Place, { color = '#c4202f' }: { color?: string } = {}): void {
@@ -403,7 +403,7 @@ export function motorcycle(p: Place, { color = '#c4202f' }: { color?: string } =
   put(tube(0.06, 0.05, 0.8, 8), CHROME, -0.45, 0.4, 0.2, { rz: Math.PI / 2 - 0.12, small: true });
   put(box(0.05, 0.12, 0.16), '#e2283c', -1.02, 0.9, 0, small);
   rod(put, [-0.1, 0.35, 0.12], [-0.16, 0.02, 0.32], 0.02, TYRE, small);
-  block(0, 0, 2.1, 0.7);
+  block(0, 0, 2.25, 0.75, { as: 'vehicle' });
 }
 
 export function bicycle(p: Place, { color = '#26547c' }: { color?: string } = {}): void {
@@ -431,7 +431,7 @@ export function bicycle(p: Place, { color = '#26547c' }: { color?: string } = {}
   put(rbox(0.28, 0.07, 0.17, 0.03), '#3b2418', -0.26, 1.04, 0, { small: true });
   put(box(0.42, 0.03, 0.2), '#8f95a3', -0.62, 0.92, 0, { small: true });
   put(new THREE.TorusGeometry(0.1, 0.015, 4, 12), CHROME, -0.06, 0.42, 0.05, { small: true });
-  block(0, 0, 1.9, 0.5);
+  block(0, 0, 2.05, 0.5, { as: 'vehicle' });
 }
 
 export interface VanPaint {
@@ -511,7 +511,7 @@ export function van(p: Place, { cab, cargo, words }: VanPaint): void {
   }
   put(rbox(0.1, 0.2, 1.7, 0.05), '#3b3947', 2.1, 0.58, 0, small);
   put(box(0.03, 1.6, 0.04), '#3b3947', -2.06, 1.6, 0, small);
-  block(0, 0, 4.2, 1.9);
+  block(0, 0, 4.3, 1.9, { as: 'vehicle' });
 }
 
 /** A flat cart with three wheels, pedalled: the lorry of the lanes. What it carries is up to the caller. */
@@ -529,5 +529,5 @@ export function flatVan(p: Place): void {
   rod(put, [1.4, 0.48, 0], [1.08, 1.28, 0], 0.03, CHROME, small);
   rod(put, [1.0, 1.3, -0.32], [1.0, 1.3, 0.32], 0.02, CHROME, small);
   put(rbox(0.3, 0.08, 0.2, 0.04), TYRE, 0.36, 1.14, 0, small);
-  block(-0.05, 0, 3, 1.4);
+  block(0.15, 0, 3.45, 1.45, { as: 'vehicle' });
 }

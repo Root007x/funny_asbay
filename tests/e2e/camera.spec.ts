@@ -176,7 +176,8 @@ test.describe('the camera', () => {
       [7.4, -2.6, 3, false],
     ] as const) {
       await stand(page, x, z, 180, tilt);
-      const settled = (await film(page, 90)).slice(30);
+      // The camera was put down inside the house; it has settled when it has come out of it.
+      const settled = (await film(page, 90)).slice(40);
       expectFramed(settled);
       for (const f of settled) expect(f.distance).toBeGreaterThan(3);
       if (over) expect(settled.at(-1)!.y).toBeGreaterThan(6);
@@ -211,10 +212,8 @@ test.describe('the camera', () => {
           const bad: string[] = [];
           let views = 0;
           for (let x = from; x <= to; x += 2) {
-            for (let z = -30.4; z <= 28.4; z += 1.6) {
-              const inWall = (b: { x0: number; x1: number; z0: number; z1: number }) =>
-                x > b.x0 - 0.5 && x < b.x1 + 0.5 && z > b.z0 - 0.5 && z < b.z1 + 0.5;
-              if (street.boxes.some(inWall)) continue;
+            for (let z = -31.2; z <= 34.4; z += 1.6) {
+              if (game.nav.blocked(x, z) || street.collision.solidAt(x, z, 0.5)) continue;
               const player = { x, y: 0, z };
               rig.snapTo(player, 1);
               // Turns all the way round, a little every step.
@@ -247,47 +246,57 @@ test.describe('the camera', () => {
       expect(found.bad, `${found.count} of ${found.views}`).toEqual([]);
     });
 
-  test('a wild run through the street: no jolts, no walls, no lost camera', async ({ page }) => {
-    const worst = await page.evaluate(() => {
-      const handle = window.game!;
-      const { game } = handle;
-      const { cameraRig: rig, player, stage, street } = game;
-      let seed = 11;
-      const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      const last = { x: 0, y: 0, z: 0, heading: 0 };
-      const worst = { move: 0, deepest: 0, closest: 99, offX: 0, finite: true };
-      for (let i = 0; i < 60 * 120; i++) {
-        if (i % 25 === 0)
-          for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft']) handle.hold(k, chance() < 0.45);
-        if (chance() < 0.02) handle.press('Space');
-        // Looking around in long slow drags.
-        rig.turn({ turn: Math.sin(i / 90) * 1.4, tilt: Math.cos(i / 140) * 0.3 });
-        handle.step(1, false);
-        rig.draw(stage, 1, 0, 0);
-        const { x, y, z } = stage.camera.position;
-        // What turning itself does to a camera at the end of its arm is no jolt.
-        const swing = Math.abs(rig.heading - last.heading) * 10;
-        if (i > 0) worst.move = Math.max(worst.move, Math.hypot(x - last.x, y - last.y, z - last.z) - swing);
-        Object.assign(last, { x, y, z, heading: rig.heading });
-        for (const b of street.viewBoxes)
-          worst.deepest = Math.max(worst.deepest, Math.min(x - b.x0, b.x1 - x, y - b.y0, b.y1 - y, z - b.z0, b.z1 - z));
-        worst.closest = Math.min(worst.closest, rig.distance);
-        stage.camera.updateMatrixWorld();
-        const chest = stage.camera.position
-          .clone()
-          .set(player.x, player.y + 1, player.z)
-          .project(stage.camera);
-        worst.offX = Math.max(worst.offX, Math.abs(chest.x));
-        worst.finite &&= [x, y, z, chest.x].every(Number.isFinite);
-      }
-      return worst;
+  for (const start of [11, 21, 41])
+    test(`wild run ${start} through the street: no jolts, no walls, no lost camera`, async ({ page }) => {
+      const worst = await page.evaluate((start) => {
+        const handle = window.game!;
+        const { game } = handle;
+        const { cameraRig: rig, player, stage, street } = game;
+        let seed = start;
+        const chance = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        const last = { x: 0, y: 0, z: 0, heading: 0 };
+        const worst = { move: 0, cuts: 0, deepest: 0, closest: 99, offX: 0, finite: true };
+        for (let i = 0; i < 60 * 120; i++) {
+          if (i % 25 === 0)
+            for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft']) handle.hold(k, chance() < 0.45);
+          if (chance() < 0.02) handle.press('Space');
+          // Looking around in long slow drags.
+          rig.turn({ turn: Math.sin(i / 90) * 1.4, tilt: Math.cos(i / 140) * 0.3 });
+          const { hidden } = rig as unknown as { hidden: number };
+          handle.step(1, false);
+          rig.draw(stage, 1, 0, 0);
+          const { x, y, z } = stage.camera.position;
+          // What turning itself does to a camera at the end of its arm is no jolt.
+          const swing = Math.abs(rig.heading - last.heading) * 10;
+          const move = i > 0 ? Math.hypot(x - last.x, y - last.y, z - last.z) - swing : 0;
+          // Who has been out of sight for over half a second is shown again by a cut; see PATIENCE.
+          if (hidden > 0.55 && move > 1.5) worst.cuts++;
+          else worst.move = Math.max(worst.move, move);
+          Object.assign(last, { x, y, z, heading: rig.heading });
+          for (const b of street.viewBoxes)
+            worst.deepest = Math.max(
+              worst.deepest,
+              Math.min(x - b.x0, b.x1 - x, y - b.y0, b.y1 - y, z - b.z0, b.z1 - z),
+            );
+          // From the player themself: a risen camera looks at a point above them.
+          worst.closest = Math.min(worst.closest, Math.hypot(x - player.x, y - player.y - 1, z - player.z));
+          stage.camera.updateMatrixWorld();
+          const chest = stage.camera.position
+            .clone()
+            .set(player.x, player.y + 1, player.z)
+            .project(stage.camera);
+          worst.offX = Math.max(worst.offX, Math.abs(chest.x));
+          worst.finite &&= [x, y, z, chest.x].every(Number.isFinite);
+        }
+        return worst;
+      }, start);
+      expect(worst.finite).toBe(true);
+      expect(worst.deepest).toBe(0);
+      expect(worst.closest).toBeGreaterThan(2);
+      expect(worst.move).toBeLessThan(1.5);
+      expect(worst.cuts).toBeLessThanOrEqual(1);
+      expect(worst.offX).toBeLessThan(0.6);
     });
-    expect(worst.finite).toBe(true);
-    expect(worst.deepest).toBe(0);
-    expect(worst.closest).toBeGreaterThan(1.5);
-    expect(worst.move).toBeLessThan(1.5);
-    expect(worst.offX).toBeLessThan(0.6);
-  });
 
   test('one absurd jump of the mouse does not throw the camera round', async ({ page }) => {
     await takeMouse(page);

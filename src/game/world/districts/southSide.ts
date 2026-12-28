@@ -26,7 +26,7 @@ function snackCart(p: Place): void {
   sign({ words: 'চটপটি ফুচকা', bg: '#b5402f' }, 0, 2.72, 0.7, 2.3, 0.46);
   sign({ kind: 'board', words: 'ঝাল কম হবে না', bg: '#1b7f4d' }, 0, 0.8, 0.51, 1.5, 0.36);
   put(box(2.36, 0.5, 0.04), '#3b3947', 0, 2.72, 0.67, small);
-  block(0, 0, 2.2, 1.2);
+  block(0, 0, 2.2, 1.2, { as: 'stall' });
 }
 
 /** The south side: the works nobody finishes, the rickshaw stand, a green three-wheeler, a bus in the way. */
@@ -50,7 +50,7 @@ export function buildSouthSide(s: StreetBuilder): void {
   hide(-34.0, 14.4, -0.6, -0.9);
   put(box(1.4, 0.9, 1.0), '#b5533c', -36.4, 0.45, 12.6, { of: 'brick' });
   put(box(0.9, 0.3, 0.9), '#b5533c', -36.6, 1.05, 12.6, { of: 'brick', view: false });
-  block(-36.4, 12.6, 1.4, 1);
+  block(-36.4, 12.6, 1.4, 1, { top: 1.2 });
   s.at(-31, 0, 11.6).sign(
     { kind: 'board', words: 'কাজ চলছে', note: 'শুরু: ২০০৯', bg: '#d9480f', edge: '#2a2a33' },
     0,
@@ -72,6 +72,7 @@ export function buildSouthSide(s: StreetBuilder): void {
   hide(-2.6, 13.9, 0.9, -0.6);
   const board = s.at(-12.2, 0, 11.4);
   rod(board.put, [0, 0, 0], [0, 2.7, 0], 0.05, '#8a5a2b');
+  board.blockRound(0, 0, 0.12, { as: 'pole' });
   for (const turn of [0, Math.PI])
     board
       .at(0, 0, 0, turn)
@@ -116,7 +117,6 @@ export function buildSouthSide(s: StreetBuilder): void {
     [5.3, 17.8, '#2f8f5b'],
   ] as const)
     many('stool', x, 0, z, { color: c });
-  block(5.2, 17, 1.2, 1.2);
   bench(s.at(-15.6, 0, 16.6));
   dustbin(s.at(-9.6, 0, 16.4), '#2f8f5b');
 

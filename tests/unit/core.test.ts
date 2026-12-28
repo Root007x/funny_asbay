@@ -42,7 +42,7 @@ describe('tuning', () => {
 describe('readLaunchOptions', () => {
   it('asks for nothing special by default', () => {
     expect(readLaunchOptions('')).toEqual({
-      ...{ manual: false, debug: false, cheap: false, touch: false },
+      ...{ manual: false, debug: false, collision: false, cheap: false, touch: false },
       ...{ seed: null, scene: null, event: null },
     });
   });

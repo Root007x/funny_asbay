@@ -20,6 +20,9 @@ function createGame(): Game | null {
   try {
     const game = new Game({ stage: element('stage'), bubbles: element('bubbles') }, options);
     if (options.manual || options.debug) installDebugHandle(game);
+    // Fetched only when it is asked for: players never load it.
+    if (options.collision || options.debug)
+      void import('../game/debug/CollisionDebug').then((m) => m.installCollisionDebug(game, options.collision));
     return game;
   } catch (error) {
     console.error('The game could not start.', error);

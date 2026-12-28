@@ -5,7 +5,7 @@ shapes, the surfaces and the signs are all made as the game starts.
 
 ## Layout
 
-The map goes from x −38 to 38 and from z −31 to 29 (`BOUNDS` in `types.ts`). North is −z.
+The map goes from x −38.9 to 38.9 and from z −32.2 to 36; its parts are listed in `AREAS` in `areas.ts`. North is −z.
 
 | Where (x, z) | What | File in `districts/` |
 |---|---|---|
@@ -36,13 +36,18 @@ const stall = s.at(12, 0, 12.6, Math.PI); // its own origin; its front looks alo
 stall.put(box(3, 0.7, 1.3), '#96602f', 0, 0.36, 0, { of: 'wood' }); // merged into the street
 stall.many('basket', -1, 0, 1, { color: '#4f8fd0' }); // instanced
 stall.sign({ words: 'ফলের দোকান', bg: '#7a1f4d' }, 0, 2, 1.1, 2.3, 0.44); // painted
-stall.block(0, 0, 3.1, 1.7); // a wall for people
+stall.block(0, 0, 3.1, 1.7, { as: 'stall' }); // solid for people
+stall.block(3, 0, 2, 0.5, { top: 0.59 }); // a bench: solid from the side, can be jumped onto
+stall.blockRound(2, 2, 0.2, { as: 'pole' });
+stall.floor(0, 1.5, 3, 0.6, 0.15); // a step, 0.15 high
 stall.hide(2, -1, 0.8, 0); // a hiding place, and which way to lean out
 ```
 
 - `small: true` is for what does not matter from afar: no shadow, and left out beyond some distance.
 - Large shapes keep the camera out by themselves. `view: false` lets it through.
-- `block` takes boxes along the axes. Something turned by an odd angle gets the box round it.
+- `block` turns with its place. Fit it to what one sees; `?collision=1` shows both.
+- Chairs, stools, baskets and the like from `kit/prefabs.ts` are solid by themselves (`solid`) when on the ground.
+- An edge of the world needs something visible in front of it, or people run into thin air.
 
 Ready-made: `kit/building.ts` (a house from a plan: floors, bays, shops, roof), `kit/vehicles.ts` (bus, rickshaw,
 CNG, motorcycle, bicycle, van, flat van), `kit/furniture.ts` (poles, wires, lamps, signs, benches, walls, trees),

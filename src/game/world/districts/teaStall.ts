@@ -97,8 +97,8 @@ export function buildTeaStall(s: StreetBuilder): { x: number; z: number } {
   put(box(2.6, 0.08, 0.42), '#b47a40', -0.6, 0.5, 2.6, { of: 'wood' });
   for (const x of [-1.6, 0.4]) for (const z of [2.48, 2.72]) put(box(0.08, 0.48, 0.08), '#7d4a1e', x, 0.24, z, soft);
   many('glass', -1.3, 0.54, 2.6);
-  p.block(0, 0.05, 4.4, 2.7);
-  p.block(-0.6, 2.6, 2.6, 0.5);
+  p.block(0, 0.05, 4.4, 2.7, { as: 'stall' });
+  p.block(-0.6, 2.6, 2.6, 0.44, { top: 0.54 });
 
   // A small table with plastic chairs and a game of ludo that has gone on since the morning.
   const seats = p.at(-4.45, 0, 1.2);
@@ -120,7 +120,8 @@ export function buildTeaStall(s: StreetBuilder): { x: number; z: number } {
     [0.1, 1.0, Math.PI + 0.2, '#2f8f5b'],
   ] as const)
     seats.many('chair', x, 0, z, { ry, color: c });
-  seats.block(0, 0.25, 2.3, 1.9);
+  // The chairs stand in the way by themselves.
+  seats.block(0, 0, 1.05, 1.05);
   many('chair', -2.75, 0, -0.3, { ry: Math.PI / 2, color: '#d8304a' });
   // Two crates of empty bottles wait round the corner.
   many('crate', 2.62, 0, -0.2, { ry: Math.PI / 2, color: '#e2283c' });

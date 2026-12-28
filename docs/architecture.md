@@ -31,6 +31,7 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | `scenes` | Title, play, pause, and `figures` for looking at the models |
 | `input`, `player`, `npc` | The keys and stick, the player, everybody who runs away |
 | `world` | The street by district, walls, path finding: [street.md](street.md) |
+| `debug` | The view of the collision shapes; loaded only when asked for |
 | `assets` | Loads models from files |
 | `characters` | The cast, their bodies, faces and animation clips. The player's comes from a file: [player-model.md](player-model.md) |
 | `events/engine` | One random event at a time: choice, phases, lines, rewards |
@@ -64,7 +65,8 @@ A system gets the others through `GameContext`. Events see only `EventWorld`, a 
 | `?seed=<n>` | The same chances every time |
 | `?touch=1` | Phone controls anywhere |
 | `?render=cheap` | Small and without shadows |
-| `?debug=1` | `window.game` for the console |
+| `?debug=1` | `window.game` for the console; the C key shows the collision shapes |
+| `?collision=1` | The same, with the collision shapes shown from the start |
 | `?manual=1` | The loop stands still; `window.game.step(n)` moves it |
 
 ## The player controller
@@ -87,9 +89,46 @@ Running is relative to `cameraRig.heading`, a yaw in Three.js terms (0 looks alo
 
 ### Limits of the player
 
-- The street is flat and walls have no height: a jump does not clear obstacles, and nothing can be stood on.
+- Only things built with a `top` can be jumped onto or over: benches, flower beds, rails, tree rings. Everything else
+  stops the player at any height, chairs and baskets too.
 - Phones cannot jump or sprint until they have buttons for it.
 - A light attack still turns the player to the nearest person at once; the broom's spin covers it.
+
+## Collision, ground and the edge of the world
+
+| File | What it does |
+| --- | --- |
+| `world/areas.ts` | `AREAS`, the parts of the town one can be in. **This is where the world's edge is set** |
+| `world/collision/colliders.ts` | The two shapes, a turned box and a circle, each with a height, and the sums about them |
+| `world/collision/SpatialGrid.ts` | Finds what is near without going through everything |
+| `world/collision/CollisionWorld.ts` | Moves a circle among them, and knows the height of the ground |
+| `world/NavGrid.ts` | Free and blocked squares of 0.5, for finding ways |
+| `debug/CollisionDebug.ts` | Draws all of this |
+
+The shapes are given by hand while the street is built (`block`, `blockRound`, `floor`; see [street.md](street.md)) and
+have nothing to do with the meshes. The player is a circle of radius 0.5, 2.3 high. `movement.ts` works out the wish,
+`collision.move` carries it out: in pieces shorter than half the radius, so that nothing is jumped through, and pushed
+straight out of whatever it runs into, which leaves the part of the movement along the wall.
+
+- `statics` never change. `dynamic` are the things of the running event, set in every step. The path grid holds only the
+  fixed ones.
+- Whoever finds something put down on top of them is let out by at most 0.2 a step.
+- The ground is 0, or the highest floor or `top` underfoot that is no more than `STEP_UP` (0.25) above the feet. Lower
+  steps are walked up; a larger drop is a fall.
+- Whatever belongs to no area is filled with `boundary` shapes. They stand behind visible walls, houses and barriers.
+
+**For people who will find their own way later:** `collision.obstaclesNear(x, z, r, into)`, `solidAt`, `groundAt` and
+`floorAt`, `areaAt(x, z)` for the kind of place, and `nav.blocked`, `nav.cellOf` and `nav.flowTo`. None of them needs
+graphics.
+
+**In the debug view** red is solid, yellow low enough to jump on, magenta the edge of the world, cyan the things of an
+event, and white the player. Green squares are walkable, red ones are not.
+
+### Limits of collision
+
+- Things of random events have no height.
+- Only the player feels the ground. Other people walk at height 0, so their feet sink a little into steps and pavements.
+- Bushes, flowers and very thin parts are not solid.
 
 ## Attacks and the mouse
 
@@ -154,7 +193,7 @@ Each step, the rig:
 **What blocks the view** is collected while the street is built: `put` keeps the box round every shape that is large
 enough. Shapes that do not go through `put`, such as tree crowns, use `blockView`. Testing about 300 boxes takes some
 microseconds; a `THREE.Raycaster` would test every triangle of the merged street. A roof or crown right over the player
-does not count, since the figure shows through as a shape.
+does not count, since the figure shows through as a shape, but the lens may not stay inside it.
 
 **Settings** are the `cam_` entries in `config/tuning.ts`: distance, height, look height, field of view, turning and
 tilting speed, lowest and highest tilt, how fast it follows and turns, clearance from walls, and how fast it moves back

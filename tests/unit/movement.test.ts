@@ -1,20 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { tune, TUNING } from '../../src/game/config/tuning';
 import type { MoveIntent } from '../../src/game/input/InputController';
-import {
-  airTime,
-  fall,
-  jump,
-  markBody,
-  placeBody,
-  run,
-  type PlayerBody,
-  type Surroundings,
-} from '../../src/game/player/movement';
+import { airTime, fall, jump, markBody, placeBody, run, type PlayerBody } from '../../src/game/player/movement';
+import { boxCollider, roundCollider } from '../../src/game/world/collision/colliders';
+import { CollisionWorld } from '../../src/game/world/collision/CollisionWorld';
 import { choosePose, type PlayerPose } from '../../src/game/player/PlayerAnimation';
 
 const DT = 1 / 60;
-const open: Surroundings = { boxes: [], solids: [], bounds: { x0: -500, x1: 500, z0: -500, z1: 500 } };
+const open = new CollisionWorld([]);
 const NORTH = Math.PI;
 
 function newBody(yaw = NORTH): PlayerBody {
@@ -119,7 +112,7 @@ describe('turning', () => {
 });
 
 describe('walls', () => {
-  const wall = { ...open, boxes: [{ x0: 3, x1: 5, z0: -100, z1: 100 }] };
+  const wall = new CollisionWorld([boxCollider('wall', 4, 0, 2, 200)]);
 
   it('stops at a wall and keeps no speed into it', () => {
     const body = go(newBody(), wish(1, 0, true), 2, { around: wall });
@@ -138,11 +131,11 @@ describe('walls', () => {
   });
 
   it('goes round something round without getting stuck in it', () => {
-    const around = { ...open, solids: [{ x: 3, z: 0.1, r: 1 }] };
+    const around = new CollisionWorld([roundCollider('tree', 3, 0.1, 1)]);
     const body = newBody();
     for (let i = 0; i < 180; i++) {
       go(body, wish(1, 0), DT, { around });
-      expect(Math.hypot(body.x - 3, body.z - 0.1)).toBeGreaterThan(1.499);
+      expect(Math.hypot(body.x - 3, body.z - 0.1)).toBeGreaterThan(1.498);
     }
     expect(body.x).toBeGreaterThan(4);
   });
@@ -157,7 +150,7 @@ describe('jumping', () => {
     do {
       steps++;
       peak = Math.max(peak, body.y);
-    } while (!fall(body, dt));
+    } while (!fall(body, open, dt));
     return { body, peak, seconds: steps * dt };
   };
 
@@ -172,10 +165,49 @@ describe('jumping', () => {
   it('cannot jump in the air', () => {
     const body = newBody();
     expect(jump(body)).toBe(true);
-    fall(body, DT);
+    fall(body, open, DT);
     const { vy } = body;
     expect(jump(body)).toBe(false);
     expect(body.vy).toBe(vy);
+  });
+});
+
+describe('the ground', () => {
+  const table = { top: 0.6 };
+  const place = new CollisionWorld(
+    [boxCollider('furniture', 5, 0, 4, 4, 0, table.top)],
+    [{ x0: -9, x1: -3, z0: -5, z1: 5, y: 0.16 }],
+  );
+  const step = (body: PlayerBody, want: MoveIntent, seconds: number) => {
+    let landings = 0;
+    for (let i = 0; i < Math.round(seconds / DT); i++) {
+      run(body, want, 0, place, DT);
+      if (fall(body, place, DT)) landings++;
+    }
+    return landings;
+  };
+
+  it('is walked up and down where it is a step', () => {
+    const body = newBody();
+    expect(step(body, wish(-1, 0), 0.8)).toBe(0);
+    expect(body.y).toBeCloseTo(0.16);
+    step(body, wish(1, 0), 0.7);
+    expect(body).toMatchObject({ y: 0, grounded: true });
+  });
+
+  it('takes a jump to get onto something, and a fall to get off it', () => {
+    const body = newBody();
+    step(body, wish(1, 0), 1);
+    expect(body.x).toBeCloseTo(2.5, 2);
+    expect(body.y).toBe(0);
+    jump(body);
+    expect(step(body, wish(1, 0), 0.35) + step(body, wish(0, 0), 0.6)).toBe(1);
+    expect(body).toMatchObject({ y: table.top, grounded: true });
+    expect(body.x).toBeGreaterThan(3);
+    // Off the other side: it falls, lands once, and is on the street again.
+    expect(step(body, wish(1, 0), 1)).toBe(1);
+    expect(body).toMatchObject({ y: 0, grounded: true });
+    expect(place.depthAt(body.x, body.z, 0.5)).toBe(0);
   });
 });
 

@@ -11,18 +11,18 @@ const POLE_HEIGHT = 8.5;
 
 /** A street lamp; its arm reaches toward +z. */
 export function lamp(p: Place, height = 6.2): void {
-  const { put, block } = p;
+  const { put, blockRound } = p;
   put(tube(0.07, 0.11, height, 8), '#5d6b74', 0, height / 2, 0);
   put(tube(0.2, 0.24, 0.5, 8), '#7d8a92', 0, 0.25, 0, { of: 'concrete' });
   rod(put, [0, height - 0.1, 0], [0, height + 0.3, 1.5], 0.05, '#5d6b74', soft);
   put(rbox(0.3, 0.14, 0.75, 0.06), '#3f4a52', 0, height + 0.32, 1.75, soft);
   put(box(0.22, 0.04, 0.6), '#fff4c9', 0, height + 0.24, 1.75, small);
-  block(0, 0, 0.4, 0.4);
+  blockRound(0, 0, 0.22, { as: 'pole' });
 }
 
 /** A concrete electric pole. Its cross-arms lie along z, so wires run along x. */
 export function electricPole(p: Place, { transformer = false, height = POLE_HEIGHT } = {}): void {
-  const { put, block, many } = p;
+  const { put, blockRound, many } = p;
   put(new THREE.CylinderGeometry(0.11, 0.17, height, 6), '#b7ae9f', 0, height / 2, 0, { of: 'concrete' });
   for (const y of [height - 0.35, height - 1.1]) {
     put(box(0.1, 0.1, 1.9), '#6f6257', 0, y, 0, soft);
@@ -44,7 +44,7 @@ export function electricPole(p: Place, { transformer = false, height = POLE_HEIG
     for (let i = 0; i < 5; i++) put(box(0.06, 0.7, 0.86), '#5a6862', -0.12 + i * 0.11, height - 2.4, 0.62, small);
     put(box(0.12, 0.12, 1.2), '#6f6257', 0, height - 3, 0.4, soft);
   } else many('crow', 0, height - 0.24, -0.55, { ry: 1.2 });
-  block(0, 0, 0.4, 0.4);
+  blockRound(0, 0, 0.2, { as: 'pole' });
 }
 
 /** Bundles of wires between two poles made by electricPole(). */
@@ -74,7 +74,7 @@ export function wires(
 
 /** Two posts and a line of paper flags are drawn in scenery; this is only a traffic sign on its post. */
 export function trafficSign(p: Place, kind: SignKind, words: string, note?: string): void {
-  const { put, sign, block } = p;
+  const { put, sign, blockRound } = p;
   put(tube(0.05, 0.05, 2.9, 7), '#e9edf2', 0, 1.45, 0);
   for (let i = 0; i < 3; i++) put(tube(0.054, 0.054, 0.3, 7), '#26242d', 0, 0.35 + i * 0.6, 0, small);
   put(tube(kind === 'warn' ? 0.2 : 0.4, kind === 'warn' ? 0.2 : 0.4, 0.03, 12), '#8f95a3', 0, 2.75, 0.045, {
@@ -86,7 +86,7 @@ export function trafficSign(p: Place, kind: SignKind, words: string, note?: stri
     put(box(1.0, 0.34, 0.04), '#8f95a3', 0, 2.05, 0.045, small);
     sign({ kind: 'board', words: note, bg: '#1f5fa8', edge: '#ffffff', flowers: false }, 0, 2.05, 0.08, 0.96, 0.3);
   }
-  block(0, 0, 0.3, 0.3);
+  blockRound(0, 0, 0.12, { as: 'pole' });
 }
 
 export function bench(p: Place, color = '#a5642a'): void {
@@ -97,7 +97,9 @@ export function bench(p: Place, color = '#a5642a'): void {
     put(box(0.12, 0.52, 0.5), '#c9beab', s * 0.85, 0.27, 0.05, { of: 'concrete' });
     put(box(0.08, 0.75, 0.08), '#5d6b74', s * 0.85, 0.85, -0.3, { rx: -0.12, ...small });
   }
-  block(0, 0, 2.3, 0.7);
+  // One can stand on the seat, but the back is in the way.
+  block(0, 0.04, 2.3, 0.62, { top: 0.59 });
+  block(0, -0.29, 2.2, 0.12);
 }
 
 /** A city dustbin that swings on its posts, with what missed it. */
@@ -143,7 +145,7 @@ export function guardRail(p: Place, len: number, color = '#e9edf2', stripe = '#e
   const n = Math.max(1, Math.round(len / 1.6));
   for (let i = 0; i <= n; i++) put(tube(0.05, 0.05, 1.0, 6), i % 2 ? stripe : color, -len / 2 + (len * i) / n, 0.5, 0);
   for (const y of [0.55, 0.95]) put(box(len, 0.07, 0.07), y > 0.6 ? stripe : color, 0, y, 0, soft);
-  block(0, 0, len, 0.25);
+  block(0, 0, len, 0.2, { top: 0.99 });
 }
 
 /** Concrete road barrier, painted yellow and black. */
@@ -170,7 +172,7 @@ export function boundaryWall(
   const n = Math.max(1, Math.round(len / 3));
   for (let i = 0; i <= n; i++)
     put(box(0.36, h + 0.12, 0.42), trim, -len / 2 + (len * i) / n, h / 2 + 0.06, 0, { of: 'concrete', view: false });
-  block(0, 0, len, 0.42);
+  block(0, 0, len, 0.42, { as: 'wall' });
 }
 
 /** Bills pasted side by side on a wall at z = 0, some of them crooked. */
@@ -195,14 +197,14 @@ export function flowerBed(p: Place, w: number, d: number): void {
     });
     if (rand() < 0.5) many('bush', x, 0.3, (rand() - 0.5) * (d - 0.5), { size: 0.55 + rand() * 0.3, ry: rand() * 6 });
   }
-  block(0, 0, w, d);
+  block(0, 0, w, d, { top: 0.37 });
 }
 
 export type TreeKind = 'shade' | 'flame' | 'palm' | 'banana';
 
 /** A tree with its feet in a brick ring. 'flame' is a krishnachura in bloom, 'palm' a coconut. */
 export function tree(p: Place, kind: TreeKind, size = 1): void {
-  const { put, many, block, blockView, rand } = p;
+  const { put, many, blockRound, blockView, rand } = p;
   const turn = rand() * 6;
   if (kind === 'palm') {
     let [x, y] = [0, 0];
@@ -226,7 +228,7 @@ export function tree(p: Place, kind: TreeKind, size = 1): void {
     }
     for (let i = 0; i < 5; i++)
       put(ball(0.17, 8, 6), '#7c9a3a', x + Math.cos(i * 1.3) * 0.25, y - 0.15, Math.sin(i * 1.3) * 0.25, small);
-    block(0, 0, 0.7, 0.7);
+    blockRound(0.05, 0, 0.27, { as: 'tree' });
     return;
   }
   if (kind === 'banana') {
@@ -253,7 +255,7 @@ export function tree(p: Place, kind: TreeKind, size = 1): void {
           put(g.rotateX(0.35).rotateY(turn + k * 1.05 + i), c, x, 1.6, z, soft);
       }
     }
-    block(0, 0, 0.9, 0.9);
+    blockRound(0, 0, 0.5, { as: 'tree' });
     return;
   }
   put(tube(0.2 * size, 0.32 * size, 2.6 * size, 9), '#7a5a3f', 0, 1.3 * size, 0, { of: 'wood', view: false });
@@ -284,7 +286,9 @@ export function tree(p: Place, kind: TreeKind, size = 1): void {
       color: colors[i],
     });
   }
-  block(0, 0, 1, 1);
+  // The trunk, in a brick ring one can hop onto.
+  blockRound(0, 0, 0.32 * size, { as: 'tree' });
+  blockRound(0, 0, 0.72, { as: 'tree', top: 0.28 });
   const wide = 1.6 * size;
   // The crown is instanced, so it says itself where it is.
   blockView({ x0: -wide, x1: wide, y0: 2.5 * size, y1: 5.2 * size, z0: -wide, z1: wide });
@@ -292,7 +296,8 @@ export function tree(p: Place, kind: TreeKind, size = 1): void {
 
 /** A round umbrella over a vendor. */
 export function umbrella(p: Place, colors: readonly [string, string], height = 2.6): void {
-  const { put } = p;
+  const { put, blockRound } = p;
+  blockRound(0, 0, 0.08, { as: 'pole' });
   rod(put, [0, 0, 0], [0, height + 0.35, 0], 0.04, '#8a5a2b', { view: false });
   for (let i = 0; i < 8; i++) {
     const wedge = new THREE.ConeGeometry(1.45, 0.62, 2, 1, true, (i * Math.PI) / 4, Math.PI / 4);

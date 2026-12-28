@@ -57,7 +57,7 @@ export function laundry(p: Place, x: number, y: number, z: number, len: number):
 
 /** One shop on the ground floor, centred at x on a wall at z = 0. */
 export function shopFront(p: Place, x: number, w: number, h: number, shop: ShopFront): void {
-  const { put, many, sign, rand } = p;
+  const { put, many, sign, block, floor, rand } = p;
   const { open = 'shut', shutter = '#8d99a3', goods = LINEN } = shop;
   const top = h - 0.85;
   const wide = w - 0.5;
@@ -66,6 +66,7 @@ export function shopFront(p: Place, x: number, w: number, h: number, shop: ShopF
   for (const s of [-1, 1])
     put(box(0.16, top, 0.24), '#d9cfbd', x + (s * wide) / 2, top / 2 + 0.1, 0.1, { of: 'concrete' });
   put(box(w - 0.2, 0.16, 0.9), '#c9beab', x, 0.08, 0.45, { of: 'concrete' });
+  floor(x, 0.45, w - 0.2, 0.9, 0.16);
   const down = open === 'shut' ? top : open === 'half' ? top * 0.45 : 0.28;
   put(box(wide - 0.1, down, 0.1), shutter, x, top + 0.1 - down / 2, 0.1, { of: 'shutter', view: false });
   if (open !== 'shut') {
@@ -77,6 +78,7 @@ export function shopFront(p: Place, x: number, w: number, h: number, shop: ShopF
     }
     put(box(wide * 0.62, 0.85, 0.5), '#a5642a', x - wide * 0.14, 0.58, 0.5, { of: 'wood', view: false });
     put(box(wide * 0.66, 0.06, 0.58), '#6f4420', x - wide * 0.14, 1.03, 0.5, { small: true });
+    block(x - wide * 0.14, 0.4, wide * 0.66, 0.8, { as: 'stall' });
     for (let i = 0; i < 3; i++)
       many('jar', x - wide * 0.34 + i * 0.36, 1.06, 0.5, { color: pick(rand, ['#e8b15a', '#c98a4b', '#f3dfa8']) });
     for (let i = 0; i < 4; i++)
@@ -99,7 +101,7 @@ export function shopFront(p: Place, x: number, w: number, h: number, shop: ShopF
 }
 
 function frontDoor(p: Place, x: number, trim: string, door: string): void {
-  const { put } = p;
+  const { put, floor } = p;
   put(box(2.6, 2.75, 0.2), trim, x, 1.38, 0.08, { of: 'plaster', view: false });
   put(box(2.0, 2.45, 0.1), door, x, 1.27, 0.17, { view: false });
   put(box(0.05, 2.45, 0.04), '#1f1c26', x, 1.27, 0.23, { small: true });
@@ -110,6 +112,7 @@ function frontDoor(p: Place, x: number, trim: string, door: string): void {
   }
   put(box(3, 0.12, 1.1), '#d9cfbd', x, 2.86, 0.5, { of: 'concrete', view: false });
   put(box(2.6, 0.18, 0.9), '#c9beab', x, 0.09, 0.5, { of: 'concrete' });
+  floor(x, 0.5, 2.6, 0.9, 0.18);
   // Electricity meters.
   for (let i = 0; i < 3; i++) put(box(0.26, 0.36, 0.14), '#dfe4e2', x + 1.65 + i * 0.32, 1.9, 0.08, { small: true });
 }
@@ -194,6 +197,22 @@ function roofThings(p: Place, plan: BuildingPlan, top: number): void {
   }
 }
 
+/** How far balconies reach out over the street, and how low they hang. */
+const BALCONY = 0.9;
+const UNDER_BALCONY = GROUND - 0.1;
+/** Higher than the highest house, so that the camera never drops in from above. */
+const OVER_ROOFS = 24;
+
+/**
+ * Makes a row of houses of length `len` along x, with their fronts at z = 0, one flush wall for the camera. Otherwise it
+ * would slip into the slits between them, and be stuck there when the player walks on.
+ */
+export function blockSlits(p: Place, len: number): void {
+  const row = { x0: -len / 2, x1: len / 2, y1: OVER_ROOFS, z0: -8 };
+  p.blockView({ ...row, y0: 0, z1: 0.2 });
+  p.blockView({ ...row, y0: UNDER_BALCONY, z1: BALCONY });
+}
+
 /**
  * A house of concrete, seen from +z, with its front at z = 0. Its plan decides what it looks like, and chance the small
  * things: linen, plants, air conditioners.
@@ -204,8 +223,11 @@ export function building(p: Place, plan: BuildingPlan): void {
   const top = GROUND + floors * FLOOR;
   const quiet = { view: false } as const;
   put(box(w, top, d), wall, 0, top / 2, -d / 2, { of, view: false });
-  block(0, -d / 2, w, d);
-  blockView({ x0: -w / 2, x1: w / 2, y0: 0, y1: top + 0.8, z0: -d, z1: floors ? 0.9 : 0.2 });
+  // With the door frames, shutters and shelves on its front.
+  block(0, -d / 2 + 0.1, w, d + 0.2, { as: 'building' });
+  blockView({ x0: -w / 2, x1: w / 2, y0: 0, y1: top + 0.8, z0: -d, z1: 0.2 });
+  // The balconies stick out above people's heads: who stands at the wall is under them, not in them.
+  if (floors) blockView({ x0: -w / 2, x1: w / 2, y0: UNDER_BALCONY, y1: top + 0.8, z0: -d, z1: BALCONY });
 
   // Floor slabs and corner columns, a little proud of the wall.
   for (let i = 0; i <= floors; i++)

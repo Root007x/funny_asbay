@@ -7,7 +7,7 @@ import type { StreetBuilder } from '../StreetBuilder';
 
 /** The university: a gate, brick walls, a lawn, a flag and a notice board. */
 export function buildCampus(s: StreetBuilder): void {
-  const { put, block, hide, sign, many } = s;
+  const { put, block, blockRound, hide, sign, many } = s;
   const brick = { brick: true, wall: '#b5533c', trim: '#ecdcbb', h: 1.7 };
   boundaryWall(s.at(25, 0, -7.6), 6.6, brick);
   boundaryWall(s.at(35, 0, -7.6), 6.6, brick);
@@ -21,7 +21,7 @@ export function buildCampus(s: StreetBuilder): void {
     put(box(1.3, 0.28, 1.3), '#ecdcbb', x, 3.8, -7.6, { of: 'concrete', view: false });
     put(box(1.12, 0.2, 1.12), '#ecdcbb', x, 0.9, -7.6, { of: 'concrete', view: false });
     put(ball(0.34, 14, 10), '#ffd23c', x, 4.2, -7.6, { view: false });
-    block(x, -7.6, 1, 1);
+    block(x, -7.6, 1.1, 1.1, { as: 'wall' });
   }
   put(new THREE.TorusGeometry(2.2, 0.22, 8, 22, Math.PI), '#ecdcbb', 30, 3.7, -7.6, {
     sy: 0.55,
@@ -40,7 +40,8 @@ export function buildCampus(s: StreetBuilder): void {
     many('flower', 26 + Math.cos(i * 0.52) * 0.8, 0.3, -14.2 + Math.sin(i * 0.52) * 0.8, {
       color: i % 2 ? '#e2283c' : '#fffaf0',
     });
-  block(26, -14.2, 2, 2);
+  blockRound(26, -14.2, 0.1, { as: 'pole' });
+  blockRound(26, -14.2, 1.12, { top: 0.3 });
 
   put(box(3, 1.5, 0.14), '#7d4a1e', 34.6, 1.45, -14, { of: 'wood' });
   put(box(2.75, 1.25, 0.16), '#c9a56a', 34.6, 1.45, -13.98, { view: false });

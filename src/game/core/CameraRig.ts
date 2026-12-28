@@ -33,6 +33,8 @@ const HURRY = 15;
 const CALM = 7;
 /** How fast it climbs a wall that keeps it from there, in units a second. */
 const CLIMB = 14;
+/** And how far above that place at most. Enough for a bus or a tree next to it. */
+const CLIMB_OVER = 3;
 /** Seconds the player may stay hidden before the camera gives up gliding and cuts to the best place. */
 const PATIENCE = 0.6;
 /** The chest: always outside the walls, so every look for room starts there. */
@@ -80,6 +82,8 @@ export class CameraRig {
 
   /** What can hide the player now. Filled anew every step. */
   private readonly around: { boxes: ViewBox[]; solids: ViewBlockers['solids'] } = { boxes: [], solids: [] };
+  /** What hangs over their head: balconies, roofs, trees. */
+  private readonly overhead = { boxes: [] as ViewBox[], solids: [] };
   private readonly view: View = { x: 0, y: 0, z: 0, heading: 0, tilt: 0 };
   /** The lens and what it looks at, now and a step ago. */
   private readonly lens: Lens = { x: 0, y: 0, z: 0 };
@@ -137,7 +141,15 @@ export class CameraRig {
 
     const far = tune.cam_distance * wide;
     const { around } = this;
-    gatherAround(blockers.boxes, around.boxes, target.x, target.z, far + 2, tune.cam_clearance + 0.05);
+    gatherAround(
+      blockers.boxes,
+      around.boxes,
+      target.x,
+      target.z,
+      far + 2,
+      tune.cam_clearance + 0.05,
+      this.overhead.boxes,
+    );
     around.solids = blockers.solids;
     const rise = this.findRise(target, far);
     this.spare = rise < this.rise ? this.spare + dt : 0;
@@ -178,8 +190,8 @@ export class CameraRig {
     );
     const margin = tune.cam_clearance * 0.95;
     if (keepOutside(blockers, this.lensBefore, lens, margin)) {
-      // A wall in the way: climb it, and carry on from there.
-      lens.y += CLIMB * dt;
+      // A wall in the way: climb it, and carry on from there. Not up a house, though: it only slides along that.
+      if (lens.y < view.y + Math.sin(view.tilt) * this.back + CLIMB_OVER) lens.y += CLIMB * dt;
       keepOutside(blockers, this.lensBefore, lens, margin);
       lensSpeed.x = (lens.x - fromX) / dt;
       lensSpeed.y = (lens.y - fromY) / dt;
@@ -295,7 +307,15 @@ export class CameraRig {
     const flat = Math.cos(view.tilt);
     const backX = Math.sin(view.heading) * flat;
     const backZ = Math.cos(view.heading) * flat;
-    return clearDistance(around, view.x, view.y, view.z, backX, Math.sin(view.tilt), backZ, far, margin);
+    const up = Math.sin(view.tilt);
+    const room = clearDistance(around, view.x, view.y, view.z, backX, up, backZ, far, margin);
+    // Out from under a balcony is fine; up into it, or into the floors above, is not.
+    for (const b of this.overhead.boxes) {
+      if (!within(b, view.x + backX * room, view.y + up * room, view.z + backZ * room, margin)) continue;
+      const under = clearDistance(this.overhead, view.x, view.y, view.z, backX, up, backZ, room, margin);
+      return under < room ? under : 0;
+    }
+    return room;
   }
 
   /** Moves the point looked at that far ahead of the player, along the ground first and then up, until a wall. */
@@ -320,6 +340,14 @@ export class CameraRig {
     }
   }
 }
+
+const within = (b: ViewBox, x: number, y: number, z: number, margin: number): boolean =>
+  x > b.x0 - margin &&
+  x < b.x1 + margin &&
+  y > b.y0 - margin &&
+  y < b.y1 + margin &&
+  z > b.z0 - margin &&
+  z < b.z1 + margin;
 
 /** The share of the way to go in one step, the same on any step length. */
 const ease = (rate: number, dt: number): number => 1 - Math.exp(-rate * dt);

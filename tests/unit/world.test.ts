@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { NavGrid, resolveCollisions } from '../../src/game/world/NavGrid';
+import { boxCollider } from '../../src/game/world/collision/colliders';
+import { CollisionWorld } from '../../src/game/world/collision/CollisionWorld';
+import { NavGrid } from '../../src/game/world/NavGrid';
 
 const bounds = { x0: -10, x1: 10, z0: -10, z1: 10 };
 /** A wall from the top edge down to z = 5: the way round it is at the bottom. */
-const wall = { x0: -1, x1: 1, z0: -10, z1: 5 };
+const world = new CollisionWorld([boxCollider('wall', 0, -2.5, 2, 15)]);
+const newGrid = () => new NavGrid(bounds, (x, z) => world.solidAt(x, z, 0.5));
 
 describe('NavGrid', () => {
-  const nav = new NavGrid(bounds, [wall]);
+  const nav = newGrid();
 
   it('knows walls and the outside', () => {
     expect(nav.blocked(0, 0)).toBe(true);
@@ -29,20 +32,13 @@ describe('NavGrid', () => {
     expect(nav.blocked(inside.x, inside.z)).toBe(false);
     expect(free).toEqual({ x: 6.1, z: 3.2 });
   });
-});
 
-describe('resolveCollisions', () => {
-  it('pushes out of a wall, out of something round, and back inside the street', () => {
-    const atWall = { x: 1.2, z: 0 };
-    resolveCollisions(atWall, 0.4, [wall], [], bounds);
-    expect(atWall.x).toBeCloseTo(1.4);
-
-    const atRound = { x: 5.5, z: 0 };
-    resolveCollisions(atRound, 0.4, [], [{ x: 5, z: 0, r: 1 }], bounds);
-    expect(atRound.x).toBeCloseTo(6.4);
-
-    const outside = { x: 30, z: 0 };
-    resolveCollisions(outside, 0.4, [], [], bounds);
-    expect(outside.x).toBeLessThanOrEqual(10);
+  it('closes what cannot be reached', () => {
+    const halves = new CollisionWorld([boxCollider('wall', 0, 0, 2, 20)]);
+    const grid = new NavGrid(bounds, (x, z) => halves.solidAt(x, z, 0.5));
+    expect(grid.blocked(-5, 0)).toBe(false);
+    grid.seal({ x: 5, z: 0 });
+    expect(grid.blocked(-5, 0)).toBe(true);
+    expect(grid.blocked(5, 0)).toBe(false);
   });
 });

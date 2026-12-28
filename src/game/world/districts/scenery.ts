@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { ball, tube } from '../../characters/shapes';
-import { building, type BuildingPlan } from '../kit/building';
+import { blockSlits, building, type BuildingPlan } from '../kit/building';
 import { boundaryWall, posters, tree, type TreeKind } from '../kit/furniture';
 import { box, cable } from '../kit/shapes';
 import type { StreetBuilder } from '../StreetBuilder';
@@ -92,17 +92,11 @@ export function buildTown(s: StreetBuilder): void {
   const { put, rand } = s;
   for (const side of [-1, 1]) {
     const inward = (-side * Math.PI) / 2;
-    // The slits between the houses are no place for a camera.
-    for (const [z0, z1] of [
-      [-31, -8.5],
-      [9.9, 31],
-    ])
-      s.at(side * 42, 0, 0, inward).blockView({ x0: side * z0, x1: side * z1, y0: 0, y1: 9, z0: -8, z1: 0 });
+    // Neither the slits between the houses nor the closed ends of the road are a place for the camera.
+    blockSlits(s.at(side * 42, 0, 2, inward), 72);
     for (const [z, west, east] of ENDS) building(s.at(side * 42, 0, z, inward), side < 0 ? west : east);
-    for (const [z, len] of [
-      [-17.6, 25],
-      [18.4, 20.4],
-    ]) {
+    // As long as the town is deep on that side.
+    for (const [z, len] of [[-18.7, 27.2], side < 0 ? [22.1, 27.8] : [19.4, 22.4]]) {
       const wall = s.at(side * 39, 0, z, inward);
       boundaryWall(wall, len, { h: 1.5, wall: side < 0 ? '#e0cfae' : '#cbd6cf' });
       wall.sign(

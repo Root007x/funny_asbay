@@ -1,5 +1,5 @@
 import { ball } from '../../characters/shapes';
-import { building, laundry, type BuildingPlan } from '../kit/building';
+import { blockSlits, building, laundry, type BuildingPlan } from '../kit/building';
 import {
   bench,
   cat,
@@ -92,17 +92,18 @@ const HOUSES: readonly (readonly [x: number, plan: BuildingPlan])[] = [
 
 /** The residential street behind the shops: flats, plants, parked bicycles, and a cricket match in the road. */
 export function buildResidential(s: StreetBuilder): void {
-  const { put, many, hide, sign } = s;
+  const { put, many, hide, sign, block, blockRound } = s;
   const small = { small: true } as const;
   for (const [x, plan] of HOUSES) building(s.at(x, 0, FRONTS), plan);
   // No camera in the slits between them.
-  s.blockView({ x0: -44, x1: 44, y0: 0, y1: 6, z0: FRONTS - 8, z1: FRONTS - 0.5 });
+  blockSlits(s.at(0, 0, FRONTS), 88);
 
   // A dead end between two houses: a gate, a garden, a coconut palm.
   const yard = s.at(1.7, 0, FRONTS);
   yard.put(box(4.1, 2.1, 0.2), '#d9cdb4', 0, 1.05, -0.4, { of: 'plaster' });
   yard.put(box(2.2, 2.3, 0.1), '#2f6f5a', 0, 1.2, -0.27, { of: 'tin', view: false });
   yard.sign({ kind: 'board', words: 'কুকুর হইতে সাবধান', note: '(কুকুর নাই)', bg: '#26547c' }, 0, 1.75, -0.2, 1.7, 0.5);
+  yard.block(0, -0.35, 4.1, 0.3, { as: 'wall' });
   tree(yard.at(-0.6, 0, -2.6), 'palm', 1.25);
   tree(yard.at(1.1, 0, -2.2), 'banana');
   laundry(yard, 0, 4.6, -1.6, 3.8);
@@ -134,9 +135,11 @@ export function buildResidential(s: StreetBuilder): void {
 
   // The pitch: three stumps, a bat, and the window it is always about.
   for (const z of [-0.14, 0, 0.14]) put(box(0.06, 0.85, 0.06), '#e8c98a', -8, 0.42, -25 + z, small);
+  blockRound(-8, -25, 0.2);
   put(box(0.16, 0.7, 0.07), '#d9a45a', -7.4, 0.42, -25.6, { rz: 0.9, ...small });
   put(ball(0.09, 8, 6), '#b5232f', 3.4, 0.09, -25.2, small);
   put(box(0.5, 0.36, 0.3), '#8f95a3', 5.6, 0.18, -25, small);
+  block(5.6, -25, 0.5, 0.3, { top: 0.36 });
   put(box(0.5, 0.02, 0.06), '#efe6cd', -7.2, 0.03, -25, { ry: Math.PI / 2, sx: 4, ...small });
   sign(
     { kind: 'wall', words: 'এখানে ক্রিকেট নিষেধ', note: 'বল ফেরত নাই', bg: '#f0ead8' },
@@ -166,6 +169,7 @@ export function buildResidential(s: StreetBuilder): void {
   hide(31.8, -28.6, 0, 1.0);
   hide(-32, -21.4, -1.8, 0);
   rod(put, [-37.4, 0, -22.2], [-37.4, 3.2, -22.2], 0.05, '#5d6b74', { view: false });
+  blockRound(-37.4, -22.2, 0.12, { as: 'pole' });
   s.at(-37.4, 0, -22.2).sign(
     { kind: 'board', words: 'আবাসিক এলাকা', note: 'আস্তে ঝগড়া করুন', bg: '#26547c' },
     0,

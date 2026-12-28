@@ -189,18 +189,15 @@ test.describe('the player controller', () => {
         handle.step(1, false);
         if (![player.x, player.y, player.z, player.yaw].every(Number.isFinite)) return null;
         highest = Math.max(highest, player.y);
-        for (const b of street.boxes) {
-          const dx = player.x - Math.min(b.x1, Math.max(b.x0, player.x));
-          const dz = player.z - Math.min(b.z1, Math.max(b.z0, player.z));
-          deepest = Math.max(deepest, 0.5 - Math.hypot(dx, dz));
-        }
+        // What is low enough to stand on is no wall for who is up there.
+        deepest = Math.max(deepest, street.collision.depthAt(player.x, player.z, 0.5, Math.max(player.y, 1) + 0.25));
       }
       return { deepest, highest };
     });
     expect(worst).not.toBeNull();
-    // Two gaps in the street are a little narrower than the player, who squeezes through with a shoulder in the wall.
-    expect(worst!.deepest).toBeLessThan(0.12);
-    expect(worst!.highest).toBeLessThanOrEqual(1.5);
+    expect(worst!.deepest).toBeLessThan(0.05);
+    // A jump from the highest thing one can stand on.
+    expect(worst!.highest).toBeLessThanOrEqual(1.5 + 1.2);
   });
 
   test('the picture stands still while the game is paused', async ({ page }) => {

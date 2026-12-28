@@ -1,29 +1,29 @@
 {
  "query": "seed=3&event=returnDate",
- "inputs": "10x5 8x70 24x1 10x8 8x6 10x18 6x12 2x6 10x6 8x6 9x6 8x26 10x2 8x1 24x1 9x6 1x6 5x12 1x6 9x6 1x12 9x6 5x12 1x12 9x6 1x6 5x12 6x12 4x6 5x6 6x44 4x80 1x9 5x13 6x4 4x4 20x8 18x4 16x41 6x39 4x12 6x12 4x6 5x6 6x7 2x17 10x6 2x6 10x19 2x1 10x1 2x9 10x5 26x1 9x24 1x26",
+ "inputs": "10x6 8x69 24x1 8x14 10x12 2x12 6x6 2x6 10x12 9x18 8x6 10x6 8x6 10x12 2x26 6x1 22x1 10x2 9x12 5x6 4x30 5x42 1x30 5x5 4x73 2x5 6x15 4x3 5x3 21x1 20x6 21x1 17x3 16x42 5x12 9x4 1x12 9x91 1x48 17x1 1x5 6x12 2x6 10x6",
  "samples": [
-  "-21.895,0,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.895,-6.128,9.5,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.497,peek,sly # returnDate;announce;0;20;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,orate,happy # অ্যাঁ!|মেশিন ঠিক আছে, তারিখ ঠিক নাই!",
-  "-24.786,0,-12.288,-0.903,-5.92,4.613,run,happy # 10,1,1,1,7.333,-24.254,-12.435,9.454,46,1 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.591,shock,shock # returnDate;announce;0;20;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,orate,happy # আপা আসবে! আপা আসবে!|মেশিন ঠিক আছে, তারিখ ঠিক নাই!|+10|খাইছে!",
-  "-26.217,0,-17.714,-3.217,0.375,-9.091,run,angry # 30,2,2,2,7.967,-26.173,-16.94,9.432,76,1 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.91,-19.583,0.31,fly,dizzy|neta,hiding,-22.5,12.6,3.246,peek,sly # returnDate;announce;0;20;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,orate,happy # আমার নেতা কোথায়?|মেশিন ঠিক আছে, তারিখ ঠিক নাই!|আপা আসবে! আপা আসবে!|+20 (x2)",
-  "-19.761,0,-17.85,-5.396,6.023,4.826,run,happy # 30,2,2,2,6.967,-20.339,-18.085,9.482,108,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.91,-19.583,0.31,fly,dizzy|neta,hiding,-23.8,12.7,3.064,peek,sly|chamcha,hiding,-0.2,-19.9,-1.108,peek,sly # returnDate;active;0;19.717;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,orate,happy # আমার নেতা কোথায়?|ভাই, ভুল বুঝতেছেন!",
-  "-15.84,0,-14.771,-5.761,3.453,6.476,run,calm # 30,2,2,2,5.967,-15.897,-15.382,8.912,121,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.91,-19.583,0.31,fly,dizzy|neta,hiding,-23.8,12.7,2.874,peek,sly|chamcha,hiding,-0.2,-19.9,-1.32,peek,sly # returnDate;active;0;18.717;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,orate,happy # ভাই, ভুল বুঝতেছেন!",
-  "-19.884,0,-8.323,-6.308,-0.316,8.269,run,calm # 30,2,2,2,4.967,-19.765,-9.046,9.3,132,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-23.8,12.7,2.95,peek,sly|chamcha,hiding,-0.066,-19.855,-1.087,peek,sly # returnDate;active;0;17.717;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,orate,happy # ভাই, ভুল বুঝতেছেন!",
-  "-19.91,0,0.066,-6.283,0,8.4,run,calm # 30,2,2,2,3.967,-19.91,-0.706,9.279,2,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-22.5,12.6,2.957,peek,sly|chamcha,hiding,0.7,-19.6,-0.853,peek,sly # returnDate;active;0;16.717;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,orate,happy # কেউ দেখে নাই তো?",
-  "-18.253,0,4.46,-0.996,-0.336,0.299,idle,happy # 30,2,2,2,7.583,-18.167,4.339,9.202,16,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-23.46,12.674,2.631,peek,sly|chamcha,hiding,-0.104,-19.868,-0.661,peek,sly # returnDate;active;1;15.717;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,orate,happy # কেউ দেখে নাই তো?|1 / 3|ঘুরতেছে... থামছে!",
-  "-21.057,0,7.261,-0.786,-5.926,5.926,run,happy # 120,2,2,2,7.45,-20.522,6.726,8.24,68,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,detected,-23.8,12.7,2.653,shock,shock|chamcha,hiding,-0.2,-19.9,-0.649,peek,sly # returnDate;won;3;15.267;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,shock,happy # তারিখ: ৩১ ফেব্রুয়ারি, দেখি!|অ্যাঁ!",
-  "-23.697,0,12.974,-1.472,-7.726,0.811,run,calm # 120,2,2,2,6.45,-23.148,12.743,8.894,80,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,running,-27.553,12.049,4.199,waddle,scared|chamcha,hiding,-0.2,-19.9,-0.614,peek,sly # returnDate;won;3;15.267;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,shock,happy # তারিখ: ৩১ ফেব্রুয়ারি, দেখি!",
-  "-30.227,0,10.249,-2.66,-4.64,-5.584,run,angry # 150,3,3,3,7.967,-29.613,10.597,9.281,109,1 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,caught,-32.287,9.478,1.176,beg,scared|chamcha,hiding,0.7,-19.6,-0.769,peek,sly # returnDate;won;3;15.267;Hit the machine 3 times to stop the date.;1;dateMachine:-20:3;chamcha,,-22.6,3.3,0.6,shock,happy # তারিখ: ৩১ ফেব্রুয়ারি, দেখি!|আপা আসবে! আপা আসবে!|+30 (x3)",
-  "-25.883,0,8.009,-4.709,8.376,-0.05,run,happy # 150,3,3,3,7.233,-26.639,8.039,9.464,118,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,caught,-32.287,9.478,1.825,beg,scared|chamcha,hiding,0.7,-19.6,-0.788,peek,sly|neta,hiding,-13.1,-9.3,0.431,peek,sly #  # আপা আসবে! আপা আসবে!|+30 (x3)"
+  "-21.994,0,-6.858,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.994,-6.087,9.5,14,0 # neta,detected,-22.05,-11.5,0.011,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.49,peek,sly # returnDate;announce;0;20;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,orate,happy # অ্যাঁ!|এইবার ফাইনাল তারিখ!",
+  "-24.917,0,-12.34,-1.017,-6.644,3.732,run,happy # 10,1,1,1,7.333,-24.27,-12.41,9.44,46,1 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.582,shock,shock # returnDate;announce;0;20;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,orate,happy # আপা আসবে! আপা আসবে!|এইবার ফাইনাল তারিখ!|+10|খাইছে!",
+  "-26.542,0,-17.326,-2.532,-4.334,-6.546,run,calm # 10,1,1,1,6.333,-26.301,-16.685,9.453,61,0 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-29.677,-18.748,5.317,flail,scared|neta,hiding,-11.7,-19.2,-1.354,peek,sly # returnDate;announce;0;20;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,orate,happy # আমার নেতা কোথায়?|এইবার ফাইনাল তারিখ!",
+  "-30.014,0,-18.31,-5.929,1.69,6.423,run,angry # 30,2,2,2,7.633,-30.249,-18.607,9.307,105,1 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-32.83,-17.476,1.99,fly,dizzy|neta,hiding,-10.8,-19.6,-1.524,peek,sly # returnDate;active;0;19.717;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,orate,happy # আমার নেতা কোথায়?|আপা আসবে! আপা আসবে!|+20 (x2)",
+  "-27.192,0,-11.707,-5.498,5.931,5.943,run,happy # 30,2,2,2,6.633,-27.73,-12.256,9.429,123,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-32.83,-17.476,1.99,fly,dizzy|neta,hiding,-10.8,-19.6,-1.201,peek,sly|chamcha,hiding,-14.6,-9.5,-1.708,peek,sly # returnDate;active;0;18.717;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,orate,happy # ভাই, একটু কথা শুনেন!",
+  "-21.427,0,-8.796,-6.266,0.213,8.251,run,calm # 30,2,2,2,5.633,-21.523,-9.495,9.328,0,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-10.8,-19.6,-0.857,peek,sly|chamcha,detected,-14.6,-9.5,-1.531,shock,shock # returnDate;active;0;17.717;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,orate,happy # ভাই, একটু কথা শুনেন!|শশশ... চুপ!|ওরে বাবা!",
+  "-21.803,0,-0.845,-7.273,-5.723,2.14,run,calm # 30,2,2,2,4.633,-21.549,-1.333,9.364,15,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-11.7,-19.2,-0.524,peek,sly|chamcha,running,-9.409,-10.719,1.875,flail,scared # returnDate;active;0;16.717;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,orate,happy # ",
+  "-22.75,0,2.471,1.488,0.021,0.021,idle,angry # 30,2,2,2,7.783,-22.762,2.456,9.394,40,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-11.036,-19.495,-0.485,peek,sly|chamcha,running,-3.109,-11.543,1.85,flail,scared # returnDate;active;2;15.717;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,orate,happy # 1 / 3|ঘুরতেছে... থামছে!|আপা আসবে! আপা আসবে!|2 / 3",
+  "-18.101,0,1.861,2.344,6.006,-5.759,run,happy # 120,2,2,2,7.217,-18.672,2.327,9.5,85,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-10.8,-19.6,-0.364,peek,sly|chamcha,returning,-0.313,-10.242,0.019,tired,sly # returnDate;won;3;15.5;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,shock,happy # হাঁপায়ে গেছি!|তারিখ: ২৯½ পরশু, কোনো এক!",
+  "-12.156,0.03,-4.05,2.356,5.94,0,run,calm # 120,2,2,2,6.217,-12.701,-3.516,9.5,101,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-10.8,-19.6,-0.144,peek,sly|chamcha,returning,-1.41,-7.039,-0.553,tired,sly # returnDate;won;3;15.5;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,shock,happy # আজকে আবহাওয়াটা ভালো!|তারিখ: ২৯½ পরশু, কোনো এক!",
+  "-4.45,0.03,-5.23,1.571,8.4,-0.001,run,calm # 120,2,2,2,5.217,-5.221,-5.229,9.5,119,0 # chakhor,detected,-2,-6.1,-1.207,shock,shock|neta,hiding,-11.7,-19.2,0.378,peek,sly|chamcha,running,-1.691,-5.509,-1.482,flail,scared # returnDate;won;3;15.5;Hit the machine 3 times to stop the date.;1;dateMachine:-21:1;chamcha,,-23.6,1.3,0.6,shock,happy # ওরে বাবা!|তারিখ: ২৯½ পরশু, কোনো এক!|সর্বনাশ!",
+  "-5.346,0.03,-4.442,-2.069,-6.282,-3.388,run,happy # 190,4,4,4,7.583,-4.835,-4.423,9.5,21,2 # chakhor,caught,-2,-6.1,-1.211,faint,dizzy|neta,hiding,-11.7,-19.2,0.442,peek,sly|chamcha,caught,-1.691,-5.509,-1.465,fly,dizzy #  # আপা আসবে! আপা আসবে!|আপা আসবে! আপা আসবে!|+30 (x3)|+40 (x4)"
  ],
  "sounds": {
   "step": 60,
-  "talk": 14,
-  "gasp": 3,
+  "talk": 19,
+  "gasp": 5,
   "opening:returnDate": 1,
   "swing": 6,
-  "tag": 3,
+  "tag": 4,
   "poof": 1,
-  "act:tock": 12,
+  "act:tock": 11,
   "act:reel": 3,
   "prize": 1
  },
@@ -39,20 +39,25 @@
    "pts": 10
   },
   {
-   "t": 2.833,
+   "t": 3.5,
    "tag": "chamcha",
    "pts": 20
   },
   {
-   "t": 8.317,
+   "t": 8.083,
    "event": "returnDate",
    "phase": "won",
    "pts": 90
   },
   {
-   "t": 10.767,
-   "tag": "neta",
+   "t": 10.883,
+   "tag": "chakhor",
    "pts": 30
+  },
+  {
+   "t": 10.883,
+   "tag": "chamcha",
+   "pts": 40
   }
  ]
 }

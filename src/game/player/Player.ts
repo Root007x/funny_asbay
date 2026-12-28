@@ -3,8 +3,7 @@ import { tune } from '../config/tuning';
 import type { GameContext } from '../core/context';
 import { lerp, turnToward, type Point } from '../core/math';
 import { DUST, STARS } from '../effects/Particles';
-import { BOUNDS } from '../world/types';
-import { fall, jump, markBody, placeBody, run, type PlayerBody, type Surroundings } from './movement';
+import { fall, jump, markBody, placeBody, run, type PlayerBody } from './movement';
 import { PlayerAnimation } from './PlayerAnimation';
 import { PlayerAttack, type AttackKind, type AttackPhase } from './PlayerAttack';
 
@@ -58,7 +57,6 @@ export class Player implements PlayerBody {
   /** Where a shot goes; null: where the camera looks. */
   private aim: number | null = null;
   private readonly animation = new PlayerAnimation();
-  private readonly around: Surroundings = { boxes: [], solids: [], bounds: BOUNDS };
 
   /** The wanted movement, slowed by a heavy attack. One object, filled anew each step. */
   private readonly wish = { x: 0, z: 0, sprint: false };
@@ -127,7 +125,7 @@ export class Player implements PlayerBody {
   }
 
   private stepMovement(dt: number): void {
-    const { input, cameraRig, street, events } = this.game;
+    const { input, cameraRig, street } = this.game;
     const { wish } = this;
     const { state } = this.attack;
     const batting = state === 'HEAVY_CHARGE' || state === 'HEAVY_ATTACK';
@@ -136,10 +134,8 @@ export class Player implements PlayerBody {
     wish.x = x * pace;
     wish.z = z * pace;
     wish.sprint = sprint;
-    this.around.boxes = street.boxes;
-    this.around.solids = events.solids;
     const { yaw } = this;
-    run(this, wish, cameraRig.heading, this.around, dt);
+    run(this, wish, cameraRig.heading, street.collision, dt);
     if (batting) {
       // The shot goes at somebody near, or else where the camera looks, whichever way the feet go.
       this.yaw = yaw;
@@ -148,7 +144,7 @@ export class Player implements PlayerBody {
 
     if (this.jumpWish > 0 && jump(this)) this.jumpWish = 0;
     this.jumpWish -= dt;
-    if (fall(this, dt)) this.land();
+    if (fall(this, street.collision, dt)) this.land();
 
     const top = wish.sprint ? tune.sprint_speed : tune.walk_speed;
     this.animation.step(this.person, this, Math.hypot(wish.x, wish.z) * top);

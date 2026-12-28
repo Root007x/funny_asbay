@@ -1,23 +1,24 @@
 {
  "query": "seed=3&event=announce",
- "inputs": "10x5 8x70 24x1 10x8 8x6 10x18 6x12 2x6 10x6 8x6 9x6 8x30 10x4 2x24 10x2 2x18 6x6 4x54 6x18 4x6 5x6 4x6 5x12 4x18 5x32 21x1 1x13 9x2 1x16 9x7 1x6 9x4 1x4 9x3 1x3 9x2 1x2 9x1 1x1 9x1 1x1 9x1 1x1 17x1 5x27 4x10 5x5 4x3 20x1 5x2 6x48 4x6 5x12 6x18 4x6 6x6 2x7 6x1 2x2 6x2 10x1 2x1 10x10 2x6 10x34 2x1 18x1 10x33",
+ "inputs": "10x6 8x69 24x1 8x14 10x12 2x12 6x6 2x6 10x12 9x18 8x42 10x1 8x2 10x3 8x9 10x9 4x6 5x6 4x12 6x66 4x30 6x12 4x12 5x6 4x6 5x12 4x6 6x6 4x6 5x13 21x1 1x29 5x7 1x5 5x3 1x3 5x2 1x2 5x2 1x3 5x3 1x4 5x2 21x1 1x11 9x7 1x18 5x7 1x5 5x3 1x2 5x1 1x2 5x2 1x2 5x2 1x3 5x3 1x4 5x3 1x2 5x1 1x2 5x2 1x2 5x2 1x1 17x1 9x69 5x1 9x3 5x1 9x3 5x1 9x5 25x1 6x18 2x6 10x6 2x30 10x6 8x12 9x12 8x23",
  "samples": [
-  "-21.895,0,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.895,-6.128,9.5,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.497,peek,sly # announce;announce;0;32;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # অ্যাঁ!|মাইক টেস্ট, ওয়ান, টু, থ্রি... চার... পাঁচ...",
-  "-24.786,0,-12.288,-0.903,-5.92,4.613,run,happy # 10,1,1,1,7.333,-24.254,-12.435,9.454,46,1 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.591,shock,shock # announce;announce;0;32;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # আপা আসবে! আপা আসবে!|মাইক টেস্ট, ওয়ান, টু, থ্রি... চার... পাঁচ...|+10|খাইছে!",
-  "-26.402,0,-18.122,-2.294,-4.713,-4.932,run,calm # 10,1,1,1,6.333,-26.219,-17.461,9.444,61,0 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-32.187,-18.584,-1.304,flail,scared|neta,hiding,-22.5,12.6,3.251,peek,sly # announce;announce;0;32;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # আমি কিছু করি নাই!|মাইক টেস্ট, ওয়ান, টু, থ্রি... চার... পাঁচ...",
-  "-32.7,0,-17.196,-0.074,0.138,7.722,run,calm # 10,1,1,1,5.333,-32.608,-17.764,9.237,88,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-36.277,-22.567,-2.824,flail,scared|neta,hiding,-23.8,12.7,3.411,peek,sly # announce;active;0;31.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # আমি কিছু করি নাই!|আগের ঘোষণাটি ভুল ছিল, এইটাও...|ঝাড়ু! ঝাড়ু!",
-  "-33.786,0,-9.389,-0.77,-5.571,6.034,run,calm # 10,1,1,1,4.333,-33.37,-9.974,9.499,104,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-34.781,-28.033,-3.707,flail,scared|neta,hiding,-23.8,12.7,3.523,peek,sly # announce;active;0;30.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # আগের ঘোষণাটি ভুল ছিল, এইটাও...|ঝাড়ু! ঝাড়ু!",
-  "-32.267,0,-2.677,0.728,4.642,5.967,run,calm # 10,1,1,1,3.333,-32.509,-3.231,9.5,117,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-36.585,-30.58,-2.204,flail,scared|neta,hiding,-23.101,12.646,3.645,peek,sly # announce;active;0;29.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # এই ঘোষণা শেষ হইবে না...",
-  "-25.285,0,-0.697,2.066,6.908,-3.592,run,happy # 10,1,1,1,7.35,-25.958,-0.468,9.5,7,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-34.354,-29.202,-5.496,tired,sly|neta,hiding,-22.5,12.6,3.45,peek,sly # announce;active;1;28.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # এই ঘোষণা শেষ হইবে না...|একটু পানি খাই?|আমি একটা গাছ!|1 / 3|ঘোষণা... ঘো... ফুস!",
-  "-18.617,0,0.335,0.412,3.433,6.948,run,happy # 10,1,1,1,7.5,-19.1,-0.216,9.5,38,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-31.768,-26.616,-5.498,tired,sly|neta,hiding,-23.8,12.7,2.866,peek,sly # announce;active;2;27.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # যাহা বলিতেছিলাম... যাহা বলিতেছিলাম...|2 / 3|ঘোষণা... ঘো... ফুস!",
-  "-21.305,0,6.809,-0.785,-5.936,5.94,run,happy # 105,1,1,1,7.267,-20.764,6.263,8.652,98,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-29.181,-24.029,-5.498,tired,sly|neta,detected,-23.8,12.7,2.715,shock,shock # announce;won;3;27.383;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # যাহা বলিতেছিলাম... যাহা বলিতেছিলাম...|আহ! কী শান্তি!|সর্বনাশ!",
-  "-23.347,0,12.913,-1.314,-6.763,2.162,run,calm # 105,1,1,1,6.267,-22.931,12.493,8.71,115,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-26.594,-21.442,-5.498,tired,sly|neta,running,-27.417,12.37,4.348,waddle,scared # announce;won;3;27.383;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # আহ! কী শান্তি!",
-  "-29.786,0,9.534,-1.891,-9.476,-5.031,run,angry # 125,2,2,2,8,-29.222,10.035,9.369,10,1 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-24.008,-18.856,-5.498,tired,sly|neta,caught,-32.102,8.765,1.25,beg,scared # announce;won;3;27.383;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-19:-3 speaker:-17:5 speaker:-28:1; # আপা আসবে! আপা আসবে!|আহ! কী শান্তি!|+20 (x2)",
-  "-32.948,0,6.738,-2.355,-5.957,-5.935,run,happy # 125,2,2,2,7.517,-32.393,7.281,9.496,20,1 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-22.659,-17.844,-4.993,tired,sly|neta,caught,-32.102,8.765,3.094,beg,scared #  # আপা আসবে! আপা আসবে!|+20 (x2)"
+  "-21.994,0,-6.858,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.994,-6.087,9.5,14,0 # neta,detected,-22.05,-11.5,0.011,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.49,peek,sly # announce;announce;0;32;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # অ্যাঁ!|একটি বিশেষ ঘোষণা... একটি বিশেষ ঘোষণা...",
+  "-24.917,0,-12.34,-1.017,-6.644,3.732,run,happy # 10,1,1,1,7.333,-24.27,-12.41,9.44,46,1 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.582,shock,shock # announce;announce;0;32;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # আপা আসবে! আপা আসবে!|একটি বিশেষ ঘোষণা... একটি বিশেষ ঘোষণা...|+10|সর্বনাশ!",
+  "-25.718,0,-17.667,-3.146,0.067,-8.369,run,calm # 10,1,1,1,6.333,-25.753,-16.912,9.453,61,0 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-26.71,-22.156,2.997,flail,scared|neta,innocent,-11.79,-19.16,0.196,whistle,innocent # announce;announce;0;32;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # আমি তো দর্শক ছিলাম!|একটি বিশেষ ঘোষণা... একটি বিশেষ ঘোষণা...|ঝাড়ু! ঝাড়ু!",
+  "-26.7,0,-21.885,0.106,1.135,7.311,run,calm # 10,1,1,1,5.333,-26.808,-22.354,9.496,88,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-29.478,-27.834,4.025,flail,scared|neta,innocent,-11.79,-19.16,0.2,whistle,innocent # announce;active;0;31.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # আমি তো দর্শক ছিলাম!|আগের ঘোষণাটি ভুল ছিল, এইটাও...|ঝাড়ু! ঝাড়ু!",
+  "-31.462,0,-16.512,-0.785,-5.94,5.756,run,calm # 10,1,1,1,4.333,-30.917,-16.988,9.491,102,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-34.775,-30.588,4.166,flail,scared|neta,innocent,-11.79,-19.16,0.2,whistle,innocent # announce;active;0;30.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # আগের ঘোষণাটি ভুল ছিল, এইটাও...",
+  "-33.499,0,-9.253,-0.198,-1.597,7.671,run,calm # 10,1,1,1,3.333,-33.26,-9.907,9.479,117,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-33.803,-30.696,1.258,flail,scared|neta,innocent,-11.79,-19.16,0.2,whistle,innocent # announce;active;0;29.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # ঘোষণার আগে একটি ঘোষণা...",
+  "-32.055,0,-2.361,0.717,5.156,6.142,run,calm # 10,1,1,1,2.333,-32.367,-2.961,9.5,131,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-29.47,-28.502,0.79,tired,sly|neta,innocent,-11.79,-19.16,0.2,whistle,innocent # announce;active;0;28.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # ঘোষণার আগে একটি ঘোষণা...|আর পারি না!",
+  "-24.553,0,-0.333,1.139,7.086,3.172,run,happy # 10,1,1,1,7.033,-25.223,-0.579,9.5,20,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-26.907,-25.905,0.703,tired,sly|neta,innocent,-11.79,-19.16,0.2,whistle,innocent # announce;active;1;27.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # যাহা বলিতেছিলাম... যাহা বলিতেছিলাম...|ঘোষণা... ঘো... ফুস!",
+  "-17.023,0,0.381,1.182,7.188,2.908,run,happy # 10,1,1,1,7.133,-17.691,0.143,9.5,52,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-26.797,-22.293,0,tired,sly|neta,innocent,-11.79,-19.16,0.2,whistle,innocent # announce;active;2;26.65;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # ঘোষণা... ঘো... ফুস!|2 / 3",
+  "-10.161,0,0.314,2.35,5.958,-5.838,run,happy # 105,1,1,1,7.6,-10.717,0.803,9.5,107,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-28.12,-19.183,-0.504,tired,sly|neta,innocent,-11.79,-19.16,0.2,whistle,innocent # announce;won;3;26.05;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # আহ! কী শান্তি!|ভাই, কয়টা বাজে?",
+  "-4.22,0.03,-5.117,1.987,8.604,-5.986,run,calm # 125,2,2,2,8,-4.766,-4.731,9.5,137,1 # chakhor,caught,-2,-6.1,-1.154,twirl,dizzy|chamcha,hiding,-28.4,-18.3,1.012,peek,sly|neta,innocent,-11.79,-19.16,0.2,whistle,innocent # announce;won;3;26.05;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # আহ! কী শান্তি!|আপা আসবে! আপা আসবে!|+20 (x2)",
+  "-9.832,0.03,-4.82,-1.572,-8.392,-0.014,run,happy # 125,2,2,2,7.067,-9.066,-4.812,9.5,7,0 # chakhor,caught,-2,-6.1,-1.154,twirl,dizzy|chamcha,hiding,-28.4,-18.3,0.977,peek,sly|neta,innocent,-11.79,-19.16,0.2,whistle,innocent|chakhor,innocent,-1.61,13.24,0.126,sip,innocent # announce;won;3;26.05;Switch off all 3 loudspeakers before one wakes up again.;3;speaker:-21:1 speaker:-10:3 speaker:-30:0; # আহ! কী শান্তি!|আমি শুধু চা খাইতে আসছিলাম!",
+  "-10.034,0,-10.846,-3.147,0.058,-8.374,run,calm # 125,2,2,2,6.183,-10.063,-10.088,9.5,18,0 # chakhor,caught,-2,-6.1,-1.154,twirl,dizzy|chamcha,hiding,-29.7,-18,1.152,peek,sly|neta,innocent,-11.79,-19.16,0.365,whistle,innocent|chakhor,innocent,-1.61,13.24,0.198,sip,innocent #  # ভাই, কয়টা বাজে?|আমি শুধু চা খাইতে আসছিলাম!"
  ],
  "sounds": {
-  "step": 72,
-  "talk": 17,
+  "step": 68,
+  "talk": 18,
   "gasp": 3,
   "opening:announce": 1,
   "swing": 5,
@@ -39,14 +40,14 @@
    "pts": 10
   },
   {
-   "t": 8.2,
+   "t": 9.533,
    "event": "announce",
    "phase": "won",
    "pts": 95
   },
   {
    "t": 10.933,
-   "tag": "neta",
+   "tag": "chakhor",
    "pts": 20
   }
  ]

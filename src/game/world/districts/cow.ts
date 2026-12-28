@@ -58,7 +58,7 @@ export function buildCow(s: StreetBuilder): { x: number; z: number; update(t: nu
     0,
   );
   scene.add(cow);
-  block(4.1, 1.4, 2.6, 1.1);
+  block(4.1, 1.4, 2.6, 1.1, { as: 'animal' });
   blockView({ x0: 2.9, x1: 5.8, y0: 0, y1: 1.9, z0: 0.9, z1: 1.9 });
   return {
     x: 4.1,

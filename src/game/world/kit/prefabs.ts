@@ -7,6 +7,8 @@ export interface Prefab {
   /** Left out far from the camera. */
   small: boolean;
   shadow: boolean;
+  /** Set for what one bumps into: its radius, and its height if one can stand on it. */
+  solid?: { r: number; top?: number };
   draw: (put: Place['put']) => void;
 }
 
@@ -147,6 +149,7 @@ export const PREFABS = {
   chair: {
     small: false,
     shadow: true,
+    solid: { r: 0.36 },
     draw: (put) => {
       put(box(0.62, 0.06, 0.58), '#ffffff', 0, 0.52, 0);
       put(box(0.6, 0.1, 0.06), '#ffffff', 0, 1.12, -0.32, { rx: -0.16 });
@@ -161,6 +164,7 @@ export const PREFABS = {
   stool: {
     small: false,
     shadow: true,
+    solid: { r: 0.27, top: 0.53 },
     draw: (put) => {
       put(tube(0.24, 0.27, 0.06, 12), '#ffffff', 0, 0.5, 0);
       for (let i = 0; i < 4; i++) {
@@ -173,6 +177,7 @@ export const PREFABS = {
   basket: {
     small: true,
     shadow: false,
+    solid: { r: 0.36, top: 0.3 },
     draw: (put) => {
       put(new THREE.CylinderGeometry(0.36, 0.28, 0.3, 12, 1, true), '#ffffff', 0, 0.15, 0);
       put(new THREE.CylinderGeometry(0.27, 0.34, 0.28, 12, 1, true).scale(-1, 1, 1), '#c9c9c9', 0, 0.15, 0);
@@ -184,6 +189,7 @@ export const PREFABS = {
   crate: {
     small: false,
     shadow: true,
+    solid: { r: 0.34, top: 0.42 },
     draw: (put) => {
       for (const s of [-1, 1]) {
         put(box(0.7, 0.42, 0.05), '#ffffff', 0, 0.21, s * 0.24);
@@ -251,6 +257,7 @@ export const PREFABS = {
   pottedPlant: {
     small: true,
     shadow: false,
+    solid: { r: 0.26 },
     draw: (put) => {
       put(tube(0.24, 0.17, 0.34, 10), '#b9573a', 0, 0.17, 0);
       put(tube(0.27, 0.27, 0.07, 10), '#c9684a', 0, 0.34, 0);
@@ -278,6 +285,7 @@ export const PREFABS = {
   sack: {
     small: false,
     shadow: true,
+    solid: { r: 0.42, top: 0.7 },
     draw: (put) => {
       put(ball(0.4, 10, 8).scale(1.15, 0.85, 0.9), '#ffffff', 0, 0.32, 0);
       put(tube(0.13, 0.2, 0.16, 8), '#e6dcc4', 0, 0.68, 0);

@@ -6,7 +6,7 @@ import type { StreetBuilder } from '../StreetBuilder';
 
 /** The bus stand: three buses, a passenger shed, a ticket counter and places to hide. */
 export function buildBusStand(s: StreetBuilder): void {
-  const { put, block, hide, sign, many } = s;
+  const { put, block, blockRound, hide, sign, many } = s;
   bus(s.at(-27, 0, -9.4), {
     ...{ len: 8.4, color: '#d9344a', roof: '#0b7f86', route: 'বাসা - জ্যাম - বাসা' },
     ...{ name: 'উড়াল পরিবহন', words: 'বিরতিহীন (সব জায়গায় থামে)' },
@@ -44,14 +44,16 @@ export function buildBusStand(s: StreetBuilder): void {
   // Somebody has been waiting for a long time.
   put(rbox(0.7, 0.45, 0.35, 0.08), '#c8553d', -14.9, 0.83, -7.95, { small: true });
   put(rbox(0.5, 0.35, 0.3, 0.08), '#4f7cac', -14.9, 1.2, -7.95, { small: true });
-  block(-16, -8.35, 5, 0.9);
+  block(-16, -8.5, 5, 0.3, { as: 'wall' });
+  block(-16, -7.95, 4, 0.55, { top: 0.6 });
+  for (const x of [-18.2, -13.8]) blockRound(x, -6.7, 0.12, { as: 'pole' });
   hide(-14.6, -9.5, 1.5, 0.2);
   hide(-17.6, -9.6, -1.4, 0.2);
 
   // The name over the way in.
   for (const x of [-37, -32.6]) {
     put(tube(0.1, 0.13, 4.6, 8), '#5d6b74', x, 2.3, -7);
-    block(x, -7, 0.4, 0.4);
+    blockRound(x, -7, 0.16, { as: 'pole' });
   }
   put(box(4.8, 1.05, 0.12), '#3b3947', -34.8, 4.2, -7, { view: false });
   for (const turn of [0, Math.PI])
@@ -77,7 +79,7 @@ export function buildBusStand(s: StreetBuilder): void {
     });
   counter.sign({ kind: 'board', words: 'টিকিট কাউন্টার', bg: '#a83279' }, 0, 2.22, 0.06, 2.2, 0.42);
   counter.sign({ kind: 'menu', words: 'ভাড়া', note: 'বসে ২০|দাঁড়িয়ে ২০|ঝুলে ২৫' }, 0.8, 0.6, 0.05, 0.6, 0.8);
-  block(-28.4, -16.5, 2.4, 1.8);
+  block(-28.4, -16.5, 2.4, 1.8, { as: 'stall' });
   hide(-28.4, -18.3, -1.3, 0.3);
 
   // The wall to the residential street, painted by the pupils of the art school.
@@ -112,7 +114,7 @@ export function buildBusStand(s: StreetBuilder): void {
   block(-30.2, -7.2, 2.1, 1.0);
   put(tube(0.36, 0.36, 1.0, 14), '#26547c', -25.4, 0.5, -13.2);
   put(tube(0.38, 0.38, 0.05, 14), '#e9edf2', -25.4, 0.7, -13.2, { small: true });
-  block(-25.4, -13.2, 0.7, 0.7);
+  blockRound(-25.4, -13.2, 0.38);
   put(ball(0.16, 8, 6), '#e2283c', -25.4, 1.08, -13.2, { sy: 0.7, small: true });
   rubbish(s.at(-37, 0, -18.6));
   bench(s.at(-25, 0, -6.6));

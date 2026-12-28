@@ -1,6 +1,8 @@
 import type * as THREE from 'three';
 import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
+import { AREAS, outsideOf } from './areas';
+import { CollisionWorld } from './collision/CollisionWorld';
 import { buildBusStand } from './districts/busStand';
 import { buildCampus } from './districts/campus';
 import { buildCommercial } from './districts/commercial';
@@ -15,11 +17,12 @@ import { buildSouthSide } from './districts/southSide';
 import { buildTeaStall } from './districts/teaStall';
 import { createSky } from './sky';
 import { createStreetBuilder } from './StreetBuilder';
-import type { Box, HidingSpot } from './types';
+import type { HidingSpot } from './types';
 import { withoutInnerBoxes, type ViewBox } from './viewBlockers';
 
 export interface Street {
-  boxes: readonly Box[];
+  /** What people bump into and stand on. */
+  collision: CollisionWorld;
   /** What the camera must not look through. */
   viewBoxes: readonly ViewBox[];
   spots: HidingSpot[];
@@ -53,7 +56,7 @@ export function buildStreet(scene: THREE.Scene, shadows: boolean, rand: Rng): St
   s.finish();
   const viewBoxes = withoutInnerBoxes(s.viewBoxes);
   return {
-    boxes: s.boxes,
+    collision: new CollisionWorld([...s.colliders, ...outsideOf(AREAS)], s.floors),
     viewBoxes,
     spots: s.spots,
     tea,

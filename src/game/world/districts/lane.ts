@@ -6,7 +6,7 @@ import type { StreetBuilder } from '../StreetBuilder';
 
 /** Three low houses with shops, and the narrow lane between them with its washing and its bills. */
 export function buildLane(s: StreetBuilder): void {
-  const { put, hide, many } = s;
+  const { put, hide, many, block } = s;
   building(s.at(-5.5, 0, -13.4), {
     ...{ w: 9, d: 5.6, floors: 0, wall: '#e6bd7a', trim: '#b5573f', bays: [], sides: 'lrb' },
     shops: [
@@ -85,6 +85,7 @@ export function buildLane(s: StreetBuilder): void {
   // Pots, stairs, a bicycle: the lane belongs to those who live there.
   for (const z of [-12.4, -13, -17.3]) many('pottedPlant', 3.6, 0, z, { ry: z });
   put(box(0.5, 0.3, 1.1), '#c9beab', 14.05, 0.15, -11.4, { of: 'concrete', small: true });
+  block(14.05, -11.4, 0.5, 1.1, { top: 0.3 });
   bicycle(s.at(-0.62, 0, -15.6, Math.PI / 2));
   cat(s.at(8.6, 4.3, -8.8, 0.4));
   rubbish(s.at(-12.2, 0, -17.6, Math.PI / 2));

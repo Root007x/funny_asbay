@@ -1,5 +1,5 @@
 import { ball } from '../../characters/shapes';
-import { building, type BuildingPlan, type ShopFront } from '../kit/building';
+import { blockSlits, building, type BuildingPlan, type ShopFront } from '../kit/building';
 import {
   bench,
   dustbin,
@@ -171,7 +171,7 @@ function kiosk(p: Place, { w, color, look, goods }: Kiosk): void {
 export function buildCommercial(s: StreetBuilder): void {
   const { block, hide, many, put } = s;
   for (const [x, plan] of BLOCKS) building(s.at(x, 0, FRONTS, Math.PI), plan);
-  s.blockView({ x0: -44, x1: 9.6, y0: 0, y1: 12, z0: FRONTS + 0.5, z1: FRONTS + 8 });
+  blockSlits(s.at(-17.2, 0, FRONTS, Math.PI), 53.6);
 
   const things = ['#e2283c', '#ffd23c', '#35c4c9', '#7b3fa0', '#fff3d6', '#2f8f5b'];
   const row = (x: number, kiosks: Kiosk[]) => {
@@ -187,7 +187,7 @@ export function buildCommercial(s: StreetBuilder): void {
       { words: 'মেলা', note: 'আসছে বছর', bg: '#d6336c' },
       { words: 'গান', note: 'মাইক টেস্ট ১-২-৩', bg: '#26547c' },
     ]);
-    block(x, 18.6, total, 2.3);
+    block(x, 18.6, total, 2.3, { as: 'stall' });
     hide(x - total / 2 + 0.6, 16.9, -1.3, 0);
     hide(x + total / 2 + 0.6, 18.4, 0, 1.6);
   };
@@ -281,6 +281,7 @@ export function buildCommercial(s: StreetBuilder): void {
   // A cobbler's place under an umbrella-sized shadow: a box, a stool, one shoe.
   many('stool', -5.6, 0, 28.4, { color: '#8a5a2b', size: 0.8 });
   put(box(0.7, 0.4, 0.45), '#7d4a1e', -4.8, 0.2, 28.4, { of: 'wood', small: true });
+  block(-4.8, 28.4, 0.7, 0.45, { top: 0.4 });
   put(rbox(0.36, 0.14, 0.16, 0.06), '#26242d', -4.8, 0.47, 28.4, { small: true });
   put(ball(0.07, 7, 5), '#a5642a', -4.55, 0.45, 28.5, { small: true });
 }

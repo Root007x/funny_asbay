@@ -1,8 +1,6 @@
 import type { GameContext } from '../core/context';
 import { TAU, turnToward } from '../core/math';
 import { DUST } from '../effects/Particles';
-import { resolveCollisions } from '../world/NavGrid';
-import { BOUNDS } from '../world/types';
 import type { Npc } from './types';
 
 const RADIUS = 0.42;
@@ -34,14 +32,12 @@ export function chooseHeading({ nav, random }: GameContext, n: Npc, ax: number, 
 }
 
 /** Moves along the heading, bumping into things, with dust and footsteps. */
-export function walk({ street, events, particles, player, sound }: GameContext, n: Npc, speed: number, dt: number) {
+export function walk({ street, particles, player, sound }: GameContext, n: Npc, speed: number, dt: number) {
   const ease = Math.min(1, 12 * dt);
   n.vx += (Math.sin(n.dir) * speed - n.vx) * ease;
   n.vz += (Math.cos(n.dir) * speed - n.vz) * ease;
   const { x, z } = n;
-  n.x += n.vx * dt;
-  n.z += n.vz * dt;
-  resolveCollisions(n, RADIUS, street.boxes, events.solids, BOUNDS);
+  street.collision.move(n, n.vx * dt, n.vz * dt, RADIUS);
   n.stuck = Math.hypot(n.x - x, n.z - z) < speed * dt * 0.3 ? n.stuck + dt : 0;
   turnToward(n, Math.atan2(n.vx, n.vz), 14, dt);
   n.foot -= dt;

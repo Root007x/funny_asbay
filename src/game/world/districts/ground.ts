@@ -9,7 +9,7 @@ const PIECE = 26;
 
 /** A flat piece of ground from x0, z0 to x1, z1. */
 function flat(
-  { put }: Place,
+  { put, floor }: Place,
   x0: number,
   x1: number,
   z0: number,
@@ -18,6 +18,8 @@ function flat(
   color: string,
   of: Surface,
 ): void {
+  // Feet stand on the pavements; what lies lower still is only drawn so, to keep the colours apart.
+  if (y >= 0.03) floor((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, y);
   for (let x = x0; x < x1; x += PIECE)
     for (let z = z0; z < z1; z += PIECE) {
       const [w, d] = [Math.min(PIECE, x1 - x), Math.min(PIECE, z1 - z)];

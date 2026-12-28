@@ -1,30 +1,31 @@
 {
  "query": "seed=3&event=suitcase",
- "inputs": "10x5 8x70 24x1 10x8 8x6 10x18 6x12 2x6 10x6 8x6 9x6 8x25 10x1 8x5 24x1 8x4 9x48 6x54 4x6 5x12 4x6 6x12 4x6 5x18 1x18 5x10 4x48 6x7 4x5 6x3 4x3 6x2 1x35 5x3 1x20 5x8 1x7 5x4 6x12 2x10 6x5 2x4 6x2 2x2 6x2 2x2 6x1 2x1 6x1 2x1 6x1 2x2 6x2 2x2 6x1 5x2 9x5 5x3 9x78 1x45 17x1 1x8 9x36 8x19",
+ "inputs": "10x6 8x69 24x1 8x14 10x12 2x12 6x6 2x6 10x12 9x18 8x6 10x6 8x11 24x1 9x36 1x12 6x6 2x6 6x36 4x12 6x6 4x12 5x24 1x18 5x5 4x52 5x18 4x10 5x5 4x2 2x42 6x3 2x54 10x5 4x22 6x2 9x43 5x1 9x24 1x12 9x79 1x11 9x6 1x5 9x1 25x1 8x57",
  "samples": [
-  "-21.895,0,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.895,-6.128,9.5,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.497,peek,sly # suitcase;announce;0;32;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:-23:-1 case1:-16:6 case2:-21:7 case3:-17:-1 case4:-12:0;chamcha,,-20,3,0,weep,dizzy # অ্যাঁ!|আমার বেগুনি স্যুটকেস!",
-  "-24.786,0,-12.288,-0.903,-5.92,4.613,run,happy # 10,1,1,1,7.333,-24.254,-12.435,9.454,46,1 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.591,shock,shock # suitcase;announce;0;32;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:-23:-1 case1:-16:6 case2:-21:7 case3:-17:-1 case4:-12:0;chamcha,,-20,3,0,weep,dizzy # আপা আসবে! আপা আসবে!|আমার বেগুনি স্যুটকেস!|+10|ওরে বাবা!",
-  "-26.189,0,-17.689,-2.922,-0.964,-11.133,run,angry # 30,2,2,2,8,-26.159,-16.937,9.432,77,1 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.723,-20.086,0.22,beg,scared|neta,hiding,-9.6,-23.9,-1.119,peek,sly # suitcase;announce;0;32;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:-23:-1 case1:-16:6 case2:-21:7 case3:-17:-1 case4:-12:0;chamcha,,-20,3,0,weep,dizzy # আমি শুধু চা খাইতে আসছিলাম!|আমার বেগুনি স্যুটকেস!|আপা আসবে! আপা আসবে!|+20 (x2)",
-  "-22.316,0,-21.193,-1.019,-4.623,4.688,run,happy # 30,2,2,2,7,-22.162,-21.381,9.5,103,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.723,-20.086,1.841,beg,scared|neta,hiding,-9.6,-23.9,-1.367,peek,sly|chamcha,hiding,-0.2,-19.9,-1.165,peek,sly # suitcase;active;0;31.717;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:-23:-1 case1:-16:6 case2:-21:7 case3:-17:-1 case4:-12:0;chamcha,,-20,3,0,weep,dizzy # আমি শুধু চা খাইতে আসছিলাম!|আমার নেতা কোথায়?",
-  "-26.038,0,-15.126,0.711,5.149,6.122,run,calm # 30,2,2,2,6,-26.311,-15.715,9.451,114,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.723,-20.086,0.111,beg,scared|neta,hiding,-8.7,-23.9,-1.163,peek,sly|chamcha,hiding,-0.2,-19.9,-1.433,peek,sly # suitcase;active;0;30.717;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:-23:-1 case1:-16:6 case2:-21:7 case3:-17:-1 case4:-12:0;chamcha,,-20,3,0,weep,dizzy # আমার নেতা কোথায়?",
-  "-23.304,0,-11.25,1.554,8.299,0,run,calm # 30,2,2,2,5,-24.029,-11.272,9.491,135,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-8.7,-23.9,-0.907,peek,sly|chamcha,hiding,-0.2,-19.9,-1.238,peek,sly # suitcase;active;0;29.717;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:-23:-1 case1:-16:6 case2:-21:7 case3:-17:-1 case4:-12:0;chamcha,,-20,3,0,weep,dizzy # আমার নেতা কোথায়?",
-  "-21.673,0,-4.376,-0.276,-1.823,7.644,run,calm # 30,2,2,2,4,-21.636,-5.131,9.301,3,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-9.6,-23.9,-0.595,peek,sly|chamcha,hiding,0.7,-19.6,-1.023,peek,sly # suitcase;active;0;28.717;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:-23:-1 case1:-16:6 case2:-21:7 case3:-17:-1 case4:-12:0;chamcha,,-20,3,0,weep,dizzy # ",
-  "-17.71,0,-1.436,1.413,7.895,1.21,run,calm # 30,2,2,2,3,-18.434,-1.544,9.5,33,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-9.6,-23.9,-0.405,peek,sly|chamcha,hiding,0.21,-19.763,-0.828,peek,sly # suitcase;active;0;27.717;Find the PURPLE (বেগুনি) suitcase and bring it back.;0;case0:-23:-1 case1:-16:6 case2:-21:7 case3:-17:-1 case4:-12:0;chamcha,,-20,3,0,weep,dizzy # ভিতরে আরেকটা স্যুটকেস!|শুধু স্যান্ডেল!",
-  "-14.954,0,1.086,-1.14,-7.001,3.038,run,calm # 30,2,2,2,7.583,-14.357,0.859,9.5,49,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-8.7,-23.9,-0.207,peek,sly|chamcha,hiding,-0.2,-19.9,-0.599,peek,sly # suitcase;active;1;26.717;Got it! Take it back to the crying man.;0;case1:-16:6 case2:-21:7 case4:-14.954:1.086;chamcha,,-20,3,0,weep,dizzy # ভিতরে আরেকটা স্যুটকেস!|শুধু স্যান্ডেল!|1 / 2|এইটাই! এইটাই!",
-  "-15.805,0,0.634,2.349,5.914,-5.85,run,happy # 125,2,2,2,7.433,-16.331,1.131,9.5,91,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-8.7,-23.9,-0.305,peek,sly|chamcha,hiding,-0.2,-19.9,-0.657,peek,sly # suitcase;won;2;26.283;Got it! Take it back to the crying man.;0;case1:-16:6 case2:-21:7 case4:-18.8:3.3;chamcha,,-20,3,0,cheer,happy # গামছা পাইছি! আর কিছু দেখেন নাই তো?",
-  "-9.758,0,-5.033,1.785,7.581,-1.977,run,calm # 125,2,2,2,6.433,-10.374,-4.657,9.5,99,0 # chakhor,innocent,-2,-6.1,-0.246,sip,innocent|neta,hiding,-9.6,-23.9,-0.07,peek,sly|chamcha,hiding,0.7,-19.6,-0.642,peek,sly # suitcase;won;2;26.283;Got it! Take it back to the crying man.;0;case1:-16:6 case2:-21:7 case4:-18.8:3.3;chamcha,,-20,3,0,cheer,happy # গামছা পাইছি! আর কিছু দেখেন নাই তো?|আজকে আবহাওয়াটা ভালো!",
-  "-2.087,0,-6.032,2.31,6.354,-5.339,run,angry # 155,3,3,3,7.733,-2.751,-5.667,9.5,127,1 # chakhor,caught,-2,-6.1,-1.185,faint,dizzy|neta,hiding,-9.6,-23.9,0.316,peek,sly|chamcha,hiding,0.7,-19.6,-0.289,peek,sly # suitcase;won;2;26.283;Got it! Take it back to the crying man.;0;case1:-16:6 case2:-21:7 case4:-18.8:3.3;chamcha,,-20,3,0,cheer,happy # গামছা পাইছি! আর কিছু দেখেন নাই তো?|আপা আসবে! আপা আসবে!|আমি এখানে নাই!|+30 (x3)",
-  "0.8,0,-10.821,3.129,0.183,-8.324,run,happy # 155,3,3,3,7.017,0.72,-10.082,9.5,139,0 # chakhor,caught,-2,-6.1,-1.185,faint,dizzy|neta,hiding,-9.6,-23.9,0.606,peek,sly|chamcha,hiding,-0.2,-19.9,0.058,peek,sly|chakhor,hiding,12.7,-19.5,-0.566,peek,sly #  # ভাই, ভুল বুঝতেছেন!|আমি এখানে নাই!"
+  "-21.994,0,-6.858,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.994,-6.087,9.5,14,0 # neta,detected,-22.05,-11.5,0.011,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.49,peek,sly # suitcase;announce;0;32;Find the BLUE (নীল) suitcase and bring it back.;0;case0:-19:1 case1:-34:4 case2:-21:-3 case3:-34:0 case4:-26:1;chamcha,,-28,-1,0,weep,dizzy # অ্যাঁ!|আমার নীল স্যুটকেস!",
+  "-24.917,0,-12.34,-1.017,-6.644,3.732,run,happy # 10,1,1,1,7.333,-24.27,-12.41,9.44,46,1 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.582,shock,shock # suitcase;announce;0;32;Find the BLUE (নীল) suitcase and bring it back.;0;case0:-19:1 case1:-34:4 case2:-21:-3 case3:-34:0 case4:-26:1;chamcha,,-28,-1,0,weep,dizzy # আপা আসবে! আপা আসবে!|আমার নীল স্যুটকেস!|+10|ওরে বাবা!",
+  "-26.276,0,-17.436,-2.953,-0.925,-11.081,run,angry # 30,2,2,2,8,-26.206,-16.725,9.453,77,1 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.737,-19.847,0.189,fly,dizzy|neta,hiding,-12.75,-21.75,-1.156,peek,sly # suitcase;announce;0;32;Find the BLUE (নীল) suitcase and bring it back.;0;case0:-19:1 case1:-34:4 case2:-21:-3 case3:-34:0 case4:-26:1;chamcha,,-28,-1,0,weep,dizzy # আমি রাজনীতি করি না!|আমার নীল স্যুটকেস!|আপা আসবে! আপা আসবে!|+20 (x2)",
+  "-22.44,0,-20.61,-7.461,-6.023,0,run,happy # 30,2,2,2,7.067,-22.28,-20.63,9.438,108,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.737,-19.847,0.189,fly,dizzy|neta,hiding,-13.532,-21.359,-1.466,peek,sly|chamcha,hiding,-19,-9.4,-2.315,peek,sly # suitcase;active;0;31.717;Find the BLUE (নীল) suitcase and bring it back.;0;case0:-19:1 case1:-34:4 case2:-21:-3 case3:-34:0 case4:-26:1;chamcha,,-28,-1,0,weep,dizzy # আমি রাজনীতি করি না!|আমি একটা গাছ!|ওইটা আমার যমজ ভাই!",
+  "-26.821,0,-14.696,-6.443,-0.633,8.022,run,calm # 30,2,2,2,6.067,-26.682,-15.398,9.409,122,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.737,-19.847,0.189,fly,dizzy|neta,hiding,-13.75,-21.25,-1.19,peek,sly|chamcha,hiding,-17.6,-9.6,-2.207,peek,sly # suitcase;active;0;30.717;Find the BLUE (নীল) suitcase and bring it back.;0;case0:-19:1 case1:-34:4 case2:-21:-3 case3:-34:0 case4:-26:1;chamcha,,-28,-1,0,weep,dizzy # আমি একটা গাছ!|ওইটা আমার যমজ ভাই!",
+  "-21.641,0,-10.45,-6.054,1.908,6.928,run,calm # 30,2,2,2,5.067,-22.055,-10.864,9.499,137,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-13.75,-21.25,-0.72,peek,sly|chamcha,detected,-17.6,-9.6,-1.833,shock,shock # suitcase;active;0;29.717;Find the BLUE (নীল) suitcase and bring it back.;0;case0:-19:1 case1:-34:4 case2:-21:-3 case3:-34:0 case4:-26:1;chamcha,,-28,-1,0,weep,dizzy # ওরে বাবা!|ওইটা আমার যমজ ভাই!",
+  "-20.458,0,-2.597,-5.528,5.56,6.097,run,calm # 30,2,2,2,4.067,-20.869,-3.198,9.463,23,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-12.75,-21.75,-0.439,peek,sly|chamcha,running,-12.556,-12.435,-3.483,flail,scared # suitcase;active;0;28.717;Find the BLUE (নীল) suitcase and bring it back.;0;case0:-19:1 case1:-34:4 case2:-21:-3 case3:-34:0 case4:-26:1;chamcha,,-28,-1,0,weep,dizzy # ভিতরে আরেকটা স্যুটকেস!",
+  "-24.11,0,0.38,-7.854,-8.393,0.005,run,calm # 30,2,2,2,3.067,-23.346,0.375,9.5,46,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-13.041,-21.604,-0.419,peek,sly|chamcha,running,-13.3,-18.403,-3.14,flail,scared # suitcase;active;0;27.717;Find the BLUE (নীল) suitcase and bring it back.;0;case0:-19:1 case1:-34:4 case3:-34:0 case4:-26:1;chamcha,,-28,-1,0,weep,dizzy # ভিতরে আরেকটা স্যুটকেস!|পুরান পোস্টার!|আজকে আর মিটিং করব না!",
+  "-32.38,0,0.661,-8.007,-7.988,-0.995,run,calm # 30,2,2,2,2.067,-31.614,0.675,9.5,71,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-13.75,-21.25,-0.659,peek,sly|chamcha,returning,-12.368,-21.914,-0.895,tired,sly # suitcase;active;0;26.717;Find the BLUE (নীল) suitcase and bring it back.;0;case1:-34:4 case3:-34:0;chamcha,,-28,-1,0,weep,dizzy # আর পারি না!|পুরান পোস্টার!|শুধু স্যান্ডেল!",
+  "-30.958,0,0.781,-3.93,5.917,-5.902,run,calm # 30,2,2,2,7.467,-31.487,1.299,9.5,101,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-13.75,-21.25,-0.671,peek,sly|chamcha,returning,-13.182,-18.603,0,tired,sly # suitcase;active;1;25.717;Got it! Take it back to the crying man.;0;case1:-30.958:0.781;chamcha,,-28,-1,0,weep,dizzy # আর পারি না!|তিন কেজি পেঁয়াজ!|1 / 2|এইটাই! এইটাই!",
+  "-24.548,0.03,-3.5,-3.981,6.182,-5.282,run,happy # 120,2,2,2,7.183,-25.158,-3.138,9.5,10,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-12.75,-21.75,-0.601,peek,sly|chamcha,returning,-12.84,-15.088,0.015,tired,sly # suitcase;won;2;25.533;Got it! Take it back to the crying man.;0;case1:-26.8:-0.7;chamcha,,-28,-1,0,cheer,happy # গামছা পাইছি! আর কিছু দেখেন নাই তো?",
+  "-18.588,0,-9.386,-3.927,5.94,-5.94,run,calm # 120,2,2,2,6.183,-19.134,-8.84,9.5,27,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-12.75,-21.75,-0.474,peek,sly|chamcha,detected,-12.839,-11.918,-1.005,shock,shock # suitcase;won;2;25.533;Got it! Take it back to the crying man.;0;case1:-26.8:-0.7;chamcha,,-28,-1,0,cheer,happy # অ্যাঁ!|শশশ... চুপ!|গামছা পাইছি! আর কিছু দেখেন নাই তো?",
+  "-14.159,0,-14.263,3.136,0.1,-8.356,run,happy # 150,3,3,3,7.583,-14.213,-13.518,9.376,60,1 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,detected,-13.75,-21.25,-0.072,shock,shock|chamcha,caught,-12.745,-12.044,-2.235,beg,scared # suitcase;won;2;25.533;Got it! Take it back to the crying man.;0;case1:-26.8:-0.7;chamcha,,-28,-1,0,cheer,happy # আপা আসবে! আপা আসবে!|ওরে বাবা!|+30 (x3)|গামছা পাইছি! আর কিছু দেখেন নাই তো?",
+  "-14.151,0,-18.179,3.142,0.001,-8.4,run,happy # 150,3,3,3,7.117,-14.152,-17.408,9.425,66,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,detected,-13.75,-21.25,-0.115,shock,shock|chamcha,caught,-12.745,-12.044,-2.857,beg,scared|chamcha,innocent,-36.16,-8.7,0.11,whistle,innocent #  # ওরে বাবা!|+30 (x3)"
  ],
  "sounds": {
-  "step": 59,
-  "talk": 16,
-  "gasp": 3,
+  "step": 71,
+  "talk": 21,
+  "gasp": 5,
   "opening:suitcase": 1,
   "swing": 3,
   "tag": 3,
-  "poof": 2,
-  "act:open": 2,
+  "poof": 1,
+  "act:open": 4,
   "act:found": 1,
   "prize": 1
  },
@@ -40,19 +41,19 @@
    "pts": 10
   },
   {
-   "t": 2.867,
+   "t": 2.933,
    "tag": "chamcha",
    "pts": 20
   },
   {
-   "t": 9.3,
+   "t": 10.05,
    "event": "suitcase",
    "phase": "won",
-   "pts": 95
+   "pts": 90
   },
   {
-   "t": 11.533,
-   "tag": "chakhor",
+   "t": 12.383,
+   "tag": "chamcha",
    "pts": 30
   }
  ]

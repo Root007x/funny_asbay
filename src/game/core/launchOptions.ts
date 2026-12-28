@@ -4,6 +4,8 @@ export interface LaunchOptions {
   manual: boolean;
   /** ?debug=1 puts a handle on window.game while the loop runs as usual. */
   debug: boolean;
+  /** ?collision=1 shows what people bump into and where they can walk; see CollisionDebug. */
+  collision: boolean;
   /** ?render=cheap draws small and without shadows, for headless runs. */
   cheap: boolean;
   /** ?seed=<n> replays the same chances. */
@@ -21,6 +23,7 @@ export function readLaunchOptions(search: string): LaunchOptions {
   return {
     manual: params.get('manual') === '1',
     debug: params.get('debug') === '1',
+    collision: params.get('collision') === '1',
     cheap: params.get('render') === 'cheap',
     seed: Number(params.get('seed')) || null,
     scene: params.get('scene'),

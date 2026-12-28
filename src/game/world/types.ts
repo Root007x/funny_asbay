@@ -22,6 +22,3 @@ export interface HidingSpot {
   /** Who hides here now. */
   user: object | null;
 }
-
-/** The part of the street people can walk on. */
-export const BOUNDS: Box = { x0: -38, x1: 38, z0: -31, z1: 29 };

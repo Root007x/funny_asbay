@@ -74,7 +74,7 @@ function stall(p: Place, { awning, heaps, words, price }: Stall): void {
   if (price) sign({ kind: 'menu', words: 'দাম', note: price }, 1.1, 0.4, 0.615, 0.6, 0.62);
   many('basket', -1.0, 0, -1.05, { color: '#4f8fd0' });
   if (rand() < 0.6) many('basket', 0.2, 0, -1.05, { color: '#e2283c' });
-  block(0, 0, 3.1, 1.7);
+  block(0, 0.05, 3.1, 1.9, { as: 'stall' });
 }
 
 /** Sacks of rice and pulses, open at the top. */
@@ -96,7 +96,7 @@ function gate(p: Place): void {
   for (const x of [-2.1, 2.1]) {
     put(box(0.36, 4.2, 0.36), '#c9573f', x, 2.1, 0, { of: 'plaster' });
     put(box(0.5, 0.5, 0.5), '#ecdcbb', x, 0.25, 0, { of: 'concrete', view: false });
-    block(x, 0, 0.5, 0.5);
+    block(x, 0, 0.5, 0.5, { as: 'wall' });
   }
   put(box(4.9, 1.0, 0.14), '#3b3947', 0, 4.1, 0);
   for (const turn of [0, Math.PI])
@@ -174,7 +174,8 @@ export function buildMarket(s: StreetBuilder): void {
     });
   }
   spices.many('stool', 0.75, 0, -0.55, { color: '#4f7cac' });
-  spices.block(0, 0.1, 2.2, 1.6);
+  // The baskets, close enough together to be one thing.
+  spices.block(0, 0.42, 2.1, 1.3, { as: 'stall', top: 0.36 });
 
   sacks(s.at(35.6, 0, 22.3, -Math.PI / 2), 3);
   sacks(s.at(34.2, 0, 27.9, Math.PI), 4);
@@ -186,7 +187,6 @@ export function buildMarket(s: StreetBuilder): void {
     many('crate', x, 0, z, { ry: Math.PI / 2, color: c });
     many('crate', x, 0.42, z, { ry: Math.PI / 2, color: c });
   }
-  s.block(9.9, 24.95, 0.6, 1.4);
 
   // The shops at the back, under one roof each, look out over the stalls.
   const back = (

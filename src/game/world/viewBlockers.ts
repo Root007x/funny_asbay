@@ -63,12 +63,15 @@ export function gatherAround(
   z: number,
   reach: number,
   margin: number,
+  /** Gets what was left out for being overhead: the camera may look past it, but not stay in it. */
+  overhead: ViewBox[] = [],
 ): void {
-  into.length = 0;
+  into.length = overhead.length = 0;
   for (const b of boxes) {
     const away = Math.max(b.x0 - x, x - b.x1, b.z0 - z, z - b.z1);
-    if (away > reach || (away < margin && b.y0 > HEADROOM)) continue;
-    into.push(b);
+    if (away > reach) continue;
+    if (away < margin && b.y0 > HEADROOM) overhead.push(b);
+    else into.push(b);
   }
 }
 

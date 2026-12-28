@@ -2,11 +2,13 @@ import * as THREE from 'three';
 import type { PartTransform } from '../characters/shapes';
 import type { Rng } from '../core/random';
 import { Batch } from './Batch';
-import { PREFABS, type PrefabName } from './kit/prefabs';
+import { boxCollider, roundCollider, type Collider, type ColliderKind } from './collision/colliders';
+import type { Floor } from './collision/CollisionWorld';
+import { PREFABS, type Prefab, type PrefabName } from './kit/prefabs';
 import { SignAtlas } from './SignAtlas';
 import type { SignLook } from './signPainter';
 import { createStreetMaterial, type Surface } from './surfaces';
-import type { Box, HidingSpot } from './types';
+import type { HidingSpot } from './types';
 import { toViewBox, type ViewBox } from './viewBlockers';
 
 /** The street is merged in squares of this size, so that what is out of the picture is not drawn. */
@@ -15,6 +17,8 @@ const SQUARE = 26;
 const WIDE_SQUARE = 40;
 /** Small things are not drawn when their square begins farther away than this, at full detail. */
 const SMALL_REACH = 40;
+/** Ready-made things that stand no higher than this are in people's way. */
+const ON_THE_GROUND = 0.5;
 
 export interface PutOptions extends PartTransform {
   /** What it is made of; without it, plain paint. */
@@ -33,6 +37,13 @@ export interface ManyOptions {
   color?: string;
 }
 
+export interface BlockOptions {
+  /** What it is; without it, a piece of furniture. */
+  as?: ColliderKind;
+  /** Its height, if one can jump onto it and stand there. Without it, it stops people at any height. */
+  top?: number;
+}
+
 /**
  * A place to build at, with its own origin and direction. Everything is given relative to it: +x to the right and +z
  * toward whoever looks at its front.
@@ -46,8 +57,12 @@ export interface Place {
   many: (kind: PrefabName, x: number, y: number, z: number, o?: ManyOptions) => void;
   /** A painted sign, w by h, facing +z. */
   sign: (look: SignLook, x: number, y: number, z: number, w: number, h: number, o?: PartTransform) => void;
-  /** A wall to bump into, centred at x, z. */
-  block: (x: number, z: number, w: number, d: number) => void;
+  /** A box to bump into, centred at x, z. It turns with the place. */
+  block: (x: number, z: number, w: number, d: number, o?: BlockOptions) => void;
+  /** The same for something round. */
+  blockRound: (x: number, z: number, r: number, o?: BlockOptions) => void;
+  /** Ground that lies y higher than the place itself: paving, a step. */
+  floor: (x: number, z: number, w: number, d: number, y: number) => void;
   /** Something the camera must not enter, for shapes that do not go through put(). */
   blockView: (box: ViewBox) => void;
   /** A hiding place at x, z; whoever is there leans out by px, pz to look. */
@@ -63,7 +78,9 @@ export interface StreetBuilder extends Place {
 }
 
 export interface BuiltStreet {
-  boxes: Box[];
+  /** Everything to bump into. */
+  colliders: Collider[];
+  floors: Floor[];
   spots: HidingSpot[];
   /** Everything large that was put, for the camera. Complete once finished. */
   viewBoxes: ViewBox[];
@@ -86,7 +103,8 @@ interface Crowd {
 export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: Rng): StreetBuilder & BuiltStreet {
   const squares = new Map<string, { large: Batch; small: Batch }>();
   const crowds = new Map<string, Crowd>();
-  const boxes: Box[] = [];
+  const colliders: Collider[] = [];
+  const floors: Floor[] = [];
   const spots: HidingSpot[] = [];
   const viewBoxes: ViewBox[] = [];
   const signs = new SignAtlas();
@@ -138,14 +156,29 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
       if (!crowd) crowds.set(key, (crowd = { kind, matrices: [], colors: [] }));
       crowd.matrices.push(matrix);
       crowd.colors.push(color);
+      const { solid } = PREFABS[kind] as Prefab;
+      const wy = matrix.elements[13];
+      // Those on tables, carts and balconies are out of the way.
+      if (!solid || wy > ON_THE_GROUND) return;
+      const top = solid.top === undefined ? undefined : wy + solid.top * sy;
+      colliders.push(roundCollider('furniture', wx, wz, solid.r * Math.max(sx, sz), top));
     },
     sign(look, x, y, z, w, h, o = {}) {
       signs.add(look, w, h, transform(x, y, z, o).premultiply(frame));
     },
-    block(x, z, w, d) {
-      const flat = { x0: x - w / 2, x1: x + w / 2, y0: 0, y1: 1, z0: z - d / 2, z1: z + d / 2 };
-      const { x0, x1, z0, z1 } = turned(frame, flat);
-      boxes.push({ x0, x1, z0, z1 });
+    block(x, z, w, d, { as = 'furniture', top } = {}) {
+      const at = new THREE.Vector3(x, 0, z).applyMatrix4(frame);
+      const [cos, , sin] = frame.elements;
+      colliders.push(boxCollider(as, at.x, at.z, w, d, Math.atan2(-sin, cos), top));
+    },
+    blockRound(x, z, r, { as = 'furniture', top } = {}) {
+      const at = new THREE.Vector3(x, 0, z).applyMatrix4(frame);
+      colliders.push(roundCollider(as, at.x, at.z, r, top));
+    },
+    floor(x, z, w, d, y) {
+      const flat = { x0: x - w / 2, x1: x + w / 2, y0: y, y1: y, z0: z - d / 2, z1: z + d / 2 };
+      const { x0, x1, y1, z0, z1 } = turned(frame, flat);
+      floors.push({ x0, x1, z0, z1, y: y1 });
     },
     blockView(box) {
       viewBoxes.push(turned(frame, box));
@@ -175,7 +208,8 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
     ...placeAt(new THREE.Matrix4()),
     scene,
     shadows,
-    boxes,
+    colliders,
+    floors,
     spots,
     viewBoxes,
     finish() {

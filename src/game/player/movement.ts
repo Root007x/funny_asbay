@@ -1,12 +1,13 @@
 import { tune } from '../config/tuning';
-import { markPrevious, turnToward, type Moving, type Point } from '../core/math';
+import { clamp, markPrevious, turnToward, type Moving, type Point } from '../core/math';
 import type { MoveIntent } from '../input/InputController';
-import { resolveCollisions } from '../world/NavGrid';
-import type { Box } from '../world/types';
+import { STEP_UP, type CollisionWorld } from '../world/collision/CollisionWorld';
 
-const RADIUS = 0.5;
-/** The street is flat. */
-const GROUND = 0;
+/** The player is an upright capsule: this wide, and as high as whatever is in the way. */
+export const PLAYER_RADIUS = 0.5;
+export const PLAYER_HEIGHT = 2.3;
+/** How fast the feet follow a kerb or a step up or down. */
+const CLIMB = 5;
 /** A push of the stick this small does not turn the player. */
 const TURN_THRESHOLD = 0.1;
 
@@ -25,16 +26,10 @@ export interface PlayerBody extends Moving {
   speed: number;
 }
 
-export interface Surroundings {
-  boxes: readonly Box[];
-  solids: readonly (Point & { r: number })[];
-  bounds: Box;
-}
-
 /** Puts a body at rest on the ground. */
 export function placeBody(o: PlayerBody, at: Point, yaw: number): void {
   o.x = at.x;
-  o.y = GROUND;
+  o.y = 0;
   o.z = at.z;
   o.yaw = yaw;
   o.vx = o.vy = o.vz = o.speed = 0;
@@ -53,7 +48,7 @@ export function markBody(o: PlayerBody): void {
  * Runs along the ground: eases toward the wanted velocity, slides along what is in the way and turns.
  * heading: the camera's yaw. At 0 it looks along -z, so "forward" runs to -z.
  */
-export function run(o: PlayerBody, wish: MoveIntent, heading: number, around: Surroundings, dt: number): void {
+export function run(o: PlayerBody, wish: MoveIntent, heading: number, world: CollisionWorld, dt: number): void {
   const sin = Math.sin(heading);
   const cos = Math.cos(heading);
   const wishX = wish.x * cos + wish.z * sin;
@@ -67,13 +62,21 @@ export function run(o: PlayerBody, wish: MoveIntent, heading: number, around: Su
 
   const fromX = o.x;
   const fromZ = o.z;
-  const freeX = (o.x += o.vx * dt);
-  const freeZ = (o.z += o.vz * dt);
-  resolveCollisions(o, RADIUS, around.boxes, around.solids, around.bounds);
+  const freeX = o.x + o.vx * dt;
+  const freeZ = o.z + o.vz * dt;
+  world.move(o, o.vx * dt, o.vz * dt, PLAYER_RADIUS, o.y + STEP_UP);
   stopInto(o, o.x - freeX, o.z - freeZ);
   o.speed = Math.hypot(o.x - fromX, o.z - fromZ) / dt;
 
   if (Math.hypot(wishX, wishZ) > TURN_THRESHOLD) turnToward(o, Math.atan2(wishX, wishZ), tune.turn_rate, dt);
+  if (o.grounded) followGround(o, world, dt);
+}
+
+/** Walks up and down kerbs and steps; over a higher edge, the ground is gone. */
+function followGround(o: PlayerBody, world: CollisionWorld, dt: number): void {
+  const ground = world.groundAt(o.x, o.z, o.y + STEP_UP);
+  if (o.y - ground > STEP_UP) o.grounded = false;
+  else o.y += clamp(ground - o.y, -CLIMB * dt, CLIMB * dt);
 }
 
 /** Takes away the speed into a wall and keeps the speed along it. pushX, pushZ: how the wall moved the body. */
@@ -97,13 +100,16 @@ export function jump(o: PlayerBody): boolean {
 }
 
 /** Falls. Returns true in the step that lands. */
-export function fall(o: PlayerBody, dt: number): boolean {
+export function fall(o: PlayerBody, world: CollisionWorld, dt: number): boolean {
   if (o.grounded) return false;
+  const reach = o.y + STEP_UP;
   // Exact for a steady pull, so the height does not depend on the length of a step.
   o.y += o.vy * dt - 0.5 * tune.gravity * dt * dt;
   o.vy -= tune.gravity * dt;
-  if (o.y > GROUND || o.vy > 0) return false;
-  o.y = GROUND;
+  if (o.vy > 0) return false;
+  const ground = world.groundAt(o.x, o.z, reach);
+  if (o.y > ground) return false;
+  o.y = ground;
   o.vy = 0;
   o.grounded = true;
   return true;

@@ -28,6 +28,7 @@ import type { PropStock } from './events/props/PropKit';
 import type { Prop } from './events/props/types';
 import { InputController } from './input/InputController';
 import { Crowd } from './npc/Crowd';
+import { PLAYER_RADIUS } from './player/movement';
 import { Player, PLAYER_START } from './player/Player';
 import { FiguresScene } from './scenes/FiguresScene';
 import { PauseScene } from './scenes/PauseScene';
@@ -37,7 +38,7 @@ import type { GameScene } from './scenes/types';
 import { buildStreet, type Street } from './world/buildStreet';
 import { FONT_FAMILY } from './world/fonts';
 import { NavGrid } from './world/NavGrid';
-import { BOUNDS } from './world/types';
+import { AREAS, hullOf } from './world/areas';
 import { createGameStore, type FrameValues, type GameStore } from '../store/gameStore';
 
 /** Decoration has its own chances, so puffs and paint never change the chase. */
@@ -113,7 +114,9 @@ export class Game implements GameContext {
     const { scene, shadows } = this.stage;
     const decor = mulberry(DECOR_SEED);
     this.street = buildStreet(scene, shadows, decor);
-    this.nav = new NavGrid(BOUNDS, this.street.boxes);
+    const { collision } = this.street;
+    this.nav = new NavGrid(hullOf(AREAS), (x, z) => collision.solidAt(x, z, PLAYER_RADIUS));
+    this.nav.seal(PLAYER_START);
     this.nav.settle([...this.street.spots, this.street.tea], PLAYER_START);
     this.particles = new Particles(scene, decor);
     this.sweep = new BroomSweep(scene);
@@ -285,6 +288,7 @@ export class Game implements GameContext {
 
   step(dt = STEP): void {
     if (this.input.pressed('mute')) this.toggleMute();
+    this.street.collision.dynamic = this.events.solids;
     this.scenes[this.scene].update(dt);
     this.input.endStep();
   }
