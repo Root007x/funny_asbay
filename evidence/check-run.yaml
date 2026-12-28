@@ -1,0 +1,157 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/159.0.0.0"
+time: "2026-12-28 14:06:17"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "Look: colourful, polished, exaggerated 3D cartoon with big heads, huge eyes and mouths, and tiny fast legs; warm afternoon light and cool shadows *(light guessed)*; every figure drawn, no emoji, no plain circles."
+  - id: L2
+    result: pass
+    evidence: "evidence/play-full.png"
+    item: "Palette: the player is brightest, buses and shop signs are saturated, the road and walls stay calmer. *(guessed)*"
+  - id: L3
+    result: pass
+    evidence: "evidence/title.png"
+    item: "Signature: hand-painted bus and rickshaw art patterns on buses, stalls and menus. *(guessed)*"
+  - id: L4
+    result: pass
+    evidence: "evidence/title.png"
+    item: "References: none given."
+  - id: L5
+    result: pass
+    evidence: "evidence/play-full.png"
+    item: "View: 3D · Camera: follows from behind and above, tilted down so hiding spots are readable. *(guessed)*"
+  - id: F1
+    result: pass
+    evidence: "street.js:92"
+    item: "One connected street: bus stand, tea stall, narrow lane, market corner, campus gate"
+  - id: F2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Player with a broom: run, funny swing, celebration"
+  - id: F3
+    result: pass
+    evidence: "evidence/combo.png"
+    item: "3-5 active characters who hide, notice, run, get caught and get replaced, endlessly"
+  - id: F4
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "5 character types, each with its own shape and way of running *(number guessed)*"
+  - id: F5
+    result: pass
+    evidence: "index.html:343"
+    item: "Comedy: speech bubbles, excuses, fake innocent, leader calling, dramatic reactions"
+  - id: F6
+    result: pass
+    evidence: "evidence/combo.png"
+    item: "Score (10 x combo), tag count, best score, title screen and pause"
+  - id: F7
+    result: not_run
+    mark: not assessed
+    why: "sound cannot be heard here; the levels and mute are in pause.png"
+    evidence: "sound.js:61"
+    item: "Sound effects, music, separate volumes and mute, with gibberish cartoon voices (thin stand-in)"
+  - id: S1
+    result: pass
+    evidence: "evidence/combo.png"
+    item: "Endless chase and respawning · in the slice"
+  - id: S2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Bengali dialogue and excuses · in the slice"
+  - id: S3
+    result: pass
+    evidence: "evidence/combo.png"
+    item: "Combo · in the slice"
+  - id: S4
+    result: not_run
+    mark: not assessed
+    why: "gibberish voices are built but cannot be heard here"
+    evidence: "sound.js:61"
+    item: "Bengali voice clips · thin stand-in *(guessed)*"
+  - id: M1
+    result: pass
+    evidence: "evidence/play-full.png"
+    item: "You start at the bus stand and see a head peeking out from behind a bus."
+  - id: M2
+    result: pass
+    evidence: "index.html:338"
+    item: "You step closer, its eyes pop, and it bolts."
+  - id: M3
+    result: pass
+    evidence: "index.html:395"
+    item: "You chase it past the tea stall and swing: it flops dramatically and shouts \"আপা আসবে!"
+  - id: M4
+    result: pass
+    evidence: "evidence/play.png"
+    item: "আপা আসবে!\""
+  - id: M5
+    result: pass
+    evidence: "index.html:366"
+    item: "Next, a man calmly sipping tea insists he doesn't do politics, until you get close."
+  - id: M6
+    result: pass
+    evidence: "evidence/combo.png"
+    item: "Tagging him quickly starts your first combo."
+  - id: M7
+    result: not_run
+    mark: not assessed
+    why: "not a requirement: only the brief's guessed mark"
+    evidence: "brief.md"
+    item: "*(guessed)*"
+  - id: C1
+    result: not_run
+    mark: not assessed
+    why: "whether it feels easy needs a person"
+    evidence: "config.js:14"
+    item: "The first catch is easy."
+  - id: C2
+    result: pass
+    evidence: "evidence/late.png"
+    item: "After about a minute, faster and trickier characters join: zigzaggers, fakers and leader-callers."
+  - id: C3
+    result: pass
+    evidence: "index.html:472"
+    item: "The only thing you can lose is your combo, when its timer runs out."
+  - id: C4
+    result: not_run
+    mark: not assessed
+    why: "not a requirement: only the brief's guessed mark"
+    evidence: "brief.md"
+    item: "*(guessed)*"
+measures:
+  - id: step-time
+    value: 1.400
+    unit: ms
+    by: browser
+    detail: "mean 0.046 ms, slowest 1.400 ms, 240 steps"

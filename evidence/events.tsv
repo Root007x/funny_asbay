@@ -1,0 +1,51 @@
+ok	a sounds	38 rendered	peaks 0.02 to 0.39	silent: 	clipped: 	alike: 0	missing: 
+ok	announce	seed 3	played	won	+95	4.7 s	4 own lines	0 left behind
+ok	announce	seed 8	played	won	+95	5.5 s	5 own lines	0 left behind
+ok	announce	seed 21	played	won	+100	4.4 s	4 own lines	0 left behind
+ok	announce	seed 3	left alone	lost	+10	34.6 s	6 own lines	0 left behind
+ok	convoy	seed 3	played	won	+95	4.8 s	5 own lines	0 left behind
+ok	convoy	seed 21	played	won	+95	4.8 s	5 own lines	0 left behind
+ok	convoy	seed 8	played	won	+95	4.8 s	5 own lines	0 left behind
+ok	convoy	seed 3	left alone	lost	+10	28.6 s	3 own lines	0 left behind
+ok	countdown	seed 8	played	won	+85	16.6 s	5 own lines	0 left behind
+ok	countdown	seed 3	played	won	+85	16.6 s	5 own lines	0 left behind
+ok	countdown	seed 21	played	won	+85	16.6 s	5 own lines	0 left behind
+ok	countdown	seed 3	left alone	lost	+10	34.6 s	7 own lines	0 left behind
+ok	gate	seed 3	played	won	+95	5 s	5 own lines	0 left behind
+ok	gate	seed 21	played	won	+95	5 s	5 own lines	0 left behind
+ok	gate	seed 8	played	won	+95	5 s	5 own lines	0 left behind
+ok	gate	seed 3	left alone	lost	+10	30.6 s	2 own lines	0 left behind
+ok	gatekeeper	seed 3	played	won	+95	8.1 s	3 own lines	0 left behind
+ok	gatekeeper	seed 8	played	won	+95	7.1 s	3 own lines	0 left behind
+ok	gatekeeper	seed 21	played	won	+95	6.9 s	3 own lines	0 left behind
+ok	gatekeeper	seed 3	left alone	lost	+10	36.6 s	2 own lines	0 left behind
+ok	leaderCall	seed 3	played	won	+95	7 s	4 own lines	0 left behind
+ok	leaderCall	seed 21	played	won	+95	7.1 s	4 own lines	0 left behind
+ok	leaderCall	seed 8	played	won	+95	6.5 s	4 own lines	0 left behind
+ok	leaderCall	seed 3	left alone	lost	+10	28.6 s	2 own lines	0 left behind
+ok	newsVan	seed 3	played	won	+90	9.2 s	5 own lines	0 left behind
+ok	newsVan	seed 8	played	won	+90	9.4 s	5 own lines	0 left behind
+ok	newsVan	seed 21	played	won	+90	10 s	5 own lines	0 left behind
+ok	newsVan	seed 3	left alone	lost	+10	32.6 s	2 own lines	0 left behind
+ok	press	seed 3	played	won	+85	11.3 s	4 own lines	0 left behind
+ok	press	seed 21	played	won	+85	11.3 s	4 own lines	0 left behind
+ok	press	seed 8	played	won	+85	11.3 s	4 own lines	0 left behind
+ok	press	seed 3	left alone	lost	+10	28.6 s	6 own lines	0 left behind
+ok	returnDate	seed 8	played	won	+95	4 s	3 own lines	0 left behind
+ok	returnDate	seed 21	played	won	+95	4.3 s	3 own lines	0 left behind
+ok	returnDate	seed 3	left alone	lost	+10	22.6 s	1 own lines	0 left behind
+ok	returnDate	seed 3	played	won	+95	4.2 s	3 own lines	0 left behind
+ok	rumour	seed 3	played	won	+85	6.6 s	7 own lines	0 left behind
+ok	rumour	seed 21	played	won	+80	6.8 s	7 own lines	0 left behind
+ok	rumour	seed 8	played	won	+85	6.1 s	7 own lines	0 left behind
+ok	rumour	seed 3	left alone	lost	+10	30.6 s	2 own lines	0 left behind
+ok	speech	seed 3	played	won	+90	11 s	8 own lines	0 left behind
+ok	speech	seed 8	played	won	+90	11 s	8 own lines	0 left behind
+ok	speech	seed 21	played	won	+90	11 s	8 own lines	0 left behind
+ok	speech	seed 3	left alone	lost	+10	30.6 s	6 own lines	0 left behind
+ok	suitcase	seed 8	played	won	+95	4.7 s	4 own lines	0 left behind
+ok	suitcase	seed 3	played	won	+100	4 s	3 own lines	0 left behind
+ok	suitcase	seed 21	played	won	+95	6.7 s	6 own lines	0 left behind
+ok	suitcase	seed 3	left alone	lost	+10	34.6 s	1 own lines	0 left behind
+ok	endless	900 s	16 events	16 won	score 2770	gaps 45 to 58.3 s	leaderCall press returnDate gate convoy suitcase countdown announce gatekeeper speech newsVan rumour leaderCall press returnDate announce
+ok	errors	none

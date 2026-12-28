@@ -1,0 +1,27 @@
+L1	pass	evidence/figures.png	big heads, eyes and mouths, warm light and cool shadows, all drawn
+L2	pass	evidence/play-full.png	bright player, saturated buses and signs, calm road
+L3	pass	evidence/title.png	painted flower panels on buses, stalls and the menu
+L4	pass	evidence/title.png	no reference game was named, none used
+L5	pass	evidence/play-full.png	3D, from behind and above; the first hider can be read by the bus
+F1	pass	street.js:92	bus stand, tea stall, lane, campus gate and market are all built; gate in long.png, stall in play.png
+F2	pass	evidence/play.png	swing and cheer clips play; the run shows in title.png
+F3	pass	evidence/combo.png	3 active, caught ones replaced, runners seen running and going back to hide
+F4	pass	evidence/figures.png	five outlines, five gaits in people.js CLIPS
+F5	pass	index.html:343	bubbles, excuse, fake innocent seen; leader call and all four reactions in code
+F6	pass	evidence/combo.png	10 then 20 at x2, tagged 2, best 30; title.png and pause.png
+F7	not_assessed	sound.js:61	sound cannot be heard here; the levels and mute are in pause.png
+S1	pass	evidence/combo.png	replacements arrive after each tag
+S2	pass	evidence/play.png	the shout, then an excuse from lines.js
+S3	pass	evidence/combo.png	Combo x2 with its timer bar
+S4	not_assessed	sound.js:61	gibberish voices are built but cannot be heard here
+M1	pass	evidence/play-full.png	the leader leans out from behind the red bus
+M2	pass	index.html:338	shock clip and face, then flee
+M3	pass	index.html:395	the first tag always plays faint, with the shout
+M4	pass	evidence/play.png	the shout in Bengali
+M5	pass	index.html:366	sips and talks until bolt_radius
+M6	pass	evidence/combo.png	a second quick tag gives x2
+M7	not_assessed	brief.md	not a requirement: only the brief's guessed mark
+C1	not_assessed	config.js:14	whether it feels easy needs a person
+C2	pass	evidence/late.png	selfie bhai arrives after 70 s; mic at 45 s; fakes and leader calls rise in index.html:318
+C3	pass	index.html:472	only the combo resets when its timer ends
+C4	not_assessed	brief.md	not a requirement: only the brief's guessed mark

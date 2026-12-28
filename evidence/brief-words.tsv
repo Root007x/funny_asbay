@@ -1,0 +1,16 @@
+3D	three.js street with a perspective camera, light and shadows	evidence/play.png
+colorful, polished, exaggerated 3D cartoon	saturated buses, canopies and flags, toon shading with ink outlines	evidence/play.png
+Funny character proportions	heads near half the body, short fast legs, a pot belly, a tall thin one	evidence/figures.png
+Oversized facial expressions	big eyes, brows and mouths that stretch per mood (people.js FACES)	evidence/figures.png
+Comedic running animations	six different gaits through AnimationMixer (people.js CLIPS)	evidence/play.png
+Exaggerated scared reactions	a shock jump, then faint, beg, fly off or twirl when tagged	evidence/figures.png
+Colorful Bangladeshi street	bus stand, tea stall, lane, market canopies, campus gate, rickshaws, a cow, Bengali signs	evidence/play.png
+Detailed buses, tea stalls, shops, and walls	painted bus panels, kettle and glasses, produce, posters (street.js)	evidence/play.png
+Smooth character animations	blended clips, drawn between fixed steps	evidence/play.png
+Good lighting and shadows	warm low sun, violet sky fill, a shadow map that follows the player (off in the cheap check shots)	evidence/play-full.png
+Cinematic but lightweight	merged meshes and instancing; resolution, then shadows, drop on a slow device	evidence/play-full.png
+a polished casual	arcade HUD, combo bar, stick and broom button	evidence/phone.png
+not a realistic violence simulator	a tag ends in stars, a puff and an excuse	evidence/play.png
+colorful speech bubbles	a bubble colour per character above the head	evidence/play.png
+polished arcade-style interface	painted-panel menu, ink-outlined HUD	evidence/title.png
+Funny cartoon background	the cast chased in circles behind the title	evidence/title.png

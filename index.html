@@ -1,0 +1,629 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
+<!-- Question: Is chasing and tagging still funny after five minutes? -->
+<!-- Date: 2026-12-28 -->
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>APA ASHBE!</title>
+<style>
+  /* The game's own Bengali letters, so every phone shapes them the same way */
+  @font-face { font-family: "Apa Bengali"; src: url("assets/NotoSansBengali-ExtraBold.ttf") format("truetype"); font-weight: 100 900; font-display: swap; unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC; }
+  :root { --ink: #2a1626; --cream: #fff6df; --red: #e2283c; --sun: #ffd23c; --teal: #0b7f86; --plum: #7a1f4d;
+    --bn: "Apa Bengali","Noto Sans Bengali","Hind Siliguri","Nirmala UI","Kohinoor Bangla","Bangla Sangam MN","Vrinda",sans-serif;
+    --u: clamp(13px, 1.55vmin + 0.25vw, 26px); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f6c98b; overscroll-behavior: none; }
+  body { font: 700 var(--u)/1.35 var(--bn); color: var(--ink); font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+  canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  [hidden] { display: none !important; }
+  #float, #hud { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+
+  .bubble { position: absolute; left: 0; top: 0; width: max-content; max-width: min(17em, 60vw); padding: .4em .85em .35em; background: var(--c, #fff); color: var(--ink); border: .17em solid var(--ink); border-radius: 1.1em; font-weight: 800; font-size: 1.12em; text-align: center; will-change: transform; }
+  .bubble::before, .bubble::after { content: ""; position: absolute; left: 50%; top: 100%; border: solid transparent; }
+  .bubble::before { margin-left: -.62em; border-width: .75em .62em 0; border-top-color: var(--ink); }
+  .bubble::after { margin-left: -.4em; margin-top: -.06em; border-width: .52em .4em 0; border-top-color: var(--c, #fff); }
+  .bubble.loud { font-size: 1.45em; }
+  .bubble.quiet { font-size: 1em; }
+  .pop { position: absolute; left: 0; top: 0; font-size: 1.7em; line-height: 1.2; font-weight: 900; color: #fff; background: var(--red); border: .12em solid var(--ink); border-radius: .5em; padding: 0 .45em; white-space: nowrap; }
+
+  .panel { background: var(--cream); border: .2em solid var(--ink); border-radius: .8em; box-shadow: 0 .28em 0 var(--ink); }
+  #hud { padding: max(.8em, env(safe-area-inset-top)) max(.9em, env(safe-area-inset-right)) max(.8em, env(safe-area-inset-bottom)) max(.9em, env(safe-area-inset-left)); }
+  #left { position: absolute; display: flex; gap: .55em; }
+  .stat { padding: .25em .85em .3em; min-width: 5.2em; }
+  .stat small { display: block; font-size: .82em; font-weight: 700; color: #6b4a5c; }
+  .stat b { display: block; font-size: 1.75em; line-height: 1.1; font-weight: 900; }
+  #combo { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; padding: .2em 1.1em .5em; background: var(--red); color: #fff; min-width: 9em; }
+  #combo b { font-size: 2.1em; line-height: 1.15; font-weight: 900; }
+  #combo i { display: block; height: .5em; background: #7d1020; border-radius: .3em; overflow: hidden; }
+  #combo i span { display: block; height: 100%; background: var(--sun); transform-origin: left; }
+  #pauseBtn { position: absolute; right: max(.9em, env(safe-area-inset-right)); width: 3.3em; height: 3.3em; min-width: 46px; min-height: 46px; pointer-events: auto; padding: 0; display: grid; grid-template-columns: .55em .55em; gap: .45em; place-content: center; }
+  #pauseBtn span { width: .55em; height: 1.35em; background: var(--ink); border-radius: .15em; }
+  #news { position: absolute; left: 50%; bottom: 1em; transform: translateX(-50%); background: var(--red); color: #fff; padding: .35em 1.1em; width: max-content; max-width: 92vw; text-align: center; font-size: 1.1em; }
+  #cheer { position: absolute; left: 50%; top: 24%; transform: translate(-50%, -50%) rotate(-4deg); font-size: 3em; line-height: 1.3; font-weight: 900; color: var(--sun); background: var(--plum); border: .09em solid var(--ink); border-radius: .4em; padding: .02em .5em; white-space: nowrap; }
+  #hint { position: absolute; left: 50%; bottom: 5em; transform: translateX(-50%); padding: .45em 1.1em; width: max-content; max-width: 90vw; text-align: center; font-size: 1.15em; }
+  #arrow { position: absolute; left: 0; top: 0; width: 3.4em; height: 3.4em; margin: -1.7em 0 0 -1.7em; }
+
+  /* Random events: a ribbon that announces and pays, and a card with the task */
+  #ribbon { position: absolute; left: 50%; top: 26%; width: max-content; max-width: 94vw; transform: translate(-50%, -50%); text-align: center; padding: .3em 1.6em .4em; background: var(--plum); color: #fff; border-color: var(--ink); }
+  #ribbon.won, #ribbon.lost { top: 15%; } #ribbon.won { background: var(--teal); } #ribbon.lost { background: #5b4a57; }
+  #ribbon small { display: block; font-size: 1.15em; font-weight: 800; color: var(--sun); } #ribbon b { display: block; font-size: 2.3em; line-height: 1.35; font-weight: 900; } #ribbon span { display: block; font-size: 1.05em; }
+  #event { position: absolute; left: max(.9em, env(safe-area-inset-left)); top: calc(max(.8em, env(safe-area-inset-top)) + 5em); width: 19em; max-width: calc(100vw - 1.8em); padding: .4em .85em .6em; }
+  #event header { display: flex; justify-content: space-between; align-items: baseline; gap: .6em; color: var(--plum); font-weight: 900; font-size: 1.12em; } #event header b { white-space: nowrap; color: var(--red); font-size: 1.2em; }
+  #event p { margin: .1em 0 .45em; font-weight: 700; }
+  #event i { display: block; height: .6em; background: #d9c6a0; border: .12em solid var(--ink); border-radius: .4em; overflow: hidden; } #event i span { display: block; height: 100%; background: var(--teal); transform-origin: left; } #event.late i span { background: var(--red); }
+  body.busy #cheer { top: 45%; }
+
+  .menu { position: fixed; inset: 0; display: flex; align-items: center; padding: 4vmin 5vw; overflow: auto; touch-action: pan-y; }
+  .card { width: min(27em, 100%); margin: auto 0; padding: 0 1.4em 1.3em; overflow: hidden; }
+  .band { height: 2.5em; margin: 0 -1.4em 1em; background-size: auto 100%; background-repeat: repeat-x; background-position: center; border-bottom: .2em solid var(--ink); }
+  h1 { margin: 0; font: 900 3.7em/1 var(--bn); letter-spacing: -.02em; color: var(--red); }
+  h1 + p { margin: .15em 0 .8em; font-size: 1.6em; font-weight: 800; color: var(--plum); }
+  h2 { margin: 0 0 .5em; font: 900 2.2em/1.1 var(--bn); }
+  button { font: 800 1.1em/1.2 var(--bn); color: var(--ink); background: var(--cream); border: .18em solid var(--ink); border-radius: .75em; padding: .6em 1.1em; min-height: 46px; box-shadow: 0 .22em 0 var(--ink); cursor: pointer; }
+  button:active { transform: translateY(.18em); box-shadow: 0 .04em 0 var(--ink); }
+  button:focus-visible, input:focus-visible { outline: .2em solid #2f6bff; outline-offset: .15em; }
+  button.go { width: 100%; font-size: 1.6em; background: var(--sun); }
+  .row { display: flex; gap: .6em; margin-top: .75em; } .row button { flex: 1; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: .15em .9em; margin: 1em 0 0; font-weight: 600; } .card dt { font-weight: 800; } .card dd { margin: 0; }
+  .levels { margin-top: .9em; display: grid; grid-template-columns: auto 1fr; gap: .4em .9em; align-items: center; } .levels input { width: 100%; height: 1.8em; accent-color: var(--red); touch-action: pan-x; }
+  #title .card { background: var(--cream); }
+  #pause { justify-content: center; background: rgba(42, 22, 38, .45); }
+
+  #touch { position: fixed; inset: 0; pointer-events: none; }
+  #stick { position: absolute; width: 8.6em; height: 8.6em; border-radius: 50%; border: .22em solid var(--ink); background: rgba(255, 246, 223, .55); transform: translate(-50%, -50%); }
+  #stick span { position: absolute; left: 50%; top: 50%; width: 3.8em; height: 3.8em; margin: -1.9em 0 0 -1.9em; border-radius: 50%; background: var(--sun); border: .2em solid var(--ink); }
+  #broomBtn { position: absolute; right: max(1.3em, env(safe-area-inset-right)); bottom: max(1.3em, env(safe-area-inset-bottom)); width: 8em; height: 8em; border-radius: 50%; background: var(--sun); pointer-events: auto; padding: 0; touch-action: none; }
+  #broomBtn svg { width: 74%; height: 74%; pointer-events: none; }
+  .taps, body.touch .keys { display: none !important; } body.touch .taps { display: grid !important; }
+  body.touch #news { bottom: auto; top: 7.4em; } body.touch.event #news { top: 15em; } body.touch #hint { bottom: 11.5em; }
+  @media (max-width: 620px) {
+    :root { --u: 14px; }
+    .stat { min-width: 4.3em; padding: .2em .6em; } #left .best { display: none; }
+    #combo { left: auto; right: max(4.6em, 60px); transform: none; min-width: 6.6em; padding: .2em .7em .45em; } #combo b { font-size: 1.7em; }
+    .menu { align-items: flex-start; } #title .card { margin: 0 auto; } h1 { font-size: 3em; } #cheer { font-size: 2.6em; }
+  }
+  @media (max-height: 520px) { :root { --u: 12.5px; } .card dl { margin-top: .5em; } .band { height: 1.6em; margin-bottom: .5em; } h1 { font-size: 2.6em; } }
+  .names { position: absolute; font-size: 1.25em; font-weight: 800; padding: .1em .7em; transform: translate(-50%, 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="float"></div>
+<div id="hud" hidden>
+  <div id="left">
+    <div class="stat panel"><small>Score</small><b id="score">0</b></div>
+    <div class="stat panel"><small>Tagged</small><b id="tags">0</b></div>
+    <div class="stat panel best"><small>Best</small><b id="best">0</b></div>
+  </div>
+  <div id="combo" class="panel" hidden><b id="comboN">x2</b><i><span id="comboBar"></span></i></div>
+  <button id="pauseBtn" tabindex="-1" aria-label="Pause"><span></span><span></span></button>
+  <div id="event" class="panel" hidden><header><span id="evName"></span><b id="evCount"></b></header><p id="evTask"></p><i><span id="evBar"></span></i></div>
+  <div id="ribbon" class="panel" hidden><small id="ribTop"></small><b id="ribName"></b><span id="ribSub"></span></div>
+  <div id="cheer" hidden></div>
+  <div id="hint" class="panel" hidden></div>
+  <div id="news" class="panel" hidden></div>
+  <svg id="arrow" viewBox="-20 -20 40 40" hidden><path id="arrowPath" d="M17 0 L-4 -14 L-4 -6 L-15 -6 L-15 6 L-4 6 L-4 14 Z" fill="#ffd23c" stroke="#2a1626" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+<div id="touch" hidden>
+  <div id="stick" hidden><span></span></div>
+  <button id="broomBtn" tabindex="-1" aria-label="Swing the broom"><svg viewBox="0 0 64 64"><path d="M9 55 L35 29" stroke="#2a1626" stroke-width="9" stroke-linecap="round"/><path d="M9 55 L35 29" stroke="#a5642a" stroke-width="5" stroke-linecap="round"/><path d="M31 25 L39 33 L59 27 Q62 10 53 8 Q42 2 36 6 Z" fill="#f0c264" stroke="#2a1626" stroke-width="3" stroke-linejoin="round"/><path d="M38 26 L52 11 M35 24 L43 7 M41 29 L58 20" stroke="#a5642a" stroke-width="2.4" stroke-linecap="round"/><path d="M29 27 L37 35" stroke="#e2283c" stroke-width="6" stroke-linecap="round"/></svg></button>
+</div>
+<div id="title" class="menu" hidden>
+  <div class="card panel">
+    <div class="band"></div>
+    <h1>APA ASHBE!</h1><p>আপা আসবে!</p>
+    <button class="go" id="startBtn">Start Game</button>
+    <div class="row"><button id="muteBtn">Sound: on</button></div>
+    <dl class="keys"><dt>WASD / Arrows</dt><dd>Run</dd><dt>Space</dt><dd>Swing the broom</dd><dt>P</dt><dd>Pause</dd><dt>M</dt><dd>Sound on or off</dd></dl>
+    <dl class="taps"><dt>Drag</dt><dd>Run</dd><dt>Broom button</dt><dd>Swing when you are near</dd></dl>
+  </div>
+</div>
+<div id="pause" class="menu" hidden>
+  <div class="card panel" style="margin:auto">
+    <div class="band"></div>
+    <h2>Paused</h2>
+    <button class="go" id="resumeBtn">Keep chasing</button>
+    <div class="row"><button id="restartBtn">Restart score</button><button id="muteBtn2">Sound: on</button></div>
+    <div class="levels">
+      <label for="vMusic">Music</label><input id="vMusic" type="range" min="0" max="1" step="0.05" data-key="music_volume">
+      <label for="vFx">Effects</label><input id="vFx" type="range" min="0" max="1" step="0.05" data-key="effects_volume">
+      <label for="vVoice">Voices</label><input id="vVoice" type="range" min="0" max="1" step="0.05" data-key="voice_volume">
+    </div>
+  </div>
+</div>
+<script src="vendor/three.js"></script>
+<script src="config.js"></script>
+<script src="lines.js"></script>
+<script src="sound.js"></script>
+<script src="people.js"></script>
+<script src="street.js"></script>
+<script src="event-lines.js"></script>
+<script src="event-engine.js"></script>
+<script src="event-props.js"></script>
+<script src="event-list.js"></script>
+<script>
+'use strict';
+// ---- Built to be checked ----------------------------------------------------------------
+const params = new URLSearchParams(location.search);
+const tune = new Proxy({}, { get: (_, k) => CONFIG[k].value }); // live: tune.player_speed is CONFIG.player_speed.value
+const STEP = 1 / 60;            // simulation step in seconds; motion is per second, never per frame
+const clock = window.GAME_CLOCK || { now: () => performance.now() / 1000 }; // a check may inject one
+const CHEAP = params.get('render') === 'cheap'; // a headless shot or check: 3D draws cheap; players never see it
+const mulberry = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), s | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+let rng = mulberry(1);          // every gameplay random call reads this, never Math.random
+const fx = mulberry(99);        // decoration only: puffs and paint, never the chase
+const events = [];              // window.game.events: anything the game wants a run to see
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(rng() * a.length)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const save = { get(k, d) { try { return localStorage.getItem('apa-ashbe-' + k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('apa-ashbe-' + k, v); } catch { /* private mode: the score lasts this visit */ } } };
+
+// ---- Screen ---------------------------------------------------------------------------
+const TOUCHY = matchMedia('(pointer: coarse)').matches;
+const renderer = new THREE.WebGLRenderer({ canvas: $('game'), antialias: !CHEAP, powerPreference: 'high-performance' });
+const SHADOWS = !CHEAP;
+renderer.shadowMap.enabled = SHADOWS; renderer.shadowMap.type = THREE.PCFShadowMap;
+const scene3 = new THREE.Scene(); scene3.background = new THREE.Color('#ffd9a0'); scene3.fog = new THREE.Fog('#ffd9a0', 38, 85);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 130);
+scene3.add(new THREE.HemisphereLight('#fff1d6', '#8a7fb5', 1.75));
+const sun = new THREE.DirectionalLight('#ffe2ad', 2.5); sun.castShadow = SHADOWS;
+sun.shadow.mapSize.set(TOUCHY ? 1024 : 2048, TOUCHY ? 1024 : 2048); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.04;
+Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 20, bottom: -20, near: 1, far: 70 });
+scene3.add(sun, sun.target);
+let sharp = CHEAP ? 0.5 : Math.min(devicePixelRatio || 1, TOUCHY ? 1.6 : 2);
+let wide = 1; // pulls the camera back on tall screens
+function fit() {
+  renderer.setPixelRatio(sharp); renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; wide = camera.aspect < 1 ? 1.25 + (1 - camera.aspect) * 0.35 : 1; camera.updateProjectionMatrix();
+}
+addEventListener('resize', () => { fit(); cardBox = null; }); fit();
+// Slow device: lower the resolution first, then drop the shadows. Looks only, never the rules.
+let slowSum = 0, slowN = 0;
+function easeOff(ms) {
+  if (CHEAP || params.has('manual') || ms > 250) return;
+  slowSum += ms; if (++slowN < 90) return;
+  const mean = slowSum / slowN; slowSum = slowN = 0;
+  if (mean < 23) return;
+  if (sharp > 1) { sharp = Math.max(1, sharp - 0.35); fit(); } else if (sun.castShadow) sun.castShadow = false; else if (sharp > 0.7) { sharp = 0.7; fit(); }
+}
+
+// ---- The street, and where one can walk -----------------------------------------------------
+const street = buildStreet(scene3, SHADOWS, fx);
+const CELL = 0.5, GW = Math.round((BOUNDS.x1 - BOUNDS.x0) / CELL), GH = Math.round((BOUNDS.z1 - BOUNDS.z0) / CELL), walled = new Uint8Array(GW * GH);
+for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+  const x = BOUNDS.x0 + (i + 0.5) * CELL, z = BOUNDS.z0 + (j + 0.5) * CELL;
+  if (street.boxes.some(b => x > b.x0 - 0.5 && x < b.x1 + 0.5 && z > b.z0 - 0.5 && z < b.z1 + 0.5)) walled[j * GW + i] = 1;
+}
+const cellOf = (x, z) => { const i = Math.floor((x - BOUNDS.x0) / CELL), j = Math.floor((z - BOUNDS.z0) / CELL); return i < 0 || j < 0 || i >= GW || j >= GH ? -1 : j * GW + i; };
+const blocked = (x, z) => { const c = cellOf(x, z); return c < 0 || walled[c] === 1; };
+/** Steps from every open cell to x, z: a runner walks downhill to get there. */
+function flowTo(x, z) {
+  const d = new Int32Array(GW * GH).fill(-1), q = [cellOf(x, z)]; if (q[0] < 0) return d; d[q[0]] = 0;
+  for (let h = 0; h < q.length; h++) { const c = q[h], i = c % GW; for (const n of [i > 0 ? c - 1 : -1, i < GW - 1 ? c + 1 : -1, c - GW, c + GW]) if (n >= 0 && n < d.length && d[n] < 0 && !walled[n]) { d[n] = d[c] + 1; q.push(n); } }
+  return d;
+}
+const START = { x: -21.4, z: 0.6 };
+{ // every hiding place must stand clear of the walls and be reachable on foot
+  const reach = flowTo(START.x, START.z);
+  for (const s of [...street.spots, street.tea]) {
+    let best = null, bd = 9;
+    for (let c = 0; c < reach.length; c++) if (reach[c] >= 0) { const x = BOUNDS.x0 + (c % GW + 0.5) * CELL, z = BOUNDS.z0 + (Math.floor(c / GW) + 0.5) * CELL, dd = Math.hypot(x - s.x, z - s.z); if (dd < bd) { bd = dd; best = [x, z]; } }
+    if (bd > 0.36 && best) { s.x = best[0]; s.z = best[1]; }
+  }
+}
+function collide(o, r) {
+  for (const s of Events.solids) { const dx = o.x - s.x, dz = o.z - s.z, d = Math.hypot(dx, dz), m = r + s.r; if (d < m && d > 1e-4) { o.x = s.x + dx / d * m; o.z = s.z + dz / d * m; } } // an event's things, first: the walls have the last word
+  for (const b of street.boxes) {
+    const cx = clamp(o.x, b.x0, b.x1), cz = clamp(o.z, b.z0, b.z1), dx = o.x - cx, dz = o.z - cz, d2 = dx * dx + dz * dz;
+    if (d2 >= r * r) continue;
+    if (d2 > 1e-6) { const d = Math.sqrt(d2); o.x = cx + dx / d * r; o.z = cz + dz / d * r; }
+    else { const s = [o.x - b.x0, b.x1 - o.x, o.z - b.z0, b.z1 - o.z], k = s.indexOf(Math.min(...s)); if (k === 0) o.x = b.x0 - r; else if (k === 1) o.x = b.x1 + r; else if (k === 2) o.z = b.z0 - r; else o.z = b.z1 + r; }
+  }
+  o.x = clamp(o.x, BOUNDS.x0 + r, BOUNDS.x1 - r); o.z = clamp(o.z, BOUNDS.z0 + r, BOUNDS.z1 - r);
+}
+
+// ---- Puffs, dust and stars (one instanced mesh) ------------------------------------------------
+const BITS = 140, bitMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ flatShading: true }), BITS), bits = [];
+bitMesh.frustumCulled = false; scene3.add(bitMesh);
+for (let i = 0; i < BITS; i++) { bits.push({ life: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, s: 0, max: 1, g: 0 }); bitMesh.setColorAt(i, new THREE.Color('#ffffff')); }
+let bitAt = 0; const bitCol = new THREE.Color(), bitM = new THREE.Matrix4(), bitQ = new THREE.Quaternion(), bitE = new THREE.Euler(), vA = new THREE.Vector3(), vB = new THREE.Vector3();
+function puff(x, y, z, n, cols, speed, size, life, g = 0) {
+  for (let i = 0; i < n; i++) {
+    const b = bits[bitAt], a = fx() * 6.28, u = fx(); Object.assign(b, { x, y, z, vx: Math.cos(a) * speed * (0.4 + u), vz: Math.sin(a) * speed * (0.4 + u), vy: speed * (0.3 + fx() * 0.9), s: size * (0.6 + fx() * 0.7), life: life * (0.7 + fx() * 0.5), g }); b.max = b.life;
+    bitMesh.setColorAt(bitAt, bitCol.set(cols[Math.floor(fx() * cols.length)])); bitAt = (bitAt + 1) % BITS;
+  }
+  bitMesh.instanceColor.needsUpdate = true;
+}
+function stepBits(dt) { for (const b of bits) if (b.life > 0) { b.life -= dt; b.vy -= b.g * dt; b.x += b.vx * dt; b.y = Math.max(0.05, b.y + b.vy * dt); b.z += b.vz * dt; b.vx *= 0.97; b.vz *= 0.97; } }
+function drawBits() {
+  bits.forEach((b, i) => { const k = b.life > 0 ? b.s * Math.sin(Math.min(1, b.life / b.max) * Math.PI * 0.9 + 0.1) : 0; bitQ.setFromEuler(bitE.set(b.life * 4, b.life * 5 + i, 0)); bitMesh.setMatrixAt(i, bitM.compose(vA.set(b.x, b.y, b.z), bitQ, vB.setScalar(Math.max(0.0001, k)))); });
+  bitMesh.instanceMatrix.needsUpdate = true;
+}
+const DUST = ['#f1dcb4', '#e3c796', '#fff1d2'], STARS = ['#ffd23c', '#ff5a8a', '#35c4c9', '#ffffff'];
+// The broom's sweep: a fading ring round the player
+const sweep = new THREE.Mesh(new THREE.RingGeometry(0.82, 1, 40, 1, 0, Math.PI * 1.7), new THREE.MeshBasicMaterial({ color: '#fff3c4', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+sweep.rotation.order = 'YXZ'; sweep.rotation.x = -Math.PI / 2; scene3.add(sweep);
+
+// ---- Speech bubbles and score pops --------------------------------------------------------------
+const COLORS = { neta: '#e6d2ff', chamcha: '#ffd0e2', chakhor: '#ffe0b0', mic: '#bdf0f2', selfie: '#ffc9c4', guard: '#f3e29a' };
+const floats = [];
+function float(cls, words, at, life, color) {
+  let f = floats.find(o => o.life <= 0);
+  if (!f) { if (floats.length > 14) return null; f = { el: document.createElement('div') }; $('float').append(f.el); floats.push(f); }
+  f.el.className = cls; f.el.textContent = words; f.el.style.setProperty('--c', color || '#fff'); f.el.hidden = false;
+  Object.assign(f, { cls, at, life, age: 0, w: 0, h: 0, x: at.x, y: at.y, z: at.z }); return f;
+}
+/** Someone says something: one bubble each, a new line replaces the old. */
+function say(n, words, life = 1.8, cls = '', panic = false) {
+  if (n.bubble && n.bubble.at === n.mouth) n.bubble.life = 0;
+  n.bubble = float('bubble ' + cls, words, n.mouth, life, COLORS[n.kind]);
+  Sound.talk(words, CAST[n.kind].voice, panic);
+}
+function stepFloats(dt) { for (const f of floats) if (f.life > 0) { f.life -= dt; f.age += dt; if (f.life <= 0) f.el.hidden = true; } }
+function hideFloats() { for (const f of floats) { f.life = 0; f.el.hidden = true; } }
+const proj = new THREE.Vector3();
+function drawFloats() {
+  const taken = [cardBox, ribBox].filter(Boolean), card = scene === 'title' && camera.aspect >= 1 ? $('title').firstElementChild.getBoundingClientRect().right + 14 : 8;
+  for (const f of floats) {
+    if (f.life <= 0) continue;
+    if (!f.w) { f.w = f.el.offsetWidth; f.h = f.el.offsetHeight; }
+    const pop = f.cls === 'pop'; proj.set(f.at.x, f.at.y + (pop ? f.age * 1.8 : 0), f.at.z).project(camera);
+    let x = (proj.x * 0.5 + 0.5) * innerWidth, y = (0.5 - proj.y * 0.5) * innerHeight - f.h - 12;
+    const off = x < -80 || x > innerWidth + 80 || y < -140 || y > innerHeight + 40;
+    f.el.style.visibility = off ? 'hidden' : 'visible'; if (off) continue;
+    x = clamp(x - f.w / 2, card, Math.max(card, innerWidth - f.w - 8)); y = clamp(y, 84, innerHeight - f.h - 20);
+    for (let t = 0; t < 4; t++) { const hit = taken.find(b => x < b[0] + b[2] && x + f.w > b[0] && y < b[1] + b[3] && y + f.h > b[1]); if (!hit) break; y = hit[1] - f.h - 10; if (y < 60) y = hit[1] + hit[3] + 10; }
+    taken.push([x, y, f.w, f.h]);
+    const s = Math.min(1, f.age * 9 + 0.3) * (1 + Math.max(0, 0.22 - f.age) * 0.9), wob = f.cls.includes('loud') ? Math.sin(f.age * 26) * 3 * Math.max(0, 1 - f.age) : 0;
+    f.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${wob.toFixed(2)}deg)`;
+  }
+}
+
+// ---- Input: keys by position (event.code), touch stick and broom button ----------------------------
+const down = new Set(), hit = new Set(), stick = { x: 0, y: 0, id: null, ox: 0, oy: 0 };
+const pressed = code => hit.has(code); // true for one step after the key goes down
+addEventListener('keydown', e => {
+  Sound.start();
+  const f = document.activeElement, onControl = f && (f.tagName === 'BUTTON' || f.tagName === 'INPUT') && !f.closest('[hidden]');
+  if (onControl && ['Enter', 'Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) return; // the menu's own keys
+  if (!e.repeat) { down.add(e.code); hit.add(e.code); }
+  if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
+});
+addEventListener('keyup', e => down.delete(e.code));
+addEventListener('blur', () => { down.clear(); dropStick(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && scene === 'play') go('pause'); });
+addEventListener('contextmenu', e => e.preventDefault());
+let touching = TOUCHY || params.has('touch'); // ?touch shows the phone controls anywhere
+addEventListener('pointerdown', e => {
+  Sound.start(); if (e.pointerType === 'touch') touching = true;
+  if (scene !== 'play' || e.target.closest('button') || stick.id !== null || (e.pointerType === 'mouse')) return;
+  stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; stick.x = stick.y = 0;
+  $('stick').hidden = false; $('stick').style.left = e.clientX + 'px'; $('stick').style.top = e.clientY + 'px'; $('stick').firstElementChild.style.transform = '';
+});
+addEventListener('pointermove', e => {
+  if (e.pointerId !== stick.id) return;
+  const R = $('stick').offsetWidth * 0.42, dx = e.clientX - stick.ox, dy = e.clientY - stick.oy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / R);
+  stick.x = d < 7 ? 0 : dx / d * k; stick.y = d < 7 ? 0 : dy / d * k; $('stick').firstElementChild.style.transform = `translate(${dx / d * k * R}px,${dy / d * k * R}px)`;
+});
+function dropStick() { stick.id = null; stick.x = stick.y = 0; $('stick').hidden = true; }
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (e.pointerId === stick.id) dropStick(); });
+$('broomBtn').addEventListener('pointerdown', e => { e.preventDefault(); hit.add('Space'); });
+
+// ---- The people on the street -----------------------------------------------------------------------
+let scene, state, npcs = [], due = [], hero, shake = 0, freeze = 0, cheerT = 0, newsT = 0, hintT = 0, cowT = 0;
+const pool = {};
+function borrow(kind) { const p = (pool[kind] || (pool[kind] = [])).pop() || new Person(kind, SHADOWS); p.mixer.stopAllAction(); p.now = ''; p.over = null; p.root.visible = true; p.root.scale.setScalar(1); p.face = [...FACES.calm]; p.lookX = 0; p.ghost.visible = false; scene3.add(p.root); return p; }
+function giveBack(p) { p.root.visible = false; scene3.remove(p.root); pool[p.kind].push(p); }
+function place(o) { o.px = o.x; o.pz = o.z; }
+function turn(o, a, k, dt) { let d = (a - o.yaw + Math.PI) % TAU; if (d < 0) d += TAU; o.yaw += (d - Math.PI) * (1 - Math.exp(-k * dt)); }
+
+function spawn(kind, spot, act) {
+  const body = borrow(kind), n = { kind, body, x: spot.x, z: spot.z, yaw: 0, spot, mode: act ? 'innocent' : 'hiding', t: 0, vx: 0, vz: 0, dir: rng() * TAU, think: 0, talk: 1 + rng() * 3, run: 0, away: 0, stuck: 0, foot: 0, born: 0, peek: rng() * 2, act: act || '', bolted: false, bubble: null, mouth: new THREE.Vector3(), flow: null };
+  if (spot.user === null) spot.user = n; place(n);
+  if (act) { body.play(act, 0); body.mood('innocent'); } else { body.play('peek', 0); body.mood('sly'); }
+  n.yaw = act ? 0 : Math.atan2(spot.px, spot.pz + 0.8); npcs.push(n); return n;
+}
+function freeSpot(near, far) {
+  const ok = street.spots.filter(s => !s.user && npcs.every(n => Math.hypot(n.x - s.x, n.z - s.z) > 3)), d = s => Math.hypot(s.x - hero.x, s.z - hero.z);
+  const good = ok.filter(s => d(s) > near && d(s) < far);
+  return good.length ? pick(good) : ok.sort((a, b) => Math.abs(d(a) - near - 4) - Math.abs(d(b) - near - 4))[0];
+}
+function kindNow() {
+  const k = ['neta', 'chamcha', 'chakhor']; if (state.t > tune.mic_at) k.push('mic', 'mic'); if (state.t > tune.selfie_at) k.push('selfie', 'selfie');
+  const few = k.filter(a => npcs.filter(n => n.kind === a && n.mode !== 'caught').length === 0); return pick(few.length ? few : k);
+}
+function spawnNext() {
+  const s = freeSpot(11, 25); if (!s) return;
+  const kind = kindNow(), fake = tune.fake_chance + (tune.fake_chance_late - tune.fake_chance) * clamp(state.t / 120, 0, 1);
+  const n = spawn(kind, s, rng() < fake ? (kind === 'chakhor' ? 'sip' : 'whistle') : '');
+  if (n.act) { const x = s.x + s.px * 1.1, z = s.z + s.pz * 1.1; if (!blocked(x, z)) { n.x = x; n.z = z; place(n); } }
+}
+const speedUp = () => 1 + Math.min(tune.npc_ramp_max, state.t * tune.npc_ramp);
+
+/** Picks where to run: away from the player, toward open ground, without spinning about. */
+function chooseWay(n, ax, az, dist) {
+  let best = -99, dir = n.dir; const fear = dist < 5 ? 2.1 : 1.2;
+  for (let i = 0; i < 20; i++) {
+    const a = i / 20 * TAU, s = Math.sin(a), c = Math.cos(a); let clear = 0;
+    for (const d of [0.6, 1.2, 2, 3, 4.4, 6]) { if (blocked(n.x + s * d, n.z + c * d)) break; clear = d; }
+    if (!clear) continue;
+    const v = (s * ax + c * az) * fear + clear * 0.3 + Math.cos(a - n.dir) * 0.5 + rng() * 0.35; if (v > best) { best = v; dir = a; }
+  }
+  n.dir = dir;
+}
+function letGo(n) { if (n.spot && n.spot.user === n) n.spot.user = null; n.spot = null; }
+function startle(n) {
+  if (n.mode === 'detected' || n.mode === 'running' || n.mode === 'caught') return;
+  letGo(n); n.mode = 'detected'; n.t = 0; n.body.play('shock', 0.05, true); n.body.mood('shock'); say(n, pick(LINES.notice), 0.9, 'loud', true); Sound.gasp();
+  puff(n.x, 1.9, n.z, 4, ['#ffffff', '#ffd23c'], 2.4, 0.13, 0.5, 5);
+}
+function flee(n) {
+  n.mode = 'running'; n.t = 0; n.run = 0; n.think = 0; n.away = 0; n.talk = 0.5 + rng(); n.body.play(CAST[n.kind].gait, 0.08); n.body.mood('scared');
+  if (state.t > 20 && rng() < tune.leader_chance) { // the leader is called, and everyone near panics too
+    say(n, LINES.leader, 1.9, 'loud', true); n.talk = 2.6;
+    for (const o of npcs) if (o !== n && (o.mode === 'hiding' || o.mode === 'innocent') && Math.hypot(o.x - n.x, o.z - n.z) < tune.leader_radius) startle(o);
+  }
+}
+function goHide(n) {
+  const s = freeSpot(12, 40); if (!s) return; letGo(n); n.spot = s; s.user = n; n.flow = flowTo(s.x, s.z); n.mode = 'returning'; n.body.play('tired', 0.2); n.body.mood('sly'); say(n, pick(LINES.tired), 1.5, 'quiet');
+}
+function walk(n, speed, dt) {
+  n.vx += (Math.sin(n.dir) * speed - n.vx) * Math.min(1, 12 * dt); n.vz += (Math.cos(n.dir) * speed - n.vz) * Math.min(1, 12 * dt);
+  const x = n.x, z = n.z; n.x += n.vx * dt; n.z += n.vz * dt; collide(n, 0.42);
+  n.stuck = Math.hypot(n.x - x, n.z - z) < speed * dt * 0.3 ? n.stuck + dt : 0;
+  turn(n, Math.atan2(n.vx, n.vz), 14, dt); n.foot -= dt;
+  if (n.foot < 0) { n.foot = 0.17; puff(n.x, 0.1, n.z, 1, DUST, 0.7, 0.16, 0.4); if (Math.hypot(n.x - hero.x, n.z - hero.z) < 12) Sound.step(false); }
+}
+function stepNpc(n, dt) {
+  place(n); n.t += dt; n.born += dt; n.talk -= dt;
+  const dx = n.x - hero.x, dz = n.z - hero.z, dist = Math.hypot(dx, dz) || 0.01, ax = dx / dist, az = dz / dist, B = n.body;
+  if (n.mode === 'hiding') {
+    n.peek += dt; const s = n.spot, k = clamp(Math.sin(n.peek * 1.5) * 1.8, 0, 1); n.x = s.x + s.px * k; n.z = s.z + s.pz * k; B.lookX = Math.sin(n.peek * 2.3);
+    turn(n, Math.atan2(-dx, -dz), 5, dt); if (n.talk < 0 && dist < 16) { say(n, pick(LINES.hide), 1.6, 'quiet'); n.talk = 5 + rng() * 5; }
+    if (dist < tune.notice_radius) startle(n);
+  } else if (n.mode === 'innocent') {
+    turn(n, dist < 9 ? Math.atan2(-dx, -dz) + 0.7 : 0.2, 4, dt); B.lookX = dist < 9 ? Math.sin(n.t * 5) : 0;
+    if (n.talk < 0 && dist < 11) { say(n, pick(LINES.innocent), 2, ''); n.talk = 3 + rng() * 2; }
+    if (dist < tune.bolt_radius) startle(n);
+  } else if (n.mode === 'detected') {
+    turn(n, Math.atan2(-dx, -dz), 16, dt); if (n.t > tune.react_time / speedUp()) { n.dir = Math.atan2(ax, az); flee(n); }
+  } else if (n.mode === 'running') {
+    n.run += dt; n.think -= dt; const tired = n.run > tune.stamina;
+    if (n.think < 0 || n.stuck > 0.25) { if (n.stuck > 0.25) { n.dir = rng() * TAU; n.stuck = 0; } chooseWay(n, ax, az, dist); n.think = 0.14 + rng() * 0.12; if (CAST[n.kind].zig) { const w = n.dir + (Math.sin(n.run * 6) > 0 ? 0.75 : -0.75); if (!blocked(n.x + Math.sin(w) * 1.6, n.z + Math.cos(w) * 1.6)) n.dir = w; } }
+    if (tired && B.now !== 'tired') { B.play('tired', 0.2); B.mood('dizzy'); say(n, pick(LINES.tired), 1.6, ''); n.talk = 3; }
+    walk(n, tune.npc_speed * CAST[n.kind].pace * speedUp() * (tired ? tune.tired_factor : n.run < 0.9 ? tune.panic_boost : 1), dt);
+    if (n.talk < 0) { say(n, pick(LINES.run), 1.5, '', true); n.talk = 2.4 + rng() * 2; }
+    n.away = dist > tune.escape_radius ? n.away + dt : 0; if (n.away > 1.2) goHide(n);
+  } else if (n.mode === 'returning') {
+    const s = n.spot, c = cellOf(n.x, n.z); let bd = n.flow[c] < 0 ? 1e9 : n.flow[c], to = null;
+    for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const x = n.x + i * CELL, z = n.z + j * CELL, k = cellOf(x, z); if (k >= 0 && n.flow[k] >= 0 && n.flow[k] < bd) { bd = n.flow[k]; to = [x, z]; } }
+    if (Math.hypot(s.x - n.x, s.z - n.z) < 0.8 || !to || n.t > 40) { n.x = s.x; n.z = s.z; n.vx = n.vz = 0; n.mode = 'hiding'; n.peek = 2.2; n.flow = null; B.play('peek', 0.2); B.mood('sly'); }
+    else { n.dir = Math.atan2(to[0] - n.x, to[1] - n.z); walk(n, tune.npc_speed * 0.62, dt); if (dist < tune.notice_radius) startle(n); }
+  } else if (n.mode === 'caught') {
+    if (n.t > 0.95 && !n.excused) { n.excused = true; say(n, pick(LINES.excuse), 2.1, '', false); }
+    if (n.how !== 'fly') { turn(n, n.how === 'beg' ? Math.atan2(-dx, -dz) : n.yaw, 8, dt); if (n.t % 0.3 < dt) puff(n.x, 2.1, n.z, 1, STARS, 1.6, 0.13, 0.6); } else if (n.t % 0.1 < dt && n.t < 1.6) puff(n.x, n.t * 11, n.z, 1, DUST, 0.6, 0.3, 0.6);
+    if (n.t > 2.1) { if (n.how === 'fly') puff(n.x, 0.2, n.z, 3, STARS, 2, 0.12, 0.5); else { puff(n.x, 0.8, n.z, 12, ['#ffffff', '#f1dcb4', '#ffe9ec'], 2.4, 0.42, 0.55); Sound.poof(); } n.gone = true; }
+  }
+  const pop = Math.min(1, n.born * 5); B.root.scale.setScalar(pop); B.update(dt);
+}
+
+// ---- Tagging and the score ----------------------------------------------------------------------------
+let lastHow = '';
+function tag(n) {
+  letGo(n); state.combo++; state.comboT = tune.combo_time; state.tags++; const mult = Math.min(state.combo, tune.combo_max), pts = tune.tag_points * mult; state.score += pts;
+  if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+  if (state.score > state.best) { state.best = state.score; save.set('best', state.best); }
+  n.mode = 'caught'; n.t = 0; n.vx = n.vz = 0; n.excused = false; const ways = REACTIONS.filter(r => r !== lastHow); n.how = lastHow = state.tags === 1 ? 'faint' : pick(ways);
+  n.body.play(n.how, 0.05, true); n.body.mood(n.how === 'beg' ? 'scared' : 'dizzy'); n.body.ghost.visible = false; n.yaw = Math.atan2(hero.x - n.x, hero.z - n.z);
+  say(n, LINES.shout, 0.95, 'loud', true); float('pop', mult > 1 ? `+${pts} (x${mult})` : `+${pts}`, { x: n.x, y: 1.2, z: n.z }, 1.0); Sound.tag(state.combo);
+  puff(n.x, 1.2, n.z, 16, STARS, 5, 0.2, 0.7, 9); shake = 0.28; freeze = 0.06;
+  const c = LINES.combo[state.combo] || (state.combo > 10 && state.combo % 5 === 0 ? LINES.combo[10] : ''); if (c) { $('cheer').textContent = c; cheerT = 1.2; }
+  if (state.tags % 4 === 0) { $('news').textContent = pick(LINES.news); newsT = 4; }
+  due.push(tune.respawn_delay); const want = Math.min(tune.npc_max, tune.npc_start + Math.floor(state.tags / tune.tags_per_extra)); if (npcs.filter(o => o.mode !== 'caught').length + due.length < want) due.push(tune.respawn_delay + 1);
+  events.push({ t: state.t, tag: n.kind, pts });
+}
+function nearest(any) { let b = null, bd = 1e9; for (const n of npcs) if (n.mode !== 'caught' && (any || n.born > 0.2)) { const d = Math.hypot(n.x - hero.x, n.z - hero.z); if (d < bd) { bd = d; b = n; } } return [b, bd]; }
+
+function stepHero(dt) {
+  place(hero); const B = hero.body;
+  let mx = (down.has('KeyD') || down.has('ArrowRight') ? 1 : 0) - (down.has('KeyA') || down.has('ArrowLeft') ? 1 : 0) + stick.x, mz = (down.has('KeyS') || down.has('ArrowDown') ? 1 : 0) - (down.has('KeyW') || down.has('ArrowUp') ? 1 : 0) + stick.y;
+  const m = Math.hypot(mx, mz); if (m > 1) { mx /= m; mz /= m; }
+  const k = 1 - Math.exp(-tune.player_accel * dt); hero.vx += (mx * tune.player_speed - hero.vx) * k; hero.vz += (mz * tune.player_speed - hero.vz) * k;
+  const x = hero.x, z = hero.z; hero.x += hero.vx * dt; hero.z += hero.vz * dt; collide(hero, 0.5);
+  const go = Math.hypot(hero.x - x, hero.z - z) / dt; state.ran += go * dt;
+  if (m > 0.1) turn(hero, Math.atan2(mx, mz), 13, dt);
+  B.play(go > 1 ? 'run' : 'idle', 0.12); if (B.now === 'run') B.action('run').timeScale = clamp(go / 8.4, 0.5, 1.4);
+  hero.foot -= dt * go; if (go > 1 && hero.foot < 0) { hero.foot = 1.75; puff(hero.x, 0.1, hero.z, 2, DUST, 0.9, 0.18, 0.45); Sound.step(true); }
+  hero.cool -= dt; hero.want -= dt; if (pressed('Space')) hero.want = 0.18;
+  if (hero.want > 0 && hero.cool <= 0) { // swing: turn to whoever is nearest and sweep all round
+    hero.want = 0; hero.cool = tune.swing_time; hero.swing = 0; hero.got = 0; const [n, d] = nearest(); if (n && d < tune.tag_radius * 1.8) { hero.yaw = Math.atan2(n.x - hero.x, n.z - hero.z); const pull = Math.min(3, d) * 1.2; hero.vx += Math.sin(hero.yaw) * pull; hero.vz += Math.cos(hero.yaw) * pull; }
+    else { const g = Events.goal; if (g && g.act === 'swing' && Math.hypot(g.x - hero.x, g.z - hero.z) < tune.event_reach * 1.4) hero.yaw = Math.atan2(g.x - hero.x, g.z - hero.z); }
+    B.overlay('swing', tune.swing_time); B.mood('angry'); Sound.swing(); Events.swing();
+    for (const a of Events.actors) if (a.leave === undefined && Math.hypot(a.x - hero.x, a.z - hero.z) < tune.tag_radius) a.body.overlay('shock', 0.6); // event people only jump
+  }
+  if (hero.swing >= 0) {
+    hero.swing += dt; if (hero.swing < tune.swing_time * 0.85) for (const n of npcs) if (n.mode !== 'caught' && Math.hypot(n.x - hero.x, n.z - hero.z) < tune.tag_radius) { tag(n); hero.got++; }
+    if (hero.swing > tune.swing_time) { hero.swing = -1; if (hero.got) { B.overlay('cheer', 0.75); B.mood('happy'); hero.glad = 1; } else hero.glad = 0.2; }
+  }
+  if (hero.glad > 0) { hero.glad -= dt; if (hero.glad <= 0) B.mood('calm'); }
+  B.ghost.visible = true; B.update(dt);
+}
+
+// ---- Random events: what the street lends them (the events are in event-list.js) -----------------------------
+const eventProps = buildEventProps(scene3, SHADOWS), marker = eventProps.take('marker'); marker.visible = false; let cardBox = null, ribBox = null;
+/** Finds clear ground of half-size hw by hd, a walk of min to max units from the player (or from o.from). */
+function openGround(hw, hd, { from = null, min = 5, max = 12, avoid = [], gap = 0 } = {}) {
+  const d = flowTo((from || hero).x, (from || hero).z); let best = null, bc = 1e9;
+  for (let z = -5; z <= 9; z++) for (let x = -34; x <= 34; x++) {
+    const s = d[cellOf(x, z)] * CELL; if (s < 0) continue;
+    let cost = rng() * 5 + Math.max(0, min - s) * 4 + Math.max(0, s - max) * 3; if (cost >= bc) continue;
+    if (Math.abs(hero.x - x) < hw + 1 && Math.abs(hero.z - z) < hd + 1) cost += 8;
+    for (const a of avoid) if (Math.hypot(a.x - x, a.z - z) < gap) cost += 40;
+    for (let j = -hd; j <= hd + 2.5 && cost < bc; j += CELL) for (let i = -hw; i <= hw; i += CELL) if (blocked(x + i, z + j)) cost += j > hd ? 0.6 : 25; // things to the south hide it from the camera
+    if (cost < bc) { bc = cost; best = { x, z }; }
+  }
+  return best;
+}
+function ribbon(cls, top, name, sub) { $('ribbon').className = 'panel ' + cls; $('ribTop').textContent = top; $('ribName').textContent = name; $('ribSub').textContent = sub; ribBox = null; }
+const eventWorld = {
+  get hero() { return hero; }, get touch() { return touching; }, rng: () => rng(), pick, blocked, puff, open: openGround, say: (who, words, life, cls) => say(who, words, life, cls),
+  prop: name => eventProps.take(name), unprop: p => eventProps.give(p),
+  person(kind, x, z, yaw, clip, mood) { const body = borrow(kind), a = { kind, body, x, z, px: x, pz: z, yaw, size: 1, lift: 0, born: 0, bubble: null, mouth: new THREE.Vector3(x, 2.4, z) }; body.play(clip, 0); body.mood(mood); body.root.scale.setScalar(0.001); return a; },
+  unperson: a => giveBack(a.body),
+  stepPerson(a, dt, before) { if (before) { place(a); return; } a.born += dt; const m = Events.machine, out = m.name === 'won' || m.name === 'lost' ? clamp((RandomEventManager.OUTRO - m.t) / 0.35, 0.001, 1) : 1; a.body.root.scale.setScalar(Math.min(1, a.born * 4) * a.size * out); a.body.update(dt); },
+  retitle(e) { show('evTask', e.task); cardBox = null; },
+  announced(e) { ribbon('', 'Random event!', e.def.title, ''); this.retitle(e); show('evName', e.def.title); Sound.opening(e.id); events.push({ t: state.t, event: e.id, phase: 'announce' }); },
+  ticked(e, x, z) { if (e.done < e.need) float('pop', `${e.done} / ${e.need}`, { x, y: 2.5, z }, 0.9); puff(x, 1.2, z, 8, STARS, 4, 0.16, 0.6, 8); if (state.combo) state.comboT = tune.combo_time; if (hero.swing >= 0) hero.got = 1; },
+  finished(e, won, pay) {
+    state.score += pay.total; if (won) state.eventsWon++; if (state.score > state.best) { state.best = state.score; save.set('best', state.best); }
+    ribbon(won ? 'won' : 'lost', won ? 'Event done!' : 'Time is up!', `+${pay.total}`, won ? [pay.quick && `quick +${pay.quick}`, pay.streak && `streak +${pay.streak}`].filter(Boolean).join(', ') : 'for trying');
+    if (won) { Sound.prize(); hero.body.overlay('cheer', 1); hero.body.mood('happy'); hero.glad = 1.2; puff(hero.x, 2.2, hero.z, 26, STARS, 6, 0.2, 1.1, 9); shake = Math.max(shake, 0.2); } else Sound.pity();
+    events.push({ t: state.t, event: e.id, phase: won ? 'won' : 'lost', pts: pay.total });
+  },
+  cleared() { cardBox = null; },
+};
+const Events = new RandomEventManager(eventWorld, EVENT_LIST, EVENT_LINES, tune, () => rng());
+
+// ---- Scenes ---------------------------------------------------------------------------------------------
+const FIRST = 'Someone is hiding behind the red bus. Get close!', THEN = () => touching ? 'Chase! Tap the broom when you are near.' : 'Chase! Press Space when you are near.';
+function clearStreet() { Events.reset(); for (const n of npcs) giveBack(n.body); npcs = []; due = []; for (const s of street.spots) s.user = null; street.tea.user = null; hideFloats(); cheerT = newsT = hintT = 0; for (const b of bits) b.life = 0; if (hero) { giveBack(hero.body); hero = null; } }
+function reset() {
+  clearStreet(); rng = mulberry(Number(params.get('seed')) || CONFIG.seed); Events.cooldown.reset(); if (Events.defs[params.get('event')]) Events.cooldown.wait = 1e9;
+  state = { t: 0, score: 0, tags: 0, combo: 0, bestCombo: 0, comboT: 0, best: Number(save.get('best', 0)) || 0, active: 0, ran: 0, eventsWon: 0, event: null, player: { x: START.x, z: START.z }, others: [], gained: '' };
+  hero = { x: START.x, z: START.z, yaw: Math.PI, vx: 0, vz: 0, cool: 0, want: 0, swing: -1, got: 0, glad: 0, foot: 0, body: borrow('player') }; place(hero); hero.body.play('idle', 0);
+  state.met = {}; shake = freeze = 0; lastHow = '';
+  spawn('neta', street.spots[0], ''); // the head behind the red bus
+  const tea = { x: street.tea.x, z: street.tea.z, px: 0, pz: 0, user: null }; spawn('chakhor', tea, 'sip');
+  for (let i = 2; i < tune.npc_start; i++) spawn('chamcha', street.spots[3 + i * 2] || street.spots[i], '');
+  cam.x = cam.px = hero.x; cam.z = cam.pz = hero.z;
+}
+const cam = { x: 0, z: 0, px: 0, pz: 0 };
+const TITLE_CAST = ['selfie', 'mic', 'chakhor', 'chamcha', 'neta'];
+function enterTitle() {
+  reset(); clearStreet(); hero = { x: 0, z: 0, yaw: 0, body: borrow('player') }; hero.body.play('run', 0); hero.body.mood('angry'); hero.body.overlay('cheer', 1e9); place(hero);
+  for (const k of TITLE_CAST) { const body = borrow(k); body.play(CAST[k].gait, 0); body.mood('scared'); npcs.push({ kind: k, body, x: 0, z: 0, px: 0, pz: 0, yaw: 0, mode: 'caught', mouth: new THREE.Vector3(), talk: 1 }); }
+}
+function enterFigures() {
+  reset(); clearStreet(); Object.keys(CAST).forEach((k, i) => { const body = borrow(k); body.play(k === 'player' ? 'idle' : 'shock', 0, k !== 'player'); body.mood(k === 'player' ? 'happy' : 'scared'); npcs.push({ kind: k, body, x: -24.05 + i * 2.35, z: 1, px: -24.05 + i * 2.35, pz: 1, yaw: 0.25, mode: 'caught', mouth: new THREE.Vector3() }); const d = document.createElement('div'); d.className = 'names panel'; d.textContent = CAST[k].name; $('float').append(d); npcs[i].label = d; });
+  hero = { x: -13.2, z: -40, px: 0, pz: 0, yaw: 0, body: borrow('player') }; hero.body.root.visible = false;
+}
+const scenes = {
+  title: {
+    enter: enterTitle,
+    update(dt) {
+      state.t += dt; const a0 = state.t * 0.9;
+      [hero, ...npcs].forEach((o, i) => { const a = a0 + (i ? 0.62 + (i - 1) * 0.5 : 0), at = b => [-15.5 + Math.cos(b) * 5.6, 0.9 + Math.sin(b) * 2.7]; place(o); [o.x, o.z] = at(a); const [x2, z2] = at(a + 0.05); o.yaw = Math.atan2(x2 - o.x, z2 - o.z); o.body.update(dt); });
+      const n = npcs[Math.floor(state.t / 2.2) % npcs.length]; if (state.t % 2.2 < dt) { hideFloats(); say(n, pick(LINES.run), 1.9, '', true); }
+      stepFloats(dt); if (pressed('Enter') || pressed('Space')) begin();
+    },
+  },
+  play: {
+    enter() {},
+    update(dt) {
+      if (pressed('KeyP') || pressed('Escape')) { go('pause'); return; }
+      stepBits(dt); stepFloats(dt); shake = Math.max(0, shake - dt); cheerT -= dt; newsT -= dt;
+      if (freeze > 0) { freeze -= dt; return; } // a blink of stillness on a hit
+      state.t += dt; if (state.combo) { state.comboT -= dt; if (state.comboT <= 0) { if (state.combo > 2) { $('news').textContent = LINES.comboLost; newsT = 1.6; Sound.lost(); } state.combo = 0; } }
+      stepHero(dt); { const k = 1 - Math.exp(-7.5 * dt); cam.px = cam.x; cam.pz = cam.z; cam.x += (hero.x + hero.vx * 0.22 - cam.x) * k; cam.z += (hero.z + hero.vz * 0.14 - cam.z) * k; }
+      for (const n of npcs) stepNpc(n, dt);
+      npcs = npcs.filter(n => { if (n.gone) giveBack(n.body); return !n.gone; });
+      due = due.map(d => d - dt); while (due.length && due.some(d => d <= 0)) { due.splice(due.findIndex(d => d <= 0), 1); spawnNext(); }
+      for (const [k, at] of [['mic', tune.mic_at], ['selfie', tune.selfie_at]]) if (!state.met[k] && state.t > at) { state.met[k] = true; $('news').textContent = `সাবধান! ${CAST[k].name} মাঠে নামছে!`; newsT = 3; Sound.arrive(); }
+      if (Events.cooldown.wait > 1e8 && state.t > 1) Events.start(params.get('event')); // ?event=<id>: that one first
+      Events.update(dt); { const e = Events.now, g = Events.goal; state.event = e && { id: e.id, phase: e.phase, done: e.done, need: e.need, left: e.left, goal: g }; }
+      cowT -= dt; if (cowT < 0 && Math.hypot(hero.x - street.cow.x, hero.z - street.cow.z) < 3.2) { cowT = 9; Sound.moo(); }
+      Sound.heat = clamp(state.combo, 0, 8); state.player.x = hero.x; state.player.z = hero.z; state.active = npcs.filter(n => n.mode !== 'caught').length; state.others = npcs.map(n => `${n.kind}:${n.mode}`);
+    },
+  },
+  pause: { enter() { down.clear(); dropStick(); }, update() { if (pressed('KeyP') || pressed('Escape') || pressed('Enter')) go('play'); } },
+  figures: { enter: enterFigures, update(dt) { state.t += dt; for (const n of npcs) n.body.update(dt); } },
+};
+function go(name) {
+  scene = name; scenes[name].enter(); $('title').hidden = name !== 'title'; $('pause').hidden = name !== 'pause'; $('hud').hidden = name !== 'play' && name !== 'pause'; $('touch').hidden = !(name === 'play' && touching);
+  document.body.classList.toggle('touch', touching); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+}
+function begin() { reset(); Sound.click(); go('play'); }
+
+// ---- Drawing ----------------------------------------------------------------------------------------------
+const hudNow = {}; function show(id, v) { if (hudNow[id] !== v) { hudNow[id] = v; $(id).textContent = v; } } function vis(id, on) { if (hudNow['v' + id] !== on) { hudNow['v' + id] = on; $(id).toggleAttribute('hidden', !on); } } // the arrow is an SVG: it has the attribute, not the property
+/** Puts the arrow at the edge of the screen, toward n. */
+function aim(n) { const a = Math.atan2(n.z - hero.z, n.x - hero.x), rx = innerWidth / 2 - 60, ry = innerHeight / 2 - 110, k = Math.min(rx / Math.max(0.01, Math.abs(Math.cos(a))), ry / Math.max(0.01, Math.abs(Math.sin(a)))); $('arrow').style.transform = `translate(${innerWidth / 2 + Math.cos(a) * k}px,${innerHeight / 2 + Math.sin(a) * k}px) rotate(${a}rad) scale(${1 + Math.sin(state.t * 8) * 0.1})`; }
+function drawHud() {
+  show('score', state.score); show('tags', state.tags); show('best', state.best);
+  const c = state.combo >= 2; vis('combo', c); if (c) { show('comboN', `Combo x${Math.min(state.combo, tune.combo_max)}`); $('comboBar').style.transform = `scaleX(${clamp(state.comboT / tune.combo_time, 0, 1)})`; }
+  vis('cheer', cheerT > 0); if (cheerT > 0) $('cheer').style.scale = String(Math.min(1, (1.2 - cheerT) * 7 + 0.2));
+  vis('news', newsT > 0); const chased = npcs.some(n => n.mode === 'running'); const h = state.tags || Events.now ? '' : chased ? THEN() : FIRST; vis('hint', !!h); if (h) show('hint', h);
+  const [n] = nearest(true); let on = false;
+  if (n) { // point to the nearest one when nobody can be seen
+    const seen = npcs.some(o => { if (o.mode === 'caught') return false; proj.set(o.x, 1.2, o.z).project(camera); return Math.abs(proj.x) < 0.95 && Math.abs(proj.y) < 0.92; }); on = !seen;
+    if (on) aim(n);
+  }
+  const e = Events.now, ph = Events.machine.name, doing = ph === 'announce' || ph === 'active', g = Events.goal;
+  if (g) { // during an event the arrow shows the way to its next thing
+    proj.set(g.x, 1, g.z).project(camera); on = Math.abs(proj.x) > 0.95 || Math.abs(proj.y) > 0.92;
+    if (on) aim(g);
+  }
+  $('arrowPath').setAttribute('fill', g ? '#35c4c9' : '#ffd23c'); vis('arrow', on);
+  vis('event', doing); vis('ribbon', (ph === 'announce') || ((ph === 'won' || ph === 'lost') && Events.machine.t < 2.6));
+  if (hudNow.doing !== doing) { hudNow.doing = doing; document.body.classList.toggle('event', doing); cardBox = null; } const busy = !!hudNow.vribbon; if (hudNow.busy !== busy) { hudNow.busy = busy; document.body.classList.toggle('busy', busy); ribBox = null; }
+  if (busy && !ribBox) { const r = $('ribbon'); ribBox = [r.offsetLeft - r.offsetWidth / 2, r.offsetTop - r.offsetHeight / 2, r.offsetWidth, r.offsetHeight]; }
+  if (busy) $('ribbon').style.scale = String(Math.min(1, Events.machine.t * 6 + 0.2) * (1 + Math.max(0, 0.3 - Events.machine.t) * 0.5));
+  if (doing) { show('evCount', e.def.count ? e.def.count(e) : `${e.done} / ${e.need}`); $('evBar').style.transform = `scaleX(${clamp(e.left / e.limit, 0, 1)})`; $('event').classList.toggle('late', e.left < 6); if (!cardBox) { const b = $('event').getBoundingClientRect(); cardBox = [0, 0, b.right, b.bottom]; /* the score sits above it */ } }
+}
+let ALPHA = 1, sweepS = 0; // ALPHA: how far the frame is between the last two steps
+function drawFrame() {
+  const lerp = (a, b) => a + (b - a) * ALPHA;
+  for (const o of [hero, ...npcs, ...Events.actors]) { const r = o.body.root; r.position.set(lerp(o.px, o.x), o.lift || 0, lerp(o.pz, o.z)); r.rotation.y = o.yaw; if (o.mouth) o.mouth.set(r.position.x, o.body.height * (o.size || 1) + (o.lift || 0) + 0.15, r.position.z); if (o.mode && scene !== 'figures' && scene !== 'title') o.body.ghost.visible = o.mode === 'running' || o.mode === 'detected'; }
+  const hx = hero.body.root.position.x, hz = hero.body.root.position.z;
+  if (scene === 'title') {
+    const tall = camera.aspect < 1, s = Math.sin(state.t * 0.25); camera.position.set(-15.5 + s * 1.5 - (tall ? 0 : 3), tall ? 7.5 : 4.4, tall ? 21 : 13.2); camera.lookAt(-15.5 - (tall ? 0 : 3.6), tall ? 4.4 : 1.7, 0); sun.target.position.set(-15, 0, 0);
+  } else if (scene === 'figures') { camera.position.set(-17, 3.1, 14.6); camera.lookAt(-17, 1.5, 0); sun.target.position.set(-17, 0, 0); } else {
+    const cx = clamp(lerp(cam.px, cam.x), -31, 31), cz = clamp(lerp(cam.pz, cam.z), -18, 14.5), q = shake * 0.9, jx = Math.sin(state.t * 91) * q, jy = Math.cos(state.t * 77) * q;
+    camera.position.set(cx + jx, tune.cam_height * wide + jy, cz + tune.cam_back * wide); camera.lookAt(cx + jx * 0.5, 0.6, cz - 1.4); sun.target.position.set(cx, 0, cz - 2);
+  }
+  sun.position.set(sun.target.position.x - 14, 26, sun.target.position.z + 13);
+  const sw = scene !== 'title' && hero.swing >= 0 ? hero.swing / tune.swing_time : -1; sweep.visible = sw >= 0; if (sw >= 0) { sweepS = tune.tag_radius * (0.7 + sw * 0.35); sweep.position.set(hx, 1.0, hz); sweep.scale.setScalar(sweepS); sweep.rotation.y = hero.yaw - sw * 6.5; sweep.material.opacity = 0.75 * (1 - sw); }
+  if (Events.now) Events.now.draw(ALPHA);
+  { const g = Events.goal; marker.visible = !!g && (g.act === 'swing' || g.act === 'go'); if (marker.visible) { marker.position.set(g.x, (g.y || 2.6) + Math.abs(Math.sin(state.t * 5)) * 0.5, g.z); marker.rotation.set(-0.5, Math.sin(state.t * 2.5) * 0.35, 0); } }
+  street.update(state.t); drawBits(); camera.updateMatrixWorld(); renderer.render(scene3, camera); drawFloats();
+  if (scene === 'play' || scene === 'pause') drawHud();
+  if (scene === 'figures') for (const n of npcs) { proj.set(n.x, -0.35, n.z).project(camera); n.label.style.left = (proj.x * 0.5 + 0.5) * innerWidth + 'px'; n.label.style.top = (0.5 - proj.y * 0.5) * innerHeight + 'px'; }
+}
+
+// ---- Buttons and levels --------------------------------------------------------------------------------------
+function setMuted(m) { Sound.mute(m); save.set('muted', m ? '1' : ''); for (const b of ['muteBtn', 'muteBtn2']) $(b).textContent = m ? 'Sound: off' : 'Sound: on'; }
+$('startBtn').onclick = begin; $('resumeBtn').onclick = () => go('play'); $('restartBtn').onclick = begin; $('pauseBtn').onclick = () => go('pause');
+$('muteBtn').onclick = $('muteBtn2').onclick = () => setMuted(!Sound.muted);
+for (const r of document.querySelectorAll('input[data-key]')) { const k = r.dataset.key, v = parseFloat(save.get(k, '')); if (Number.isFinite(v)) CONFIG[k].value = clamp(v, 0, 1); r.value = CONFIG[k].value; r.oninput = () => { CONFIG[k].value = Number(r.value); save.set(k, r.value); Sound.levels(); if (k !== 'music_volume') k === 'voice_volume' ? Sound.talk('আপা', 1, false) : Sound.click(); }; }
+addEventListener('tune', () => Sound.levels()); // the tweak panel (an add-on), when added, moved a value
+{ const url = `url(${panelCanvas(420, 100, { bg: '#0b7f86' }).toDataURL()})`; for (const b of document.querySelectorAll('.band')) b.style.backgroundImage = url; }
+setMuted(save.get('muted', '') === '1');
+
+// ---- Loop: fixed step, frame time clamped ----------------------------------------------------------------------
+function step() { if (pressed('KeyM')) setMuted(!Sound.muted); scenes[scene].update(STEP); hit.clear(); }
+let last, acc = 0;
+function tick() {
+  const now = clock.now(), gap = now - last; acc += Math.min(gap, 0.25); last = now; // a stall never fast-forwards the game
+  easeOff(gap * 1000); while (acc >= STEP) { step(); acc -= STEP; }
+  ALPHA = acc / STEP; Sound.music(scene !== 'pause' && scene !== 'figures'); drawFrame();
+}
+function frame() { tick(); requestAnimationFrame(frame); }
+// A headless browser on a time budget runs timers but almost no animation frames: a timer
+// ticks when no frame has come for 100 ms on a visible page; a hidden tab stays paused.
+function timer() { if (document.visibilityState === 'visible' && clock.now() - last > 0.1) tick(); }
+
+// ---- What a check can read and drive (?manual=1 stops the loop; players never see it) -----------------------------
+window.game = {
+  get scene() { return scene; }, get state() { return state; }, get events() { return events; },
+  press(code) { hit.add(code); }, hold(code, on) { on ? down.add(code) : down.delete(code); },
+  step(n = 1, draw = true, alpha = 1) { for (let i = 0; i < n; i++) step(); if (draw) { ALPHA = alpha; drawFrame(); } },
+};
+document.fonts.load('800 40px "Apa Bengali"', 'আপা').then(() => { street.repaint(); eventProps.repaint(); }).catch(() => { /* the phone's own Bengali font stays */ });
+renderer.compile(scene3, camera); // no stutter when an event first shows its things
+reset(); go(scenes[params.get('scene')] ? params.get('scene') : 'title'); last = clock.now();
+if (params.get('manual') === '1') drawFrame(); else { requestAnimationFrame(frame); setInterval(timer, 50); }
+</script>
+</body>
+</html>

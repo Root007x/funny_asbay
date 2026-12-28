@@ -1,0 +1,54 @@
+time	2026-12-28 14:06:17
+keep	lines	0	pinned	0
+briefword	3D	shown	evidence/play.png
+briefword	a polished casual	unlisted
+checklist	L1	unlisted	-	Look: colourful, polished, exaggerated 3D cartoon with big heads, huge eyes and mouths, and tiny fast legs; warm afternoon light and cool shadows *(light guessed)*; every figure drawn, no emoji, no plain circles.	
+checklist	L2	unlisted	-	Palette: the player is brightest, buses and shop signs are saturated, the road and walls stay calmer. *(guessed)*	
+checklist	L3	unlisted	-	Signature: hand-painted bus and rickshaw art patterns on buses, stalls and menus. *(guessed)*	
+checklist	L4	unlisted	-	References: none given.	
+checklist	L5	unlisted	-	View: 3D · Camera: follows from behind and above, tilted down so hiding spots are readable. *(guessed)*	
+checklist	F1	unlisted	-	One connected street: bus stand, tea stall, narrow lane, market corner, campus gate	
+checklist	F2	unlisted	-	Player with a broom: run, funny swing, celebration	
+checklist	F3	unlisted	-	3-5 active characters who hide, notice, run, get caught and get replaced, endlessly	
+checklist	F4	unlisted	-	5 character types, each with its own shape and way of running *(number guessed)*	
+checklist	F5	unlisted	-	Comedy: speech bubbles, excuses, fake innocent, leader calling, dramatic reactions	
+checklist	F6	unlisted	-	Score (10 x combo), tag count, best score, title screen and pause	
+checklist	F7	unlisted	-	Sound effects, music, separate volumes and mute, with gibberish cartoon voices (thin stand-in)	
+checklist	S1	unlisted	-	Endless chase and respawning · in the slice	
+checklist	S2	unlisted	-	Bengali dialogue and excuses · in the slice	
+checklist	S3	unlisted	-	Combo · in the slice	
+checklist	S4	unlisted	-	Bengali voice clips · thin stand-in *(guessed)*	
+checklist	M1	unlisted	-	You start at the bus stand and see a head peeking out from behind a bus.	
+checklist	M2	unlisted	-	You step closer, its eyes pop, and it bolts.	
+checklist	M3	unlisted	-	You chase it past the tea stall and swing: it flops dramatically and shouts "আপা আসবে!	
+checklist	M4	unlisted	-	আপা আসবে!"	
+checklist	M5	unlisted	-	Next, a man calmly sipping tea insists he doesn't do politics, until you get close.	
+checklist	M6	unlisted	-	Tagging him quickly starts your first combo.	
+checklist	M7	unlisted	-	*(guessed)*	
+checklist	C1	unlisted	-	The first catch is easy.	
+checklist	C2	unlisted	-	After about a minute, faster and trickier characters join: zigzaggers, fakers and leader-callers.	
+checklist	C3	unlisted	-	The only thing you can lose is your combo, when its timer runs out.	
+checklist	C4	unlisted	-	*(guessed)*	
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/159.0.0.0
+saved	play	0	localstorage	apa-ashbe-muted
+console	play	1291	[.WebGL-0xe64003d7c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+scene	play	1	play
+saved	play	182	localstorage	apa-ashbe-best
+measure	step-time	play	0.046	1.400	240
+lane	play	stop	4.0	502
+console	play	0	[.WebGL-0xe64003d7c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0xe64003d7c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+text	play	html	604,209,648,241	15.0	4.56	inside	+10
+text	play	html	328,108,402,127	15.0	12.39	inside	শশশ... চুপ!
+text	play	html	27,16,60,32	15.0	7.07	inside	Score
+text	play	html	27,30,56,63	15.0	15.71	inside	10
+text	play	html	110,16,151,32	15.0	7.07	inside	Tagged
+text	play	html	110,30,124,63	15.0	15.71	inside	1
+text	play	html	192,16,218,32	15.0	7.07	inside	Best
+text	play	html	192,30,221,63	15.0	15.71	inside	10
+screen	play	drawn
+shot	play	prototypes/apa-ashbe/evidence/play.png
+responds	changed	4
