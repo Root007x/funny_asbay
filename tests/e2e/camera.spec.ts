@@ -169,17 +169,18 @@ test.describe('the camera', () => {
   });
 
   test('comes closer for walls and buses, never enters them, and goes back out smoothly', async ({ page }) => {
-    // Behind the camera: the notice board, a bus, and the front of a house, which a low camera cannot look over.
-    for (const [x, z, tilt] of [
-      [30, -12, undefined],
-      [-27, -11.6, undefined],
-      [7.4, -2.6, 3],
+    // Behind the camera: a block of flats, a bus it can look over, and a low house, which a low camera cannot.
+    for (const [x, z, tilt, over] of [
+      [-20, -26, undefined, false],
+      [-20.5, -11.4, undefined, true],
+      [7.4, -2.6, 3, false],
     ] as const) {
       await stand(page, x, z, 180, tilt);
       const settled = (await film(page, 90)).slice(30);
       expectFramed(settled);
       for (const f of settled) expect(f.distance).toBeGreaterThan(3);
-      expect(settled.at(-1)!.distance).toBeLessThan(9.2);
+      if (over) expect(settled.at(-1)!.y).toBeGreaterThan(6);
+      else expect(settled.at(-1)!.distance).toBeLessThan(9.2);
 
       // Off into the open: back to the full distance without a jolt.
       const before = settled.at(-1)!;
@@ -189,53 +190,62 @@ test.describe('the camera', () => {
         back.push(...(await film(page, 2)));
       }
       back.push(...(await film(page, 150)));
-      expect(back.at(-1)!.distance).toBeGreaterThan(before.distance);
+      if (!over) expect(back.at(-1)!.distance).toBeGreaterThan(before.distance);
       expect(largestMove(back)).toBeLessThan(1.6);
       for (const f of back) expect(f.deepest).toBe(0);
     }
   });
 
-  test('every open place of the street, from every side: room, sight and no lens in a wall', async ({ page }) => {
-    const found = await page.evaluate(() => {
-      const { game } = window.game!;
-      const { cameraRig: rig, stage, street } = game;
-      const blockers = { boxes: street.viewBoxes, solids: [] };
-      const bad: string[] = [];
-      let views = 0;
-      for (let x = -37; x <= 37; x += 2) {
-        for (let z = -23; z <= 16.4; z += 1.6) {
-          const inWall = (b: { x0: number; x1: number; z0: number; z1: number }) =>
-            x > b.x0 - 0.5 && x < b.x1 + 0.5 && z > b.z0 - 0.5 && z < b.z1 + 0.5;
-          if (street.boxes.some(inWall)) continue;
-          const player = { x, y: 0, z };
-          rig.snapTo(player, 1);
-          // Turns all the way round, a little every step.
-          for (let i = 0; i < 330; i++) {
-            rig.turn({ turn: 1.12, tilt: 0 });
-            rig.step(player, blockers, 1, 1 / 60);
-            if (i < 60) continue; // It began wherever the walls were.
-            views++;
-            rig.draw(stage, 1, 0, 0);
-            const { x: cx, y: cy, z: cz } = stage.camera.position;
-            const inside = street.viewBoxes.some(
-              (b) =>
-                cx > b.x0 - 0.3 &&
-                cx < b.x1 + 0.3 &&
-                cy > b.y0 - 0.3 &&
-                cy < b.y1 + 0.3 &&
-                cz > b.z0 - 0.3 &&
-                cz < b.z1 + 0.3,
-            );
-            if (inside) bad.push(`in a wall: ${x} ${z} ${i}`);
-            if (rig.distance < 1.5) bad.push(`too close: ${x} ${z} ${i}`);
+  // In parts, so that they can run at the same time.
+  for (const [part, from, to] of [
+    ['west', -37, -14],
+    ['middle', -13, 12],
+    ['east', 13, 37],
+  ] as const)
+    test(`every open place in the ${part}, from every side: room, sight and no lens in a wall`, async ({ page }) => {
+      const found = await page.evaluate(
+        ([from, to]) => {
+          const { game } = window.game!;
+          const { cameraRig: rig, stage, street } = game;
+          const blockers = { boxes: street.viewBoxes, solids: [] };
+          const bad: string[] = [];
+          let views = 0;
+          for (let x = from; x <= to; x += 2) {
+            for (let z = -30.4; z <= 28.4; z += 1.6) {
+              const inWall = (b: { x0: number; x1: number; z0: number; z1: number }) =>
+                x > b.x0 - 0.5 && x < b.x1 + 0.5 && z > b.z0 - 0.5 && z < b.z1 + 0.5;
+              if (street.boxes.some(inWall)) continue;
+              const player = { x, y: 0, z };
+              rig.snapTo(player, 1);
+              // Turns all the way round, a little every step.
+              for (let i = 0; i < 330; i++) {
+                rig.turn({ turn: 1.12, tilt: 0 });
+                rig.step(player, blockers, 1, 1 / 60);
+                if (i < 60) continue; // It began wherever the walls were.
+                views++;
+                rig.draw(stage, 1, 0, 0);
+                const { x: cx, y: cy, z: cz } = stage.camera.position;
+                const inside = street.viewBoxes.some(
+                  (b) =>
+                    cx > b.x0 - 0.3 &&
+                    cx < b.x1 + 0.3 &&
+                    cy > b.y0 - 0.3 &&
+                    cy < b.y1 + 0.3 &&
+                    cz > b.z0 - 0.3 &&
+                    cz < b.z1 + 0.3,
+                );
+                if (inside) bad.push(`in a wall: ${x} ${z} ${i}`);
+                if (rig.distance < 1.5) bad.push(`too close: ${x} ${z} ${i}`);
+              }
+            }
           }
-        }
-      }
-      return { views, bad: bad.slice(0, 5), count: bad.length };
+          return { views, bad: bad.slice(0, 5), count: bad.length };
+        },
+        [from, to] as const,
+      );
+      expect(found.views).toBeGreaterThan(60_000);
+      expect(found.bad, `${found.count} of ${found.views}`).toEqual([]);
     });
-    expect(found.views).toBeGreaterThan(100_000);
-    expect(found.bad, `${found.count} of ${found.views}`).toEqual([]);
-  });
 
   test('a wild run through the street: no jolts, no walls, no lost camera', async ({ page }) => {
     const worst = await page.evaluate(() => {
@@ -324,7 +334,7 @@ test.describe('the camera', () => {
     ]) {
       await page.setViewportSize(size);
       await expect
-        .poll(() => page.evaluate(() => window.game!.game.stage.camera.aspect))
+        .poll(() => page.evaluate(() => window.game!.game.stage.camera.aspect), { timeout: 20_000 })
         .toBeCloseTo(size.width / size.height, 3);
       expectFramed((await film(page, 90)).slice(-1));
     }

@@ -30,7 +30,7 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | `core` | Loop, camera, renderer, seeded chance, save data, `GameContext` |
 | `scenes` | Title, play, pause, and `figures` for looking at the models |
 | `input`, `player`, `npc` | The keys and stick, the player, everybody who runs away |
-| `world` | The street by district, walls, path finding |
+| `world` | The street by district, walls, path finding: [street.md](street.md) |
 | `assets` | Loads models from files |
 | `characters` | The cast, their bodies, faces and animation clips. The player's comes from a file: [player-model.md](player-model.md) |
 | `events/engine` | One random event at a time: choice, phases, lines, rewards |

@@ -1,28 +1,30 @@
 {
  "query": "seed=3&event=convoy",
- "inputs": "10x5 8x70 24x1 10x2 9x3 1x8 9x1 1x85 17x1 1x4 5x24 4x18 5x2 6x11 4x7 6x4 4x4 6x3 4x2 20x1 4x22 20x1 21x3 6x16 22x7 16x3 2x13 18x5 26x2 16x6 10x12 26x6 16x8 4x69 20x1 9x104 8x10 9x6 8x6 9x1",
+ "inputs": "10x5 8x70 24x1 10x8 8x6 10x18 6x12 2x6 10x6 8x6 9x6 8x31 24x1 8x4 9x6 1x6 5x6 1x30 5x12 1x18 5x11 4x11 5x5 4x4 5x3 4x4 5x4 4x5 5x4 4x4 5x2 4x1 5x1 4x2 5x2 4x3 5x3 4x3 5x2 4x3 5x3 4x3 5x2 4x2 5x1 4x1 5x1 4x1 5x1 4x1 5x1 4x2 5x2 4x3 5x3 4x3 5x2 4x3 5x3 4x3 5x2 4x2 5x2 4x3 5x2 4x1 5x1 4x2 21x1 5x16 4x9 5x2 21x1 6x18 22x6 16x2 2x12 18x6 16x8 10x12 26x6 16x8 9x34 5x1 9x3 5x1 9x4 5x1 9x3 5x1 9x3 5x1 9x4 5x1 9x33 1x14 17x1 1x3 2x6 6x6 2x12 10x12 9x12 8x6 10x6 8x12 10x17",
  "samples": [
-  "-21.895,0,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.895,-6.128,9.5,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.23,peek,sly # convoy;announce;0;26;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-27.855:2.85 car:-32.155:2.85 car:-36.455:2.85; # অ্যাঁ!|মুরগি সরান! মুরগি!",
-  "-17.093,0,-10.271,-4.712,8.392,-0.012,run,happy # 10,1,1,1,7.333,-17.858,-10.261,9.283,42,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.525,peek,sly # convoy;announce;0;26;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-25.615:2.85 car:-29.915:2.85 car:-34.215:2.85; # আপা আসবে! আপা আসবে!|মুরগি সরান! মুরগি!|+10|আমি একটা গাছ!",
-  "-9.254,0,-10.272,1.764,11.295,-0.566,run,angry # 30,2,2,2,8,-10.025,-10.272,8.878,74,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,-0.319,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,fly,dizzy|neta,hiding,-28,-21.9,0.97,peek,sly # convoy;announce;0;26;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-23.375:2.85 car:-27.675:2.85 car:-31.975:2.85; # ভাই, ভুল বুঝতেছেন!|মুরগি সরান! মুরগি!|আপা আসবে! আপা আসবে!|আমি তো পথচারী!|+20 (x2)",
-  "-7.428,0,-4.057,-0.232,-1.962,7.504,run,happy # 30,2,2,2,7,-7.165,-4.694,4.101,108,0 # chakhor,innocent,-2,-6.1,-0.77,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,fly,dizzy|neta,hiding,-28,-21.9,0.904,peek,sly|chamcha,hiding,-16.2,13.9,2.361,peek,sly # convoy;active;0;25.717;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-20.975:2.85 car:-25.275:2.85 car:-29.575:2.85; # ভাই, ভুল বুঝতেছেন!|আমি নিরপেক্ষ, কসম!|আমি তো পথচারী!",
-  "-9.303,0,3.32,-0.762,-5.629,5.992,run,angry # 30,2,2,2,7.7,-8.878,2.749,9.149,15,0 # chakhor,innocent,-2,-6.1,0.119,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,fly,dizzy|neta,hiding,-27.388,-21.696,0.676,peek,sly|chamcha,hiding,-16.2,13.9,2.569,peek,sly # convoy;active;2;24.717;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-10.723:4.827 chicken:-6.521:5.441 car:-19.775:2.85 car:-24.075:2.85 car:-28.375:2.85; # পিইইপ! জানেন আমি কে?|আমি নিরপেক্ষ, কসম!|1 / 5|2 / 5|কক কক! আমিও ভিআইপি!|কক কক! রাস্তা আমার!",
-  "-14.653,0,2.441,-1.955,-1.341,-1.325,run,happy # 125,2,2,2,8,-14.359,2.722,9.489,101,0 # chakhor,innocent,-2,-6.1,0.199,sip,innocent|neta,hiding,-27.1,-21.6,0.492,peek,sly|chamcha,hiding,-16.1,13.892,2.929,peek,sly # convoy;won;5;23.717;Shoo 5 chickens off the road with your broom.;3;chicken:-16.33:1.763 chicken:-16.763:2.262 chicken:-16.933:5.955 car:-19.735:2.85 car:-24.035:2.85 car:-28.335:2.85; # কক কক! আমিও ভিআইপি!|আমি নিরপেক্ষ, কসম!|4 / 5|ভিআইপি গেল চা খাইতে!|কক কক! রাস্তা আমার!|3 / 5|কক! আমার ভোট আছে!|কক কক! রাস্তা আমার!",
-  "-14.764,0,10.036,0,0,8.4,run,happy # 125,2,2,2,7,-14.764,9.264,6.209,115,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-28,-21.9,0.408,peek,sly|chamcha,detected,-14.9,13.8,3.109,shock,shock # convoy;won;5;23.717;Shoo 5 chickens off the road with your broom.;3;chicken:-21.892:-0.486 car:-6.735:2.85 car:-11.035:2.85 car:-15.335:2.85; # কক কক! আমিও ভিআইপি!|ওরে বাবা!|ভিআইপি গেল চা খাইতে!|কক কক! রাস্তা আমার!",
-  "-10.715,0,8.312,2.356,5.938,-5.936,run,happy # 155,3,3,3,7.233,-11.26,8.853,9.08,3,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-28,-21.9,0.478,peek,sly|chamcha,caught,-14.9,13.874,3.086,twirl,dizzy|chamcha,innocent,9.91,3.62,0.057,whistle,innocent # convoy;won;5;23.717;Shoo 5 chickens off the road with your broom.;3;car:5.398:2.85 car:1.098:2.85 car:-3.202:2.85; # আপা আসবে! আপা আসবে!|+30 (x3)|ভিআইপি গেল চা খাইতে!",
-  "-5.042,0,2.262,2.928,1.977,-7.581,run,calm # 155,3,3,3,6.233,-5.417,2.879,9.416,14,0 # chakhor,innocent,-2,-6.1,0.21,sip,innocent|neta,hiding,-27.993,-21.898,0.715,peek,sly|chamcha,caught,-14.9,13.874,3.086,twirl,dizzy|chamcha,innocent,9.91,3.62,0.197,whistle,innocent # convoy;won;5;23.717;Shoo 5 chickens off the road with your broom.;3;car:18.398:2.85 car:14.098:2.85 car:9.798:2.85; # আজকে আর মিটিং করব না!|আজকে আবহাওয়াটা ভালো!",
-  "-4.365,0,0.162,2.858,2.181,-7.497,run,calm # 155,3,3,3,5.95,-4.593,0.84,9.472,17,0 # chakhor,innocent,-2,-6.1,0.3,sip,innocent|neta,hiding,-27.326,-21.675,0.774,peek,sly|chamcha,caught,-14.9,13.874,3.086,twirl,dizzy|chamcha,innocent,9.91,3.62,0.199,whistle,innocent #  # আজকে আর মিটিং করব না!|আজকে আবহাওয়াটা ভালো!"
+  "-21.895,0,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.895,-6.128,9.5,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.497,peek,sly # convoy;announce;0;26;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-27.855:2.85 car:-32.155:2.85 car:-36.455:2.85; # অ্যাঁ!|মুরগি সরান! মুরগি!",
+  "-24.788,0,-12.288,-0.903,-5.92,4.613,run,happy # 10,1,1,1,7.333,-24.256,-12.434,9.454,46,1 # neta,caught,-22.071,-11.563,0.072,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.59,shock,shock # convoy;announce;0;26;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-25.615:2.85 car:-29.915:2.85 car:-34.215:2.85; # আপা আসবে! আপা আসবে!|মুরগি সরান! মুরগি!|+10|ওরে বাবা!",
+  "-26.119,0,-17.719,-2.977,-0.466,-11.254,run,angry # 30,2,2,2,8,-26.124,-16.952,9.432,77,1 # neta,caught,-22.071,-11.563,0.072,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.515,-20.102,0.165,fly,dizzy|neta,hiding,-10.8,-19.6,-1.349,peek,sly # convoy;announce;0;26;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-23.375:2.85 car:-27.675:2.85 car:-31.975:2.85; # ওইটা আমার যমজ ভাই!|মুরগি সরান! মুরগি!|আপা আসবে! আপা আসবে!|+20 (x2)",
+  "-19.256,0,-17.9,-5.44,6.211,5.283,run,happy # 30,2,2,2,7,-19.882,-18.251,9.499,109,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.515,-20.102,0.165,fly,dizzy|neta,hiding,-10.8,-19.6,-1.444,peek,sly|chamcha,hiding,-9.6,-23.9,-0.684,peek,sly # convoy;active;0;25.717;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-20.975:2.85 car:-25.275:2.85 car:-29.575:2.85; # ওইটা আমার যমজ ভাই!|ভাই, ফোনটা ধরেন!",
+  "-14.268,0,-13.284,-5.74,3.916,6.775,run,calm # 30,2,2,2,6,-14.536,-13.941,8.94,130,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.515,-20.102,0.165,fly,dizzy|neta,running,-9.534,-20.519,2.141,waddle,scared|chamcha,hiding,-9.6,-23.9,-0.518,peek,sly # convoy;active;0;24.717;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-19.775:2.85 car:-24.075:2.85 car:-28.375:2.85; # পিইইপ! জানেন আমি কে?|ভাই, ফোনটা ধরেন!|অ্যাঁ!",
+  "-11.584,0,-5.996,-5.94,2.591,7.327,run,calm # 30,2,2,2,5,-11.821,-6.669,6.775,6,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,running,-6.173,-25.727,2.897,waddle,scared|chamcha,hiding,-9.323,-23.9,-0.157,peek,sly # convoy;active;0;23.717;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-9.118:0.559 chicken:-7.274:3.632 car:-19.775:2.85 car:-24.075:2.85 car:-28.375:2.85; # ভাই, ফোনটা ধরেন!|ওরে বাবা রে!|কেউ দেখে নাই তো?|আজকে আবহাওয়াটা ভালো!",
+  "-8.265,0,1.029,0.364,3.153,7.094,run,angry # 30,2,2,2,8,-8.516,0.362,9.416,54,0 # chakhor,innocent,-2,-6.1,0.038,sip,innocent|neta,returning,-2.345,-28.724,0.801,tired,sly|chamcha,hiding,-8.7,-23.9,-0.009,peek,sly # convoy;active;2;22.717;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-14.271:3.448 chicken:-11.769:4.521 chicken:-8.081:3.332 chicken:-7.217:3.781 car:-19.775:2.85 car:-24.075:2.85 car:-28.375:2.85; # 1 / 5|কক কক! রাস্তা আমার!|আর পারি না!|কেউ দেখে নাই তো?|আজকে আবহাওয়াটা ভালো!|2 / 5|কক! আমার ভোট আছে!",
+  "-13.277,0,3.579,-2.278,-5.008,-4.561,run,angry # 30,2,2,2,7.867,-12.877,3.81,9.497,101,0 # chakhor,innocent,-2,-6.1,0.197,sip,innocent|neta,returning,-4.794,-26.197,-0.785,tired,sly|chamcha,hiding,-9.6,-23.9,-0.113,peek,sly # convoy;active;4;21.717;Shoo 5 chickens off the road with your broom.;3;chicken:-16.181:1.823 chicken:-15.176:3.128 chicken:-14.947:6.125 chicken:-5.083:9.389 car:-19.775:2.85 car:-24.075:2.85 car:-28.375:2.85; # 3 / 5|কক কক! রাস্তা আমার!|আর পারি না!|কক কক! আমিও ভিআইপি!|পিইইপ! জানেন আমি কে?|কক! আমার ভোট আছে!|4 / 5|কক! আমার ভোট আছে!",
+  "-11.015,0,-1.2,-4.154,5.936,-4.238,run,happy # 125,2,2,2,7.3,-11.558,-0.788,9.487,18,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,returning,-7.381,-23.611,-0.785,tired,sly|chamcha,hiding,-9.6,-23.9,-0.103,peek,sly # convoy;won;5;21.417;Shoo 5 chickens off the road with your broom.;3;chicken:-20.347:0.537 chicken:-20.832:1.125 car:-10.635:2.85 car:-14.935:2.85 car:-19.235:2.85; # কক কক! রাস্তা আমার!|ভিআইপি গেল চা খাইতে!|কক! আমার ভোট আছে!",
+  "-4.765,0,-5.456,-4.654,8.127,-0.657,run,calm # 125,2,2,2,6.3,-5.456,-5.261,9.487,35,0 # chakhor,detected,-2,-6.1,-1.25,shock,shock|neta,returning,-9.537,-20.846,-0.77,tired,sly|chamcha,hiding,-9.6,-23.9,0.184,peek,sly # convoy;won;5;21.417;Shoo 5 chickens off the road with your broom.;3;car:2.365:2.85 car:-1.935:2.85 car:-6.235:2.85; # সর্বনাশ!|ভিআইপি গেল চা খাইতে!",
+  "-6.406,0,-7.073,2.961,1.665,-7.051,run,happy # 155,3,3,3,7.117,-6.623,-6.586,9.5,66,0 # chakhor,caught,-2,-6.1,-1.313,faint,dizzy|neta,returning,-12.308,-19.294,-1.553,tired,sly|chamcha,hiding,-8.7,-23.9,0.121,peek,sly|chakhor,hiding,-22.05,-11.5,1.162,peek,sly # convoy;won;5;21.417;Shoo 5 chickens off the road with your broom.;3;car:14.498:2.85 car:10.198:2.85 car:5.898:2.85; # +30 (x3)",
+  "-8.013,0,-10.598,3.908,-5.677,-6.027,run,calm # 155,3,3,3,6.533,-7.57,-10.023,6.323,75,0 # chakhor,caught,-2,-6.1,-1.313,faint,dizzy|neta,returning,-13.959,-18.129,-0.79,tired,sly|chamcha,hiding,-8.7,-23.9,0.095,peek,sly|chakhor,hiding,-22.05,-11.5,1.428,peek,sly #  # ভাই, ফোনটা ধরেন!"
  ],
  "sounds": {
-  "step": 42,
-  "talk": 20,
-  "gasp": 3,
+  "step": 58,
+  "talk": 25,
+  "gasp": 4,
   "opening:convoy": 1,
   "swing": 8,
   "tag": 3,
   "poof": 1,
+  "act:honk": 2,
   "act:cluck": 5,
-  "act:honk": 1,
   "prize": 1
  },
  "log": [
@@ -42,14 +44,14 @@
    "pts": 20
   },
   {
-   "t": 5.867,
+   "t": 8.167,
    "event": "convoy",
    "phase": "won",
    "pts": 95
   },
   {
-   "t": 7.033,
-   "tag": "chamcha",
+   "t": 9.917,
+   "tag": "chakhor",
    "pts": 30
   }
  ]

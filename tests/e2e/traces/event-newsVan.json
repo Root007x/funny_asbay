@@ -1,32 +1,34 @@
 {
  "query": "seed=3&event=newsVan",
- "inputs": "10x5 8x70 24x1 10x2 9x3 1x8 9x1 1x85 17x1 1x4 5x24 4x18 5x2 2x49 6x4 2x58 6x8 2x3 6x83 2x10 6x6 2x6 6x4 2x2 1x115 9x5 1x9 5x9 1x7 5x4 1x3 5x2 1x3 5x3 1x3 5x1 1x47 9x2 8x16 9x7 8x6 9x4 8x4 9x2 8x2 9x2 8x2 9x2 8x3 9x3 8x4 9x3 8x3 9x2 8x2 9x2 8x3 9x3 8x4 9x4 8x3 24x1 5x5 9x12 8x37 9x1 8x2 9x3 8x1 9x1 8x11 9x2 8x26 9x6 25x1",
+ "inputs": "10x5 8x70 24x1 10x8 8x6 10x18 6x12 2x6 10x6 8x6 9x6 8x30 10x4 2x11 10x3 2x30 6x6 4x48 5x12 9x12 1x6 5x6 1x54 5x2 4x45 6x2 1x31 5x55 4x10 5x5 1x12 9x9 1x7 9x5 1x5 9x3 1x3 9x3 1x2 2x32 1x39 5x7 1x6 5x4 1x3 5x2 1x3 5x3 1x4 5x4 1x5 5x4 1x44 5x7 10x18 8x6 9x6 10x72 26x1 10x11 9x18 8x64",
  "samples": [
-  "-21.895,0,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.895,-6.128,9.5,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.23,peek,sly # newsVan;announce;0;30;Run after the van and grab 6 papers.;1;van:-35.923:2.85; # অ্যাঁ!|গরম খবর! ধরেন, পুড়বেন!",
-  "-17.093,0,-10.271,-4.712,8.392,-0.012,run,happy # 10,1,1,1,7.333,-17.858,-10.261,9.283,42,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.525,peek,sly # newsVan;announce;0;30;Run after the van and grab 6 papers.;1;van:-31.63:2.85 paper:-33.119:3.494; # আপা আসবে! আপা আসবে!|গরম খবর! ধরেন, পুড়বেন!|+10|আমি একটা গাছ!",
-  "-9.254,0,-10.272,1.764,11.295,-0.566,run,angry # 30,2,2,2,8,-10.025,-10.272,8.878,74,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,-0.319,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,fly,dizzy|neta,innocent,0.79,-19.57,0.195,whistle,innocent # newsVan;announce;0;30;Run after the van and grab 6 papers.;1;van:-27.337:2.85 paper:-35.516:5.425; # আমাকে ছেড়ে দেন!|গরম খবর! ধরেন, পুড়বেন!|আপা আসবে! আপা আসবে!|আমি তো পথচারী!|+20 (x2)",
-  "-8.091,0,-5.258,-1.513,-7.856,0.403,run,happy # 30,2,2,2,7,-7.516,-5.412,4.101,106,0 # chakhor,innocent,-2,-6.1,-0.849,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,fly,dizzy|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,9.1,11.3,-2.051,peek,sly # newsVan;active;0;29.717;Run after the van and grab 6 papers.;1;van:-22.737:2.85 paper:-35.516:5.425 paper:-28.835:0.828; # আমাকে ছেড়ে দেন!|ওইটা আমার যমজ ভাই!|আমি তো পথচারী!",
-  "-16.284,0,-4.832,-1.568,-8.381,0.046,run,calm # 30,2,2,2,6,-15.52,-4.852,9.149,121,0 # chakhor,innocent,-2,-6.1,0.132,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,fly,dizzy|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,10,11.3,-2.152,peek,sly # newsVan;active;0;28.717;Run after the van and grab 6 papers.;1;van:-18.137:2.85 paper:-35.516:5.425 paper:-28.835:0.828 paper:-22.255:-1.138; # ওইটা আমার যমজ ভাই!",
-  "-23.975,0,-3.122,-0.807,-6.045,5.686,run,calm # 30,2,2,2,7.767,-23.395,-3.584,9.489,2,0 # chakhor,innocent,-2,-6.1,0.199,sip,innocent|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,10,11.3,-2.007,peek,sly # newsVan;active;1;27.717;Run after the van and grab 6 papers.;1;van:-13.537:2.85 paper:-35.516:5.425 paper:-28.835:0.828 paper:-13.97:2.966; # 1 / 6|ওইটা আমার যমজ ভাই!|খবর: গরু চুপ!",
-  "-29.924,0,2.797,-0.785,-5.94,5.94,run,calm # 30,2,2,2,7.583,-29.378,2.251,9.5,18,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,9.1,11.3,-1.818,peek,sly # newsVan;active;2;26.717;Run after the van and grab 6 papers.;1;van:-8.937:2.85 paper:-35.516:5.425 paper:-17.417:4.4; # 2 / 6|খবর: গরু চুপ!",
-  "-32.273,0,5.167,1.552,8.168,0.039,run,calm # 30,2,2,2,7.617,-32.923,5.146,9.5,34,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,9.1,11.3,-1.718,peek,sly # newsVan;active;3;25.717;Run after the van and grab 6 papers.;1;van:-4.337:2.85 paper:-17.417:4.4 paper:-11.947:6.889; # 3 / 6|খবর: খবর নাই!",
-  "-23.892,0,5.17,1.571,8.4,0,run,calm # 30,2,2,2,6.617,-24.664,5.17,9.5,44,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,10,11.3,-1.742,peek,sly # newsVan;active;3;24.717;Run after the van and grab 6 papers.;1;van:0.263:2.85 paper:-17.417:4.4 paper:-11.947:6.889 paper:-3.484:4.729; # খবর: খবর নাই!",
-  "-15.999,0,5.411,1.346,7.583,1.866,run,calm # 30,2,2,2,7.617,-16.654,5.178,8.588,60,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,10,11.3,-1.794,peek,sly # newsVan;active;4;23.717;Run after the van and grab 6 papers.;1;van:4.863:2.85 paper:-11.947:6.889 paper:-5.486:6.429; # 4 / 6",
-  "-8.076,0,6.556,1.571,8.399,0.002,run,calm # 30,2,2,2,7.367,-8.847,6.554,7.865,78,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,9.463,11.3,-1.813,peek,sly # newsVan;active;5;22.717;Run after the van and grab 6 papers.;1;van:9.463:2.85 paper:-5.486:6.429 paper:2.15:2.696; # 5 / 6|খবর: চা ঠান্ডা!",
-  "-4.543,0,0.683,2.898,1.968,-7.585,run,happy # 120,2,2,2,7.133,-4.783,1.355,9.448,120,0 # chakhor,innocent,-2,-6.1,0.286,sip,innocent|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,9.1,11.3,-2.148,peek,sly # newsVan;won;6;22.583;Run after the van and grab 6 papers.;1;van:20.477:2.85 paper:2.15:2.696; # সব খবর পড়া শেষ, কিছু বুঝি নাই!|আমি রাজনীতি করি না!",
-  "-1.481,0,-5.953,2.928,1.884,-7.644,run,angry # 150,3,3,3,7.683,-1.815,-5.311,9.498,10,1 # chakhor,caught,-2,-6.1,-0.355,faint,dizzy|neta,innocent,0.79,-19.57,0.2,whistle,innocent|chamcha,hiding,10,11.3,-2.497,peek,sly # newsVan;won;6;22.583;Run after the van and grab 6 papers.;1;van:31.677:2.85 paper:2.15:2.696; # সব খবর পড়া শেষ, কিছু বুঝি নাই!|আপা আসবে! আপা আসবে!|+30 (x3)",
-  "-0.457,0,-13.943,3.088,0.485,-8.199,run,happy # 150,3,3,3,6.683,-0.544,-13.207,9.365,21,0 # chakhor,caught,-2,-6.1,-0.355,faint,dizzy|neta,innocent,0.79,-19.57,0.44,whistle,innocent|chamcha,hiding,10,11.3,-2.717,peek,sly|chakhor,hiding,10.609,3.465,-2.471,peek,sly # newsVan;won;6;22.583;Run after the van and grab 6 papers.;1;van:43.677:2.85 paper:2.15:2.696; # আমি কিছু করি নাই!|ভাই, কয়টা বাজে?",
-  "-0.079,0,-17.287,2.778,5.342,-9.359,run,angry # 190,4,4,4,8,-0.288,-16.601,9.178,46,1 # chakhor,caught,-2,-6.1,-0.355,faint,dizzy|neta,caught,0.79,-19.57,-0.364,twirl,dizzy|chamcha,hiding,10,11.3,-2.775,peek,sly|chakhor,hiding,10.9,3.4,-2.604,peek,sly #  # আপা আসবে! আপা আসবে!|আমি কিছু করি নাই!|+40 (x4)"
+  "-21.895,0,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.895,-6.128,9.5,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.497,peek,sly # newsVan;announce;0;30;Run after the van and grab 6 papers.;1;van:-35.923:2.85; # অ্যাঁ!|গরম খবর! ধরেন, পুড়বেন!",
+  "-24.786,0,-12.288,-0.903,-5.92,4.613,run,happy # 10,1,1,1,7.333,-24.254,-12.435,9.454,46,1 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.591,shock,shock # newsVan;announce;0;30;Run after the van and grab 6 papers.;1;van:-31.63:2.85 paper:-33.359:2.746; # আপা আসবে! আপা আসবে!|গরম খবর! ধরেন, পুড়বেন!|+10|খাইছে!",
+  "-26.402,0,-18.122,-2.294,-4.713,-4.932,run,calm # 10,1,1,1,6.333,-26.219,-17.461,9.444,61,0 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-32.878,-18.925,-1.678,flail,scared|neta,hiding,-9.481,-23.9,-1.162,peek,sly # newsVan;announce;0;30;Run after the van and grab 6 papers.;1;van:-27.03:2.85 paper:-36.478:2.434; # আমি নিরপেক্ষ, কসম!|গরম খবর! ধরেন, পুড়বেন!",
+  "-32.691,0,-17.296,-0.074,0.204,7.694,run,calm # 10,1,1,1,5.333,-32.598,-17.863,9.345,88,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-36.179,-23.744,-2.944,flail,scared|neta,hiding,-9.6,-23.9,-1.321,peek,sly # newsVan;active;0;29.65;Run after the van and grab 6 papers.;1;van:-22.43:2.85 paper:-36.478:2.434 paper:-28.751:5.634; # আমি নিরপেক্ষ, কসম!|ভাই, ফোনটা ধরেন!",
+  "-31.364,0,-11.343,2.235,4.241,-4.904,run,calm # 10,1,1,1,4.333,-31.647,-11.164,9.5,104,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-32.997,-28.341,-4.339,flail,scared|neta,hiding,-9.6,-23.9,-1.064,peek,sly # newsVan;active;0;28.65;Run after the van and grab 6 papers.;1;van:-17.83:2.85 paper:-36.478:2.434 paper:-28.751:5.634 paper:-21.675:-1.809; # ",
+  "-23.554,0,-11.25,1.571,8.4,0,run,calm # 10,1,1,1,3.333,-24.326,-11.25,9.5,117,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-31.484,-30.58,-1.66,flail,scared|neta,hiding,-8.7,-23.9,-0.912,peek,sly # newsVan;active;0;27.65;Run after the van and grab 6 papers.;1;van:-13.23:2.85 paper:-36.478:2.434 paper:-28.751:5.634 paper:-22.435:-3.806 paper:-14.159:1.693; # ওরে বাবা রে!",
+  "-21.676,0,-4.807,0.946,4.313,3.056,run,calm # 10,1,1,1,7.917,-21.799,-5.358,9.284,139,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-31.771,-28.856,0.785,tired,sly|neta,hiding,-9.034,-23.9,-0.636,peek,sly # newsVan;active;1;26.65;Run after the van and grab 6 papers.;1;van:-8.63:2.85 paper:-36.478:2.434 paper:-28.751:5.634 paper:-16.371:-3.759; # হাঁপায়ে গেছি!|1 / 6|খবর: খবর নাই!",
+  "-14.805,0,-1.679,0.786,5.944,5.928,run,calm # 10,1,1,1,7.533,-15.355,-2.216,9.499,22,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-29.185,-26.269,0.785,tired,sly|neta,hiding,-9.6,-23.9,-0.294,peek,sly # newsVan;active;2;25.65;Run after the van and grab 6 papers.;1;van:-4.03:2.85 paper:-36.478:2.434 paper:-28.751:5.634 paper:-11.583:3.533; # খবর: খবর নাই!|2 / 6",
+  "-9.344,0,2.117,1.917,7.198,-2.686,run,calm # 10,1,1,1,7.6,-9.967,2.353,9.5,44,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-26.598,-23.683,0.785,tired,sly|neta,hiding,-9.6,-23.9,-0.038,peek,sly # newsVan;active;3;24.65;Run after the van and grab 6 papers.;1;van:0.57:2.85 paper:-36.478:2.434 paper:-28.751:5.634 paper:-3.568:1.399; # 3 / 6|খবর: গরু চুপ!",
+  "-9.654,0,0.806,3.209,-1.267,-0.004,run,calm # 10,1,1,1,7.417,-9.094,0.81,9.5,65,0 # chakhor,innocent,-2,-6.1,0.169,sip,innocent|chamcha,returning,-23.316,-22.775,1.426,tired,sly|neta,hiding,-8.7,-23.9,0.01,peek,sly # newsVan;active;4;23.65;Run after the van and grab 6 papers.;1;van:5.17:2.85 paper:-36.478:2.434 paper:-28.751:5.634 paper:4.627:2.916; # খবর: গরু চুপ!|ভাই, কয়টা বাজে?|4 / 6",
+  "-2.509,0,1.901,1.276,7.443,2.309,run,calm # 10,1,1,1,6.417,-3.178,1.654,9.5,79,0 # chakhor,innocent,-2,-6.1,0.431,sip,innocent|chamcha,returning,-20.476,-20.799,1.487,tired,sly|neta,hiding,-8.7,-23.9,0.186,peek,sly # newsVan;active;4;22.65;Run after the van and grab 6 papers.;1;van:9.77:2.85 paper:-36.478:2.434 paper:-28.751:5.634 paper:1.811:3.512; # ভাই, কয়টা বাজে?",
+  "5.361,0,3.181,1.571,8.399,0.003,run,calm # 10,1,1,1,7.417,4.59,3.179,9.5,100,0 # chakhor,innocent,-2,-6.1,0.23,sip,innocent|chamcha,returning,-16.82,-20.794,1.571,tired,sly|neta,hiding,-9.6,-23.9,0.457,peek,sly # newsVan;active;5;21.65;Run after the van and grab 6 papers.;1;van:14.37:2.85 paper:-36.478:2.434 paper:-28.751:5.634 paper:8.087:3.941; # 5 / 6|খবর: বাস এখনো আসি আসি!",
+  "5.228,0,-0.601,3.901,-5.567,-5.955,run,happy # 100,1,1,1,7.183,5.632,-0.049,9.457,8,0 # chakhor,innocent,-2,-6.1,0.201,sip,innocent|chamcha,returning,-13.467,-20.06,0.818,tired,sly|neta,hiding,-9.6,-23.9,0.564,peek,sly # newsVan;won;6;21.467;Run after the van and grab 6 papers.;1;van:25.013:2.85 paper:-36.478:2.434 paper:-28.751:5.634; # খবর: বাস এখনো আসি আসি!|সব খবর পড়া শেষ, কিছু বুঝি নাই!",
+  "-0.053,0,-4.904,-2.178,-8.007,-7.174,run,angry # 120,2,2,2,7.983,0.515,-4.38,9.475,41,1 # chakhor,caught,-2,-6.1,1.007,fly,dizzy|chamcha,returning,-10.159,-19.803,1.571,tired,sly|neta,hiding,-8.7,-23.9,0.468,peek,sly # newsVan;won;6;21.467;Run after the van and grab 6 papers.;1;van:36.213:2.85 paper:-36.478:2.434 paper:-28.751:5.634; # আপা আসবে! আপা আসবে!|+20 (x2)|সব খবর পড়া শেষ, কিছু বুঝি নাই!",
+  "0.471,0,-12.219,-3.142,0.007,-8.397,run,happy # 120,2,2,2,6.983,0.465,-11.45,9.5,64,0 # chakhor,caught,-2,-6.1,1.007,fly,dizzy|chamcha,returning,-6.501,-19.803,1.571,tired,sly|neta,hiding,-8.7,-23.9,0.607,peek,sly|chakhor,hiding,-13.2,-21.9,0.981,peek,sly # newsVan;won;6;21.467;Run after the van and grab 6 papers.;1;van:48.213:2.85 paper:-36.478:2.434 paper:-28.751:5.634; # আমার নেতা কোথায়?|শশশ... চুপ!",
+  "0.471,0,-16.139,-3.142,0,-8.4,run,calm # 120,2,2,2,6.517,0.471,-15.367,9.5,80,0 # chakhor,caught,-2,-6.1,1.007,fly,dizzy|chamcha,detected,-5.221,-19.803,1.059,shock,shock|neta,hiding,-9.085,-23.9,0.788,peek,sly|chakhor,hiding,-13.2,-21.9,1.09,peek,sly #  # আমার নেতা কোথায়?|অ্যাঁ!|শশশ... চুপ!"
  ],
  "sounds": {
-  "step": 65,
-  "talk": 20,
+  "step": 81,
+  "talk": 19,
   "gasp": 4,
   "opening:newsVan": 1,
-  "swing": 4,
-  "tag": 4,
-  "act:paper": 13,
+  "swing": 2,
+  "tag": 2,
+  "act:paper": 14,
   "poof": 1,
+  "moo": 1,
   "prize": 1
  },
  "log": [
@@ -41,25 +43,15 @@
    "pts": 10
   },
   {
-   "t": 2.867,
-   "tag": "chamcha",
-   "pts": 20
-  },
-  {
-   "t": 11,
+   "t": 12.117,
    "event": "newsVan",
    "phase": "won",
    "pts": 90
   },
   {
-   "t": 12.483,
+   "t": 13.85,
    "tag": "chakhor",
-   "pts": 30
-  },
-  {
-   "t": 14.217,
-   "tag": "neta",
-   "pts": 40
+   "pts": 20
   }
  ]
 }

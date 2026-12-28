@@ -220,6 +220,7 @@ export class Game implements GameContext {
     this.bubbles.dispose();
     this.people.dispose();
     this.models.dispose();
+    this.street.dispose();
     this.stage.dispose();
   }
 
@@ -318,7 +319,7 @@ export class Game implements GameContext {
     this.trail.draw(player.person.broom, attacking === 'HEAVY_ATTACK' ? attack.elapsed : -1, attack.power);
     events.now?.draw(alpha);
     this.drawMarker();
-    this.street.update(run.t);
+    this.street.update(run.t, stage.camera.position, stage.detail);
     this.particles.draw();
     stage.render();
 

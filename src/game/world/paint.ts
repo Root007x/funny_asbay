@@ -15,7 +15,7 @@ export interface PanelStyle {
 type Pen = CanvasRenderingContext2D;
 
 /** Paints one flower in the rickshaw-art manner: layered petals, a ring of dots. */
-function paintFlower(c: Pen, x: number, y: number, r: number, a: string, b: string): void {
+export function paintFlower(c: Pen, x: number, y: number, r: number, a: string, b: string): void {
   for (const [n, k, col] of [
     [8, 1, a],
     [8, 0.66, b],

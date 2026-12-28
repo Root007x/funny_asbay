@@ -1,12 +1,14 @@
 import * as THREE from 'three';
+import { HAZE } from '../world/sky';
 
-const SKY = '#ffd9a0';
 /** The lens of the scenes that only show people: the title and the line-up. */
 export const SHOW_LENS = { fov: 42, near: 0.5 } as const;
 /** Frames measured before deciding whether the device is struggling. */
 const SAMPLE_FRAMES = 90;
 /** A mean frame slower than this many milliseconds asks for less work. */
 const SLOW_FRAME = 23;
+const PHONE_DETAIL = 0.55;
+const LEAST_DETAIL = 0.25;
 
 export interface StageOptions {
   cheap: boolean;
@@ -20,10 +22,13 @@ export class Stage {
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(SHOW_LENS.fov, 1, SHOW_LENS.near, 130);
   readonly renderer: THREE.WebGLRenderer;
-  readonly sun = new THREE.DirectionalLight('#ffe2ad', 2.5);
+  readonly sun = new THREE.DirectionalLight('#ffeac4', 2.6);
   readonly shadows: boolean;
   /** Pulls the camera back on tall screens. */
   wide = 1;
+
+  /** How far small things are drawn, from 0 to 1: less on phones, and least on a device that struggles. */
+  detail: number;
 
   private pixelRatio: number;
   private slowSum = 0;
@@ -35,15 +40,16 @@ export class Stage {
   ) {
     const { cheap, touchDevice } = options;
     this.shadows = !cheap;
+    this.detail = cheap || touchDevice ? PHONE_DETAIL : 1;
     this.renderer = new THREE.WebGLRenderer({ antialias: !cheap, powerPreference: 'high-performance' });
     this.renderer.shadowMap.enabled = this.shadows;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.domElement.className = 'game-canvas';
     container.append(this.renderer.domElement);
 
-    this.scene.background = new THREE.Color(SKY);
-    this.scene.fog = new THREE.Fog(SKY, 38, 85);
-    this.scene.add(new THREE.HemisphereLight('#fff1d6', '#8a7fb5', 1.75));
+    this.scene.background = new THREE.Color(HAZE);
+    this.scene.fog = new THREE.Fog(HAZE, 42, 105);
+    this.scene.add(new THREE.HemisphereLight('#f6f3ea', '#9488b0', 1.85));
 
     const { sun } = this;
     const mapSize = touchDevice ? 1024 : 2048;
@@ -85,6 +91,7 @@ export class Stage {
     const mean = this.slowSum / this.slowCount;
     this.slowSum = this.slowCount = 0;
     if (mean < SLOW_FRAME) return;
+    if (this.detail > LEAST_DETAIL) this.detail = Math.max(LEAST_DETAIL, this.detail - 0.4);
     if (this.pixelRatio > 1) this.setPixelRatio(Math.max(1, this.pixelRatio - 0.35));
     else if (this.sun.castShadow) this.sun.castShadow = false;
     else if (this.pixelRatio > 0.7) this.setPixelRatio(0.7);

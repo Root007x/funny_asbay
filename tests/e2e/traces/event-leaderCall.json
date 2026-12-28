@@ -1,30 +1,33 @@
 {
  "query": "seed=3&event=leaderCall",
- "inputs": "10x5 8x70 24x1 10x2 9x3 1x8 9x1 1x85 17x1 1x4 5x24 4x18 5x2 2x45 18x6 16x97 18x3 16x94 18x5 22x3 16x1 5x2 1x6 9x6 1x69 17x1 1x8 9x37 5x68",
+ "inputs": "10x5 8x70 24x1 10x8 8x6 10x18 6x12 2x6 10x6 8x6 9x6 8x26 10x2 8x1 24x1 9x6 1x6 5x12 1x6 9x6 1x12 9x6 5x12 1x12 9x6 1x6 5x12 6x12 4x6 5x6 6x43 4x91 20x6 16x98 20x2 16x92 20x7 16x4 4x9 6x7 4x5 6x3 4x3 6x2 4x2 6x1 4x1 6x2 4x3 6x2 4x2 6x2 4x3 6x1 4x1 6x2 4x4 6x3 4x5 22x1 9x45 6x52 4x12 6x3 2x21",
  "samples": [
-  "-21.895,0,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.895,-6.128,9.5,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.23,peek,sly # leaderCall;announce;0;26;Catch the phone and hit it to answer. 3 calls!;0;phone:-13:-5; # অ্যাঁ!|ফোন ধরেন! ফোন পালাইতেছে!",
-  "-17.093,0,-10.271,-4.712,8.392,-0.012,run,happy # 10,1,1,1,7.333,-17.858,-10.261,9.283,42,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,hiding,-6.9,-10.7,-1.525,peek,sly # leaderCall;announce;0;26;Catch the phone and hit it to answer. 3 calls!;0;phone:-13:-5; # আপা আসবে! আপা আসবে!|ফোন ধরেন! ফোন পালাইতেছে!|+10|আমি একটা গাছ!",
-  "-9.254,0,-10.272,1.764,11.295,-0.566,run,angry # 30,2,2,2,8,-10.025,-10.272,8.878,74,1 # neta,caught,-22.104,-11.539,0.087,faint,dizzy|chakhor,innocent,-2,-6.1,-0.319,sip,innocent|chamcha,caught,-6.841,-10.743,-1.378,beg,scared|neta,hiding,-36.6,-9.8,1.579,peek,sly # leaderCall;announce;0;26;Catch the phone and hit it to answer. 3 calls!;0;phone:-13:-5; # আমি কিছু করি নাই!|ফোন ধরেন! ফোন পালাইতেছে!|আপা আসবে! আপা আসবে!|ভাই, কয়টা বাজে?|+20 (x2)",
-  "-8.091,0,-5.258,-1.513,-7.856,0.403,run,happy # 30,2,2,2,7,-7.516,-5.412,4.101,100,0 # chakhor,innocent,-2,-6.1,-0.849,sip,innocent|chamcha,caught,-6.841,-10.743,-0.106,beg,scared|neta,hiding,-36.6,-9.8,1.437,peek,sly|chamcha,hiding,12.7,-19.5,-0.64,peek,sly # leaderCall;active;0;25.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-13.3:-4.984; # আমি কিছু করি নাই!|আমার নেতা কোথায়?|ভাই, কয়টা বাজে?",
-  "-13.635,0,-5.225,-1.308,-0.086,0,idle,angry # 30,2,2,2,7.5,-13.586,-5.225,9.149,117,0 # chakhor,innocent,-2,-6.1,0.132,sip,innocent|chamcha,caught,-6.841,-10.743,-0.881,beg,scared|neta,hiding,-36.363,-9.208,1.385,peek,sly|chamcha,hiding,12.436,-19.632,-1.064,peek,sly # leaderCall;active;1;24.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-15.034:-4.847; # 1 / 3|আমার নেতা কোথায়?|হ্যালো? টাকা আছে ফোনে?",
-  "-13.642,0,-5.225,-1.306,0,0,idle,calm # 30,2,2,2,6.5,-13.642,-5.225,9.489,130,0 # chakhor,innocent,-2,-6.1,0.199,sip,innocent|neta,hiding,-36.2,-8.8,1.413,peek,sly|chamcha,hiding,11.9,-19.9,-1.05,peek,sly # leaderCall;active;1;23.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-15.092:-4.831; # আমার নেতা কোথায়?|হ্যালো? টাকা আছে ফোনে?",
-  "-14.062,0,-5.225,-1.247,-0.001,0,idle,angry # 30,2,2,2,7.233,-14.061,-5.225,9.5,0,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-36.6,-9.8,1.38,peek,sly|chamcha,hiding,11.9,-19.9,-1.056,peek,sly # leaderCall;active;2;22.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-15.844:-4.626; # 2 / 3|রং নাম্বার! এইটা পিজ্জার দোকান!",
-  "-14.753,0,-5.001,-0.502,-1.305,3.273,run,happy # 125,2,2,2,7.967,-14.469,-5.141,9.5,34,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-36.6,-9.8,1.366,peek,sly|chamcha,hiding,12.7,-19.5,-1.08,peek,sly # leaderCall;won;3;21.75;Catch the phone and hit it to answer. 3 calls!;0;phone:-16.636:-4.345; # হ্যালো! আমি নিজেই নিজেকে খুঁজতেছি!",
-  "-7.403,0,-5.323,1.571,8.4,-0.001,run,happy # 125,2,2,2,6.967,-8.174,-5.323,9.5,42,0 # chakhor,innocent,-2,-6.1,-0.584,sip,innocent|neta,hiding,-36.563,-9.707,1.409,peek,sly|chamcha,hiding,12.7,-19.5,-0.99,peek,sly # leaderCall;won;3;21.75;Catch the phone and hit it to answer. 3 calls!;0;phone:-16.636:-4.345; # হ্যালো! আমি নিজেই নিজেকে খুঁজতেছি!|আমি শুধু চা খাইতে আসছিলাম!",
-  "-0.36,0,-7.88,2.355,5.955,-5.917,run,happy # 155,3,3,3,7.433,-0.916,-7.35,8.416,74,1 # chakhor,caught,-2,-6.1,-1.248,faint,dizzy|neta,hiding,-36.2,-8.8,1.514,peek,sly|chamcha,hiding,11.9,-19.9,-0.803,peek,sly # leaderCall;won;3;21.75;Catch the phone and hit it to answer. 3 calls!;0;phone:-16.636:-4.345; # হ্যালো! আমি নিজেই নিজেকে খুঁজতেছি!|আপা আসবে! আপা আসবে!|+30 (x3)",
-  "5.581,0,-4.309,0.785,5.94,5.939,run,calm # 155,3,3,3,6.433,5.036,-4.854,8.621,86,0 # chakhor,caught,-2,-6.1,-1.248,faint,dizzy|neta,hiding,-36.464,-9.46,1.482,peek,sly|chamcha,hiding,11.9,-19.9,-0.477,peek,sly|chakhor,hiding,10,3.6,-2.574,peek,sly # leaderCall;won;3;21.75;Catch the phone and hit it to answer. 3 calls!;0;phone:-16.636:-4.345; # ভাই, একটু কথা শুনেন!|আমি একটা গাছ!",
-  "7.066,0,-2.824,0.785,5.94,5.94,run,calm # 155,3,3,3,6.183,6.52,-3.37,9.111,93,0 # chakhor,caught,-2,-6.1,-1.248,faint,dizzy|neta,hiding,-36.6,-9.8,1.441,peek,sly|chamcha,hiding,11.9,-19.9,-0.361,peek,sly|chakhor,detected,10,3.6,-2.674,shock,shock #  # ওরে বাবা!|ভাই, একটু কথা শুনেন!|আমি একটা গাছ!"
+  "-21.895,0,-6.899,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.895,-6.128,9.5,14,0 # neta,detected,-22.05,-11.5,0.031,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.497,peek,sly # leaderCall;announce;0;26;Catch the phone and hit it to answer. 3 calls!;0;phone:-20:3; # অ্যাঁ!|ফোন ধরেন! ফোন পালাইতেছে!",
+  "-24.786,0,-12.288,-0.903,-5.92,4.613,run,happy # 10,1,1,1,7.333,-24.254,-12.435,9.454,46,1 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.591,shock,shock # leaderCall;announce;0;26;Catch the phone and hit it to answer. 3 calls!;0;phone:-20:3; # আপা আসবে! আপা আসবে!|ফোন ধরেন! ফোন পালাইতেছে!|+10|খাইছে!",
+  "-26.217,0,-17.714,-3.217,0.375,-9.091,run,angry # 30,2,2,2,7.967,-26.173,-16.94,9.432,76,1 # neta,caught,-22.05,-11.567,0.064,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.91,-19.583,0.31,fly,dizzy|neta,hiding,-22.5,12.6,3.246,peek,sly # leaderCall;announce;0;26;Catch the phone and hit it to answer. 3 calls!;0;phone:-20:3; # আমার নেতা কোথায়?|ফোন ধরেন! ফোন পালাইতেছে!|আপা আসবে! আপা আসবে!|+20 (x2)",
+  "-19.761,0,-17.85,-5.396,6.023,4.826,run,happy # 30,2,2,2,6.967,-20.339,-18.085,9.482,108,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.91,-19.583,0.31,fly,dizzy|neta,hiding,-23.8,12.7,3.064,peek,sly|chamcha,hiding,-0.2,-19.9,-1.108,peek,sly # leaderCall;active;0;25.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-20:3; # আমার নেতা কোথায়?|ভাই, ভুল বুঝতেছেন!",
+  "-15.84,0,-14.771,-5.761,3.453,6.476,run,calm # 30,2,2,2,5.967,-15.897,-15.382,8.912,121,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-26.91,-19.583,0.31,fly,dizzy|neta,hiding,-23.8,12.7,2.874,peek,sly|chamcha,hiding,-0.2,-19.9,-1.32,peek,sly # leaderCall;active;0;24.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-20:3; # ভাই, ভুল বুঝতেছেন!",
+  "-19.789,0,-8.284,-6.303,-0.263,8.291,run,calm # 30,2,2,2,4.967,-19.685,-9.013,9.265,132,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-23.8,12.7,2.947,peek,sly|chamcha,hiding,-0.066,-19.855,-1.085,peek,sly # leaderCall;active;0;23.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-20:3; # ভাই, ভুল বুঝতেছেন!",
+  "-19.811,0,0.107,-6.283,0,8.4,run,calm # 30,2,2,2,3.967,-19.811,-0.665,9.278,2,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-22.5,12.6,2.95,peek,sly|chamcha,hiding,0.7,-19.6,-0.849,peek,sly # leaderCall;active;0;22.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-20.052:4.139; # কেউ দেখে নাই তো?",
+  "-19.811,0,3.602,-0.219,0,0.005,idle,angry # 30,2,2,2,7.25,-19.811,3.597,9.5,14,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-23.46,12.674,2.812,peek,sly|chamcha,hiding,-0.104,-19.868,-0.714,peek,sly # leaderCall;active;1;21.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-20.12:4.976; # কেউ দেখে নাই তো?|1 / 3|হ্যালো? নেটওয়ার্ক নাই!",
+  "-19.811,0,3.669,-0.18,0,2.578,run,angry # 30,2,2,2,7.983,-19.811,3.616,9.5,22,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-23.8,12.7,2.729,peek,sly|chamcha,hiding,-0.2,-19.9,-0.695,peek,sly # leaderCall;active;2;20.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-20.305:5.795; # 2 / 3|রং নাম্বার! এইটা পিজ্জার দোকান!",
+  "-19.811,0,3.883,-0.253,0,0,idle,angry # 30,2,2,2,6.983,-19.811,3.883,9.347,22,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-23.8,12.7,2.717,peek,sly|chamcha,hiding,-0.2,-19.9,-0.69,peek,sly # leaderCall;active;2;19.717;Catch the phone and hit it to answer. 3 calls!;0;phone:-20.305:5.795; # রং নাম্বার! এইটা পিজ্জার দোকান!",
+  "-20.208,0,6.403,-0.502,-3.574,6.676,run,happy # 120,2,2,2,7.717,-19.984,5.817,8.7,64,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,detected,-22.5,12.6,2.784,shock,shock|chamcha,hiding,0.7,-19.6,-0.69,peek,sly # leaderCall;won;3;19;Catch the phone and hit it to answer. 3 calls!;0;phone:-20.54:6.601; # হ্যালো! আমি নিজেই নিজেকে খুঁজতেছি!|অ্যাঁ!",
+  "-21.929,0,12.328,1.969,4.183,-2.825,run,angry # 150,3,3,3,7.85,-22.069,12.176,8.391,88,1 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,caught,-23.097,14.437,2.714,beg,scared|chamcha,hiding,0.493,-19.669,-0.627,peek,sly # leaderCall;won;3;19;Catch the phone and hit it to answer. 3 calls!;0;phone:-20.54:6.601; # হ্যালো! আমি নিজেই নিজেকে খুঁজতেছি!|আপা আসবে! আপা আসবে!|+30 (x3)",
+  "-20.7,0,11.212,-0.778,-5.87,5.87,run,happy # 150,3,3,3,6.85,-20.199,10.712,9.34,100,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,caught,-23.097,14.437,2.48,beg,scared|chamcha,hiding,-0.2,-19.9,-0.577,peek,sly|neta,hiding,-36.3,16.9,1.659,peek,sly # leaderCall;won;3;19;Catch the phone and hit it to answer. 3 calls!;0;phone:-20.54:6.601; # হ্যালো! আমি নিজেই নিজেকে খুঁজতেছি!|ওইটা আমার যমজ ভাই!",
+  "-26.113,0,16.039,-1.558,-8.283,0.153,run,calm # 150,3,3,3,5.85,-25.399,15.964,8.947,126,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,hiding,-0.2,-19.9,-0.605,peek,sly|neta,hiding,-35.987,16.9,1.673,peek,sly #  # ওইটা আমার যমজ ভাই!",
+  "-26.113,0,16.039,-1.558,-8.283,0.153,run,calm # 150,3,3,3,5.85,-25.399,15.964,8.947,126,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,hiding,-0.2,-19.9,-0.605,peek,sly|neta,hiding,-35.987,16.9,1.673,peek,sly #  # ওইটা আমার যমজ ভাই!"
  ],
  "sounds": {
-  "step": 37,
-  "talk": 18,
-  "gasp": 4,
+  "step": 52,
+  "talk": 14,
+  "gasp": 3,
   "opening:leaderCall": 1,
   "swing": 12,
   "tag": 3,
   "poof": 2,
+  "act:ring": 4,
   "act:answer": 3,
-  "act:ring": 2,
   "prize": 1
  },
  "log": [
@@ -39,19 +42,19 @@
    "pts": 10
   },
   {
-   "t": 2.867,
+   "t": 2.833,
    "tag": "chamcha",
    "pts": 20
   },
   {
-   "t": 7.833,
+   "t": 10.583,
    "event": "leaderCall",
    "phase": "won",
-   "pts": 95
+   "pts": 90
   },
   {
-   "t": 9.233,
-   "tag": "chakhor",
+   "t": 11.65,
+   "tag": "neta",
    "pts": 30
   }
  ]

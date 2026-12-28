@@ -3,13 +3,17 @@ import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
 import { buildBusStand } from './districts/busStand';
 import { buildCampus } from './districts/campus';
+import { buildCommercial } from './districts/commercial';
 import { buildCow } from './districts/cow';
 import { buildGround } from './districts/ground';
 import { buildLane } from './districts/lane';
+import { buildMainStreet } from './districts/mainStreet';
 import { buildMarket } from './districts/market';
+import { buildResidential } from './districts/residential';
 import { buildFlags, buildTown, buildTrees } from './districts/scenery';
 import { buildSouthSide } from './districts/southSide';
 import { buildTeaStall } from './districts/teaStall';
+import { createSky } from './sky';
 import { createStreetBuilder } from './StreetBuilder';
 import type { Box, HidingSpot } from './types';
 import { withoutInnerBoxes, type ViewBox } from './viewBlockers';
@@ -23,20 +27,25 @@ export interface Street {
   tea: Point;
   cow: Point;
   repaint(): void;
-  /** Moves what moves by itself. */
-  update(t: number): void;
+  /** Moves what moves by itself, and leaves out what is too small and too far to be seen. */
+  update(t: number, camera: THREE.Vector3, detail: number): void;
+  dispose(): void;
 }
 
 /** Draws the neighbourhood into the scene, with the walls to bump into and the places to hide. */
 export function buildStreet(scene: THREE.Scene, shadows: boolean, rand: Rng): Street {
   const s = createStreetBuilder(scene, shadows, rand);
+  scene.add(createSky());
   buildGround(s);
+  buildMainStreet(s);
   buildBusStand(s);
   const tea = buildTeaStall(s);
   buildLane(s);
   buildCampus(s);
   buildMarket(s);
   buildSouthSide(s);
+  buildResidential(s);
+  buildCommercial(s);
   buildTrees(s);
   buildTown(s);
   buildFlags(s);
@@ -50,6 +59,10 @@ export function buildStreet(scene: THREE.Scene, shadows: boolean, rand: Rng): St
     tea,
     cow,
     repaint: () => s.repaint(),
-    update: (t) => cow.update(t),
+    update(t, camera, detail) {
+      cow.update(t);
+      s.thinOut(camera, detail);
+    },
+    dispose: () => s.dispose(),
   };
 }
