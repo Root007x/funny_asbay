@@ -8,7 +8,7 @@ import type { GameContext, LogEntry, SceneName } from './core/context';
 import { GameLoop, STEP } from './core/GameLoop';
 import { HudPresenter } from './core/HudPresenter';
 import type { LaunchOptions } from './core/launchOptions';
-import { lerp, type Moving } from './core/math';
+import { lerp, lerpAngle, type Moving } from './core/math';
 import { mulberry, SeededRandom } from './core/random';
 import { Feedback, newRun, type RunState } from './core/RunState';
 import { settings, type VolumeKey } from './core/settings';
@@ -118,6 +118,7 @@ export class Game implements GameContext {
       {
         onGesture: () => this.sound.start(),
         canSteer: () => this.scene === 'play',
+        onFirstTouch: () => this.store.set({ touch: true }),
         onHidden: () => this.pause(),
       },
       touchDevice || options.touch,
@@ -169,7 +170,7 @@ export class Game implements GameContext {
 
   /** The broom button on a phone. */
   swingBroom(): void {
-    this.input.press('Space');
+    this.input.touch.press('swing');
   }
 
   toggleMute(): void {
@@ -258,7 +259,7 @@ export class Game implements GameContext {
   // ---- One step, one frame
 
   step(dt = STEP): void {
-    if (this.input.pressed('KeyM')) this.toggleMute();
+    if (this.input.pressed('mute')) this.toggleMute();
     this.scenes[this.scene].update(dt);
     this.input.endStep();
   }
@@ -266,10 +267,13 @@ export class Game implements GameContext {
   /** alpha: how far this frame lies between the last two steps. */
   draw(alpha: number): void {
     const { stage, player, events, run, layout } = this;
+    // While the game holds still, so does the picture.
+    if (this.scene === 'pause' || this.feedback.freeze > 0) alpha = 1;
     const scene = this.scenes[this.scene];
     const chasing = this.scene === 'play' || this.scene === 'pause';
 
-    this.placeBody(player, player.person.root, alpha);
+    this.placeBody(player, player.person.root, alpha, lerp(player.py, player.y, alpha));
+    player.person.root.rotation.y = lerpAngle(player.pyaw, player.yaw, alpha);
     for (const n of this.crowd.npcs) {
       this.placeBody(n, n.body.root, alpha);
       n.mouth.set(n.body.root.position.x, n.body.height + 0.15, n.body.root.position.z);
@@ -282,8 +286,8 @@ export class Game implements GameContext {
     }
 
     scene.aimCamera(alpha);
-    const { x, z } = player.person.root.position;
-    this.sweep.draw(x, z, player.yaw, this.scene === 'title' ? -1 : player.swing);
+    const { x, y, z } = player.person.root.position;
+    this.sweep.draw(x, y, z, player.yaw, this.scene === 'title' ? -1 : player.swing);
     events.now?.draw(alpha);
     this.drawMarker();
     this.street.update(run.t);

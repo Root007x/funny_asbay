@@ -15,6 +15,18 @@ npm run preview    # look at the build
 
 The game no longer runs by opening `index.html` from the disk: it needs one of the servers above, or a host.
 
+## Controls
+
+| Key            | What it does    |
+| -------------- | --------------- |
+| WASD or arrows | Run             |
+| Shift          | Sprint          |
+| Space          | Jump            |
+| F or J         | Swing the broom |
+| P, M           | Pause, sound    |
+
+On a phone: drag anywhere to run, tap the broom to swing.
+
 ## Check it
 
 ```sh

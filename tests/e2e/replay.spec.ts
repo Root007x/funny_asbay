@@ -4,8 +4,7 @@ import { EVENT_IDS, openManual, watchErrors } from './helpers';
 import { playRun, type RunOptions, type Trace } from './playRun';
 
 /**
- * The same seed and the same keys must give the same run, second by second. The first traces were recorded from
- * the game as it was before React and TypeScript.
+ * The same seed and the same keys must give the same run, second by second.
  *
  * After a wanted change to the rules, let the robot play them again: npm run test:record
  */
@@ -14,6 +13,7 @@ const RECORD = process.env.RECORD_TRACES === '1';
 const RUNS: Record<string, RunOptions & { query: string }> = {
   'endless-a': { query: 'seed=2', steps: 18_000 },
   'endless-b': { query: 'seed=7', steps: 18_000 },
+  'endless-restless': { query: 'seed=4', steps: 18_000, restless: true },
 };
 for (const id of EVENT_IDS) {
   RUNS[`event-${id}`] = { query: `seed=3&event=${id}`, steps: 2700, stopAfterEvent: true };

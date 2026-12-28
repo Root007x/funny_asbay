@@ -21,13 +21,14 @@ export class PlayScene implements GameScene {
   update(dt: number): void {
     const { game } = this;
     const { input, particles, bubbles, feedback, player, cameraRig, crowd, events, run, sound } = game;
-    if (input.pressed('KeyP', 'Escape')) {
+    if (input.pressed('pause')) {
       game.go('pause');
       return;
     }
     particles.step(dt);
     bubbles.step(dt);
     feedback.step(dt);
+    player.listen();
     if (feedback.freeze > 0) {
       feedback.freeze -= dt;
       return;

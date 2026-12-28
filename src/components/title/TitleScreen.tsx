@@ -6,7 +6,9 @@ import { PaintedBand } from '../common/PaintedBand';
 
 const KEYS = [
   ['WASD / Arrows', 'Run'],
-  ['Space', 'Swing the broom'],
+  ['Shift', 'Sprint'],
+  ['Space', 'Jump'],
+  ['F or J', 'Swing the broom'],
   ['P', 'Pause'],
   ['M', 'Sound on or off'],
 ] as const;

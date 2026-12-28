@@ -13,7 +13,7 @@ export class PauseScene implements GameScene {
   }
 
   update(): void {
-    if (this.game.input.pressed('KeyP', 'Escape', 'Enter')) this.game.go('play');
+    if (this.game.input.pressed('resume')) this.game.go('play');
   }
 
   aimCamera(alpha: number): void {

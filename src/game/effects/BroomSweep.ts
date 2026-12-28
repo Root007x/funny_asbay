@@ -20,11 +20,11 @@ export class BroomSweep {
   }
 
   /** seconds: how long the swing has lasted, or a negative number when there is none. */
-  draw(x: number, z: number, yaw: number, seconds: number): void {
+  draw(x: number, y: number, z: number, yaw: number, seconds: number): void {
     const part = seconds >= 0 ? seconds / tune.swing_time : -1;
     this.mesh.visible = part >= 0;
     if (part < 0) return;
-    this.mesh.position.set(x, 1.0, z);
+    this.mesh.position.set(x, y + 1, z);
     this.mesh.scale.setScalar(tune.tag_radius * (0.7 + part * 0.35));
     this.mesh.rotation.y = yaw - part * 6.5;
     this.material.opacity = 0.75 * (1 - part);

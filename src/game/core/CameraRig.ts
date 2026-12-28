@@ -13,6 +13,8 @@ export class CameraRig implements Moving {
   z = 0;
   px = 0;
   pz = 0;
+  /** The yaw the camera looks along; the player runs relative to it. It never turns yet: 0 looks along -z. */
+  heading = 0;
 
   snapTo(target: Moving): void {
     this.x = this.px = target.x;

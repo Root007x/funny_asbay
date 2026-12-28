@@ -12,7 +12,7 @@ import type { EventRun } from './EventRun';
 
 /** What the game lends to events. The engine knows nothing else about the game, so it can be tested alone. */
 export interface EventWorld {
-  readonly player: Point & { yaw: number };
+  readonly player: Point & { y: number; yaw: number };
   readonly touch: boolean;
   rand: () => number;
   pick: <T>(list: readonly T[]) => T;

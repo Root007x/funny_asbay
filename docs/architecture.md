@@ -66,13 +66,26 @@ A system gets the others through `GameContext`. Events see only `EventWorld`, a 
 | `?debug=1` | `window.game` for the console |
 | `?manual=1` | The loop stands still; `window.game.step(n)` moves it |
 
-## Known behaviour, kept from the first version
+## The player controller
 
-The move to React and TypeScript changed no gameplay. These are for the Player Controller step:
+| File | What it does |
+| --- | --- |
+| `input/bindings.ts` | Which keys do what. Change a key here, and in the words of the title card and the hints |
+| `input/KeyboardInput.ts`, `input/TouchInput.ts` | One `InputSource` each; neither knows of the other |
+| `input/InputController.ts` | Adds the sources up to one direction, never longer than 1, plus actions such as `jump` |
+| `player/movement.ts` | Speed, walls, turning, jumping and falling, as functions without graphics or browser |
+| `player/PlayerAnimation.ts` | Picks idle, walk, run, sprint or jump from what the body really does |
+| `player/Player.ts` | Ties these together, and swings the broom |
 
-- A press of Space during the short freeze after a hit is lost.
-- The picture shakes slightly while paused.
-- Running into a wall keeps the full speed.
-- Turning is not smoothed between steps.
-- The player keeps the angry face from the title screen.
-- The stick stays invisible if the first touch comes after a run was started with a keyboard or mouse.
+Speeds, jump height, gravity and the turning rate are in `config/tuning.ts`.
+
+**For the camera step:** running is relative to `cameraRig.heading`, a yaw in Three.js terms (0 looks along -z). It
+stays 0 until a camera turns it. The camera must set it in a step, not while drawing, or replays will differ.
+
+**For the phone buttons:** call `game.input.touch.press('jump')` and `game.input.touch.holdSprint(on)`.
+
+### Limits
+
+- The street is flat and walls have no height: a jump does not clear obstacles, and nothing can be stood on.
+- Phones cannot jump or sprint until they have buttons for it.
+- A swing still turns the player to the nearest person at once; the broom's spin covers it.

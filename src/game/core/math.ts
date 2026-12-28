@@ -20,6 +20,13 @@ export function markPrevious(o: Moving): void {
   o.pz = o.z;
 }
 
+/** Between two angles, the short way round. */
+export function lerpAngle(a: number, b: number, k: number): number {
+  let d = (b - a + Math.PI) % TAU;
+  if (d < 0) d += TAU;
+  return a + (d - Math.PI) * k;
+}
+
 /** Eases a yaw toward an angle the short way round, at the same pace on any frame rate. */
 export function turnToward(o: { yaw: number }, angle: number, rate: number, dt: number): void {
   let d = (angle - o.yaw + Math.PI) % TAU;

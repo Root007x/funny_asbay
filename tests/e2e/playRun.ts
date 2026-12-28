@@ -1,7 +1,7 @@
 export interface Trace {
   /** What the address asked for. */
   query: string;
-  /** The keys held at every step, as "<mask>x<steps> ...": right 1, left 2, down 4, up 8, swing 16. */
+  /** The keys held at every step, as "<mask>x<steps> ...": right 1, left 2, down 4, up 8, swing 16, sprint 32, jump 64. */
   inputs: string;
   /** Once a second: where everybody stands, what they do and say, the score, the event and the camera. */
   samples: string[];
@@ -16,15 +16,29 @@ export interface RunOptions {
   steps?: number;
   /** The robot stands still. */
   lazy?: boolean;
+  /** The robot sprints most of the time and jumps every two seconds. */
+  restless?: boolean;
   /** Ends once the first event has packed up. */
   stopAfterEvent?: boolean;
 }
 
 /** Plays one run inside the page and writes down what happened. It must not use anything from outside itself. */
-export function playRun({ inputs, steps = 0, lazy = false, stopAfterEvent = false }: RunOptions): Omit<Trace, 'query'> {
+export function playRun({
+  inputs,
+  steps = 0,
+  lazy = false,
+  restless = false,
+  stopAfterEvent = false,
+}: RunOptions): Omit<Trace, 'query'> {
   const handle = window.game!;
   const { game } = handle;
-  const KEYS = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'];
+  const HELD = [
+    ['ArrowRight', 1],
+    ['ArrowLeft', 2],
+    ['ArrowDown', 4],
+    ['ArrowUp', 8],
+    ['ShiftLeft', 32],
+  ] as const;
   const CELL = 0.5;
 
   // ---- Counting sounds
@@ -54,7 +68,7 @@ export function playRun({ inputs, steps = 0, lazy = false, stopAfterEvent = fals
     const score = [run.score, run.tags, run.combo, run.bestCombo, r(run.comboT)];
     const props = e?.props.map(({ prop }) => [prop.name, r(prop.group.position.x), r(prop.group.position.z)].join(':'));
     return [
-      [r(p.x), r(p.z), r(p.yaw), r(p.vx), r(p.vz), p.person.now, p.person.currentMood].join(','),
+      [r(p.x), r(p.y), r(p.z), r(p.yaw), r(p.vx), r(p.vz), p.person.now, p.person.currentMood].join(','),
       [...score, r(cam.x), r(cam.z), particles.cursor, crowd.due.length].join(','),
       crowd.npcs.map(who).join('|'),
       e
@@ -158,12 +172,17 @@ export function playRun({ inputs, steps = 0, lazy = false, stopAfterEvent = fals
   const held: [mask: number, steps: number][] = [];
   let sawEvent = false;
   for (let i = 0; i < total; i++) {
-    const mask = recorded ? recorded[i] : lazy ? 0 : robot(i);
+    const mask = recorded
+      ? recorded[i]
+      : lazy
+        ? 0
+        : robot(i) | (restless ? (i % 300 < 200 ? 32 : 0) | (i % 120 === 60 ? 64 : 0) : 0);
     const last = held.at(-1);
     if (last?.[0] === mask) last[1]++;
     else held.push([mask, 1]);
-    KEYS.forEach((key, bit) => handle.hold(key, (mask & (1 << bit)) !== 0));
-    if (mask & 16) handle.press('Space');
+    for (const [key, bit] of HELD) handle.hold(key, (mask & bit) !== 0);
+    if (mask & 16) handle.press('KeyF');
+    if (mask & 64) handle.press('Space');
     handle.step(1, false);
     if (i % 60 === 59) samples.push(sample());
     if (game.events.now) sawEvent = true;

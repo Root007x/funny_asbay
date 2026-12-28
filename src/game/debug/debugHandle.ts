@@ -21,8 +21,8 @@ export function installDebugHandle(game: Game): void {
   window.game = {
     game,
     SoundSystem,
-    press: (code) => game.input.press(code),
-    hold: (code, on) => game.input.hold(code, on),
+    press: (code) => game.input.keyboard.press(code),
+    hold: (code, on) => game.input.keyboard.hold(code, on),
     step(n = 1, draw = true, alpha = 1) {
       for (let i = 0; i < n; i++) game.step();
       if (draw) game.draw(alpha);

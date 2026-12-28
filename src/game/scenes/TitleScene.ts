@@ -2,6 +2,7 @@ import { CAST, type CharacterKind } from '../characters/cast';
 import type { GameContext } from '../core/context';
 import { markPrevious, type Moving } from '../core/math';
 import { LINES } from '../dialogue/lines';
+import { markBody } from '../player/movement';
 import type { GameScene } from './types';
 
 const RUNNERS: readonly CharacterKind[] = ['selfie', 'mic', 'chakhor', 'chamcha', 'neta'];
@@ -32,6 +33,7 @@ export class TitleScene implements GameScene {
     const { run, player, crowd, bubbles, random, input } = this.game;
     run.t += dt;
     const start = run.t * 0.9;
+    markBody(player);
     this.circle(player, start);
     player.person.update(dt);
     crowd.npcs.forEach((n, i) => {
@@ -44,7 +46,7 @@ export class TitleScene implements GameScene {
       this.game.say(speaker, random.pick(LINES.run), 1.9, '', true);
     }
     bubbles.step(dt);
-    if (input.pressed('Enter', 'Space')) this.game.start();
+    if (input.pressed('start')) this.game.start();
   }
 
   aimCamera(): void {

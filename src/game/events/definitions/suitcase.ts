@@ -61,7 +61,7 @@ export const suitcase = defineEvent<State>({
         continue;
       }
       if (d.carried === s) {
-        group.position.set(player.x, 2.35 + Math.abs(Math.sin(e.t * 12)) * 0.12, player.z);
+        group.position.set(player.x, player.y + 2.35 + Math.abs(Math.sin(e.t * 12)) * 0.12, player.z);
         group.rotation.y = player.yaw;
         continue;
       }

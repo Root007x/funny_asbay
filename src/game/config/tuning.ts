@@ -11,8 +11,12 @@ export const DEFAULT_SEED = 1;
 
 export const TUNING = {
   // the chase
-  player_speed: { value: 8.4, min: 4, max: 14, step: 0.2 }, // units a second
+  walk_speed: { value: 8.4, min: 4, max: 14, step: 0.2 }, // units a second: the player's normal pace
+  sprint_speed: { value: 10.6, min: 4, max: 18, step: 0.2 }, // the same with Shift
   player_accel: { value: 11, min: 3, max: 25, step: 0.5 }, // how fast the player reaches speed
+  turn_rate: { value: 13, min: 3, max: 30, step: 0.5 }, // how fast the player turns to where they run
+  jump_height: { value: 1.5, min: 0.3, max: 5, step: 0.1 }, // units
+  gravity: { value: 30, min: 5, max: 80, step: 1 }, // units a second, each second: higher is a snappier jump
   tag_radius: { value: 2.7, min: 1, max: 5, step: 0.1 }, // units: how forgiving the broom is
   swing_time: { value: 0.42, min: 0.2, max: 1, step: 0.02 }, // seconds a swing lasts
   npc_speed: { value: 5.9, min: 2, max: 12, step: 0.1 }, // units a second, before each kind's own factor

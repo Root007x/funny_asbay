@@ -7,7 +7,7 @@ export function TouchControls() {
   const game = useGame();
   const stick = useCallback(
     (element: HTMLDivElement | null) => {
-      game.input.attachStick(element);
+      game.input.touch.attachStick(element);
     },
     [game],
   );
