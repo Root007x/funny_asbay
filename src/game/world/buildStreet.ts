@@ -12,9 +12,12 @@ import { buildSouthSide } from './districts/southSide';
 import { buildTeaStall } from './districts/teaStall';
 import { createStreetBuilder } from './StreetBuilder';
 import type { Box, HidingSpot } from './types';
+import { withoutInnerBoxes, type ViewBox } from './viewBlockers';
 
 export interface Street {
   boxes: readonly Box[];
+  /** What the camera must not look through. */
+  viewBoxes: readonly ViewBox[];
   spots: HidingSpot[];
   /** Where the tea drinker stands at the start. */
   tea: Point;
@@ -39,5 +42,14 @@ export function buildStreet(scene: THREE.Scene, shadows: boolean, rand: Rng): St
   buildFlags(s);
   const cow = buildCow(s);
   s.finish();
-  return { boxes: s.boxes, spots: s.spots, tea, cow, repaint: () => s.repaint(), update: (t) => cow.update(t) };
+  const viewBoxes = withoutInnerBoxes(s.viewBoxes);
+  return {
+    boxes: s.boxes,
+    viewBoxes,
+    spots: s.spots,
+    tea,
+    cow,
+    repaint: () => s.repaint(),
+    update: (t) => cow.update(t),
+  };
 }

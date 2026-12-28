@@ -4,7 +4,7 @@ import type { StreetBuilder } from '../StreetBuilder';
 
 /** Trees, with instanced crowns. */
 export function buildTrees(s: StreetBuilder): void {
-  const { put, block, hide, scene, shadows, rand } = s;
+  const { put, block, blockView, hide, scene, shadows, rand } = s;
   const trees = [
     [-36.5, 9.8],
     [-21, 14.5],
@@ -32,6 +32,8 @@ export function buildTrees(s: StreetBuilder): void {
     put(tube(0.2, 0.3, 2.2, 8), '#7d4a1e', x, 1.1, z);
     put(tube(0.62, 0.7, 0.4, 10), '#e9dcc0', x, 0.2, z);
     block(x, z, 1, 1);
+    // The crown, which is instanced.
+    blockView({ x0: x - 1.5, x1: x + 1.5, y0: 2.1, y1: 4.6, z0: z - 1.5, z1: z + 1.5 });
     for (let i = 0; i < 4; i++) {
       const a = i * 1.7 + x,
         r = i ? 0.75 : 0,

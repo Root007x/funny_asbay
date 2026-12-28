@@ -3,6 +3,7 @@ import { tune } from '../config/tuning';
 import type { GameContext } from '../core/context';
 import { clamp } from '../core/math';
 import { LINES } from '../dialogue/lines';
+import type { ViewBlockers } from '../world/viewBlockers';
 import type { GameScene } from './types';
 
 /** Seconds between two moos. */
@@ -11,6 +12,7 @@ const MOO_EVERY = 9;
 /** The endless chase. */
 export class PlayScene implements GameScene {
   private cowRest = 0;
+  private readonly blockers: ViewBlockers = { boxes: [], solids: [] };
 
   constructor(private readonly game: GameContext) {}
 
@@ -29,6 +31,7 @@ export class PlayScene implements GameScene {
     bubbles.step(dt);
     feedback.step(dt);
     player.listen();
+    cameraRig.turn(input.look);
     if (feedback.freeze > 0) {
       feedback.freeze -= dt;
       return;
@@ -37,7 +40,9 @@ export class PlayScene implements GameScene {
     run.t += dt;
     this.stepCombo(dt);
     player.step(dt);
-    cameraRig.step(player, dt);
+    this.blockers.boxes = game.street.viewBoxes;
+    this.blockers.solids = events.solids;
+    cameraRig.step(player, this.blockers, game.stage.wide, dt);
     crowd.step(dt);
     this.announceNewcomers();
     this.startRequestedEvent();

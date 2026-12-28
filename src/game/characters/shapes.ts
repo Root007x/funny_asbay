@@ -62,6 +62,13 @@ export class Parts {
     return this;
   }
 
+  /** The box round the shape added last. */
+  get lastBounds(): THREE.Box3 {
+    const { geometry } = this.list[this.list.length - 1];
+    geometry.computeBoundingBox();
+    return geometry.boundingBox!;
+  }
+
   build(): THREE.BufferGeometry {
     const total = this.list.reduce((n, { geometry }) => n + geometry.attributes.position.count, 0);
     const position = new Float32Array(total * 3);

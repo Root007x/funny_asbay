@@ -20,12 +20,15 @@ The game no longer runs by opening `index.html` from the disk: it needs one of t
 | Key            | What it does    |
 | -------------- | --------------- |
 | WASD or arrows | Run             |
+| Drag the mouse | Look around     |
 | Shift          | Sprint          |
 | Space          | Jump            |
 | F or J         | Swing the broom |
 | P, M           | Pause, sound    |
 
-On a phone: drag anywhere to run, tap the broom to swing.
+Up always runs away from the camera.
+
+On a phone: drag anywhere to run, drag with a second finger to look around, tap the broom to swing.
 
 ## Check it
 

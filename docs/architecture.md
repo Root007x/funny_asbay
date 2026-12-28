@@ -79,13 +79,50 @@ A system gets the others through `GameContext`. Events see only `EventWorld`, a 
 
 Speeds, jump height, gravity and the turning rate are in `config/tuning.ts`.
 
-**For the camera step:** running is relative to `cameraRig.heading`, a yaw in Three.js terms (0 looks along -z). It
-stays 0 until a camera turns it. The camera must set it in a step, not while drawing, or replays will differ.
+Running is relative to `cameraRig.heading`, a yaw in Three.js terms (0 looks along -z).
 
 **For the phone buttons:** call `game.input.touch.press('jump')` and `game.input.touch.holdSprint(on)`.
 
-### Limits
+### Limits of the player
 
 - The street is flat and walls have no height: a jump does not clear obstacles, and nothing can be stood on.
 - Phones cannot jump or sprint until they have buttons for it.
 - A swing still turns the player to the nearest person at once; the broom's spin covers it.
+
+## The camera
+
+| File | What it does |
+| --- | --- |
+| `input/DragLook.ts` | Turns the drags of one pointer into looking around: one for the mouse, one for a finger that is not on the stick |
+| `core/CameraRig.ts` | Follows, turns, finds the best free place and glides there |
+| `world/viewBlockers.ts` | What blocks the view, and the sums about it, without graphics |
+| `core/Stage.ts` | Owns the Three.js camera; `setLens` changes its field of view |
+
+It goes one way: input → `cameraRig.turn()` → `heading` → the player's next step → `cameraRig.step(player)`. The rig
+knows of the player only `x`, `y` and `z`, and the player of the rig only `heading`.
+
+Each step, the rig:
+
+1. Eases toward where the drags want it, and follows the player.
+2. Looks for the best place: as far back as it can, and higher up when a wall leaves less than `cam_room` or hides
+   the head.
+3. Lets the lens glide there on a spring. The lens never enters anything: it slides over roofs and climbs walls.
+4. Cuts to the best place only if the player has been hidden for 0.6 seconds.
+
+**What blocks the view** is collected while the street is built: `put` keeps the box round every shape that is large
+enough. Shapes that do not go through `put`, such as tree crowns, use `blockView`. Testing about 300 boxes takes some
+microseconds; a `THREE.Raycaster` would test every triangle of the merged street. A roof or crown right over the player
+does not count, since the figure shows through as a shape.
+
+**Settings** are the `cam_` entries in `config/tuning.ts`: distance, height, look height, field of view, turning and
+tilting speed, lowest and highest tilt, how fast it follows and turns, clearance from walls, and how fast it moves back
+out. Tall screens also get `Stage.wide`, which moves the camera back.
+
+**Change `heading` in a step, not while drawing,** or replays will differ.
+
+### Limits of the camera
+
+- Things of random events have no height. Those at least 1 wide to each side count as 2.4 high, smaller ones not at all.
+- People, thin poles, signs and flags do not block the camera.
+- Right against a house and looking away from it, the view is steep, and the roof can hide the legs.
+- Phones look around with a second finger only; there is no button or setting for it yet.

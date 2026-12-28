@@ -58,8 +58,19 @@ export const TUNING = {
   event_streak_max: { value: 5, min: 0, max: 20, step: 1 }, // the streak bonus stops growing here
   event_try_points: { value: 10, min: 0, max: 100, step: 5 }, // for a failed try
   // the view
-  cam_height: { value: 13, min: 6, max: 25, step: 0.5 },
-  cam_back: { value: 12.5, min: 5, max: 25, step: 0.5 },
+  cam_distance: { value: 9.5, min: 4, max: 25, step: 0.5 }, // units from the player
+  cam_height: { value: 5.4, min: 1, max: 20, step: 0.1 }, // units above the street, until the player tilts the view
+  cam_look_height: { value: 1.9, min: 1, max: 4, step: 0.1 }, // units: how high on the player the camera looks
+  cam_fov: { value: 55, min: 30, max: 90, step: 1 }, // degrees, from top to bottom
+  cam_turn_speed: { value: 0.28, min: 0.05, max: 1, step: 0.01 }, // degrees to the side for each pixel dragged
+  cam_tilt_speed: { value: 0.2, min: 0.05, max: 1, step: 0.01 }, // degrees up or down for each pixel dragged
+  cam_tilt_min: { value: 3, min: 0, max: 40, step: 1 }, // degrees: the lowest the camera may go
+  cam_tilt_max: { value: 70, min: 20, max: 85, step: 1 }, // degrees: the highest
+  cam_follow: { value: 10, min: 2, max: 30, step: 0.5 }, // how fast the camera follows; higher is stiffer
+  cam_turn_ease: { value: 20, min: 3, max: 60, step: 1 }, // how fast a drag takes effect
+  cam_clearance: { value: 0.35, min: 0.3, max: 1, step: 0.05 }, // units to keep from walls
+  cam_room: { value: 4.5, min: 1, max: 9, step: 0.5 }, // units: with less room behind the player, the camera rises
+  cam_return: { value: 3.5, min: 0.5, max: 15, step: 0.5 }, // how fast it moves back out once there is room
   // sound
   volume: { value: 0.7, min: 0, max: 1, step: 0.05 },
   music_volume: { value: 0.45, min: 0, max: 1, step: 0.05 },

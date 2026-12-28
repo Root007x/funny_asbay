@@ -42,6 +42,11 @@ export class TouchInput implements InputSource {
     addEventListener('pointercancel', this.onPointerEnd, { signal });
   }
 
+  /** Whether this finger is the one on the stick. */
+  owns(pointerId: number): boolean {
+    return pointerId === this.pointer;
+  }
+
   pressed(action: Action): boolean {
     return this.struck.has(action);
   }

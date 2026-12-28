@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CAST, CHARACTER_KINDS } from '../characters/cast';
 import type { GameContext } from '../core/context';
+import { SHOW_LENS } from '../core/Stage';
 import type { Npc } from '../npc/types';
 import type { GameScene } from './types';
 
@@ -41,6 +42,7 @@ export class FiguresScene implements GameScene {
 
   aimCamera(): void {
     const { camera, sun } = this.game.stage;
+    this.game.stage.setLens(SHOW_LENS.fov, SHOW_LENS.near);
     camera.position.set(-17, 3.1, 14.6);
     camera.lookAt(-17, 1.5, 0);
     sun.target.position.set(-17, 0, 0);

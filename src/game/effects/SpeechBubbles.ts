@@ -86,7 +86,7 @@ export class SpeechBubbles {
       const p = this.projected.set(b.at.x, b.at.y + rise, b.at.z).project(camera);
       let x = (p.x * 0.5 + 0.5) * innerWidth;
       let y = (0.5 - p.y * 0.5) * innerHeight - b.h - 12;
-      const off = x < -80 || x > innerWidth + 80 || y < -140 || y > innerHeight + 40;
+      const off = p.z > 1 || x < -80 || x > innerWidth + 80 || y < -140 || y > innerHeight + 40;
       element.style.visibility = off ? 'hidden' : 'visible';
       if (off) continue;
 

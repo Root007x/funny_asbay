@@ -69,7 +69,7 @@ export function playRun({
     const props = e?.props.map(({ prop }) => [prop.name, r(prop.group.position.x), r(prop.group.position.z)].join(':'));
     return [
       [r(p.x), r(p.y), r(p.z), r(p.yaw), r(p.vx), r(p.vz), p.person.now, p.person.currentMood].join(','),
-      [...score, r(cam.x), r(cam.z), particles.cursor, crowd.due.length].join(','),
+      [...score, r(cam.x), r(cam.z), r(cam.distance), particles.cursor, crowd.due.length].join(','),
       crowd.npcs.map(who).join('|'),
       e
         ? [

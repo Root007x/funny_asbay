@@ -6,7 +6,7 @@ import type { StreetBuilder } from '../StreetBuilder';
 
 /** The cow, who saw nothing. Returns where it stands and how it moves. */
 export function buildCow(s: StreetBuilder): { x: number; z: number; update(t: number): void } {
-  const { block, scene, shadows } = s;
+  const { block, blockView, scene, shadows } = s;
   const cow = new THREE.Group();
   cow.position.set(4, 0, 1.4);
   const cowMesh = (p: Parts, x: number, y: number, z: number) => {
@@ -59,6 +59,7 @@ export function buildCow(s: StreetBuilder): { x: number; z: number; update(t: nu
   );
   scene.add(cow);
   block(4.1, 1.4, 2.6, 1.1);
+  blockView({ x0: 2.9, x1: 5.8, y0: 0, y1: 1.9, z0: 0.9, z1: 1.9 });
   return {
     x: 4.1,
     z: 1.4,

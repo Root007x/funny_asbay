@@ -3,6 +3,7 @@ import { Parts, type PartTransform } from '../characters/shapes';
 import type { Rng } from '../core/random';
 import { paintPanel, panelCanvas, penOf, type PanelStyle } from './paint';
 import type { Box, HidingSpot } from './types';
+import { toViewBox, type ViewBox } from './viewBlockers';
 
 /** The street is merged in slices this wide, so each lights and culls well. */
 const SLICE = 24;
@@ -21,6 +22,8 @@ export interface StreetBuilder {
   flat: (x: number, z: number, w: number, d: number, color: string, y?: number) => void;
   /** A wall to bump into, centred at x, z. */
   block: (x: number, z: number, w: number, d: number) => void;
+  /** Something the camera must not enter, for shapes that do not go through put(). */
+  blockView: (box: ViewBox) => void;
   /** A hiding place at x, z; whoever is there leans out by px, pz to look. */
   hide: (x: number, z: number, px: number, pz: number) => void;
   /** A painted sign. */
@@ -30,6 +33,8 @@ export interface StreetBuilder {
 export interface BuiltStreet {
   boxes: Box[];
   spots: HidingSpot[];
+  /** Everything large that was put, for the camera. Complete once finished. */
+  viewBoxes: ViewBox[];
   /** Merges everything that was put into the scene. */
   finish: () => void;
   /** Paints every sign again, once the game's own Bengali font has loaded. */
@@ -40,6 +45,7 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
   const slices = new Map<number, Parts>();
   const boxes: Box[] = [];
   const spots: HidingSpot[] = [];
+  const viewBoxes: ViewBox[] = [];
   const signs: { texture: THREE.CanvasTexture<HTMLCanvasElement>; style: PanelStyle }[] = [];
 
   const sliceAt = (x: number) => {
@@ -51,7 +57,8 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
     return slice;
   };
   const put: StreetBuilder['put'] = (shape, color, x, y, z, o) => {
-    sliceAt(x).add(shape, color, x, y, z, o);
+    const box = toViewBox(sliceAt(x).add(shape, color, x, y, z, o).lastBounds);
+    if (box) viewBoxes.push(box);
   };
 
   return {
@@ -60,6 +67,7 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
     rand,
     boxes,
     spots,
+    viewBoxes,
     put,
     flat(x, z, w, d, color, y = 0) {
       const end = x + w / 2;
@@ -70,6 +78,9 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
     },
     block(x, z, w, d) {
       boxes.push({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2 });
+    },
+    blockView(box) {
+      viewBoxes.push(box);
     },
     hide(x, z, px, pz) {
       spots.push({ x, z, px, pz, user: null });

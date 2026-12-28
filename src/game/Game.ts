@@ -244,7 +244,7 @@ export class Game implements GameContext {
     this.player.person.play('idle', 0);
     this.feedback.clear();
     this.crowd.openingCast();
-    this.cameraRig.snapTo(this.player);
+    this.cameraRig.snapTo(this.player, this.stage.wide);
   }
 
   clearStreet(): void {

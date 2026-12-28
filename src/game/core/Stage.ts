@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 
 const SKY = '#ffd9a0';
+/** The lens of the scenes that only show people: the title and the line-up. */
+export const SHOW_LENS = { fov: 42, near: 0.5 } as const;
 /** Frames measured before deciding whether the device is struggling. */
 const SAMPLE_FRAMES = 90;
 /** A mean frame slower than this many milliseconds asks for less work. */
@@ -16,7 +18,7 @@ export interface StageOptions {
 /** The renderer, camera and lights, and how sharp they may be on this device. */
 export class Stage {
   readonly scene = new THREE.Scene();
-  readonly camera = new THREE.PerspectiveCamera(42, 1, 0.5, 130);
+  readonly camera = new THREE.PerspectiveCamera(SHOW_LENS.fov, 1, SHOW_LENS.near, 130);
   readonly renderer: THREE.WebGLRenderer;
   readonly sun = new THREE.DirectionalLight('#ffe2ad', 2.5);
   readonly shadows: boolean;
@@ -65,6 +67,15 @@ export class Stage {
     this.wide = camera.aspect < 1 ? 1.25 + (1 - camera.aspect) * 0.35 : 1;
     camera.updateProjectionMatrix();
   };
+
+  /** Sets the lens for a scene. fov: degrees from top to bottom; near: how close things may come. */
+  setLens(fov: number, near: number): void {
+    const { camera } = this;
+    if (camera.fov === fov && camera.near === near) return;
+    camera.fov = fov;
+    camera.near = near;
+    camera.updateProjectionMatrix();
+  }
 
   /** Slow device: lower the resolution first, then drop the shadows. Looks only, never the rules. */
   noteFrame(ms: number): void {

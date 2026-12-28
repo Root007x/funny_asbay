@@ -1,5 +1,6 @@
 import { CAST, type CharacterKind } from '../characters/cast';
 import type { GameContext } from '../core/context';
+import { SHOW_LENS } from '../core/Stage';
 import { markPrevious, type Moving } from '../core/math';
 import { LINES } from '../dialogue/lines';
 import { markBody } from '../player/movement';
@@ -52,6 +53,7 @@ export class TitleScene implements GameScene {
   aimCamera(): void {
     const { stage, run } = this.game;
     const { camera, sun } = stage;
+    stage.setLens(SHOW_LENS.fov, SHOW_LENS.near);
     const tall = camera.aspect < 1;
     const sway = Math.sin(run.t * 0.25) * 1.5;
     camera.position.set(-15.5 + sway - (tall ? 0 : 3), tall ? 7.5 : 4.4, tall ? 21 : 13.2);

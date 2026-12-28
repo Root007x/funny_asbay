@@ -163,7 +163,7 @@ test.describe('the player controller', () => {
   });
 
   test('running follows the camera when it turns', async ({ page }) => {
-    await page.evaluate(() => (window.game!.game.cameraRig.heading = -Math.PI / 2));
+    await page.evaluate(() => window.game!.game.cameraRig.face(-Math.PI / 2));
     const before = await step(page, 1);
     await page.keyboard.down('KeyW');
     const after = await step(page, 30);
@@ -223,9 +223,12 @@ test.describe('the player controller', () => {
       const { game } = window.game!;
       game.dispose();
       window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyD' }));
-      return { ...game.input.move };
+      const mouse = { pointerId: 1, pointerType: 'mouse', buttons: 1 };
+      window.dispatchEvent(new PointerEvent('pointerdown', { ...mouse, clientX: 10 }));
+      window.dispatchEvent(new PointerEvent('pointermove', { ...mouse, clientX: 90 }));
+      return { x: game.input.move.x, look: game.input.look.x };
     });
-    expect(move.x).toBe(0);
+    expect(move).toEqual({ x: 0, look: 0 });
   });
 });
 

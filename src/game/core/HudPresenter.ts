@@ -94,18 +94,21 @@ export class HudPresenter {
 
   private onScreen({ x, z }: Point, y: number): boolean {
     const p = this.projected.set(x, y, z).project(this.game.stage.camera);
-    return Math.abs(p.x) <= 0.95 && Math.abs(p.y) <= 0.92;
+    // Behind the camera, a point would land on the screen mirrored.
+    return p.z <= 1 && Math.abs(p.x) <= 0.95 && Math.abs(p.y) <= 0.92;
   }
 
   /** Puts the arrow at the edge of the screen, toward a point. */
   private aim({ x, z }: Point): void {
-    const { player, run } = this.game;
-    const angle = Math.atan2(z - player.z, x - player.x);
+    const { player, run, cameraRig } = this.game;
+    // As seen from the camera: to the right of the player is right, nearer to the camera is down.
+    const angle = Math.atan2(z - player.z, x - player.x) + cameraRig.heading;
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
     const k = Math.min(
       (innerWidth / 2 - 60) / Math.max(0.01, Math.abs(cos)),
-      (innerHeight / 2 - 110) / Math.max(0.01, Math.abs(sin)),
+      // Lower down is the hint.
+      (innerHeight / 2 - (sin > 0 ? 160 : 110)) / Math.max(0.01, Math.abs(sin)),
     );
     const beat = 1 + Math.sin(run.t * 8) * 0.1;
     this.frame.arrowTransform = `translate(${innerWidth / 2 + cos * k}px,${innerHeight / 2 + sin * k}px) rotate(${angle}rad) scale(${beat})`;
