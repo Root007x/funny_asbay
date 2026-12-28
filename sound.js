@@ -6,7 +6,7 @@
 
 /** The game's sound. start() needs a key or a tap first; levels follow config.js live. */
 const Sound = {
-  ac: null, muted: false, next: 0, beat: 0, seed: 7, heat: 0,
+  ac: null, bus: {}, muted: false, next: 0, beat: 0, seed: 7, heat: 0,
   rand() { this.seed = (Math.imul(this.seed, 1103515245) + 12345) & 0x7fffffff; return this.seed / 0x7fffffff; },
   start() {
     if (!this.ac) {
@@ -14,7 +14,7 @@ const Sound = {
       const ac = window.GAME_AUDIO || (Ctx && new Ctx()); // a check may inject one
       if (!ac) return;
       this.ac = ac; this.out = ac.createGain(); this.out.connect(ac.destination);
-      for (const b of ['music', 'effects', 'voice']) { this[b] = ac.createGain(); this[b].connect(this.out); }
+      for (const b of ['music', 'effects', 'voice']) { this.bus[b] = ac.createGain(); this.bus[b].connect(this.out); }
       const n = this.noise = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.5), ac.sampleRate), d = n.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = this.rand() * 2 - 1;
       this.levels(); this.next = ac.currentTime + 0.1;
@@ -24,7 +24,7 @@ const Sound = {
   levels() {
     if (!this.ac) return;
     this.out.gain.value = this.muted ? 0 : CONFIG.volume.value;
-    for (const b of ['music', 'effects', 'voice']) this[b].gain.value = CONFIG[b + '_volume'].value;
+    for (const b of ['music', 'effects', 'voice']) this.bus[b].gain.value = CONFIG[b + '_volume'].value;
   },
   mute(m) { this.muted = m; this.levels(); },
   /** One note that slides from f0 to f1. */
@@ -33,7 +33,7 @@ const Sound = {
     const t = Math.max(this.ac.currentTime, when || this.ac.currentTime), o = this.ac.createOscillator(), g = this.ac.createGain();
     o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(0.012, dur / 4)); g.gain.exponentialRampToValueAtTime(0.0006, t + dur);
-    o.connect(g).connect(this[bus]); o.start(t); o.stop(t + dur + 0.02);
+    o.connect(g).connect(this.bus[bus]); o.start(t); o.stop(t + dur + 0.02);
   },
   /** A burst of filtered noise. */
   hiss(bus, f0, f1, dur, vol, when = 0, q = 1.2) {
@@ -41,7 +41,7 @@ const Sound = {
     const t = Math.max(this.ac.currentTime, when || this.ac.currentTime), s = this.ac.createBufferSource(), f = this.ac.createBiquadFilter(), g = this.ac.createGain();
     s.buffer = this.noise; s.loop = true; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.25); g.gain.exponentialRampToValueAtTime(0.0006, t + dur);
-    s.connect(f).connect(g).connect(this[bus]); s.start(t); s.stop(t + dur + 0.02);
+    s.connect(f).connect(g).connect(this.bus[bus]); s.start(t); s.stop(t + dur + 0.02);
   },
   now(d = 0) { return this.ac ? this.ac.currentTime + d : 0; },
   step(own) { if (own) this.note('effects', 'triangle', 190, 90, 0.06, 0.16); else this.note('effects', 'square', 420 + this.rand() * 160, 760, 0.045, 0.035); },
@@ -102,7 +102,7 @@ const Sound = {
       for (const [k, vol] of [[0, 0.9], [1, 0.5]]) {
         const b = this.ac.createBiquadFilter(), g = this.ac.createGain(); b.type = 'bandpass'; b.Q.value = 7; b.frequency.value = v[k] * (0.9 + pitch * 0.12);
         g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.02); g.gain.linearRampToValueAtTime(0.0001, t + len);
-        o.connect(b).connect(g).connect(this.voice);
+        o.connect(b).connect(g).connect(this.bus.voice);
       }
       o.start(t); o.stop(t + len + 0.01);
     }
