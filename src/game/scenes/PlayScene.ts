@@ -18,6 +18,8 @@ export class PlayScene implements GameScene {
 
   enter(): void {
     // Resuming and starting are the same here: Game.start() resets the street first.
+    // The button was let go in the menu; that is no strike.
+    this.game.player.attack.cancel();
   }
 
   update(dt: number): void {

@@ -15,6 +15,7 @@ import { settings, type VolumeKey } from './core/settings';
 import { Stage } from './core/Stage';
 import { EVENT_LINES } from './dialogue/eventLines';
 import { BroomSweep } from './effects/BroomSweep';
+import { BroomTrail } from './effects/BroomTrail';
 import { Particles } from './effects/Particles';
 import { SpeechBubbles, type ScreenBox, type Speaker } from './effects/SpeechBubbles';
 import { createEventWorld } from './events/createEventWorld';
@@ -84,6 +85,7 @@ export class Game implements GameContext {
   private scene: SceneName = 'title';
   private readonly scenes: Record<SceneName, GameScene>;
   private readonly sweep: BroomSweep;
+  private readonly trail: BroomTrail;
   private readonly marker: Prop<'marker'>;
   private readonly hud: HudPresenter;
   private readonly loop: GameLoop;
@@ -107,6 +109,7 @@ export class Game implements GameContext {
     this.nav.settle([...this.street.spots, this.street.tea], PLAYER_START);
     this.particles = new Particles(scene, decor);
     this.sweep = new BroomSweep(scene);
+    this.trail = new BroomTrail(scene);
     this.bubbles = new SpeechBubbles(hosts.bubbles);
     this.people = new PersonPool(scene, shadows);
     this.props = stockEventProps(scene, shadows);
@@ -293,7 +296,10 @@ export class Game implements GameContext {
 
     scene.aimCamera(alpha);
     const { x, y, z } = player.person.root.position;
-    this.sweep.draw(x, y, z, player.yaw, this.scene === 'title' ? -1 : player.attack.progress);
+    const { attack } = player;
+    const attacking = this.scene === 'title' ? 'IDLE' : attack.state;
+    this.sweep.draw(x, y, z, player.yaw, attacking === 'LIGHT_ATTACK' ? attack.progress : -1);
+    this.trail.draw(player.person.broom, attacking === 'HEAVY_ATTACK' ? attack.elapsed : -1, attack.power);
     events.now?.draw(alpha);
     this.drawMarker();
     this.street.update(run.t);

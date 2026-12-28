@@ -4,10 +4,12 @@ import type { Action } from './bindings';
 import type { LookSource } from './DragLook';
 import type { InputSource } from './InputSource';
 
+/** The right button in PointerEvent.buttons. */
+const HEAVY_BIT = 2;
 /** What each mouse button does: its number, and its bit while it is down. */
 const BUTTONS: readonly { button: number; bit: number; action: Action }[] = [
   { button: 0, bit: 1, action: 'lightAttack' },
-  { button: 2, bit: 2, action: 'heavyAttack' },
+  { button: 2, bit: HEAVY_BIT, action: 'heavyAttack' },
 ];
 /** Browsers now and then report one huge jump of the mouse. No hand moves further than this, in pixels, at once. */
 const LONGEST_MOVE = 200;
@@ -30,6 +32,8 @@ export class MouseInput implements InputSource, LookSource {
   readonly sprint = false;
   turn = 0;
   tilt = 0;
+  /** Whether the right button is down since a press on the street. */
+  charging = false;
 
   private captured = false;
   /** The browser refused to capture the mouse the last time. */
@@ -45,6 +49,9 @@ export class MouseInput implements InputSource, LookSource {
     const { signal } = this.listeners;
     street.addEventListener('pointerdown', this.onButton, { signal });
     street.addEventListener('pointermove', this.onMove, { signal });
+    // Anywhere, as the button may be let go over something else.
+    for (const type of ['pointerup', 'pointermove', 'pointercancel'] as const)
+      addEventListener(type, this.onRelease, { signal });
     document.addEventListener('pointerlockchange', this.onLockChange, { signal });
     document.addEventListener('pointerlockerror', this.onLockError, { signal });
   }
@@ -56,13 +63,16 @@ export class MouseInput implements InputSource, LookSource {
       this.refused = true;
       return;
     }
-    // Older browsers return nothing. A refusal also arrives as pointerlockerror.
+    // Older browsers return nothing, so both answers are also heard as events. Those come a frame late, though: too
+    // late to notice a mouse that is lost again at once.
     const asked = this.street.requestPointerLock() as Promise<void> | undefined;
-    asked?.catch(this.onLockError);
+    asked?.then(this.onLockChange, this.onLockError);
   }
 
   /** Gives the pointer back, for the menus. */
   free(): void {
+    // Whoever lets go has not lost it.
+    this.captured = false;
     if (document.pointerLockElement === this.street) document.exitPointerLock();
   }
 
@@ -76,6 +86,7 @@ export class MouseInput implements InputSource, LookSource {
   }
 
   release(): void {
+    this.charging = false;
     this.endStep();
   }
 
@@ -90,7 +101,12 @@ export class MouseInput implements InputSource, LookSource {
     const pressed = BUTTONS.find(({ button, bit }) => e.button === button && e.buttons & bit);
     if (!pressed) return;
     this.struck.add(pressed.action);
+    if (pressed.action === 'heavyAttack') this.charging = true;
     this.capture();
+  };
+
+  private readonly onRelease = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse' && !(e.buttons & HEAVY_BIT)) this.charging = false;
   };
 
   private readonly onMove = (e: PointerEvent) => {

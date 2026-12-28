@@ -29,11 +29,8 @@ export function choosePose(now: PlayerPose, body: Pick<PlayerBody, 'grounded' | 
   return Math.max(wanted, body.speed) < tune.walk_speed * 0.55 ? 'walk' : 'run';
 }
 
-/**
- * The clip of each attack, stretched to the attack's own length. The only broom clip so far is the swing, so the
- * heavy attack plays it slowly; a clip of its own only needs its name here.
- */
-const ATTACK_CLIPS: Readonly<Record<AttackKind, ClipName>> = { LIGHT_ATTACK: 'swing', HEAVY_ATTACK: 'swing' };
+/** The clip of each attack, stretched to the attack's own length: a spin, and a cricket shot for six. */
+const ATTACK_CLIPS: Readonly<Record<AttackKind, ClipName>> = { LIGHT_ATTACK: 'swing', HEAVY_ATTACK: 'six' };
 
 /** Plays the player's own movement. Attacks and cheers are laid over it, so it simply shows again after them. */
 export class PlayerAnimation {
@@ -45,6 +42,21 @@ export class PlayerAnimation {
 
   attack(person: Person, kind: AttackKind, seconds: number): void {
     person.overlay(ATTACK_CLIPS[kind], seconds);
+  }
+
+  /** Lifts the broom like a bat, for as long as the charge takes. */
+  charge(person: Person, seconds: number): void {
+    person.overlay('backlift', seconds, 'hold');
+  }
+
+  /** Trembles at full power until the shot. */
+  charged(person: Person): void {
+    person.overlay('ready', CLIPS.ready.duration, 'repeat');
+  }
+
+  /** Lowers the broom again without a shot. */
+  callOff(person: Person): void {
+    person.endOverlay(['backlift', 'ready']);
   }
 
   step(person: Person, body: PlayerBody, wanted: number): void {

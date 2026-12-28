@@ -29,6 +29,9 @@ export class Person {
   /** Where the pupils look, -1 to 1. */
   lookX = 0;
 
+  /** What the player swings; its bristles are along +y. */
+  readonly broom: THREE.Object3D | null = null;
+
   private readonly mixer: THREE.AnimationMixer;
   private readonly actions = new Map<ClipName, THREE.AnimationAction>();
   private readonly eyes: Eye[];
@@ -98,6 +101,7 @@ export class Person {
       const broom = joint('broom', armR, 0, -0.53, 0.02);
       broom.rotation.x = 0.5;
       skin(g.broom, broom);
+      this.broom = broom;
     }
 
     this.ghost = new THREE.Mesh(g.ghost, kind === 'player' ? ghostPlayer : ghostRunner);
@@ -132,17 +136,27 @@ export class Person {
     this.now = name;
   }
 
-  /** Lays a one-shot clip over whatever the body is doing, stretched to last `seconds`. */
-  overlay(name: ClipName, seconds: number): void {
+  /**
+   * Lays a clip over whatever the body is doing, stretched to last `seconds`. After that it goes, holds its last
+   * pose, or starts over; the latter two until another overlay or endOverlay().
+   */
+  overlay(name: ClipName, seconds: number, after: 'go' | 'hold' | 'repeat' = 'go'): void {
     this.over?.action.stop();
     const action = this.action(name);
     action.reset();
-    action.setLoop(THREE.LoopOnce, 1);
+    action.setLoop(after === 'repeat' ? THREE.LoopRepeat : THREE.LoopOnce, after === 'repeat' ? Infinity : 1);
     action.clampWhenFinished = true;
     action.timeScale = CLIPS[name].duration / seconds;
     action.setEffectiveWeight(OVERLAY_WEIGHT);
     action.play();
-    this.over = { action, left: seconds };
+    this.over = { action, left: after === 'go' ? seconds : Infinity };
+  }
+
+  /** only: leaves other clips alone. */
+  endOverlay(only?: readonly ClipName[]): void {
+    if (only && !only.some((name) => this.actions.get(name) === this.over?.action)) return;
+    this.over?.action.stop();
+    this.over = null;
   }
 
   mood(name: Mood): void {
@@ -168,10 +182,7 @@ export class Person {
   update(dt: number): void {
     if (this.over) {
       this.over.left -= dt;
-      if (this.over.left <= 0) {
-        this.over.action.stop();
-        this.over = null;
-      }
+      if (this.over.left <= 0) this.endOverlay();
     }
     this.mixer.update(dt);
 

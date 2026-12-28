@@ -1,8 +1,8 @@
 import type { Person } from '../characters/Person';
 import { tune } from '../config/tuning';
 import type { GameContext } from '../core/context';
-import { turnToward, type Point } from '../core/math';
-import { DUST } from '../effects/Particles';
+import { lerp, turnToward, type Point } from '../core/math';
+import { DUST, STARS } from '../effects/Particles';
 import { BOUNDS } from '../world/types';
 import { fall, jump, markBody, placeBody, run, type PlayerBody, type Surroundings } from './movement';
 import { PlayerAnimation } from './PlayerAnimation';
@@ -15,8 +15,10 @@ const TAG_WINDOW = 0.85;
 const JUMP_BUFFER = 0.1;
 /** Ground covered between two footsteps. */
 const STRIDE = 1.75;
-/** How hard the picture shakes when a heavy attack strikes. */
-const HEAVY_SHAKE = 0.15;
+/** How hard the picture shakes when a heavy attack strikes, without and with full power. */
+const HEAVY_SHAKE = [0.06, 0.24] as const;
+/** Units a second of the step into the shot. */
+const STEP_IN = 3;
 
 /**
  * The player: turns what is wanted into movement, jumps and attacks with a very forgiving broom.
@@ -99,6 +101,7 @@ export class Player implements PlayerBody {
     // Both at once: the quick one.
     if (input.pressed('lightAttack')) this.attack.request('LIGHT_ATTACK');
     else if (input.pressed('heavyAttack')) this.attack.request('HEAVY_ATTACK');
+    this.attack.hold(input.charging);
     if (input.pressed('jump')) this.jumpWish = JUMP_BUFFER;
   }
 
@@ -117,18 +120,22 @@ export class Player implements PlayerBody {
   private stepMovement(dt: number): void {
     const { input, cameraRig, street, events } = this.game;
     const { wish } = this;
-    const heavy = this.attack.state === 'HEAVY_ATTACK';
-    const pace = heavy ? tune.heavy_attack_pace : 1;
+    const { state } = this.attack;
+    const batting = state === 'HEAVY_CHARGE' || state === 'HEAVY_ATTACK';
+    const pace = !batting ? 1 : state === 'HEAVY_CHARGE' ? tune.heavy_charge_pace : tune.heavy_attack_pace;
     const { x, z, sprint } = input.move;
     wish.x = x * pace;
     wish.z = z * pace;
     wish.sprint = sprint;
     this.around.boxes = street.boxes;
     this.around.solids = events.solids;
+    const { yaw } = this;
     run(this, wish, cameraRig.heading, this.around, dt);
-
-    // Whoever stands still strikes where the camera looks.
-    if (heavy && !x && !z) turnToward(this, cameraRig.heading + Math.PI, tune.turn_rate, dt);
+    if (batting) {
+      // The shot goes where the camera looks, whichever way the feet go.
+      this.yaw = yaw;
+      turnToward(this, cameraRig.heading + Math.PI, tune.turn_rate, dt);
+    }
 
     if (this.jumpWish > 0 && jump(this)) this.jumpWish = 0;
     this.jumpWish -= dt;
@@ -165,29 +172,62 @@ export class Player implements PlayerBody {
   }
 
   private onAttack(phase: AttackPhase, kind: AttackKind): void {
-    if (phase === 'start') {
-      this.caught = 0;
-      this.person.mood('angry');
-      if (kind === 'LIGHT_ATTACK') this.startLight();
-      else this.startHeavy();
-    } else if (phase === 'end') {
+    if (phase === 'end') {
       if (this.caught) this.rejoice(0.75, 1);
       else this.glad = 0.2;
-    } else if (kind === 'HEAVY_ATTACK') {
-      const { feedback } = this.game;
-      feedback.shake = Math.max(feedback.shake, HEAVY_SHAKE);
+    }
+    if (kind === 'HEAVY_ATTACK') this.onHeavy(phase);
+    else if (phase === 'start') this.startLight();
+  }
+
+  /**
+   * A cricket shot: the broom goes up like a bat while the button is held, and swings for six when it is let go.
+   * It hits nobody yet: what it does to people belongs in a listener to its strike, with attack.power.
+   */
+  private onHeavy(phase: AttackPhase): void {
+    const { attack, person, animation } = this;
+    const { feedback, particles, sound } = this.game;
+    const aheadX = Math.sin(this.yaw);
+    const aheadZ = Math.cos(this.yaw);
+    switch (phase) {
+      case 'charge':
+        this.caught = 0;
+        person.mood('angry');
+        animation.charge(person, tune.heavy_charge_time);
+        break;
+      case 'charged':
+        animation.charged(person);
+        sound.charged();
+        particles.puff(this.x, this.y + 2.2, this.z, 6, STARS, 1.6, 0.12, 0.4);
+        break;
+      case 'start':
+        animation.attack(person, 'HEAVY_ATTACK', tune.heavy_attack_time);
+        sound.heavySwing(attack.power);
+        this.vx += aheadX * STEP_IN;
+        this.vz += aheadZ * STEP_IN;
+        break;
+      case 'strike':
+        feedback.shake = Math.max(feedback.shake, lerp(...HEAVY_SHAKE, attack.power));
+        sound.batKnock(attack.power);
+        this.sparks(aheadX, aheadZ, attack.power);
+        break;
+      case 'end':
+        animation.callOff(person);
     }
   }
 
-  /** Slow and strong. It hits nobody yet: what it does to people belongs in a listener to its strike. */
-  private startHeavy(): void {
-    this.animation.attack(this.person, 'HEAVY_ATTACK', tune.heavy_attack_time);
-    this.game.sound.heavySwing();
+  /** Where the bat meets the ball. */
+  private sparks(aheadX: number, aheadZ: number, power: number): void {
+    const count = Math.round(lerp(3, 14, power));
+    const speed = lerp(1.5, 4, power);
+    this.game.particles.puff(this.x + aheadX, this.y + 0.8, this.z + aheadZ, count, STARS, speed, 0.15, 0.5, 5);
   }
 
   /** Turns to whoever is nearest and sweeps all round. */
   private startLight(): void {
     const { crowd, events, sound } = this.game;
+    this.caught = 0;
+    this.person.mood('angry');
     const near = crowd.nearest();
     if (near && near.distance < tune.tag_radius * 1.8) {
       this.yaw = Math.atan2(near.npc.x - this.x, near.npc.z - this.z);

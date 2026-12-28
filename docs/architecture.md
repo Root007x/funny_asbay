@@ -92,9 +92,9 @@ Running is relative to `cameraRig.heading`, a yaw in Three.js terms (0 looks alo
 
 ## Attacks and the mouse
 
-`PlayerAttack` is in one state at a time: `IDLE`, `LIGHT_ATTACK` or `HEAVY_ATTACK`. `request(kind)` asks for an attack.
-It starts at once, or within 0.18 seconds if the player is still busy, or not at all. Each kind has its own cooldown,
-counted from its start.
+`PlayerAttack` is in one state at a time: `IDLE`, `LIGHT_ATTACK`, `HEAVY_CHARGE` or `HEAVY_ATTACK`. `request(kind)` asks
+for an attack. It starts at once, or within 0.18 seconds if the player is still busy, or not at all. Each kind has its
+own cooldown, counted from its start.
 
 **To react to attacks,** for hits on people for example, listen:
 
@@ -104,12 +104,18 @@ const stop = game.player.attack.on((phase, kind) => {
 });
 ```
 
-The phases are `start`, `strike` (the moment the broom would hit) and `end`. A restart of the game ends an attack without
-a call. The light attack is the old broom swing and tags people by itself, in `Player.stepAttack`. The heavy one hits
-nobody yet.
+A heavy attack charges while its button is held (`hold`), for at least 0.2 seconds, and starts when it is let go;
+`attack.power` is 0 to 1. Pausing calls a charge off.
+
+The phases are `charge` and `charged` (heavy only), `start`, `strike` (the moment the broom would hit) and `end`. A
+restart of the game ends an attack without a call. The light attack is the old broom swing and tags people by itself, in
+`Player.stepAttack`. The heavy one hits nobody yet.
 
 **To give an attack its own animation,** add a clip to `characters/clips.ts` and name it in `ATTACK_CLIPS` in
-`PlayerAnimation.ts`. It is stretched to the attack's length and laid over the run. Both play `swing` now.
+`PlayerAnimation.ts`. It is stretched to the attack's length and laid over the run. The light one plays `swing`. The
+heavy one is a cricket shot of three clips, each starting in the last pose of the one before: `backlift` while it
+charges, `ready` at full power, and `six` when the button is let go. `effects/BroomTrail.ts` draws the streak along the
+way the broom really goes.
 
 **The mouse** belongs to the game only on the canvas and only during the chase. Starting, resuming or clicking the street
 captures it (Pointer Lock). When the browser takes it back, as on Escape, the game pauses. Where Pointer Lock is refused,
@@ -117,7 +123,7 @@ looking works with the free pointer.
 
 While the game holds the mouse there is no cursor, so on a desktop Esc or P pauses, not the button on the screen.
 
-**Settings** in `config/tuning.ts`: `light_attack_*`, `heavy_attack_*`, `mouse_*_speed` and `touch_*_speed`.
+**Settings** in `config/tuning.ts`: `light_attack_*`, `heavy_charge_*`, `heavy_attack_*`, `mouse_*_speed` and `touch_*_speed`.
 
 ## The camera
 

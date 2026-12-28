@@ -21,9 +21,11 @@ export const TUNING = {
   tag_radius: { value: 2.7, min: 1, max: 5, step: 0.1 }, // units: how forgiving the broom is
   light_attack_time: { value: 0.42, min: 0.2, max: 1, step: 0.02 }, // seconds it lasts
   light_attack_cooldown: { value: 0.42, min: 0, max: 3, step: 0.02 }, // seconds from its start until the next one
-  heavy_attack_time: { value: 0.84, min: 0.3, max: 2, step: 0.02 },
-  heavy_attack_cooldown: { value: 1.3, min: 0, max: 6, step: 0.05 },
-  heavy_attack_pace: { value: 0.6, min: 0, max: 1, step: 0.05 }, // the share of their speed the player keeps meanwhile
+  heavy_charge_time: { value: 0.8, min: 0.2, max: 3, step: 0.05 }, // seconds to hold the button for full power
+  heavy_charge_pace: { value: 0.45, min: 0, max: 1, step: 0.05 }, // the share of their speed the player keeps meanwhile
+  heavy_attack_time: { value: 0.8, min: 0.3, max: 2, step: 0.02 }, // seconds from letting go to the end
+  heavy_attack_cooldown: { value: 1.1, min: 0, max: 6, step: 0.05 },
+  heavy_attack_pace: { value: 0.45, min: 0, max: 1, step: 0.05 },
   npc_speed: { value: 5.9, min: 2, max: 12, step: 0.1 }, // units a second, before each kind's own factor
   npc_ramp: { value: 0.0011, min: 0, max: 0.01, step: 0.0001 }, // extra speed share per second played
   npc_ramp_max: { value: 0.22, min: 0, max: 0.6, step: 0.01 }, // the ramp never adds more than this

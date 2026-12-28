@@ -161,10 +161,22 @@ export class SoundSystem implements Synth {
     this.hiss('effects', 500, 2600, 0.26, 0.7);
   }
 
-  /** Lower and longer than a swing. */
-  heavySwing(): void {
-    this.hiss('effects', 180, 1300, 0.5, 0.9);
-    this.note('effects', 'triangle', 70, 130, 0.45, 0.3);
+  /** Fully charged. */
+  charged(): void {
+    this.note('effects', 'triangle', 880, 880, 0.08, 0.2);
+    this.note('effects', 'triangle', 1320, 1320, 0.14, 0.2, this.now(0.07));
+  }
+
+  /** Lower than a swing; power, 0 to 1, makes it longer and louder. */
+  heavySwing(power: number): void {
+    this.hiss('effects', 180, 1200 + power * 900, 0.3 + power * 0.2, 0.6 + power * 0.4);
+  }
+
+  /** The knock of a bat, louder with more power. */
+  batKnock(power: number): void {
+    const vol = 0.2 + power * 0.35;
+    this.note('effects', 'square', 520, 170, 0.06, vol * 0.6);
+    this.note('effects', 'triangle', 240, 80, 0.16, vol);
   }
 
   /** A catch: a smack, a slide whistle and a chord that climbs with the combo. */

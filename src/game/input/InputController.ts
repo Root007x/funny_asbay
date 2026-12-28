@@ -39,9 +39,9 @@ export class InputController {
     this.mouse = new MouseInput(street, {
       canSteer: () => handlers.canSteer(),
       onMouseLost: () => {
+        handlers.onMouseLost();
         // Escape did it. Should the browser also report the key, it must not close the pause menu again.
         this.keyboard.skip('Escape');
-        handlers.onMouseLost();
       },
     });
     this.sources = [this.keyboard, this.touch, this.mouse];
@@ -99,6 +99,11 @@ export class InputController {
       around.tilt += tilt;
     }
     return around;
+  }
+
+  /** Whether a heavy attack is being held back. */
+  get charging(): boolean {
+    return this.mouse.charging;
   }
 
   /** True for one step after the press. */

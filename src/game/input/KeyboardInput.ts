@@ -4,14 +4,15 @@ import type { InputSource } from './InputSource';
 /** Keys a focused button or slider needs for itself. */
 const CONTROL_KEYS = new Set(['Enter', 'Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
 
-const SKIP_MS = 300;
+/** Steps for which a key is left out: 0.3 seconds. Not counted in real time, which a slow redraw would use up. */
+const SKIP_STEPS = 18;
 
 export class KeyboardInput implements InputSource {
   private readonly held = new Set<string>();
   private readonly struck = new Set<string>();
-  /** A key to leave out, and until when. */
+  /** A key to leave out, and for how many more steps. */
   private skipped = '';
-  private skippedUntil = 0;
+  private skipLeft = 0;
   private readonly listeners = new AbortController();
 
   /** onGesture: any key, the moment a browser allows sound. */
@@ -49,13 +50,16 @@ export class KeyboardInput implements InputSource {
     else this.held.delete(code);
   }
 
-  /** Ignores a key for a moment, because the browser has already acted on that press. */
+  /** Ignores a key just now and for a moment, because the browser has already acted on that press. */
   skip(code: string): void {
+    this.held.delete(code);
+    this.struck.delete(code);
     this.skipped = code;
-    this.skippedUntil = performance.now() + SKIP_MS;
+    this.skipLeft = SKIP_STEPS;
   }
 
   endStep(): void {
+    if (this.skipLeft > 0) this.skipLeft--;
     this.struck.clear();
   }
 
@@ -75,7 +79,7 @@ export class KeyboardInput implements InputSource {
 
   private readonly onKeyDown = (e: KeyboardEvent) => {
     this.onGesture();
-    if (e.code === this.skipped && performance.now() < this.skippedUntil) return;
+    if (e.code === this.skipped && this.skipLeft > 0) return;
     // A browser shortcut is not for the game, and its key may never be reported as let go.
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const focused = document.activeElement;

@@ -22,7 +22,9 @@ const listen = (page: Page) =>
       document.body.dataset.calls += `${phase} ${kind.split('_')[0]}, `;
     });
   });
-const ALL_OF = (kind: string) => `start ${kind}, strike ${kind}, end ${kind}, `;
+const LIGHT = 'start LIGHT, strike LIGHT, end LIGHT, ';
+/** A heavy attack without full power. */
+const HEAVY = 'charge HEAVY, start HEAVY, strike HEAVY, end HEAVY, ';
 
 test.describe('the mouse attacks', () => {
   let noErrors: () => void;
@@ -36,23 +38,65 @@ test.describe('the mouse attacks', () => {
   });
   test.afterEach(() => noErrors());
 
-  for (const [button, kind, seconds] of [
-    ['left', 'LIGHT', 0.42],
-    ['right', 'HEAVY', 0.84],
-  ] as const) {
-    test(`the ${button} button makes one ${kind} attack, even when it is held`, async ({ page }) => {
-      await page.mouse.down({ button });
-      const during = await step(page, 3);
-      expect(during.state).toBe(`${kind}_ATTACK`);
-      expect(during.mood).toBe('angry');
-      expect((await step(page, Math.floor(seconds * 60) - 5)).state).toBe(`${kind}_ATTACK`);
-      expect((await step(page, 150)).calls).toBe(ALL_OF(kind));
-      await page.mouse.up({ button });
-      const after = await step(page, 30);
-      expect(after.calls).toBe(ALL_OF(kind));
-      expect(after).toMatchObject({ state: 'IDLE', pose: 'idle', mood: 'calm' });
-    });
-  }
+  test('the left button makes one light attack, even when it is held', async ({ page }) => {
+    await page.mouse.down();
+    expect(await step(page, 3)).toMatchObject({ state: 'LIGHT_ATTACK', mood: 'angry' });
+    expect((await step(page, 20)).state).toBe('LIGHT_ATTACK');
+    expect((await step(page, 150)).calls).toBe(LIGHT);
+    await page.mouse.up();
+    const after = await step(page, 30);
+    expect(after).toMatchObject({ state: 'IDLE', pose: 'idle', mood: 'calm', calls: LIGHT });
+  });
+
+  test('the right button charges while it is held and bats when it is let go', async ({ page }) => {
+    /** How high the end of the broom is over the player's feet, and how far ahead of them. */
+    const bat = () =>
+      page.evaluate(() => {
+        const { player } = window.game!.game;
+        const broom = player.person.broom!;
+        broom.updateWorldMatrix(true, false);
+        const tip = broom.localToWorld(broom.position.clone().set(0, 1.5, 0));
+        const ahead = (tip.x - player.x) * Math.sin(player.yaw) + (tip.z - player.z) * Math.cos(player.yaw);
+        return { up: tip.y - player.y, ahead };
+      });
+    await page.mouse.down({ button: 'right' });
+    expect(await step(page, 30)).toMatchObject({ state: 'HEAVY_CHARGE', mood: 'angry', calls: 'charge HEAVY, ' });
+    // For as long as one likes, with the bat up behind.
+    expect(await step(page, 300)).toMatchObject({ state: 'HEAVY_CHARGE', calls: 'charge HEAVY, charged HEAVY, ' });
+    const lifted = await bat();
+    expect(lifted.up).toBeGreaterThan(1.8);
+    expect(lifted.ahead).toBeLessThan(0);
+
+    await page.mouse.up({ button: 'right' });
+    expect((await step(page, 2)).state).toBe('HEAVY_ATTACK');
+    let lowest = Infinity;
+    let farthest = -Infinity;
+    for (let i = 0; i < 12; i++) {
+      await step(page, 2);
+      const { up, ahead } = await bat();
+      lowest = Math.min(lowest, up);
+      farthest = Math.max(farthest, ahead);
+    }
+    // Down, through the ball, and up over the shoulder.
+    expect(lowest).toBeLessThan(0.8);
+    expect(farthest).toBeGreaterThan(1);
+    expect((await bat()).up).toBeGreaterThan(1.8);
+
+    const after = await step(page, 60);
+    expect(after.calls).toBe('charge HEAVY, charged HEAVY, start HEAVY, strike HEAVY, end HEAVY, ');
+    expect(after).toMatchObject({ state: 'IDLE', pose: 'idle', mood: 'calm' });
+  });
+
+  test('letting go in the pause menu calls the charge off', async ({ page }) => {
+    await page.mouse.down({ button: 'right' });
+    expect((await step(page, 30)).state).toBe('HEAVY_CHARGE');
+    await page.keyboard.press('KeyP');
+    expect((await step(page, 3)).scene).toBe('pause');
+    await page.mouse.up({ button: 'right' });
+    await page.keyboard.press('KeyP');
+    const after = await step(page, 60);
+    expect(after).toMatchObject({ scene: 'play', state: 'IDLE', calls: 'charge HEAVY, end HEAVY, ' });
+  });
 
   test('both buttons together make one attack, and a second button does not break in', async ({ page }) => {
     await page.mouse.down({ button: 'left' });
@@ -60,14 +104,16 @@ test.describe('the mouse attacks', () => {
     expect((await step(page)).state).toBe('LIGHT_ATTACK');
     await page.mouse.up({ button: 'left' });
     await page.mouse.up({ button: 'right' });
-    expect((await step(page, 120)).calls).toBe(ALL_OF('LIGHT'));
+    expect((await step(page, 120)).calls).toBe(LIGHT);
 
     // The right button is down already when the left one comes.
     await page.mouse.down({ button: 'right' });
     await step(page, 5);
     await page.mouse.down({ button: 'left' });
-    expect((await step(page, 5)).state).toBe('HEAVY_ATTACK');
-    expect((await step(page, 120)).calls).toBe(ALL_OF('LIGHT') + ALL_OF('HEAVY'));
+    expect((await step(page, 20)).state).toBe('HEAVY_CHARGE');
+    await page.mouse.up({ button: 'right' });
+    await page.mouse.up({ button: 'left' });
+    expect((await step(page, 120)).calls).toBe(LIGHT + HEAVY);
   });
 
   test('wild clicking respects the cooldowns', async ({ page }) => {
@@ -107,7 +153,7 @@ test.describe('the mouse attacks', () => {
     let before = await step(page, 40);
     for (const [button, state, slowest, fastest] of [
       ['left', 'LIGHT_ATTACK', 8, 8.5],
-      ['right', 'HEAVY_ATTACK', 4.5, 6],
+      ['right', 'HEAVY_ATTACK', 3, 6],
     ] as const) {
       await page.mouse.down({ button });
       await page.mouse.up({ button });
@@ -216,18 +262,24 @@ test.describe('capturing the mouse', () => {
     noErrors();
   });
 
-  test('when the browser takes the mouse, the game pauses once and stays paused', async ({ page }) => {
-    await openManual(page, 'scene=play&seed=1');
-    await captureMouse(page);
-    // Should the browser also report the Escape that did it, the menu stays.
-    await page.evaluate(() => {
-      const again = () => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape', key: 'Escape' }));
-      document.addEventListener('pointerlockchange', again, { once: true });
-      document.exitPointerLock();
+  // Should the browser also report the Escape that did it, the menu stays.
+  for (const order of ['before', 'after'] as const) {
+    test(`when the browser takes the mouse, the game pauses and stays so, with Escape ${order} it`, async ({
+      page,
+    }) => {
+      await openManual(page, 'scene=play&seed=1');
+      await captureMouse(page);
+      await page.evaluate((order) => {
+        const escape = () => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape', key: 'Escape' }));
+        const lost = () => document.pointerLockElement === null && escape();
+        if (order === 'before') escape();
+        else document.addEventListener('pointerlockchange', lost);
+        document.exitPointerLock();
+      }, order);
+      await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+      expect((await step(page, 3)).scene).toBe('pause');
     });
-    await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
-    expect((await step(page, 3)).scene).toBe('pause');
-  });
+  }
 
   test('without Pointer Lock, the free mouse looks and attacks all the same', async ({ page }) => {
     await page.addInitScript(() => {
@@ -251,6 +303,6 @@ test.describe('capturing the mouse', () => {
     await listen(page);
     await page.mouse.move(320, 180);
     await page.mouse.click(320, 180);
-    expect((await step(page, 60)).calls).toBe(ALL_OF('LIGHT'));
+    expect((await step(page, 60)).calls).toBe(LIGHT);
   });
 });

@@ -8,7 +8,7 @@ const KEYS = [
   ['WASD / Arrows', 'Run'],
   ['Mouse', 'Look around'],
   ['Left click, F or J', 'Light attack'],
-  ['Right click', 'Heavy attack'],
+  ['Hold right click', 'Charge, let go to bat'],
   ['Shift', 'Sprint'],
   ['Space', 'Jump'],
   ['P or Esc', 'Pause'],

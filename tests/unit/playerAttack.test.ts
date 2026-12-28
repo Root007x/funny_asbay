@@ -25,19 +25,73 @@ describe('the attacks', () => {
     attack.on((phase, kind) => calls.push([steps, `${phase} ${kind}`]));
   });
 
-  it.each([
-    ['LIGHT_ATTACK', 'light_attack_time'],
-    ['HEAVY_ATTACK', 'heavy_attack_time'],
-  ] as const)('%s starts, strikes and ends once per press', (kind, time) => {
+  const names = () => calls.map(([, what]) => what.split(' ')[0]);
+
+  it('makes one light attack per press', () => {
     expect(attack.state).toBe('IDLE');
     expect(attack.progress).toBe(-1);
-    attack.request(kind);
+    attack.request('LIGHT_ATTACK');
     go(DT);
-    expect(attack.state).toBe(kind);
+    expect(attack.state).toBe('LIGHT_ATTACK');
     go(3);
     expect(attack.state).toBe('IDLE');
-    expect(calls.map(([, what]) => what)).toEqual([`start ${kind}`, `strike ${kind}`, `end ${kind}`]);
-    expect(calls[2][0] * DT).toBeCloseTo(tune[time], 1);
+    expect(names()).toEqual(['start', 'strike', 'end']);
+    expect(calls[2][0] * DT).toBeCloseTo(tune.light_attack_time, 1);
+  });
+
+  it('charges a heavy attack while the button is held, and strikes when it is let go', () => {
+    attack.request('HEAVY_ATTACK');
+    attack.hold(true);
+    go(tune.heavy_charge_time / 2);
+    expect(attack.state).toBe('HEAVY_CHARGE');
+    expect(attack.progress).toBe(-1);
+    expect(attack.power).toBeCloseTo(0.5, 1);
+    go(4);
+    expect(attack.state).toBe('HEAVY_CHARGE');
+    expect(attack.power).toBe(1);
+    expect(names()).toEqual(['charge', 'charged']);
+
+    const letGo = steps;
+    attack.hold(false);
+    go(DT);
+    expect(attack.state).toBe('HEAVY_ATTACK');
+    go(3);
+    expect(names()).toEqual(['charge', 'charged', 'start', 'strike', 'end']);
+    expect(attack.power).toBe(1);
+    expect((calls[4][0] - letGo) * DT).toBeCloseTo(tune.heavy_attack_time, 1);
+  });
+
+  it('makes a weak heavy attack of a quick click', () => {
+    attack.request('HEAVY_ATTACK');
+    go(3);
+    expect(names()).toEqual(['charge', 'start', 'strike', 'end']);
+    expect(attack.power).toBeGreaterThan(0);
+    expect(attack.power).toBeLessThan(0.4);
+  });
+
+  it('charges as soon as it may when the button went down too early', () => {
+    attack.request('LIGHT_ATTACK');
+    go(DT);
+    attack.request('HEAVY_ATTACK');
+    attack.hold(true);
+    go(tune.light_attack_time + 0.1);
+    expect(attack.state).toBe('HEAVY_CHARGE');
+  });
+
+  it('can call off a charge, but not an attack', () => {
+    attack.request('HEAVY_ATTACK');
+    attack.hold(true);
+    go(0.5);
+    attack.cancel();
+    expect(attack.state).toBe('IDLE');
+    go(1);
+    expect(names()).toEqual(['charge', 'end']);
+
+    attack.request('HEAVY_ATTACK');
+    go(0.4);
+    expect(attack.state).toBe('HEAVY_ATTACK');
+    attack.cancel();
+    expect(attack.state).toBe('HEAVY_ATTACK');
   });
 
   it('is slower when heavy', () => {
@@ -68,17 +122,20 @@ describe('the attacks', () => {
 
   it('keeps a press that came only a little early', () => {
     attack.request('HEAVY_ATTACK');
+    while (attack.state !== 'HEAVY_ATTACK') go(DT);
     go(tune.heavy_attack_time - 0.1);
     attack.request('LIGHT_ATTACK');
     go(0.2);
     expect(attack.state).toBe('LIGHT_ATTACK');
     expect(calls.map(([, what]) => what)).toEqual([
-      ...['start HEAVY_ATTACK', 'strike HEAVY_ATTACK', 'end HEAVY_ATTACK', 'start LIGHT_ATTACK'],
+      ...['charge HEAVY_ATTACK', 'start HEAVY_ATTACK', 'strike HEAVY_ATTACK', 'end HEAVY_ATTACK'],
+      'start LIGHT_ATTACK',
     ]);
   });
 
   it('lets a light attack in while the heavy one rests', () => {
     attack.request('HEAVY_ATTACK');
+    while (attack.state !== 'HEAVY_ATTACK') go(DT);
     go(tune.heavy_attack_time + 0.05);
     attack.request('HEAVY_ATTACK');
     go(DT);
@@ -98,8 +155,9 @@ describe('the attacks', () => {
     expect(count).toBe(1);
     attack.reset();
     expect(attack.state).toBe('IDLE');
+    expect(attack.power).toBe(0);
     attack.request('HEAVY_ATTACK');
     go(DT);
-    expect(attack.state).toBe('HEAVY_ATTACK');
+    expect(attack.state).toBe('HEAVY_CHARGE');
   });
 });
