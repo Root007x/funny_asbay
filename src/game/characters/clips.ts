@@ -18,6 +18,9 @@ function clip(name: string, duration: number, tracks: Record<string, number[]>, 
   );
 }
 
+/** One turn in eighths. */
+const HEAD_OVER_HEELS = Array.from({ length: 9 }, (_, i) => (TAU * i) / 8);
+
 export const CLIPS = {
   idle: clip('idle', 1.6, {
     'hips.position[y]': [0, 0.05, 0],
@@ -188,6 +191,21 @@ export const CLIPS = {
       'armR.rotation[z]': [-1.2, -2.4, -1.2, -2.4, -1.2, -2.4, -1.2],
       'legL.rotation[x]': [1, -1, 1, -1, 1, -1, 1],
       'legR.rotation[x]': [-1, 1, -1, 1, -1, 1, -1],
+    },
+    false,
+  ),
+  // Head over heels, about the middle of the body and not the feet.
+  batted: clip(
+    'batted',
+    0.5,
+    {
+      'tilt.rotation[x]': HEAD_OVER_HEELS.map((a) => -a),
+      'tilt.position[y]': HEAD_OVER_HEELS.map((a) => 1 - Math.cos(a)),
+      'tilt.position[z]': HEAD_OVER_HEELS.map((a) => Math.sin(a)),
+      'armL.rotation[z]': [2.4, 1.2, 2.4],
+      'armR.rotation[z]': [-1.2, -2.4, -1.2],
+      'legL.rotation[x]': [1, -1, 1],
+      'legR.rotation[x]': [-1, 1, -1],
     },
     false,
   ),

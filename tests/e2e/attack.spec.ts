@@ -182,19 +182,74 @@ test.describe('the mouse attacks', () => {
     expect(Math.sin(yaw)).toBeCloseTo(1, 1);
   });
 
-  test('a light attack still tags; a heavy one tags nobody yet', async ({ page }) => {
-    const beside = () =>
-      page.evaluate(() => {
-        const { player, crowd } = window.game!.game;
-        const npc = crowd.npcs.find((n) => n.mode !== 'caught')!;
-        Object.assign(player, { x: npc.x + 0.6, z: npc.z + 0.6, vx: 0, vz: 0 });
-      });
-    await beside();
-    await page.mouse.click(320, 180, { button: 'right' });
-    expect((await step(page, 70)).score).toBe(0);
-    await beside();
+  test('a light attack tags who is near', async ({ page }) => {
+    await page.evaluate(() => {
+      const { player, crowd } = window.game!.game;
+      const [npc] = crowd.npcs;
+      Object.assign(player, { x: npc.x + 0.6, z: npc.z + 0.6, vx: 0, vz: 0 });
+    });
     await page.mouse.click(320, 180);
     expect((await step(page, 60)).score).toBeGreaterThan(0);
+  });
+
+  /** Stands somebody still on open ground, ahead of the player, who looks along -z, or behind. */
+  const standAt = (page: Page, ahead: number) =>
+    page.evaluate((ahead) => {
+      const { player, crowd, cameraRig } = window.game!.game;
+      crowd.clear();
+      Object.assign(player, { x: 0, z: 4, vx: 0, vz: 0, yaw: Math.PI });
+      cameraRig.face(0);
+      crowd.add('neta', { x: 0, z: 4 - ahead }, { mode: 'innocent', born: 1, talk: 99 });
+    }, ahead);
+  /** Follows the one who was batted until they are gone. */
+  const follow = (page: Page) =>
+    page.evaluate(() => {
+      const { crowd, player, run } = window.game!.game;
+      const [npc] = crowd.npcs;
+      const from = { x: npc.x, z: npc.z };
+      const seen = { far: 0, high: 0, landed: false, poses: [] as string[] };
+      for (let i = 0; i < 400 && crowd.npcs.includes(npc); i++) {
+        window.game!.step(1, false);
+        seen.far = Math.max(seen.far, Math.hypot(npc.x - from.x, npc.z - from.z));
+        seen.high = Math.max(seen.high, npc.lift);
+        if (npc.mode === 'caught' && npc.reaction === 'twirl') seen.landed = true;
+      }
+      return { ...seen, left: crowd.npcs.includes(npc), tags: run.tags, score: run.score, away: npc.z < player.z };
+    });
+
+  test('a heavy attack knocks people away, and out of the park at full power', async ({ page }) => {
+    await standAt(page, 2);
+    await page.mouse.click(320, 180, { button: 'right' });
+    const tap = await follow(page);
+    expect(tap).toMatchObject({ tags: 1, landed: true, left: false, away: true });
+    expect(tap.score).toBeGreaterThan(0);
+    expect(tap.far).toBeGreaterThan(1.5);
+    expect(tap.far).toBeLessThan(9);
+
+    await step(page, 120);
+    // They would run off while the bat goes up, so they come when it is ready.
+    await page.mouse.down({ button: 'right' });
+    await standAt(page, 30);
+    await step(page, 60);
+    await standAt(page, 2);
+    await page.mouse.up({ button: 'right' });
+    const six = await follow(page);
+    expect(six).toMatchObject({ tags: 2, landed: false, left: false, away: true });
+    expect(six.high).toBeGreaterThan(tap.high * 4);
+    expect(six.far).toBeGreaterThan(20);
+  });
+
+  test('a heavy attack misses who is behind or too far away', async ({ page }) => {
+    for (const ahead of [-2.6, 7]) {
+      await standAt(page, ahead);
+      await page.evaluate(() => {
+        // Nobody runs into the bat, or away from it.
+        window.game!.game.crowd.npcs[0].mode = 'returning';
+      });
+      await page.mouse.click(320, 180, { button: 'right' });
+      await page.evaluate(() => window.game!.step(120, false));
+      expect(await page.evaluate(() => window.game!.game.run.tags)).toBe(0);
+    }
   });
 
   test('the right button opens no menu on the street, and still does elsewhere', async ({ page }) => {

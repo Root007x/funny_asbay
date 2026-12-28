@@ -96,11 +96,11 @@ Running is relative to `cameraRig.heading`, a yaw in Three.js terms (0 looks alo
 for an attack. It starts at once, or within 0.18 seconds if the player is still busy, or not at all. Each kind has its
 own cooldown, counted from its start.
 
-**To react to attacks,** for hits on people for example, listen:
+**To react to attacks,** listen:
 
 ```ts
 const stop = game.player.attack.on((phase, kind) => {
-  if (phase === 'strike' && kind === 'HEAVY_ATTACK') hitPeopleAround(game.player);
+  if (phase === 'strike' && kind === 'HEAVY_ATTACK') shakeTheTrees(game.player.attack.power);
 });
 ```
 
@@ -109,7 +109,10 @@ A heavy attack charges while its button is held (`hold`), for at least 0.2 secon
 
 The phases are `charge` and `charged` (heavy only), `start`, `strike` (the moment the broom would hit) and `end`. A
 restart of the game ends an attack without a call. The light attack is the old broom swing and tags people by itself, in
-`Player.stepAttack`. The heavy one hits nobody yet.
+`Player.stepAttack`. For 0.12 seconds after its strike,
+the heavy one hits everybody in front of the player within `heavy_attack_reach`: `Crowd.bat` tags them, for the same
+points, and `npc/flight.ts` lets them fly, as far as `attack.power` takes them. A shot takes aim at somebody near and in
+front. Both attacks count as a swing in the random events.
 
 **To give an attack its own animation,** add a clip to `characters/clips.ts` and name it in `ATTACK_CLIPS` in
 `PlayerAnimation.ts`. It is stretched to the attack's length and laid over the run. The light one plays `swing`. The

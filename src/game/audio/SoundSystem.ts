@@ -172,6 +172,11 @@ export class SoundSystem implements Synth {
     this.hiss('effects', 180, 1200 + power * 900, 0.3 + power * 0.2, 0.6 + power * 0.4);
   }
 
+  /** Somebody flies out of the park: a whistle that goes up and away. */
+  six(): void {
+    this.note('effects', 'sine', 500, 1900, 0.9, 0.22, this.now(0.12));
+  }
+
   /** The knock of a bat, louder with more power. */
   batKnock(power: number): void {
     const vol = 0.2 + power * 0.35;

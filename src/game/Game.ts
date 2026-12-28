@@ -284,8 +284,9 @@ export class Game implements GameContext {
     this.placeBody(player, player.person.root, alpha, lerp(player.py, player.y, alpha));
     player.person.root.rotation.y = lerpAngle(player.pyaw, player.yaw, alpha);
     for (const n of this.crowd.npcs) {
-      this.placeBody(n, n.body.root, alpha);
-      n.mouth.set(n.body.root.position.x, n.body.height + 0.15, n.body.root.position.z);
+      const { root, height } = n.body;
+      this.placeBody(n, root, alpha, lerp(n.plift, n.lift, alpha));
+      n.mouth.set(root.position.x, root.position.y + height + 0.15, root.position.z);
       if (chasing) n.body.ghost.visible = n.mode === 'running' || n.mode === 'detected';
     }
     for (const a of events.actors) {

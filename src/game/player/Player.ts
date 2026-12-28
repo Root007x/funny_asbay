@@ -11,6 +11,8 @@ import { PlayerAttack, type AttackKind, type AttackPhase } from './PlayerAttack'
 export const PLAYER_START: Point = { x: -21.4, z: 0.6 };
 /** The share of a light attack in which the broom can tag. */
 const TAG_WINDOW = 0.85;
+/** Seconds after its strike in which a heavy attack still hits. */
+const BAT_WINDOW = 0.12;
 /** A jump pressed this many seconds before landing still counts. */
 const JUMP_BUFFER = 0.1;
 /** Ground covered between two footsteps. */
@@ -19,6 +21,8 @@ const STRIDE = 1.75;
 const HEAVY_SHAKE = [0.06, 0.24] as const;
 /** Units a second of the step into the shot. */
 const STEP_IN = 3;
+/** A shot takes aim at people this many times its reach away. */
+const AIM_REACH = 1.5;
 
 /**
  * The player: turns what is wanted into movement, jumps and attacks with a very forgiving broom.
@@ -49,6 +53,10 @@ export class Player implements PlayerBody {
   /** Seconds for which the last press still counts. */
   private jumpWish = 0;
   private stride = 0;
+  /** Seconds for which the bat still hits. */
+  private batting = 0;
+  /** Where a shot goes; null: where the camera looks. */
+  private aim: number | null = null;
   private readonly animation = new PlayerAnimation();
   private readonly around: Surroundings = { boxes: [], solids: [], bounds: BOUNDS };
 
@@ -80,7 +88,8 @@ export class Player implements PlayerBody {
     this.animation.reset();
     this.attack.reset();
     this.caught = this.glad = 0;
-    this.jumpWish = this.stride = 0;
+    this.jumpWish = this.stride = this.batting = 0;
+    this.aim = null;
   }
 
   leave(): void {
@@ -132,9 +141,9 @@ export class Player implements PlayerBody {
     const { yaw } = this;
     run(this, wish, cameraRig.heading, this.around, dt);
     if (batting) {
-      // The shot goes where the camera looks, whichever way the feet go.
+      // The shot goes at somebody near, or else where the camera looks, whichever way the feet go.
       this.yaw = yaw;
-      turnToward(this, cameraRig.heading + Math.PI, tune.turn_rate, dt);
+      turnToward(this, this.aim ?? cameraRig.heading + Math.PI, tune.turn_rate, dt);
     }
 
     if (this.jumpWish > 0 && jump(this)) this.jumpWish = 0;
@@ -166,6 +175,10 @@ export class Player implements PlayerBody {
 
   private stepAttack(dt: number): void {
     this.attack.step(dt);
+    if (this.batting > 0) {
+      this.batting -= dt;
+      this.caught += this.game.crowd.bat(this, tune.heavy_attack_reach, this.attack.power);
+    }
     const { swing } = this;
     if (swing < 0 || swing >= tune.light_attack_time * TAG_WINDOW) return;
     this.caught += this.game.crowd.tagAround(this, tune.tag_radius);
@@ -182,16 +195,17 @@ export class Player implements PlayerBody {
 
   /**
    * A cricket shot: the broom goes up like a bat while the button is held, and swings for six when it is let go.
-   * It hits nobody yet: what it does to people belongs in a listener to its strike, with attack.power.
+   * Whoever is in front of it flies, the farther the longer it was charged.
    */
   private onHeavy(phase: AttackPhase): void {
     const { attack, person, animation } = this;
-    const { feedback, particles, sound } = this.game;
+    const { events, feedback, particles, sound } = this.game;
     const aheadX = Math.sin(this.yaw);
     const aheadZ = Math.cos(this.yaw);
     switch (phase) {
       case 'charge':
         this.caught = 0;
+        this.aim = null;
         person.mood('angry');
         animation.charge(person, tune.heavy_charge_time);
         break;
@@ -203,16 +217,39 @@ export class Player implements PlayerBody {
       case 'start':
         animation.attack(person, 'HEAVY_ATTACK', tune.heavy_attack_time);
         sound.heavySwing(attack.power);
-        this.vx += aheadX * STEP_IN;
-        this.vz += aheadZ * STEP_IN;
+        this.stepIn();
         break;
       case 'strike':
         feedback.shake = Math.max(feedback.shake, lerp(...HEAVY_SHAKE, attack.power));
         sound.batKnock(attack.power);
         this.sparks(aheadX, aheadZ, attack.power);
+        this.batting = BAT_WINDOW;
+        events.swing();
+        this.startleActors(tune.heavy_attack_reach);
         break;
       case 'end':
         animation.callOff(person);
+    }
+  }
+
+  /** Takes aim at whoever is near and in front, and steps toward them. */
+  private stepIn(): void {
+    const near = this.game.crowd.nearest();
+    let yaw = this.yaw;
+    if (near && near.distance < tune.heavy_attack_reach * AIM_REACH) {
+      const { npc } = near;
+      const to = Math.atan2(npc.x - this.x, npc.z - this.z);
+      if (Math.cos(to - yaw) > 0) this.aim = yaw = to;
+    }
+    this.vx += Math.sin(yaw) * STEP_IN;
+    this.vz += Math.cos(yaw) * STEP_IN;
+  }
+
+  /** Event people cannot be caught: they only jump. */
+  private startleActors(reach: number): void {
+    for (const a of this.game.events.actors) {
+      const close = Math.hypot(a.x - this.x, a.z - this.z) < reach;
+      if (a.leave === undefined && close) a.body.overlay('shock', 0.6);
     }
   }
 
@@ -243,10 +280,6 @@ export class Player implements PlayerBody {
     this.animation.attack(this.person, 'LIGHT_ATTACK', tune.light_attack_time);
     sound.swing();
     events.swing();
-    // Event people cannot be caught: they only jump.
-    for (const a of events.actors) {
-      const close = Math.hypot(a.x - this.x, a.z - this.z) < tune.tag_radius;
-      if (a.leave === undefined && close) a.body.overlay('shock', 0.6);
-    }
+    this.startleActors(tune.tag_radius);
   }
 }

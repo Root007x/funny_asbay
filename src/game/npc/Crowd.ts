@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { CharacterKind } from '../characters/cast';
-import { REACTIONS, type ClipName } from '../characters/clips';
+import { REACTIONS, type ClipName, type Reaction } from '../characters/clips';
 import { tune } from '../config/tuning';
 import type { GameContext } from '../core/context';
 import { clamp, markPrevious, TAU, type Point } from '../core/math';
@@ -8,7 +8,13 @@ import { comboCheer, LINES } from '../dialogue/lines';
 import { STARS } from '../effects/Particles';
 import type { HidingSpot } from '../world/types';
 import { leaveSpot, stepNpc } from './behaviour';
+import { launch } from './flight';
 import type { Npc } from './types';
+
+/** This near, a bat hits even what is behind the batter. */
+const ALL_ROUND = 1.2;
+/** Seconds the game holds still on a hit with full power. */
+const SIX_FREEZE = 0.13;
 
 /** Everybody who can be chased: who is out, who comes next, and what a tag does. */
 export class Crowd {
@@ -73,6 +79,31 @@ export class Crowd {
     return count;
   }
 
+  /** Hits everybody in front of the batter for as far as power, 0 to 1, takes them, and says how many that was. */
+  bat(batter: Point & { yaw: number }, reach: number, power: number): number {
+    const aheadX = Math.sin(batter.yaw);
+    const aheadZ = Math.cos(batter.yaw);
+    let count = 0;
+    for (const n of this.npcs) {
+      const dx = n.x - batter.x;
+      const dz = n.z - batter.z;
+      const distance = Math.hypot(dx, dz);
+      if (n.mode === 'caught' || distance >= reach) continue;
+      // The bat goes past both sides, but not behind the back.
+      if (distance > ALL_ROUND && dx * aheadX + dz * aheadZ < 0) continue;
+      this.tag(n, 'batted', power === 1);
+      launch(n, batter.yaw, power);
+      count++;
+    }
+    const { feedback, sound } = this.game;
+    if (count && power === 1) {
+      feedback.freeze = SIX_FREEZE;
+      feedback.cheer(LINES.six);
+      sound.six();
+    }
+    return count;
+  }
+
   /** A free hiding place, best between near and far from the player. */
   freeSpot(near: number, far: number): HidingSpot | undefined {
     const { street, player, random } = this.game;
@@ -111,6 +142,9 @@ export class Crowd {
       peek: 0,
       flow: null,
       reaction: null,
+      lift: 0,
+      plift: 0,
+      vy: 0,
       excused: false,
       gone: false,
       bubble: null,
@@ -166,8 +200,17 @@ export class Crowd {
     return random.pick(missing.length ? missing : kinds);
   }
 
+  /** Never the same twice running. */
+  private nextReaction(): Reaction {
+    const { run, random } = this.game;
+    const others = REACTIONS.filter((r) => r !== run.lastReaction);
+    const reaction = run.tags === 1 ? 'faint' : random.pick(others);
+    run.lastReaction = reaction;
+    return reaction;
+  }
+
   /** The broom lands: points, a combo, a reaction, the shout and a replacement on the way. */
-  private tag(n: Npc): void {
+  private tag(n: Npc, how?: 'batted', silent = false): void {
     const { game } = this;
     const { run, random, player, feedback, bubbles, sound, particles } = game;
     leaveSpot(n);
@@ -179,16 +222,16 @@ export class Crowd {
     const points = tune.tag_points * factor;
     game.addScore(points);
 
-    const others = REACTIONS.filter((r) => r !== run.lastReaction);
-    const reaction = run.tags === 1 ? 'faint' : random.pick(others);
-    run.lastReaction = reaction;
+    const reaction = how ?? this.nextReaction();
     Object.assign(n, { mode: 'caught', t: 0, vx: 0, vz: 0, excused: false, reaction });
     n.yaw = Math.atan2(player.x - n.x, player.z - n.z);
-    n.body.play(reaction, 0.05, true);
+    n.body.play(reaction, 0.05, reaction !== 'batted');
     n.body.mood(reaction === 'beg' ? 'scared' : 'dizzy');
     n.body.ghost.visible = false;
 
-    game.say(n, LINES.shout, 0.95, 'loud', true);
+    // A shout would hide a flight for six.
+    if (silent && n.bubble) n.bubble.life = 0;
+    if (!silent) game.say(n, LINES.shout, 0.95, 'loud', true);
     bubbles.pop(factor > 1 ? `+${points} (x${factor})` : `+${points}`, n.x, 1.2, n.z, 1.0);
     sound.tag(run.combo);
     particles.puff(n.x, 1.2, n.z, 16, STARS, 5, 0.2, 0.7, 9);

@@ -31,7 +31,7 @@ The game no longer runs by opening `index.html` from the disk: it needs one of t
 
 Up always runs away from the camera. The game takes the mouse when you start or click the street; Esc gives it back
 and pauses. The light attack tags people. Hold the right button longer for a stronger shot
-(full power after 0.8 seconds). The shot does not hit anybody yet.
+(full power after 0.8 seconds): it tags everybody in front of you and sends them flying.
 
 On a phone: drag anywhere to run, drag with a second finger to look around, tap the broom to swing.
 

@@ -53,7 +53,12 @@ export interface Npc extends Actor {
   peek: number;
   /** The way to the next hiding place. */
   flow: Int32Array | null;
-  reaction: Reaction | null;
+  /** How they take being caught. batted: hit for six by a heavy attack, and in the air. */
+  reaction: Reaction | 'batted' | null;
+  /** Height above the ground, now and a step ago, and the speed upward; only used once batted. */
+  lift: number;
+  plift: number;
+  vy: number;
   excused: boolean;
   /** Ready to leave the street. */
   gone: boolean;

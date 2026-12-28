@@ -5,6 +5,7 @@ import { clamp, markPrevious, TAU, turnToward } from '../core/math';
 import { LINES } from '../dialogue/lines';
 import { DUST, STARS } from '../effects/Particles';
 import { CELL } from '../world/NavGrid';
+import { fly } from './flight';
 import { chooseHeading, walk } from './steering';
 import type { Npc, NpcMode } from './types';
 
@@ -180,6 +181,13 @@ const returning: Behaviour = (game, n, dt, { distance }) => {
 
 const caught: Behaviour = (game, n, dt, sight) => {
   const { particles, sound, random } = game;
+  if (n.reaction === 'batted') {
+    if (fly(game, n, dt) || n.gone) return;
+    // Back on their feet, with their head still spinning.
+    n.reaction = 'twirl';
+    n.t = 0;
+    n.body.play('twirl', 0.1, true);
+  }
   const flying = n.reaction === 'fly';
   if (n.t > 0.95 && !n.excused) {
     n.excused = true;
@@ -207,6 +215,7 @@ const BEHAVIOURS: Record<NpcMode, Behaviour> = { hiding, innocent, detected, run
 export function stepNpc(game: GameContext, n: Npc, dt: number): void {
   const { player } = game;
   markPrevious(n);
+  n.plift = n.lift;
   n.t += dt;
   n.born += dt;
   n.talk -= dt;
