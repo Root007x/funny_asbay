@@ -14,11 +14,16 @@ export const TUNING = {
   walk_speed: { value: 8.4, min: 4, max: 14, step: 0.2 }, // units a second: the player's normal pace
   sprint_speed: { value: 10.6, min: 4, max: 18, step: 0.2 }, // the same with Shift
   player_accel: { value: 11, min: 3, max: 25, step: 0.5 }, // how fast the player reaches speed
+  player_decel: { value: 11, min: 3, max: 25, step: 0.5 }, // how fast the player slows down
   turn_rate: { value: 13, min: 3, max: 30, step: 0.5 }, // how fast the player turns to where they run
   jump_height: { value: 1.5, min: 0.3, max: 5, step: 0.1 }, // units
   gravity: { value: 30, min: 5, max: 80, step: 1 }, // units a second, each second: higher is a snappier jump
   tag_radius: { value: 2.7, min: 1, max: 5, step: 0.1 }, // units: how forgiving the broom is
-  swing_time: { value: 0.42, min: 0.2, max: 1, step: 0.02 }, // seconds a swing lasts
+  light_attack_time: { value: 0.42, min: 0.2, max: 1, step: 0.02 }, // seconds it lasts
+  light_attack_cooldown: { value: 0.42, min: 0, max: 3, step: 0.02 }, // seconds from its start until the next one
+  heavy_attack_time: { value: 0.84, min: 0.3, max: 2, step: 0.02 },
+  heavy_attack_cooldown: { value: 1.3, min: 0, max: 6, step: 0.05 },
+  heavy_attack_pace: { value: 0.6, min: 0, max: 1, step: 0.05 }, // the share of their speed the player keeps meanwhile
   npc_speed: { value: 5.9, min: 2, max: 12, step: 0.1 }, // units a second, before each kind's own factor
   npc_ramp: { value: 0.0011, min: 0, max: 0.01, step: 0.0001 }, // extra speed share per second played
   npc_ramp_max: { value: 0.22, min: 0, max: 0.6, step: 0.01 }, // the ramp never adds more than this
@@ -62,12 +67,14 @@ export const TUNING = {
   cam_height: { value: 5.4, min: 1, max: 20, step: 0.1 }, // units above the street, until the player tilts the view
   cam_look_height: { value: 1.9, min: 1, max: 4, step: 0.1 }, // units: how high on the player the camera looks
   cam_fov: { value: 55, min: 30, max: 90, step: 1 }, // degrees, from top to bottom
-  cam_turn_speed: { value: 0.28, min: 0.05, max: 1, step: 0.01 }, // degrees to the side for each pixel dragged
-  cam_tilt_speed: { value: 0.2, min: 0.05, max: 1, step: 0.01 }, // degrees up or down for each pixel dragged
+  mouse_turn_speed: { value: 0.14, min: 0.02, max: 1, step: 0.01 }, // degrees to the side for each pixel of the mouse
+  mouse_tilt_speed: { value: 0.1, min: 0.02, max: 1, step: 0.01 }, // degrees up or down for each pixel of the mouse
+  touch_turn_speed: { value: 0.28, min: 0.05, max: 1, step: 0.01 }, // the same for a finger
+  touch_tilt_speed: { value: 0.2, min: 0.05, max: 1, step: 0.01 },
   cam_tilt_min: { value: 3, min: 0, max: 40, step: 1 }, // degrees: the lowest the camera may go
   cam_tilt_max: { value: 70, min: 20, max: 85, step: 1 }, // degrees: the highest
   cam_follow: { value: 10, min: 2, max: 30, step: 0.5 }, // how fast the camera follows; higher is stiffer
-  cam_turn_ease: { value: 20, min: 3, max: 60, step: 1 }, // how fast a drag takes effect
+  cam_turn_ease: { value: 20, min: 3, max: 60, step: 1 }, // how fast looking around takes effect
   cam_clearance: { value: 0.35, min: 0.3, max: 1, step: 0.05 }, // units to keep from walls
   cam_room: { value: 4.5, min: 1, max: 9, step: 0.5 }, // units: with less room behind the player, the camera rises
   cam_return: { value: 3.5, min: 0.5, max: 15, step: 0.5 }, // how fast it moves back out once there is room

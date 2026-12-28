@@ -4,6 +4,7 @@ import type { Person } from '../characters/Person';
 import { tune } from '../config/tuning';
 import { clamp } from '../core/math';
 import { airTime, type PlayerBody } from './movement';
+import type { AttackKind } from './PlayerAttack';
 
 export type PlayerPose = 'idle' | 'walk' | 'run' | 'sprint' | 'jump';
 
@@ -28,12 +29,22 @@ export function choosePose(now: PlayerPose, body: Pick<PlayerBody, 'grounded' | 
   return Math.max(wanted, body.speed) < tune.walk_speed * 0.55 ? 'walk' : 'run';
 }
 
-/** Plays the player's own movement. Swings and cheers are laid over it. */
+/**
+ * The clip of each attack, stretched to the attack's own length. The only broom clip so far is the swing, so the
+ * heavy attack plays it slowly; a clip of its own only needs its name here.
+ */
+const ATTACK_CLIPS: Readonly<Record<AttackKind, ClipName>> = { LIGHT_ATTACK: 'swing', HEAVY_ATTACK: 'swing' };
+
+/** Plays the player's own movement. Attacks and cheers are laid over it, so it simply shows again after them. */
 export class PlayerAnimation {
   private pose: PlayerPose = 'idle';
 
   reset(): void {
     this.pose = 'idle';
+  }
+
+  attack(person: Person, kind: AttackKind, seconds: number): void {
+    person.overlay(ATTACK_CLIPS[kind], seconds);
   }
 
   step(person: Person, body: PlayerBody, wanted: number): void {

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openManual, watchErrors } from './helpers';
+import { captureMouse, openManual, watchErrors } from './helpers';
 
 /** Puts the player somewhere on the real street, with the camera behind them looking along a heading in degrees. */
 const stand = (page: Page, x: number, z: number, heading = 0, tilt?: number) =>
@@ -64,16 +64,16 @@ function expectFramed(frames: Frame[]) {
   }
 }
 
-/** Drags the mouse over the street, with a step after each move. */
-async function drag(page: Page, dx: number, dy: number): Promise<Frame[]> {
-  await page.mouse.move(320, 180);
-  await page.mouse.down();
+/** Moves the captured mouse, with steps after each move. It has no edge to run into. */
+const mouse = { x: 320, y: 180 };
+async function look(page: Page, dx: number, dy: number): Promise<Frame[]> {
+  const from = { ...mouse };
   const frames = [];
   for (let i = 1; i <= 5; i++) {
-    await page.mouse.move(320 + (dx * i) / 5, 180 + (dy * i) / 5);
+    Object.assign(mouse, { x: from.x + (dx * i) / 5, y: from.y + (dy * i) / 5 });
+    await page.mouse.move(mouse.x, mouse.y);
     frames.push(...(await film(page, 2)));
   }
-  await page.mouse.up();
   return [...frames, ...(await film(page, 60))];
 }
 
@@ -85,6 +85,13 @@ test.describe('the camera', () => {
     await stand(page, 0, 4);
   });
   test.afterEach(() => noErrors());
+
+  /** Takes the mouse, and waits until the click's attack is over. */
+  const takeMouse = async (page: Page) => {
+    await captureMouse(page);
+    Object.assign(mouse, { x: 320, y: 180 });
+    await film(page, 60);
+  };
 
   test('stays still behind a player who stands still', async ({ page }) => {
     const frames = await film(page, 60);
@@ -119,23 +126,25 @@ test.describe('the camera', () => {
     expectFramed(frames);
   });
 
-  test('a mouse drag looks around; moving the mouse alone does not', async ({ page }) => {
+  test('the captured mouse looks around; the free one does not', async ({ page }) => {
     await page.mouse.move(100, 100);
     await page.mouse.move(500, 200);
     expect((await film(page, 5)).at(-1)!.heading).toBe(0);
-    const frames = await drag(page, 200, 0);
-    expect(frames.at(-1)!.heading).toBeCloseTo((-200 * 0.28 * Math.PI) / 180, 2);
+    await takeMouse(page);
+    const frames = await look(page, 300, 0);
+    expect(frames.at(-1)!.heading).toBeCloseTo((-300 * 0.14 * Math.PI) / 180, 2);
     expectFramed(frames);
     // Looking does not move the player.
     expect(frames.at(-1)!.player.x).toBeCloseTo(0, 5);
   });
 
-  test('never flips over, however far one drags up or down', async ({ page }) => {
-    for (let i = 0; i < 4; i++) expectFramed(await drag(page, 0, 170));
+  test('never flips over, however far the mouse goes up or down', async ({ page }) => {
+    await takeMouse(page);
+    for (let i = 0; i < 5; i++) expectFramed(await look(page, 0, 300));
     const high = (await film(page, 1))[0];
     expect(high.y).toBeGreaterThan(9);
     expect(high.z).toBeGreaterThan(high.player.z + 1);
-    for (let i = 0; i < 6; i++) await drag(page, 0, -170);
+    for (let i = 0; i < 6; i++) await look(page, 0, -300);
     const low = (await film(page, 1))[0];
     expect(low.y).toBeGreaterThan(1.5);
     expect(low.y).toBeLessThan(3.5);
@@ -143,14 +152,15 @@ test.describe('the camera', () => {
 
   test('up always runs away from the camera, also while it turns', async ({ page }) => {
     // To the west, where the road is free.
-    await drag(page, -300, 0);
+    await takeMouse(page);
+    await look(page, -600, 0);
     await page.keyboard.down('KeyW');
     const before = (await film(page, 20)).at(-1)!;
     const after = (await film(page, 15)).at(-1)!;
     const way = Math.atan2(before.player.x - after.player.x, before.player.z - after.player.z);
     expect(way).toBeCloseTo(after.heading, 1);
     // Turning on the run changes the way too.
-    await drag(page, 60, 0);
+    await look(page, 120, 0);
     const [first, last] = [(await film(page, 1))[0], (await film(page, 10)).at(-1)!];
     const turned = Math.atan2(first.player.x - last.player.x, first.player.z - last.player.z);
     expect(turned).toBeCloseTo(last.heading, 1);
@@ -175,7 +185,7 @@ test.describe('the camera', () => {
       const before = settled.at(-1)!;
       const back = [before];
       for (let i = 0; i < 20; i++) {
-        await page.evaluate(() => window.game!.game.cameraRig.turn({ x: 32, y: 0 }));
+        await page.evaluate(() => window.game!.game.cameraRig.turn({ turn: 9, tilt: 0 }));
         back.push(...(await film(page, 2)));
       }
       back.push(...(await film(page, 150)));
@@ -201,7 +211,7 @@ test.describe('the camera', () => {
           rig.snapTo(player, 1);
           // Turns all the way round, a little every step.
           for (let i = 0; i < 330; i++) {
-            rig.turn({ x: 4, y: 0 });
+            rig.turn({ turn: 1.12, tilt: 0 });
             rig.step(player, blockers, 1, 1 / 60);
             if (i < 60) continue; // It began wherever the walls were.
             views++;
@@ -241,7 +251,7 @@ test.describe('the camera', () => {
           for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft']) handle.hold(k, chance() < 0.45);
         if (chance() < 0.02) handle.press('Space');
         // Looking around in long slow drags.
-        rig.turn({ x: Math.sin(i / 90) * 5, y: Math.cos(i / 140) * 1.5 });
+        rig.turn({ turn: Math.sin(i / 90) * 1.4, tilt: Math.cos(i / 140) * 0.3 });
         handle.step(1, false);
         rig.draw(stage, 1, 0, 0);
         const { x, y, z } = stage.camera.position;
@@ -269,26 +279,22 @@ test.describe('the camera', () => {
     expect(worst.offX).toBeLessThan(0.6);
   });
 
-  test('losing the window or pausing ends a drag', async ({ page }) => {
-    const heading = async () => (await film(page, 40)).at(-1)!.heading;
-    await page.mouse.move(320, 180);
-    await page.mouse.down();
-    await page.mouse.move(360, 180);
-    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
-    const before = await heading();
-    await page.mouse.move(500, 180);
-    expect(await heading()).toBeCloseTo(before, 5);
-    await page.mouse.up();
+  test('one absurd jump of the mouse does not throw the camera round', async ({ page }) => {
+    await takeMouse(page);
+    await page.mouse.move(320 + 5000, 180);
+    expect(Math.abs((await film(page, 60)).at(-1)!.heading)).toBeLessThan(0.6);
+  });
 
+  test('the mouse looks around only while the chase is on', async ({ page }) => {
+    await takeMouse(page);
+    await look(page, 100, 0);
+    const before = (await film(page, 1))[0].heading;
     await page.keyboard.press('KeyP');
-    await page.evaluate(() => window.game!.step(1));
-    await page.mouse.move(20, 340);
-    await page.mouse.down();
-    await page.mouse.move(200, 340);
-    await page.evaluate(() => window.game!.step(3));
-    await page.mouse.up();
+    await page.evaluate(() => window.game!.step(2));
+    for (let i = 0; i < 5; i++) await page.mouse.move(100 + i * 80, 300);
+    await page.evaluate(() => window.game!.step(2));
     await page.keyboard.press('KeyP');
-    expect(await heading()).toBeCloseTo(before, 5);
+    expect((await film(page, 40)).at(-1)!.heading).toBeCloseTo(before, 5);
   });
 
   test('the first finger runs and the second looks', async ({ page }) => {

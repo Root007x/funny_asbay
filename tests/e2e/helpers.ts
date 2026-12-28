@@ -17,6 +17,15 @@ export async function openManual(page: Page, query: string): Promise<void> {
   await page.waitForFunction(() => window.game !== undefined, null, { timeout: 15_000 });
 }
 
+/** Clicks the street until the browser has given the game the mouse. The click is also a light attack. */
+export async function captureMouse(page: Page): Promise<void> {
+  await page.mouse.move(320, 180);
+  await expect(async () => {
+    if (await page.evaluate(() => document.pointerLockElement === null)) await page.mouse.click(320, 180);
+    await expect.poll(() => page.evaluate(() => document.pointerLockElement !== null), { timeout: 400 }).toBe(true);
+  }).toPass({ timeout: 10_000 });
+}
+
 /** The random events, in the order they join the hat. */
 export const EVENT_IDS = [
   ...['returnDate', 'leaderCall', 'suitcase', 'newsVan', 'press', 'gate'],

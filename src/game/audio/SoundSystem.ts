@@ -161,6 +161,12 @@ export class SoundSystem implements Synth {
     this.hiss('effects', 500, 2600, 0.26, 0.7);
   }
 
+  /** Lower and longer than a swing. */
+  heavySwing(): void {
+    this.hiss('effects', 180, 1300, 0.5, 0.9);
+    this.note('effects', 'triangle', 70, 130, 0.45, 0.3);
+  }
+
   /** A catch: a smack, a slide whistle and a chord that climbs with the combo. */
   tag(combo: number): void {
     this.hiss('effects', 2400, 500, 0.12, 0.9);

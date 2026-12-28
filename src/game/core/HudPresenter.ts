@@ -9,7 +9,7 @@ import { CHEER_SECONDS } from './RunState';
 const RESULT_SECONDS = 2.6;
 const FIRST_HINT = 'Someone is hiding behind the red bus. Get close!';
 const CHASE_HINT = {
-  keys: 'Chase! Press F when you are near.',
+  keys: 'Chase! Left-click when you are near.',
   touch: 'Chase! Tap the broom when you are near.',
 };
 

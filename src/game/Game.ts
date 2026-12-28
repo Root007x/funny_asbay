@@ -120,7 +120,9 @@ export class Game implements GameContext {
         canSteer: () => this.scene === 'play',
         onFirstTouch: () => this.store.set({ touch: true }),
         onHidden: () => this.pause(),
+        onMouseLost: () => this.pause(),
       },
+      this.stage.renderer.domElement,
       touchDevice || options.touch,
     );
     this.store = createGameStore({ touch: this.input.touching, muted: settings.muted });
@@ -170,7 +172,7 @@ export class Game implements GameContext {
 
   /** The broom button on a phone. */
   swingBroom(): void {
-    this.input.touch.press('swing');
+    this.input.touch.press('lightAttack');
   }
 
   toggleMute(): void {
@@ -215,6 +217,10 @@ export class Game implements GameContext {
     this.store.set({ scene, touch: this.input.touching });
     // A focused button would keep the keys from the game.
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    const { mouse } = this.input;
+    if (scene !== 'play') mouse.free();
+    // Browsers refuse this unless a click or a key led here.
+    else if (!this.input.touching && navigator.userActivation?.isActive) mouse.capture();
   }
 
   say(who: Speaker, words: string, life = 1.8, style = '', panic = false): void {
@@ -287,7 +293,7 @@ export class Game implements GameContext {
 
     scene.aimCamera(alpha);
     const { x, y, z } = player.person.root.position;
-    this.sweep.draw(x, y, z, player.yaw, this.scene === 'title' ? -1 : player.swing);
+    this.sweep.draw(x, y, z, player.yaw, this.scene === 'title' ? -1 : player.attack.progress);
     events.now?.draw(alpha);
     this.drawMarker();
     this.street.update(run.t);

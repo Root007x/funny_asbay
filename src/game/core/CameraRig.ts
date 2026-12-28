@@ -64,7 +64,7 @@ export class CameraRig {
   heading = 0;
 
   private tilt = 0;
-  /** Where the drags want it. */
+  /** Where the player wants it. */
   private wantHeading = 0;
   private wantTilt = 0;
   /** How far it should rise for want of room, 0 to 1. */
@@ -114,10 +114,10 @@ export class CameraRig {
     this.face(0);
   }
 
-  /** A drag, in pixels. Call it every step, also while the game holds still, so no drag is lost. */
-  turn(drag: Readonly<{ x: number; y: number }>): void {
-    this.wantHeading -= drag.x * tune.cam_turn_speed * RADIANS;
-    this.wantTilt = clampTilt(this.wantTilt + drag.y * tune.cam_tilt_speed * RADIANS);
+  /** Looks around, in degrees. Call it every step, also while the game holds still, so no movement is lost. */
+  turn(by: Readonly<{ turn: number; tilt: number }>): void {
+    this.wantHeading -= by.turn * RADIANS;
+    this.wantTilt = clampTilt(this.wantTilt + by.tilt * RADIANS);
   }
 
   /** wide: how much further back a tall screen needs the camera. */

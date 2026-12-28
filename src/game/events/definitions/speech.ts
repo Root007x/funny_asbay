@@ -38,7 +38,7 @@ export const speech = defineEvent<State>({
     const { x, z } = e.world.open(4.4, 3.6);
     e.task = e.world.touch
       ? 'Stand near and tap the broom when the rings meet. 5 claps!'
-      : 'Stand near and press F when the rings meet. 5 claps!';
+      : 'Stand near and left-click when the rings meet. 5 claps!';
     const speaker = (kind: 'neta' | 'mic', dx: number, yaw: number, head: number) => {
       e.prop('stage', x + dx, z - 2);
       e.solid(x + dx, z - 2, 1);

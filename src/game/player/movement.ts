@@ -60,7 +60,8 @@ export function run(o: PlayerBody, wish: MoveIntent, heading: number, around: Su
   const wishZ = wish.z * cos - wish.x * sin;
 
   const top = wish.sprint ? tune.sprint_speed : tune.walk_speed;
-  const ease = 1 - Math.exp(-tune.player_accel * dt);
+  const slowing = Math.hypot(wishX, wishZ) * top < Math.hypot(o.vx, o.vz);
+  const ease = 1 - Math.exp(-(slowing ? tune.player_decel : tune.player_accel) * dt);
   o.vx += (wishX * top - o.vx) * ease;
   o.vz += (wishZ * top - o.vz) * ease;
 

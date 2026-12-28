@@ -105,13 +105,14 @@ test('the best score, the mute and the volumes are still there after a reload', 
   await page.getByRole('button', { name: 'Sound: on' }).click();
   await page.getByRole('button', { name: 'Start Game' }).click();
   await page.evaluate(() => window.game!.game.addScore(70));
-  await page.getByRole('button', { name: 'Pause' }).click();
+  // The game holds the mouse now, so a key pauses.
+  await page.keyboard.press('KeyP');
   await page.getByRole('slider', { name: 'Voices' }).fill('0.35');
   await page.reload();
   await expect(page.getByRole('button', { name: 'Sound: off' })).toBeVisible();
   await page.getByRole('button', { name: 'Start Game' }).click();
   await expect(page.locator('.score-board .best b')).toHaveText('70');
-  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.keyboard.press('KeyP');
   await expect(page.getByRole('slider', { name: 'Voices' })).toHaveValue('0.35');
 });
 

@@ -223,12 +223,17 @@ test.describe('the player controller', () => {
       const { game } = window.game!;
       game.dispose();
       window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyD' }));
-      const mouse = { pointerId: 1, pointerType: 'mouse', buttons: 1 };
-      window.dispatchEvent(new PointerEvent('pointerdown', { ...mouse, clientX: 10 }));
-      window.dispatchEvent(new PointerEvent('pointermove', { ...mouse, clientX: 90 }));
-      return { x: game.input.move.x, look: game.input.look.x };
+      const canvas = game.stage.renderer.domElement;
+      document.body.append(canvas);
+      for (const pointerType of ['mouse', 'touch']) {
+        const pointer = { pointerId: 1, pointerType, buttons: 1, bubbles: true };
+        canvas.dispatchEvent(new PointerEvent('pointerdown', { ...pointer, clientX: 10 }));
+        canvas.dispatchEvent(new PointerEvent('pointermove', { ...pointer, clientX: 90, movementX: 80 }));
+      }
+      const { input } = game;
+      return { x: input.move.x, turn: input.look.turn, attack: input.pressed('lightAttack') };
     });
-    expect(move).toEqual({ x: 0, look: 0 });
+    expect(move).toEqual({ x: 0, turn: 0, attack: false });
   });
 });
 

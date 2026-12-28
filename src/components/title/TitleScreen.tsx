@@ -6,11 +6,12 @@ import { PaintedBand } from '../common/PaintedBand';
 
 const KEYS = [
   ['WASD / Arrows', 'Run'],
-  ['Drag the mouse', 'Look around'],
+  ['Mouse', 'Look around'],
+  ['Left click, F or J', 'Light attack'],
+  ['Right click', 'Heavy attack'],
   ['Shift', 'Sprint'],
   ['Space', 'Jump'],
-  ['F or J', 'Swing the broom'],
-  ['P', 'Pause'],
+  ['P or Esc', 'Pause'],
   ['M', 'Sound on or off'],
 ] as const;
 const TAPS = [

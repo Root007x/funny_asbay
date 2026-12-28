@@ -80,18 +80,18 @@ describe('the camera rig', () => {
   it('gives the same picture for the same time, however long the steps are', () => {
     const [a, b] = [rigAt(), rigAt()];
     a.player.x = b.player.x = 5;
-    a.rig.turn({ x: 200, y: 50 });
-    b.rig.turn({ x: 200, y: 50 });
+    a.rig.turn({ turn: 56, tilt: 10 });
+    b.rig.turn({ turn: 56, tilt: 10 });
     for (let i = 0; i < 30; i++) a.rig.step(a.player, open, 1, 1 / 60);
     for (let i = 0; i < 60; i++) b.rig.step(b.player, open, 1, 1 / 120);
     for (const axis of ['x', 'y', 'z'] as const) expect(drawn(a.rig).at[axis]).toBeCloseTo(drawn(b.rig).at[axis], 1);
   });
 
-  it('turns by as many degrees as were dragged, gently', () => {
+  it('turns by as many degrees as were asked, gently', () => {
     const { rig, player } = rigAt();
-    rig.turn({ x: 100, y: 0 });
+    rig.turn({ turn: 28, tilt: 0 });
     rig.step(player, open, 1, DT);
-    const wanted = (-100 * tune.cam_turn_speed) / DEGREES;
+    const wanted = -28 / DEGREES;
     expect(rig.heading / wanted).toBeGreaterThan(0.1);
     expect(rig.heading / wanted).toBeLessThan(0.5);
     for (let i = 0; i < 60; i++) rig.step(player, open, 1, DT);
@@ -106,11 +106,11 @@ describe('the camera rig', () => {
       for (let i = 0; i < 90; i++) rig.step(player, open, 1, DT);
       return drawn(rig).tilt;
     };
-    rig.turn({ x: 0, y: 5000 });
+    rig.turn({ turn: 0, tilt: 1000 });
     expect(settle()).toBeCloseTo(tune.cam_tilt_max, 1);
-    rig.turn({ x: 0, y: -10 / tune.cam_tilt_speed });
+    rig.turn({ turn: 0, tilt: -10 });
     expect(settle()).toBeCloseTo(tune.cam_tilt_max - 10, 1);
-    rig.turn({ x: 0, y: -5000 });
+    rig.turn({ turn: 0, tilt: -1000 });
     expect(settle()).toBeCloseTo(tune.cam_tilt_min, 1);
   });
 

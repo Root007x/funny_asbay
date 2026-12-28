@@ -2,9 +2,10 @@ import type { Action } from './bindings';
 import { DragLook, type LookSource } from './DragLook';
 import type { InputSource } from './InputSource';
 import { KeyboardInput } from './KeyboardInput';
+import { MouseInput, type MouseHandlers } from './MouseInput';
 import { TouchInput, type TouchHandlers } from './TouchInput';
 
-export interface InputHandlers extends TouchHandlers {
+export interface InputHandlers extends TouchHandlers, MouseHandlers {
   /** The page was hidden. */
   onHidden(): void;
 }
@@ -21,30 +22,43 @@ export interface MoveIntent {
 export class InputController {
   readonly keyboard: KeyboardInput;
   readonly touch: TouchInput;
+  readonly mouse: MouseInput;
 
   private readonly sources: readonly InputSource[];
   private readonly looks: readonly LookSource[];
+  private readonly drag: DragLook;
   /** One object, filled anew each time it is read. */
   private readonly intent = { x: 0, z: 0, sprint: false };
-  private readonly drag = { x: 0, y: 0 };
+  private readonly around = { turn: 0, tilt: 0 };
   private readonly listeners = new AbortController();
 
-  constructor(handlers: InputHandlers, touching: boolean) {
+  /** street: the canvas, the only place where the mouse belongs to the game. */
+  constructor(handlers: InputHandlers, street: HTMLElement, touching: boolean) {
     this.keyboard = new KeyboardInput(() => handlers.onGesture());
     this.touch = new TouchInput(handlers, touching);
-    this.sources = [this.keyboard, this.touch];
+    this.mouse = new MouseInput(street, {
+      canSteer: () => handlers.canSteer(),
+      onMouseLost: () => {
+        // Escape did it. Should the browser also report the key, it must not close the pause menu again.
+        this.keyboard.skip('Escape');
+        handlers.onMouseLost();
+      },
+    });
+    this.sources = [this.keyboard, this.touch, this.mouse];
     const onStreet = (e: PointerEvent) =>
       handlers.canSteer() && !(e.target instanceof Element && e.target.closest('button'));
-    this.looks = [
-      new DragLook((e) => e.pointerType === 'mouse' && onStreet(e)),
-      // The first finger runs, the next one looks. The stick is asked first, as its listener is older.
-      new DragLook((e) => e.pointerType !== 'mouse' && !this.touch.owns(e.pointerId) && onStreet(e)),
-    ];
+    // The first finger runs, the next one looks. The stick is asked first, as its listener is older.
+    this.drag = new DragLook((e) => e.pointerType !== 'mouse' && !this.touch.owns(e.pointerId) && onStreet(e));
+    this.looks = [this.mouse, this.drag];
 
     const { signal } = this.listeners;
     // A key let go in another window is never reported here.
     addEventListener('blur', () => this.releaseAll(), { signal });
-    addEventListener('contextmenu', (e) => e.preventDefault(), { signal });
+    const onContextMenu = (e: MouseEvent) => {
+      // The right button attacks. On a phone, holding the broom button would open the menu too.
+      if (e.target === street || (this.touching && handlers.canSteer())) e.preventDefault();
+    };
+    addEventListener('contextmenu', onContextMenu, { signal });
     const onVisibility = () => {
       if (!document.hidden) return;
       this.releaseAll();
@@ -76,14 +90,15 @@ export class InputController {
     return intent;
   }
 
-  /** Pixels dragged to look around since the last step. Read it, do not keep it. */
-  get look(): Readonly<{ x: number; y: number }> {
-    this.drag.x = this.drag.y = 0;
-    for (const { x, y } of this.looks) {
-      this.drag.x += x;
-      this.drag.y += y;
+  /** Degrees to look around since the last step. Read it, do not keep it. */
+  get look(): LookSource {
+    const { around } = this;
+    around.turn = around.tilt = 0;
+    for (const { turn, tilt } of this.looks) {
+      around.turn += turn;
+      around.tilt += tilt;
     }
-    return this.drag;
+    return around;
   }
 
   /** True for one step after the press. */
@@ -95,17 +110,17 @@ export class InputController {
   /** Call at the end of every step. */
   endStep(): void {
     for (const source of this.sources) source.endStep();
-    for (const look of this.looks) look.endStep();
+    this.drag.endStep();
   }
 
   releaseAll(): void {
     for (const source of this.sources) source.release();
-    for (const look of this.looks) look.release();
+    this.drag.release();
   }
 
   dispose(): void {
     this.listeners.abort();
     for (const source of this.sources) source.dispose();
-    for (const look of this.looks) look.dispose();
+    this.drag.dispose();
   }
 }

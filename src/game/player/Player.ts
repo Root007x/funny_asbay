@@ -1,25 +1,26 @@
 import type { Person } from '../characters/Person';
 import { tune } from '../config/tuning';
 import type { GameContext } from '../core/context';
-import type { Point } from '../core/math';
+import { turnToward, type Point } from '../core/math';
 import { DUST } from '../effects/Particles';
 import { BOUNDS } from '../world/types';
 import { fall, jump, markBody, placeBody, run, type PlayerBody, type Surroundings } from './movement';
 import { PlayerAnimation } from './PlayerAnimation';
+import { PlayerAttack, type AttackKind, type AttackPhase } from './PlayerAttack';
 
 export const PLAYER_START: Point = { x: -21.4, z: 0.6 };
-/** A swing pressed this many seconds early still counts. */
-const SWING_BUFFER = 0.18;
-/** The share of the swing in which the broom can tag. */
+/** The share of a light attack in which the broom can tag. */
 const TAG_WINDOW = 0.85;
 /** A jump pressed this many seconds before landing still counts. */
 const JUMP_BUFFER = 0.1;
 /** Ground covered between two footsteps. */
 const STRIDE = 1.75;
+/** How hard the picture shakes when a heavy attack strikes. */
+const HEAVY_SHAKE = 0.15;
 
 /**
- * The player: turns what is wanted into movement, jumps and swings of a very forgiving broom.
- * movement.ts holds the physics, PlayerAnimation the poses.
+ * The player: turns what is wanted into movement, jumps and attacks with a very forgiving broom.
+ * movement.ts holds the physics, PlayerAttack the attacks, PlayerAnimation the poses.
  */
 export class Player implements PlayerBody {
   x = 0;
@@ -35,23 +36,31 @@ export class Player implements PlayerBody {
   vz = 0;
   grounded = true;
   speed = 0;
-  /** Seconds into the swing, or -1. */
-  swing = -1;
-  /** How many this swing has caught. */
+  /** The attack being made. Listen with attack.on() to react to one. */
+  readonly attack = new PlayerAttack();
+  /** How many this light attack has caught. */
   caught = 0;
   /** Seconds left of the current expression. */
   glad = 0;
 
   private body: Person | null = null;
-  private cooldown = 0;
-  /** Seconds for which the last press of each still counts. */
-  private swingWish = 0;
+  /** Seconds for which the last press still counts. */
   private jumpWish = 0;
   private stride = 0;
   private readonly animation = new PlayerAnimation();
   private readonly around: Surroundings = { boxes: [], solids: [], bounds: BOUNDS };
 
-  constructor(private readonly game: GameContext) {}
+  /** The wanted movement, slowed by a heavy attack. One object, filled anew each step. */
+  private readonly wish = { x: 0, z: 0, sprint: false };
+
+  constructor(private readonly game: GameContext) {
+    this.attack.on((phase, kind) => this.onAttack(phase, kind));
+  }
+
+  /** Seconds into a light attack, the swing that tags and scores, or -1. */
+  get swing(): number {
+    return this.attack.state === 'LIGHT_ATTACK' ? this.attack.elapsed : -1;
+  }
 
   /** The player's body; only absent between two runs. */
   get person(): Person {
@@ -67,9 +76,9 @@ export class Player implements PlayerBody {
     this.body.mood('calm');
     placeBody(this, at, yaw);
     this.animation.reset();
-    this.swing = -1;
+    this.attack.reset();
     this.caught = this.glad = 0;
-    this.cooldown = this.swingWish = this.jumpWish = this.stride = 0;
+    this.jumpWish = this.stride = 0;
   }
 
   leave(): void {
@@ -87,14 +96,16 @@ export class Player implements PlayerBody {
   /** Notes the presses. Called even while the game holds still on a hit, so none is lost. */
   listen(): void {
     const { input } = this.game;
-    if (input.pressed('swing')) this.swingWish = SWING_BUFFER;
+    // Both at once: the quick one.
+    if (input.pressed('lightAttack')) this.attack.request('LIGHT_ATTACK');
+    else if (input.pressed('heavyAttack')) this.attack.request('HEAVY_ATTACK');
     if (input.pressed('jump')) this.jumpWish = JUMP_BUFFER;
   }
 
   step(dt: number): void {
     markBody(this);
     this.stepMovement(dt);
-    this.stepSwing(dt);
+    this.stepAttack(dt);
     if (this.glad > 0) {
       this.glad -= dt;
       if (this.glad <= 0) this.person.mood('calm');
@@ -105,10 +116,19 @@ export class Player implements PlayerBody {
 
   private stepMovement(dt: number): void {
     const { input, cameraRig, street, events } = this.game;
-    const wish = input.move;
+    const { wish } = this;
+    const heavy = this.attack.state === 'HEAVY_ATTACK';
+    const pace = heavy ? tune.heavy_attack_pace : 1;
+    const { x, z, sprint } = input.move;
+    wish.x = x * pace;
+    wish.z = z * pace;
+    wish.sprint = sprint;
     this.around.boxes = street.boxes;
     this.around.solids = events.solids;
     run(this, wish, cameraRig.heading, this.around, dt);
+
+    // Whoever stands still strikes where the camera looks.
+    if (heavy && !x && !z) turnToward(this, cameraRig.heading + Math.PI, tune.turn_rate, dt);
 
     if (this.jumpWish > 0 && jump(this)) this.jumpWish = 0;
     this.jumpWish -= dt;
@@ -137,30 +157,37 @@ export class Player implements PlayerBody {
     sound.step(true);
   }
 
-  private stepSwing(dt: number): void {
-    const { crowd } = this.game;
-    this.cooldown -= dt;
-    if (this.swingWish > 0 && this.cooldown <= 0) this.startSwing();
-    this.swingWish -= dt;
-    if (this.swing < 0) return;
+  private stepAttack(dt: number): void {
+    this.attack.step(dt);
+    const { swing } = this;
+    if (swing < 0 || swing >= tune.light_attack_time * TAG_WINDOW) return;
+    this.caught += this.game.crowd.tagAround(this, tune.tag_radius);
+  }
 
-    this.swing += dt;
-    if (this.swing < tune.swing_time * TAG_WINDOW) this.caught += crowd.tagAround(this, tune.tag_radius);
-    if (this.swing > tune.swing_time) {
-      this.swing = -1;
+  private onAttack(phase: AttackPhase, kind: AttackKind): void {
+    if (phase === 'start') {
+      this.caught = 0;
+      this.person.mood('angry');
+      if (kind === 'LIGHT_ATTACK') this.startLight();
+      else this.startHeavy();
+    } else if (phase === 'end') {
       if (this.caught) this.rejoice(0.75, 1);
       else this.glad = 0.2;
+    } else if (kind === 'HEAVY_ATTACK') {
+      const { feedback } = this.game;
+      feedback.shake = Math.max(feedback.shake, HEAVY_SHAKE);
     }
   }
 
-  /** Turns to whoever is nearest and sweeps all round. */
-  private startSwing(): void {
-    const { crowd, events, sound } = this.game;
-    this.swingWish = 0;
-    this.cooldown = tune.swing_time;
-    this.swing = 0;
-    this.caught = 0;
+  /** Slow and strong. It hits nobody yet: what it does to people belongs in a listener to its strike. */
+  private startHeavy(): void {
+    this.animation.attack(this.person, 'HEAVY_ATTACK', tune.heavy_attack_time);
+    this.game.sound.heavySwing();
+  }
 
+  /** Turns to whoever is nearest and sweeps all round. */
+  private startLight(): void {
+    const { crowd, events, sound } = this.game;
     const near = crowd.nearest();
     if (near && near.distance < tune.tag_radius * 1.8) {
       this.yaw = Math.atan2(near.npc.x - this.x, near.npc.z - this.z);
@@ -173,8 +200,7 @@ export class Player implements PlayerBody {
       if (inReach && goal.act === 'swing') this.yaw = Math.atan2(goal.x - this.x, goal.z - this.z);
     }
 
-    this.person.overlay('swing', tune.swing_time);
-    this.person.mood('angry');
+    this.animation.attack(this.person, 'LIGHT_ATTACK', tune.light_attack_time);
     sound.swing();
     events.swing();
     // Event people cannot be caught: they only jump.

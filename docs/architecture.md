@@ -74,8 +74,9 @@ A system gets the others through `GameContext`. Events see only `EventWorld`, a 
 | `input/KeyboardInput.ts`, `input/TouchInput.ts` | One `InputSource` each; neither knows of the other |
 | `input/InputController.ts` | Adds the sources up to one direction, never longer than 1, plus actions such as `jump` |
 | `player/movement.ts` | Speed, walls, turning, jumping and falling, as functions without graphics or browser |
-| `player/PlayerAnimation.ts` | Picks idle, walk, run, sprint or jump from what the body really does |
-| `player/Player.ts` | Ties these together, and swings the broom |
+| `player/PlayerAnimation.ts` | Picks idle, walk, run, sprint or jump from what the body really does, and the clip of each attack |
+| `player/PlayerAttack.ts` | Which attack is being made, and the cooldowns. See below |
+| `player/Player.ts` | Ties these together; the light attack tags people |
 
 Speeds, jump height, gravity and the turning rate are in `config/tuning.ts`.
 
@@ -87,13 +88,43 @@ Running is relative to `cameraRig.heading`, a yaw in Three.js terms (0 looks alo
 
 - The street is flat and walls have no height: a jump does not clear obstacles, and nothing can be stood on.
 - Phones cannot jump or sprint until they have buttons for it.
-- A swing still turns the player to the nearest person at once; the broom's spin covers it.
+- A light attack still turns the player to the nearest person at once; the broom's spin covers it.
+
+## Attacks and the mouse
+
+`PlayerAttack` is in one state at a time: `IDLE`, `LIGHT_ATTACK` or `HEAVY_ATTACK`. `request(kind)` asks for an attack.
+It starts at once, or within 0.18 seconds if the player is still busy, or not at all. Each kind has its own cooldown,
+counted from its start.
+
+**To react to attacks,** for hits on people for example, listen:
+
+```ts
+const stop = game.player.attack.on((phase, kind) => {
+  if (phase === 'strike' && kind === 'HEAVY_ATTACK') hitPeopleAround(game.player);
+});
+```
+
+The phases are `start`, `strike` (the moment the broom would hit) and `end`. A restart of the game ends an attack without
+a call. The light attack is the old broom swing and tags people by itself, in `Player.stepAttack`. The heavy one hits
+nobody yet.
+
+**To give an attack its own animation,** add a clip to `characters/clips.ts` and name it in `ATTACK_CLIPS` in
+`PlayerAnimation.ts`. It is stretched to the attack's length and laid over the run. Both play `swing` now.
+
+**The mouse** belongs to the game only on the canvas and only during the chase. Starting, resuming or clicking the street
+captures it (Pointer Lock). When the browser takes it back, as on Escape, the game pauses. Where Pointer Lock is refused,
+looking works with the free pointer.
+
+While the game holds the mouse there is no cursor, so on a desktop Esc or P pauses, not the button on the screen.
+
+**Settings** in `config/tuning.ts`: `light_attack_*`, `heavy_attack_*`, `mouse_*_speed` and `touch_*_speed`.
 
 ## The camera
 
 | File | What it does |
 | --- | --- |
-| `input/DragLook.ts` | Turns the drags of one pointer into looking around: one for the mouse, one for a finger that is not on the stick |
+| `input/MouseInput.ts` | Turns the captured mouse into looking around |
+| `input/DragLook.ts` | The same for a finger that is not on the stick |
 | `core/CameraRig.ts` | Follows, turns, finds the best free place and glides there |
 | `world/viewBlockers.ts` | What blocks the view, and the sums about it, without graphics |
 | `core/Stage.ts` | Owns the Three.js camera; `setLens` changes its field of view |
@@ -103,7 +134,7 @@ knows of the player only `x`, `y` and `z`, and the player of the rig only `headi
 
 Each step, the rig:
 
-1. Eases toward where the drags want it, and follows the player.
+1. Eases toward where the mouse or finger wants it, and follows the player.
 2. Looks for the best place: as far back as it can, and higher up when a wall leaves less than `cam_room` or hides
    the head.
 3. Lets the lens glide there on a spring. The lens never enters anything: it slides over roofs and climbs walls.

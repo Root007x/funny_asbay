@@ -19,9 +19,8 @@ export class BroomSweep {
     scene.add(this.mesh);
   }
 
-  /** seconds: how long the swing has lasted, or a negative number when there is none. */
-  draw(x: number, y: number, z: number, yaw: number, seconds: number): void {
-    const part = seconds >= 0 ? seconds / tune.swing_time : -1;
+  /** part: how much of the attack has passed, 0 to 1, or a negative number without one. */
+  draw(x: number, y: number, z: number, yaw: number, part: number): void {
     this.mesh.visible = part >= 0;
     if (part < 0) return;
     this.mesh.position.set(x, y + 1, z);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tune } from '../../src/game/config/tuning';
+import { tune, TUNING } from '../../src/game/config/tuning';
 import type { MoveIntent } from '../../src/game/input/InputController';
 import {
   airTime,
@@ -196,5 +196,30 @@ describe('choosePose', () => {
   it('keeps the gait while slowing down', () => {
     expect(pose('run', 2, 0)).toBe('run');
     expect(pose('run', 0.9, 0)).toBe('idle');
+  });
+});
+
+describe('speeding up and slowing down', () => {
+  it('are set apart from one another', () => {
+    const { player_decel: decel } = TUNING;
+    const usual = decel.value;
+    /** The speed a quarter of a second after letting go, and after setting off. */
+    const speeds = () => {
+      const body = newBody();
+      go(body, wish(0, -1), 0.25);
+      const started = body.speed;
+      go(body, wish(0, -1), 2);
+      go(body, wish(0, 0), 0.25);
+      return { started, stopping: body.speed };
+    };
+    try {
+      const before = speeds();
+      decel.value = decel.max;
+      const after = speeds();
+      expect(after.started).toBeCloseTo(before.started, 6);
+      expect(after.stopping).toBeLessThan(before.stopping / 2);
+    } finally {
+      decel.value = usual;
+    }
   });
 });

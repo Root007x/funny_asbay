@@ -1,19 +1,18 @@
-/** One way to look around: a drag of the mouse, or of a finger. */
+import { tune } from '../config/tuning';
+
+/** One way to look around. */
 export interface LookSource {
-  /** Pixels dragged since the last step: x to the right, y down. */
-  readonly x: number;
-  readonly y: number;
-  endStep(): void;
-  release(): void;
-  dispose(): void;
+  /** Degrees since the last step: turn to the right, tilt so that the camera rises. */
+  readonly turn: number;
+  readonly tilt: number;
 }
 
-/** Turns the drags of one kind of pointer into looking around. */
+/** Turns the drags of a finger into looking around. */
 export class DragLook implements LookSource {
-  x = 0;
-  y = 0;
+  turn = 0;
+  tilt = 0;
 
-  /** The pointer that drags, or null. */
+  /** The finger that drags, or null. */
   private pointer: number | null = null;
   private lastX = 0;
   private lastY = 0;
@@ -29,7 +28,7 @@ export class DragLook implements LookSource {
   }
 
   endStep(): void {
-    this.x = this.y = 0;
+    this.turn = this.tilt = 0;
   }
 
   release(): void {
@@ -50,13 +49,8 @@ export class DragLook implements LookSource {
 
   private readonly onMove = (e: PointerEvent) => {
     if (e.pointerId !== this.pointer) return;
-    // Let go outside the window, where nobody told us.
-    if (e.pointerType === 'mouse' && e.buttons === 0) {
-      this.pointer = null;
-      return;
-    }
-    this.x += e.clientX - this.lastX;
-    this.y += e.clientY - this.lastY;
+    this.turn += (e.clientX - this.lastX) * tune.touch_turn_speed;
+    this.tilt += (e.clientY - this.lastY) * tune.touch_tilt_speed;
     this.lastX = e.clientX;
     this.lastY = e.clientY;
   };

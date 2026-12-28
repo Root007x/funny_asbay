@@ -20,13 +20,17 @@ The game no longer runs by opening `index.html` from the disk: it needs one of t
 | Key            | What it does    |
 | -------------- | --------------- |
 | WASD or arrows | Run             |
-| Drag the mouse | Look around     |
+| Mouse          | Look around     |
+| Left click     | Light attack    |
+| Right click    | Heavy attack    |
 | Shift          | Sprint          |
 | Space          | Jump            |
-| F or J         | Swing the broom |
-| P, M           | Pause, sound    |
+| F or J         | Light attack    |
+| P or Esc       | Pause           |
+| M              | Sound on or off |
 
-Up always runs away from the camera.
+Up always runs away from the camera. The game takes the mouse when you start or click the street; Esc gives it back
+and pauses. The light attack tags people. The heavy one does not hit anybody yet.
 
 On a phone: drag anywhere to run, drag with a second finger to look around, tap the broom to swing.
 
