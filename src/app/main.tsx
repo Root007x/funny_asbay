@@ -23,6 +23,8 @@ function createGame(): Game | null {
     // Fetched only when it is asked for: players never load it.
     if (options.collision || options.debug)
       void import('../game/debug/CollisionDebug').then((m) => m.installCollisionDebug(game, options.collision));
+    if (options.npcs)
+      void import('../game/debug/NpcTestArea').then((m) => m.installNpcTestArea(game, element('bubbles')));
     return game;
   } catch (error) {
     console.error('The game could not start.', error);

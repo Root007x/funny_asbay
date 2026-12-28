@@ -1,6 +1,6 @@
 import type { Vec } from './sdf.ts';
 
-/** Where each joint is while the arms point 45 degrees down. y is up, z ahead, and the figure's left is +x. */
+/** The player's joints. Where each joint is while the arms point 45 degrees down. y is up, z ahead, and the figure's left is +x. */
 export const JOINTS = {
   root: { parent: null, at: [0, 0, 0] },
   hips: { parent: 'root', at: [0, 0.66, 0] },
@@ -37,6 +37,7 @@ export const JOINTS = {
   footR: { parent: 'shinR', at: [-0.125, 0.1, 0] },
 } as const satisfies Record<string, { parent: string | null; at: Vec }>;
 
-export type JointName = keyof typeof JOINTS;
-export const JOINT_NAMES = Object.keys(JOINTS) as JointName[];
-export const jointAt = (name: JointName): Vec => JOINTS[name].at;
+/** Other people have two open hands. */
+export type JointName = keyof typeof JOINTS | 'fingersR' | 'fingertipsR';
+export type Skeleton = Partial<Record<JointName, { parent: JointName | null; at: Vec }>>;
+export const jointAt = (name: keyof typeof JOINTS): Vec => JOINTS[name].at;

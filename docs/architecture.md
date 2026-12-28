@@ -31,9 +31,10 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | `scenes` | Title, play, pause, and `figures` for looking at the models |
 | `input`, `player`, `npc` | The keys and stick, the player, everybody who runs away |
 | `world` | The street by district, walls, path finding: [street.md](street.md) |
-| `debug` | The view of the collision shapes; loaded only when asked for |
+| `debug` | The view of the collision shapes and the test area for street characters; loaded only when asked for |
 | `assets` | Loads models from files |
 | `characters` | The cast, their bodies, faces and animation clips. The player's comes from a file: [player-model.md](player-model.md) |
+| `characters/npc` | Six street characters from files; so far only for looking at: [npc-characters.md](npc-characters.md) |
 | `events/engine` | One random event at a time: choice, phases, lines, rewards |
 | `events/definitions` | The twelve events, one file each |
 | `events/props` | The things that events bring |
@@ -65,6 +66,7 @@ last two steps. `core/disposeTree.ts` frees whatever a tree of objects keeps in 
 | Address | What it does |
 | --- | --- |
 | `?scene=play`, `?scene=figures` | Opens there |
+| `?npcs=1` | The street characters stand in front of the player. N: next state, V: other looks |
 | `?event=<id>` | That event comes first |
 | `?seed=<n>` | The same chances every time |
 | `?touch=1` | Phone controls anywhere |

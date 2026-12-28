@@ -1,8 +1,8 @@
+import { armSkin as skinOfArm, DOWN_ARM, FIST, handOf, OPEN, type Arm } from './limbs.ts';
 import { mesh, paint, type Mesh } from './mesher.ts';
 import {
   along,
   below,
-  block,
   both,
   chain,
   cone,
@@ -36,6 +36,8 @@ export interface Part {
   outline?: (x: number, y: number, z: number) => number;
   /** Left out of the soft shadows, like the shining eyes. */
   bright?: boolean;
+  /** Hair or a thing that not everybody wears: the game shows it only where it is asked for. */
+  piece?: string;
 }
 
 const SKIN = '#b9783f';
@@ -146,10 +148,7 @@ const torso = union(
   ellipsoid([0, 1.05, 0], [0.245, 0.17, 0.185]),
   pair(sphere([0.19, 1.13, 0], 0.1)),
 );
-/** Along the left arm, toward the palm, and toward the thumb. */
 const S = Math.SQRT1_2;
-const DOWN_ARM: Vec = [S, -S, 0];
-const PALM: Vec = [-S, -S, 0];
 const shoulder = jointAt('upperArmL');
 const elbow = jointAt('foreArmL');
 const wrist = jointAt('handL');
@@ -201,68 +200,12 @@ const lungi = cut(0.012, lungiOuter, (x, y, z) => Math.max(lungiOuter(x, Math.ma
 
 // ---- Arms
 
-const armSkin = union(
-  0.03,
-  chain([along(shoulder, [DOWN_ARM, 0.02]), elbow], [0.07, 0.058]),
-  chain([elbow, along(elbow, [DOWN_ARM, 0.07]), wrist], [0.058, 0.063, 0.044], 0.03),
-);
-const palm = block(along(wrist, [DOWN_ARM, 0.058], [PALM, 0.004]), [0.066, 0.034, 0.081], 0.032, [DOWN_ARM, PALM, Z]);
-const FINGERS = [0.063, 0.0215, -0.0205, -0.061];
-const FINGER_LENGTH = [0.94, 1.06, 1, 0.82];
-/** A hand from its fingers' bends, each given as [down the arm, toward the palm]. */
-const hand = (bends: [number, number][], thumb: [number, number, number][]): Sdf =>
-  union(
-    0.026,
-    armSkin,
-    palm,
-    // The fingers touch, but do not melt into one another.
-    union(
-      0.004,
-      ...FINGERS.map((z, i) =>
-        chain(
-          bends.map(([d, n]) =>
-            along(wrist, [DOWN_ARM, 0.105 + (d - 0.105) * FINGER_LENGTH[i]], [PALM, n], [Z, z * (1 + (d - 0.1) * 0.8)]),
-          ),
-          bends.map((_, b) => 0.0245 - b * 0.0014),
-          0.006,
-        ),
-      ),
-    ),
-    chain(
-      thumb.map(([d, n, z]) => along(wrist, [DOWN_ARM, d], [PALM, n], [Z, z])),
-      [0.034, 0.03, 0.026],
-      0.008,
-    ),
-  );
-const openHand = hand(
-  [
-    [0.105, 0],
-    [0.158, 0.008],
-    [0.198, 0.03],
-    [0.222, 0.062],
-  ],
-  [
-    [0.025, 0.012, 0.055],
-    [0.07, 0.04, 0.105],
-    [0.12, 0.056, 0.118],
-  ],
-);
-const fist = hand(
-  [
-    [0.105, 0],
-    [0.15, 0.022],
-    [0.158, 0.082],
-    [0.112, 0.124],
-    [0.062, 0.108],
-  ],
-  [
-    [0.025, 0.014, 0.055],
-    [0.045, 0.066, 0.102],
-    [0.085, 0.124, 0.082],
-  ],
-);
+const ARM: Arm = { shoulder, elbow, wrist, radii: [0.07, 0.058, 0.063, 0.044] };
+const armSkin = skinOfArm(ARM);
+const openHand = handOf(ARM, OPEN);
+const fist = handOf(ARM, FIST);
 
-// ---- Legs and sandals
+// ---- Legs and sandals. Others wear the same sandals.
 
 const hipJoint = jointAt('thighL');
 const knee = jointAt('shinL');
@@ -281,7 +224,7 @@ const bareFoot = union(
   ellipsoid([FX - 0.002, 0.068, -0.025], [0.052, 0.045, 0.055]),
   cone([ankle[0], 0.13, -0.004], [FX, 0.075, 0.03], 0.048, 0.045),
 );
-const foot = union(
+export const foot = union(
   0.012,
   bareFoot,
   ...TOES.map(([x, z, r]) => cone([FX + x * 0.9, 0.055, z - 0.05], [FX + x, 0.026 + r, z], r, r)),
@@ -300,7 +243,7 @@ const outline = union(
   (x, _y, z) => Math.max(Math.abs(x - FX) - 0.056, Math.abs(z - 0.05) - 0.08),
 );
 const footprint: Sdf = (x, y, z) => Math.max(outline(x, y, z), Math.abs(y - 0.014) - 0.004);
-const sole = grow(footprint, 0.0105);
+export const sole = grow(footprint, 0.0105);
 /** On top of the foot, at x, z. */
 const instep = (x: number, z: number): Vec => {
   let y = 0.3;
@@ -320,7 +263,7 @@ const strapTo = (side: number): Sdf => {
     0.012,
   );
 };
-const strap = union(0.015, strapTo(-1), strapTo(1), sphere(instep(FX - 0.026, 0.17), 0.022));
+export const strap = union(0.015, strapTo(-1), strapTo(1), sphere(instep(FX - 0.026, 0.17), 0.022));
 
 // ---- Face parts, moved by the moods
 

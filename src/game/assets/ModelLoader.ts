@@ -19,20 +19,30 @@ export class ModelLoader {
     if (!model) {
       model = this.fetch(url);
       this.models.set(url, model);
-      model.catch(() => this.models.delete(url));
+      const asked = model;
+      asked.catch(() => {
+        // It may have been unloaded and asked for again meanwhile.
+        if (this.models.get(url) === asked) this.models.delete(url);
+      });
     }
     return model;
   }
 
-  /** Frees every model, also those still on their way. */
-  dispose(): void {
-    for (const model of this.models.values()) {
-      model.then(({ scene }) => scene.traverse((o) => (o as Partial<THREE.Mesh>).geometry?.dispose())).catch(() => {});
-    }
-    this.models.clear();
+  /** Frees one model, also while it is on its way. Asked for again, it is loaded again. */
+  unload(url: string): void {
+    this.models
+      .get(url)
+      ?.then(({ scene }) => scene.traverse((o) => (o as Partial<THREE.Mesh>).geometry?.dispose()))
+      .catch(() => {});
+    this.models.delete(url);
   }
 
-  private async fetch(url: string): Promise<Model> {
+  /** Frees every model. */
+  dispose(): void {
+    for (const url of [...this.models.keys()]) this.unload(url);
+  }
+
+  protected async fetch(url: string): Promise<Model> {
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
     const { scene, animations } = await new GLTFLoader().loadAsync(import.meta.env.BASE_URL + url);
     return { scene, clips: new Map(animations.map((clip) => [clip.name, clip])) };

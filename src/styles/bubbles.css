@@ -61,3 +61,8 @@
   transform: translate(-50%, 0);
   white-space: nowrap;
 }
+
+.npc-name {
+  font-size: 0.85em;
+  transform: translate(-50%, -100%);
+}

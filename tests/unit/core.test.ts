@@ -42,7 +42,7 @@ describe('tuning', () => {
 describe('readLaunchOptions', () => {
   it('asks for nothing special by default', () => {
     expect(readLaunchOptions('')).toEqual({
-      ...{ manual: false, debug: false, collision: false, cheap: false, touch: false },
+      ...{ manual: false, debug: false, collision: false, npcs: false, cheap: false, touch: false },
       ...{ seed: null, scene: null, event: null },
     });
   });
@@ -50,6 +50,10 @@ describe('readLaunchOptions', () => {
     expect(readLaunchOptions('?manual=1&seed=4&event=gate&touch=1')).toMatchObject({
       ...{ manual: true, seed: 4, event: 'gate', touch: true },
     });
+  });
+  it('goes to the street to show the street characters, unless told where', () => {
+    expect(readLaunchOptions('?npcs=1')).toMatchObject({ npcs: true, scene: 'play' });
+    expect(readLaunchOptions('?npcs=1&scene=figures')).toMatchObject({ npcs: true, scene: 'figures' });
   });
 });
 

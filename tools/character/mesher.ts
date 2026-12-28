@@ -170,11 +170,23 @@ function split(m: Mesh, level: Sdf): void {
   m.colors = colors;
 }
 
-/** Colours where `at` lies between two values. The borders are cut into the mesh, so they are clean lines. */
-export function paint(m: Mesh, color: string, at: Sdf, from: number, to = Infinity): void {
-  for (const edge of [from, to]) if (Number.isFinite(edge)) split(m, (x, y, z) => at(x, y, z) - edge);
+export type Where = (x: number, y: number, z: number) => boolean;
+
+/** Cuts a line into the mesh, for a border of `where` below. */
+export function score(m: Mesh, at: Sdf, level: number): void {
+  split(m, (x, y, z) => at(x, y, z) - level);
+}
+
+/**
+ * Colours where `at` lies between two values, and only inside `where` if that is given. The borders are cut into the
+ * mesh, so they are clean lines, as long as `at` is nearly even across a triangle: stripes should be planes.
+ */
+export function paint(m: Mesh, color: string, at: Sdf, from: number, to = Infinity, where?: Where): void {
+  for (const edge of [from, to]) if (Number.isFinite(edge)) score(m, at, edge);
   m.triangles.forEach((t, i) => {
     const middle = t.reduce((sum, p) => sum + at(...m.points[p]), 0) / 3;
-    if (middle > from && middle < to) m.colors[i] = color;
+    if (!(middle > from && middle < to)) return;
+    const [x, y, z] = [0, 1, 2].map((c) => (m.points[t[0]][c] + m.points[t[1]][c] + m.points[t[2]][c]) / 3);
+    if (!where || where(x, y, z)) m.colors[i] = color;
   });
 }

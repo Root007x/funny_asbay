@@ -4,16 +4,17 @@
 it. The scripts in `tools/character` do, in code, and everything in it is original to this game.
 
 ```sh
-npm run build:character   # writes public/models/jharu-bhai.glb again; the same input gives the same file
+npm run build:character -- jharu-bhai   # writes the file again; the same input gives the same file
 ```
 
 | File in `tools/character` | What it does |
 | --- | --- |
-| `body.ts` | The shapes, colours and clothes, and which joints move them |
+| `body.ts`, `limbs.ts` | The shapes, colours and clothes, and which joints move them |
 | `skeleton.ts` | The joints |
 | `animations.ts`, `rig.ts` | The clips as poses; `rig.ts` finds the bend of legs and arms for them |
 | `sdf.ts`, `mesher.ts`, `simplify.ts` | Turn the shapes into a smooth mesh with few triangles |
-| `glb.ts`, `build.ts` | Write the file. `build.ts` warns when a leg is too short for a pose |
+| `bake.ts`, `glb.ts` | Write the file, and warn when a leg is too short for a pose |
+| `build.ts` | Builds the player and the [street characters](npc-characters.md) |
 
 ## In the game
 
@@ -21,6 +22,7 @@ npm run build:character   # writes public/models/jharu-bhai.glb again; the same 
 | --- | --- |
 | `assets/ModelLoader.ts` | Loads a `.glb` once, however often it is asked for |
 | `characters/playerModel.ts` | Checks the file (`lacks`) and makes a `Figure` from it |
+| `characters/modelBody.ts` | A copy of any model with its own joints, outline and face; the street characters use it too |
 | `characters/Figure.ts` | What any body must offer. `simpleFigure.ts` builds one without a file |
 | `characters/Animator.ts` | Plays, blends and overlays clips on one mixer. It knows nothing of the player |
 | `characters/Person.ts` | A figure with moods. `wear(figure)` changes its looks in the middle of a movement |
@@ -68,4 +70,5 @@ To use an artist's model, put it at the same path, or change `PLAYER_MODEL`. It 
 ## Limits
 
 - The clothes follow the joints; they are not simulated. In the widest swings the shirt and the scarf can touch.
-- The other characters are still the simple figures.
+- The people in the chase are still the simple figures. The models for them are here, but nothing sends them out yet:
+  [npc-characters.md](npc-characters.md).

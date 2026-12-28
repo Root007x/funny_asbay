@@ -10,7 +10,8 @@ const LEGS_FADE = 0.12;
 /** The most an overlay replaces of what plays underneath. */
 const COVER = 40 / 41;
 
-export type ClipSource = (name: ClipName) => THREE.AnimationClip | undefined;
+/** Finds a clip by its name. N: the names this body knows. */
+export type ClipSource<N extends string = ClipName> = (name: N) => THREE.AnimationClip | undefined;
 
 export interface OverlayOptions {
   /** What happens when it is over: it goes, holds its last pose, or starts over. The last two until another overlay
@@ -20,8 +21,8 @@ export interface OverlayOptions {
   fade?: number;
 }
 
-interface Overlay {
-  name: ClipName;
+interface Overlay<N> {
+  name: N;
   body: THREE.AnimationAction;
   /** The same clip's legs, if it has any. */
   legs: THREE.AnimationAction | null;
@@ -36,39 +37,39 @@ interface Overlay {
  * Plays the clips of one body: one for the whole body, blended from the last, and at most one laid over it. It keeps
  * a single mixer and makes every action once. It knows nothing of who moves the body, or why.
  */
-export class Animator {
+export class Animator<N extends string = ClipName> {
   /** The clip the whole body is playing, or '' at rest. */
-  now: ClipName | '' = '';
+  now: N | '' = '';
   /** Whether an overlay may move the legs. If not, they go on with the clip underneath. */
   legs = true;
 
   private readonly mixer: THREE.AnimationMixer;
   private readonly actions = new Map<string, THREE.AnimationAction>();
-  private over: Overlay | null = null;
+  private over: Overlay<N> | null = null;
   /** The share of the legs that overlays have at the moment. */
   private legShare = 1;
   /** Overlays on their way out. */
-  private readonly leaving: Overlay[] = [];
+  private readonly leaving: Overlay<N>[] = [];
 
   constructor(
     private readonly root: THREE.Object3D,
-    private readonly clips: ClipSource,
+    private readonly clips: ClipSource<N>,
   ) {
     this.mixer = new THREE.AnimationMixer(root);
   }
 
   /** The action of a clip for the whole body. */
-  action(name: ClipName): THREE.AnimationAction {
+  action(name: N): THREE.AnimationAction {
     return this.cached(name, () => this.clip(name));
   }
 
   /** Seconds a clip takes as it was drawn. */
-  duration(name: ClipName): number {
+  duration(name: N): number {
     return this.clip(name).duration;
   }
 
   /** Blends the whole body to a clip. Asking again for the one that plays changes nothing, unless it plays once. */
-  play(name: ClipName, fade = 0.12, once = false): void {
+  play(name: N, fade = 0.12, once = false): void {
     const action = this.action(name);
     action.timeScale = 1;
     if (this.now === name && !once) return;
@@ -83,7 +84,7 @@ export class Animator {
   }
 
   /** Lays a clip over whatever the body is doing, stretched to last `seconds`. */
-  overlay(name: ClipName, seconds: number, { after = 'go', fade = 0 }: OverlayOptions = {}): Overlay {
+  overlay(name: N, seconds: number, { after = 'go', fade = 0 }: OverlayOptions = {}): Overlay<N> {
     this.dismiss(fade);
     const { body, legs } = this.halves(name);
     // The same clip may still be on its way out.
@@ -104,12 +105,12 @@ export class Animator {
   }
 
   /** The clip laid over the body now. */
-  get overlaid(): ClipName | '' {
+  get overlaid(): N | '' {
     return this.over?.name ?? '';
   }
 
   /** only: leaves other clips alone. */
-  endOverlay(only?: readonly ClipName[]): void {
+  endOverlay(only?: readonly N[]): void {
     if (this.over && (!only || only.includes(this.over.name))) this.dismiss(this.over.fade);
   }
 
@@ -146,7 +147,7 @@ export class Animator {
   }
 
   /** Goes on where another animator was, for a body that changes its looks in the middle of a movement. */
-  resume(from: Animator): void {
+  resume(from: Animator<N>): void {
     const { now, over } = from;
     this.legs = from.legs;
     this.legShare = from.legShare;
@@ -176,7 +177,7 @@ export class Animator {
     this.actions.clear();
   }
 
-  private clip(name: ClipName): THREE.AnimationClip {
+  private clip(name: N): THREE.AnimationClip {
     const clip = this.clips(name);
     if (!clip) throw new Error(`This body has no clip "${name}".`);
     return clip;
@@ -192,7 +193,7 @@ export class Animator {
   }
 
   /** A clip as two actions, so that the legs can be left out and come back in the middle of it. */
-  private halves(name: ClipName): Pick<Overlay, 'body' | 'legs'> {
+  private halves(name: N): Pick<Overlay<N>, 'body' | 'legs'> {
     const { duration, tracks } = this.clip(name);
     const walks = tracks.some((t) => FEET.test(t.name));
     const part = (legs: boolean) => {
@@ -216,7 +217,7 @@ export class Animator {
   }
 
   /** Whatever plays underneath weighs 1, so this weight covers the wanted share of it. */
-  private weigh(o: Overlay): void {
+  private weigh(o: Overlay<N>): void {
     const weight = (share: number) => (share * COVER) / (1 - share * COVER);
     const eased = o.share * o.share * (3 - 2 * o.share);
     o.body.setEffectiveWeight(weight(eased));
@@ -224,7 +225,7 @@ export class Animator {
   }
 }
 
-function stop({ body, legs }: Overlay): void {
+function stop({ body, legs }: Overlay<unknown>): void {
   body.stop();
   legs?.stop();
 }

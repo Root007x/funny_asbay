@@ -2,19 +2,16 @@ import * as THREE from 'three';
 import { Animator, type OverlayOptions } from './Animator';
 import type { CharacterKind } from './cast';
 import type { ClipName } from './clips';
-import { FACES, type Face, type Mood } from './faces';
+import { Expression } from './Expression';
+import { FACES, type Mood } from './faces';
 import type { Figure } from './Figure';
 
 /** One cartoon person: root stands on the ground facing +z; play(name) blends to a clip. Their looks can be changed. */
 export class Person {
   readonly root = new THREE.Group();
-  /** Where the pupils look, -1 to 1. */
-  lookX = 0;
 
   private animator: Animator;
-  private face: number[] = [...FACES.calm];
-  private want: Face = FACES.calm;
-  private blink = 1;
+  private readonly face = new Expression(FACES.calm);
 
   constructor(
     readonly kind: CharacterKind,
@@ -24,6 +21,13 @@ export class Person {
     this.animator = new Animator(figure.root, figure.clips);
   }
 
+  /** Where the pupils look, -1 to 1. */
+  get lookX(): number {
+    return this.face.lookX;
+  }
+  set lookX(x: number) {
+    this.face.lookX = x;
+  }
   /** The clip the whole body is playing, or '' at rest. */
   get now(): ClipName | '' {
     return this.animator.now;
@@ -64,7 +68,7 @@ export class Person {
     this.root.add(figure.root);
     animator.dispose();
     old.dispose();
-    this.showFace();
+    this.face.show(figure);
   }
 
   dispose(): void {
@@ -95,11 +99,11 @@ export class Person {
   }
 
   mood(name: Mood): void {
-    this.want = FACES[name];
+    this.face.want = FACES[name];
   }
 
   get currentMood(): Mood | undefined {
-    return (Object.keys(FACES) as Mood[]).find((name) => FACES[name] === this.want);
+    return (Object.keys(FACES) as Mood[]).find((name) => FACES[name] === this.face.want);
   }
 
   /** Ready for a new part after being borrowed from the pool. */
@@ -107,31 +111,12 @@ export class Person {
     this.animator.stop();
     this.root.visible = true;
     this.root.scale.setScalar(1);
-    this.face = [...FACES.calm];
-    this.lookX = 0;
+    this.face.rest();
     this.ghost.visible = false;
   }
 
   update(dt: number): void {
     this.animator.update(dt);
-    const { face, want } = this;
-    const k = 1 - Math.exp(-16 * dt);
-    for (let i = 0; i < face.length; i++) face[i] += (want[i] - face[i]) * k;
-    this.blink -= dt;
-    this.showFace();
-    if (this.blink < 0) this.blink = 1.5 + ((((this.root.position.x * 7.3) % 2) + 2) % 2);
-  }
-
-  private showFace(): void {
-    const [eye, pupil, mouthW, mouthH, lift, tilt] = this.face;
-    const lid = this.blink < 0.1 && this.want[0] < 1.3 ? 0.12 : 1;
-    for (const e of this.figure.eyes) {
-      e.group.scale.set(eye, eye * lid, eye);
-      e.pupil.scale.setScalar(pupil);
-      e.pupil.position.x = this.lookX * 0.05;
-      e.brow.position.y = e.browY + lift + (eye - 1) * 0.16;
-      e.brow.rotation.z = e.side * tilt;
-    }
-    this.figure.mouth.scale.set(mouthW, mouthH, 1);
+    this.face.update(dt, this.figure, this.root.position.x);
   }
 }

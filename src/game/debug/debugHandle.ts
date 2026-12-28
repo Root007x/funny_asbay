@@ -1,10 +1,13 @@
 import { SoundSystem } from '../audio/SoundSystem';
 import type { Game } from '../Game';
+import type { NpcTestArea } from './NpcTestArea';
 
 /** What a test can read and drive, on window.game. Installed only with ?manual=1 or ?debug=1. */
 export interface DebugHandle {
   readonly game: Game;
   readonly SoundSystem: typeof SoundSystem;
+  /** Only with ?npcs=1, and a moment after the start. */
+  npcs?: NpcTestArea;
   press(code: string): void;
   hold(code: string, on: boolean): void;
   /** Takes n steps and, unless draw is false, draws the result. */

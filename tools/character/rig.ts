@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { clamp, type Vec } from './sdf.ts';
-import { JOINT_NAMES, JOINTS, jointAt, type JointName } from './skeleton.ts';
+import type { JointName, Skeleton } from './skeleton.ts';
 
 /** Turns about x, y and z, in radians. */
 export type Turn = readonly [x: number, y: number, z: number];
@@ -11,6 +11,8 @@ export interface ArmPose {
   z: number;
   /** The elbow. */
   bend: number;
+  /** Turns the arm about itself, so that the elbow bends inward instead of ahead. */
+  twist?: number;
 }
 export interface FootPose {
   /** Where the ball of the foot is, from the middle of the body on the ground. */
@@ -34,10 +36,12 @@ export interface Pose {
   armL: ArmPose;
   armR: ArmPose;
   /** The held thing against the right upper arm: 0 is straight up along it, positive tips it ahead. */
-  held: number;
+  held?: number;
   /** How the handle stands against the chest instead, tipped ahead and outward from upright, and how much that counts. */
   carry?: readonly [ahead: number, out: number, share?: number];
-  /** How far the left hand is closed, 0 to 1. */
+  /** Bends the wrists, toward the palm. Only for people with two open hands. */
+  wrists?: readonly [left: number, right: number];
+  /** How far the open hands are closed, 0 to 1. */
   curl?: number;
   /** How much the left hand holds the handle too, 0 to 1. */
   bothHands?: number;
@@ -57,7 +61,9 @@ const DOWN = new THREE.Vector3(0, -1, 0);
 const WRIST = 0.6;
 /** Along the handle from the right hand to the left one. */
 const SECOND_HAND = -0.17;
-const BALL_REST: Vec = [0.125, 0.03, 0.12];
+/** The ball of the foot from the ankle, for a foot of the usual length, and its height on the ground. */
+const BALL: Vec = [0, -0.07, 0.12];
+const BALL_HEIGHT = 0.03;
 
 const turn = (x: number, y = 0, z = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
 const vec = (v: Vec) => new THREE.Vector3(...v);
@@ -68,17 +74,27 @@ export class Rig {
   /** How far the last pose's feet missed their places. */
   miss = 0;
 
-  constructor() {
-    for (const name of JOINT_NAMES) {
+  private readonly skeleton: Skeleton;
+  private readonly foot: number;
+
+  /** foot: how long the feet are, 1 for the usual. */
+  constructor(skeleton: Skeleton, foot = 1) {
+    this.skeleton = skeleton;
+    this.foot = foot;
+    for (const name of Object.keys(skeleton) as JointName[]) {
       const o = new THREE.Object3D();
-      const { parent } = JOINTS[name];
-      o.position.copy(vec(jointAt(name)));
+      const { parent } = skeleton[name]!;
+      o.position.copy(vec(this.at(name)));
       if (parent) {
-        o.position.sub(vec(jointAt(parent)));
+        o.position.sub(vec(this.at(parent)));
         this.joints[parent].add(o);
       }
       this.joints[name] = o;
     }
+  }
+
+  private at(name: JointName): Vec {
+    return this.skeleton[name]!.at;
   }
 
   place(name: JointName): THREE.Vector3 {
@@ -91,7 +107,7 @@ export class Rig {
     const share = ([x, y, z]: Turn, k: number) => turn(x * k, y * k, z * k);
     const trunk = p.trunk ?? [0, 0, 0];
     joints.root.quaternion.copy(turn(0, p.spin ?? 0));
-    joints.hips.position.copy(vec(jointAt('hips'))).add(vec(p.hips ?? [0, 0, 0]));
+    joints.hips.position.copy(vec(this.at('hips'))).add(vec(p.hips ?? [0, 0, 0]));
     joints.hips.quaternion.copy(turn(...(p.pelvis ?? [0, 0, 0]))).multiply(share(trunk, 0.24));
     joints.spine.quaternion.copy(share(trunk, 0.38));
     joints.chest.quaternion.copy(share(trunk, 0.38));
@@ -102,14 +118,39 @@ export class Rig {
 
     this.setArm('L', p.armL);
     this.setArm('R', p.armR);
-    const inHand = p.held + p.armR.bend;
+    if (joints.gripR) this.grip(p);
+
+    const curl = p.curl ?? 0.45;
+    // The fingers close toward the palm, about the thumb's direction.
+    const close = (angle: number) => new THREE.Quaternion().setFromAxisAngle(Z_AXIS, -angle);
+    if (p.wrists) joints.handL.quaternion.copy(close(p.wrists[0]));
+    else joints.handL.quaternion.identity();
+    joints.fingersL.quaternion.copy(close(curl * 1.25));
+    joints.fingertipsL.quaternion.copy(close(curl * 1.35));
+    if (joints.fingersR) {
+      joints.handR.quaternion.copy(close(-(p.wrists?.[1] ?? 0)));
+      joints.fingersR.quaternion.copy(close(-curl * 1.25));
+      joints.fingertipsR.quaternion.copy(close(-curl * 1.35));
+    }
+    if (p.bothHands) this.holdToo(p.bothHands);
+
+    this.miss = 0;
+    if (p.feet) {
+      this.setLeg('L', p.feet.L);
+      this.setLeg('R', p.feet.R);
+    }
+  }
+
+  /** Turns the closed right hand and what it holds. */
+  private grip(p: Pose): void {
+    const { joints } = this;
+    const inHand = (p.held ?? 0) + p.armR.bend;
     const wrist = clamp(inHand - Math.PI / 2, -WRIST, WRIST);
     joints.handR.quaternion.copy(this.hanging('R', turn(wrist)));
     joints.gripR.quaternion
       .copy(HANG.R)
       .invert()
       .multiply(turn(inHand - wrist));
-
     if (p.carry) {
       const [ahead, out, k = 1] = p.carry;
       const free = joints.gripR.quaternion.clone();
@@ -121,20 +162,6 @@ export class Rig {
       );
       joints.gripR.quaternion.copy(free.slerp(joints.gripR.quaternion, k));
     }
-
-    const curl = p.curl ?? 0.45;
-    // The fingers close toward the palm, about the thumb's direction.
-    const close = (angle: number) => new THREE.Quaternion().setFromAxisAngle(Z_AXIS, -angle);
-    joints.handL.quaternion.identity();
-    joints.fingersL.quaternion.copy(close(curl * 1.25));
-    joints.fingertipsL.quaternion.copy(close(curl * 1.35));
-    if (p.bothHands) this.holdToo(p.bothHands);
-
-    this.miss = 0;
-    if (p.feet) {
-      this.setLeg('L', p.feet.L);
-      this.setLeg('R', p.feet.R);
-    }
   }
 
   /** A turn of a joint below the shoulder, as if the arm had been modelled hanging down. */
@@ -142,8 +169,10 @@ export class Rig {
     return HANG[side].clone().invert().multiply(q).multiply(HANG[side]);
   }
 
-  private setArm(side: 'L' | 'R', { x, z, bend }: ArmPose): void {
-    this.joints[`upperArm${side}`].quaternion.copy(turn(x, 0, z)).multiply(HANG[side]);
+  private setArm(side: 'L' | 'R', { x, z, bend, twist }: ArmPose): void {
+    const q = turn(x, 0, z);
+    if (twist) q.multiply(turn(0, side === 'L' ? -twist : twist));
+    this.joints[`upperArm${side}`].quaternion.copy(q).multiply(HANG[side]);
     this.joints[`foreArm${side}`].quaternion.copy(this.hanging(side, turn(-bend)));
   }
 
@@ -153,7 +182,7 @@ export class Rig {
   }
 
   private setWorldTurn(name: JointName, q: THREE.Quaternion): void {
-    const { parent } = JOINTS[name];
+    const { parent } = this.skeleton[name]!;
     this.joints[name].quaternion.copy(
       this.worldTurn(parent as JointName)
         .invert()
@@ -169,8 +198,8 @@ export class Rig {
     const axis = new THREE.Vector3(0, 1, 0).applyQuaternion(this.worldTurn('gripR'));
     const target = this.place('gripR').addScaledVector(axis, SECOND_HAND);
     const shoulder = this.place('upperArmL');
-    const upper = jointLength('upperArmL', 'foreArmL');
-    const fore = jointLength('foreArmL', 'handL');
+    const upper = this.length('upperArmL', 'foreArmL');
+    const fore = this.length('foreArmL', 'handL');
     // In the hand: down the arm, toward the palm, toward the thumb.
     const s = Math.SQRT1_2;
     const rest = new THREE.Matrix4().makeBasis(new THREE.Vector3(s, -s, 0), new THREE.Vector3(-s, -s, 0), Z_AXIS);
@@ -210,11 +239,13 @@ export class Rig {
   private setLeg(side: 'L' | 'R', { ball, pitch, yaw = 0 }: FootPose): void {
     const footTurn = turn(0, yaw).multiply(turn(pitch));
     const mirror = side === 'L' ? 1 : -1;
-    const rest = vec(jointAt('footL')).sub(vec(BALL_REST));
-    const ankle = vec([ball[0], ball[1] + BALL_REST[1], ball[2]]).add(rest.applyQuaternion(footTurn));
+    const rest = vec([-BALL[0], -BALL[1], -BALL[2] * this.foot]);
+    const ankle = vec([ball[0], ball[1] + BALL_HEIGHT, ball[2]]).add(rest.applyQuaternion(footTurn));
+    const body = this.worldTurn('root');
+    ankle.applyQuaternion(body);
     const hip = this.place(`thigh${side}`);
-    const upper = jointLength('thighL', 'shinL');
-    const lower = jointLength('shinL', 'footL');
+    const upper = this.length('thighL', 'shinL');
+    const lower = this.length('shinL', 'footL');
     const reach = ankle.clone().sub(hip);
     const wanted = reach.length();
     const length = Math.min(wanted, (upper + lower) * 0.997);
@@ -223,6 +254,7 @@ export class Rig {
     reach.normalize();
     // Knees go ahead, and a little the way the toes point.
     const ahead = new THREE.Vector3(Math.sin(yaw * 0.6) + mirror * 0.08, 0, Math.cos(yaw * 0.6));
+    ahead.applyQuaternion(body);
     const right = ahead.clone().cross(reach).normalize();
     const cos = clamp((upper ** 2 + length ** 2 - lower ** 2) / (2 * upper * length), -1, 1);
     const lift = Math.acos(cos);
@@ -236,8 +268,10 @@ export class Rig {
     const thigh = base.multiply(turn(-lift));
     this.setWorldTurn(`thigh${side}`, thigh);
     this.joints[`shin${side}`].quaternion.copy(turn(Math.PI - Math.acos(cosKnee)));
-    this.setWorldTurn(`foot${side}`, this.worldTurn('root').multiply(footTurn));
+    this.setWorldTurn(`foot${side}`, body.multiply(footTurn));
+  }
+
+  private length(a: JointName, b: JointName): number {
+    return vec(this.at(a)).distanceTo(vec(this.at(b)));
   }
 }
-
-const jointLength = (a: JointName, b: JointName) => vec(jointAt(a)).distanceTo(vec(jointAt(b)));

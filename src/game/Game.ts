@@ -2,6 +2,7 @@ import type * as THREE from 'three';
 import { CAST } from './characters/cast';
 import { ModelLoader } from './assets/ModelLoader';
 import { PersonPool } from './characters/PersonPool';
+import { NpcAssets } from './characters/npc/NpcAssets';
 import { lacks, PLAYER_MODEL, playerFigure } from './characters/playerModel';
 import { SoundSystem } from './audio/SoundSystem';
 import { DEFAULT_SEED, tune } from './config/tuning';
@@ -76,6 +77,8 @@ export class Game implements GameContext {
   readonly input: InputController;
   readonly people: PersonPool;
   readonly models = new ModelLoader();
+  /** The models of the street characters. None is loaded until somebody asks for it. */
+  readonly npcAssets: NpcAssets;
   readonly particles: Particles;
   readonly bubbles: SpeechBubbles;
   readonly events: RandomEventManager;
@@ -124,6 +127,7 @@ export class Game implements GameContext {
     this.trail = new BroomTrail(scene);
     this.bubbles = new SpeechBubbles(hosts.bubbles);
     this.people = new PersonPool(scene, shadows);
+    this.npcAssets = new NpcAssets(this.models, shadows);
     this.props = stockEventProps(scene, shadows);
     this.marker = this.props.take('marker');
 
@@ -223,6 +227,7 @@ export class Game implements GameContext {
     this.sound.dispose();
     this.bubbles.dispose();
     this.people.dispose();
+    this.npcAssets.dispose();
     this.models.dispose();
     this.street.dispose();
     this.stage.dispose();

@@ -12,10 +12,10 @@ export interface Clip {
 }
 
 const TAU = Math.PI * 2;
-const wave = (t: number, shift = 0) => Math.sin(TAU * (t + shift));
+export const wave = (t: number, shift = 0) => Math.sin(TAU * (t + shift));
 
 /** Runs smoothly through values that are spread evenly over 0 to 1. */
-const curve =
+export const curve =
   (...v: number[]) =>
   (t: number): number => {
     const at = clamp(t, 0, 1) * (v.length - 1);
@@ -28,7 +28,7 @@ const curve =
     return (2 * k3 - 3 * k2 + 1) * p(i) + (k3 - 2 * k2 + k) * m0 + (3 * k2 - 2 * k3) * p(i + 1) + (k3 - k2) * m1;
   };
 
-interface Gait {
+export interface Gait {
   speed: number;
   seconds: number;
   /** The share of a stride in which a foot is on the ground. */
@@ -47,7 +47,7 @@ interface Gait {
 }
 
 /** One foot over a stride that begins as it touches down. On the ground it goes back exactly as fast as the body runs on. */
-function footAt(phase: number, side: 1 | -1, g: Gait): FootPose {
+export function footAt(phase: number, side: 1 | -1, g: Gait): FootPose {
   const { speed, seconds, stance, lift, kick, reach } = g;
   const half = (speed * seconds * stance) / 2;
   const p = phase - Math.floor(phase);
@@ -244,7 +244,7 @@ const ready: Clip = {
       ...p,
       hips: [0, -0.09 + 0.014 * shake, 0.03],
       armR: { ...p.armR, z: p.armR.z - 0.05 * shake },
-      held: p.held + 0.09 * shake,
+      held: (p.held ?? 0) + 0.09 * shake,
       feet: SIDE_ON,
     };
   },

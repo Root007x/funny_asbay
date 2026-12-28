@@ -2,11 +2,12 @@
 const TYPES = { 1: 'SCALAR', 3: 'VEC3', 4: 'VEC4', 16: 'MAT4' } as const;
 const COMPONENT = new Map<unknown, number>([
   [Int8Array, 5120],
+  [Int16Array, 5122],
   [Uint8Array, 5121],
   [Uint16Array, 5123],
   [Float32Array, 5126],
 ]);
-type Numbers = Int8Array | Uint8Array | Uint16Array | Float32Array;
+type Numbers = Int8Array | Int16Array | Uint8Array | Uint16Array | Float32Array;
 
 export class Buffers {
   readonly accessors: object[] = [];
