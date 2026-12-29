@@ -42,14 +42,24 @@ describe('tuning', () => {
 describe('readLaunchOptions', () => {
   it('asks for nothing special by default', () => {
     expect(readLaunchOptions('')).toEqual({
-      ...{ manual: false, debug: false, collision: false, npcs: false, cheap: false, touch: false },
-      ...{ seed: null, scene: null, event: null },
+      ...{ manual: false, debug: false, collision: false, npcs: false, spawns: false },
+      ...{ cheap: false, touch: false, seed: null, scene: null, event: null, population: null },
     });
   });
   it('reads the address', () => {
     expect(readLaunchOptions('?manual=1&seed=4&event=gate&touch=1')).toMatchObject({
       ...{ manual: true, seed: 4, event: 'gate', touch: true },
     });
+  });
+  it('reads how many people are wanted, and takes nonsense for nobody', () => {
+    expect(readLaunchOptions('?population=12').population).toBe(12);
+    expect(readLaunchOptions('?population=0').population).toBe(0);
+    expect(readLaunchOptions('?population=-3').population).toBe(0);
+    expect(readLaunchOptions('?population=many').population).toBe(0);
+    // The test area has its own people.
+    expect(readLaunchOptions('?npcs=1').population).toBe(0);
+    expect(readLaunchOptions('?npcs=1&population=4').population).toBe(4);
+    expect(readLaunchOptions('?spawns=1')).toMatchObject({ spawns: true, scene: 'play', population: null });
   });
   it('goes to the street to show the street characters, unless told where', () => {
     expect(readLaunchOptions('?npcs=1')).toMatchObject({ npcs: true, scene: 'play' });

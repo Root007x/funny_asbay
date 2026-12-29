@@ -1,0 +1,293 @@
+import type * as THREE from 'three';
+import type { NpcId } from '../characters/npc/types';
+import type { PopulationConfig } from '../config/population';
+import type { Point } from '../core/math';
+import { mulberry, type Rng } from '../core/random';
+import type { NpcFactory } from './NpcFactory';
+import type { Misses, SpawnPlaces } from './SpawnPlaces';
+import type { StreetNpc } from './StreetNpc';
+
+/** What the population may know of the game around it. It changes nothing there except the scene. */
+export interface PopulationHost {
+  readonly scene: THREE.Object3D;
+  /** Whoever the population is there for. */
+  player(): Point;
+  /** Other people it must not stand on. */
+  others(): readonly Point[];
+  /** Whether the player might see what happens at a place. */
+  sees(at: Point): boolean;
+}
+
+export type PopulationEvent =
+  | { type: 'spawn'; id: string; kind: NpcId; zone: string; x: number; z: number }
+  /** asked: somebody called despawn() or remove(). */
+  | { type: 'despawn'; id: string; reason: 'far' | 'asked' }
+  /** full: the maximum is reached. character: none is ready and allowed. place: no free one was found; see misses. */
+  | { type: 'failed'; reason: 'full' | 'character' | 'place'; misses?: Misses };
+
+export interface PopulationStats {
+  active: number;
+  maximum: number;
+  spawned: number;
+  despawned: number;
+  failed: number;
+  /** How many stand in each zone, for those that have any. */
+  zones: ReadonlyMap<string, number>;
+  variants: ReadonlyMap<NpcId, number>;
+}
+
+/**
+ * The people who stand about in the street: how many there are, who comes, where, and who goes. They have no mind yet.
+ * It takes its chances from a generator of its own and only reads from the chase, so it cannot change a recorded run.
+ */
+export class NpcPopulation {
+  private readonly people = new Map<string, StreetNpc>();
+  private readonly listeners = new Set<(event: PopulationEvent) => void>();
+  private random: Rng = mulberry(0);
+  /** Counts the starts, so that one that was called off is recognised. */
+  private session = 0;
+  private opened = false;
+  private disposed = false;
+  /** Those who were asked for and have not come yet. */
+  private wanted = 0;
+  private nextSpawn = 0;
+  private nextSweep = 0;
+  private readonly totals = { spawned: 0, despawned: 0, failed: 0 };
+
+  constructor(
+    private readonly host: PopulationHost,
+    private readonly factory: NpcFactory,
+    readonly places: SpawnPlaces,
+    readonly config: Readonly<PopulationConfig>,
+  ) {}
+
+  /** Whether people come by themselves: from the end of initialize() until clear(). */
+  get open(): boolean {
+    return this.opened;
+  }
+
+  /** Everybody who is out and not about to go. A new list each time. */
+  get npcs(): StreetNpc[] {
+    return [...this.people.values()].filter((n) => n.life === 'ACTIVE');
+  }
+
+  get count(): number {
+    let count = 0;
+    for (const { life } of this.people.values()) if (life === 'ACTIVE') count++;
+    return count;
+  }
+
+  /** Counts also those who are about to go. This is what must not pass the maximum. */
+  get size(): number {
+    return this.people.size;
+  }
+
+  byId(id: string): StreetNpc | undefined {
+    return this.people.get(id);
+  }
+
+  /** Loads the models without bringing anybody out, so that a later start need not wait. */
+  async preload(): Promise<void> {
+    if (!this.disposed && this.config.maximum) await this.load();
+  }
+
+  /**
+   * Starts over: empties the street, loads what is missing, and lets the first people come with the next steps.
+   * clear(), dispose() or another start call it off.
+   */
+  async initialize(): Promise<void> {
+    this.clear();
+    if (this.disposed || !this.config.maximum) return;
+    const { session } = this;
+    // Whoever cannot be loaded has been warned about, and stays at home.
+    const ready = await this.load();
+    if (session !== this.session || !ready) return;
+    const { seed, initial, interval, sweepEvery } = this.config;
+    this.random = mulberry(seed ?? Date.now());
+    this.opened = true;
+    this.wanted = initial;
+    this.nextSpawn = interval;
+    this.nextSweep = sweepEvery;
+  }
+
+  /** Brings somebody out now, if there is room. kind: only this one. */
+  spawn(kind?: NpcId): StreetNpc | null {
+    return this.bringOut(false, kind);
+  }
+
+  /** Lets several come, a few in each step. Gives how many there is room for; one who finds no place stays away. */
+  spawnMany(count: number): number {
+    if (!this.opened) return 0;
+    const room = Math.max(0, this.config.maximum - this.size - this.wanted);
+    const more = Math.min(Math.max(0, Math.floor(count)), room);
+    this.wanted += more;
+    return more;
+  }
+
+  /** Lets somebody go with the next step. False if they are not out. */
+  despawn(id: string): boolean {
+    return this.sendHome(this.people.get(id), 'asked');
+  }
+
+  /** Takes somebody away at once. False if they are not out. */
+  remove(id: string): boolean {
+    const npc = this.people.get(id);
+    if (!npc || !this.sendHome(npc, 'asked')) return false;
+    this.finish(npc);
+    return true;
+  }
+
+  /** Call it in every step of the game. */
+  update(dt: number): void {
+    if (!this.opened) return;
+    for (const npc of this.people.values()) {
+      if (npc.life === 'DESPAWNING') this.finish(npc);
+      else npc.update(dt);
+    }
+    this.nextSweep -= dt;
+    if (this.nextSweep <= 0) {
+      this.nextSweep = this.config.sweepEvery;
+      this.sweep();
+    }
+    if (this.wanted) this.letCome();
+    else this.maintain(dt);
+  }
+
+  /** Calls back for everybody who comes, goes or cannot come. Call the result to stop. */
+  on(listener: (event: PopulationEvent) => void): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  stats(): PopulationStats {
+    const { count, totals, config } = this;
+    return { active: count, maximum: config.maximum, ...totals, ...this.census() };
+  }
+
+  /** Empties the street. Nobody comes until the next initialize(). */
+  clear(): void {
+    this.session++;
+    this.opened = false;
+    this.wanted = 0;
+    for (const npc of this.people.values()) this.finish(npc);
+  }
+
+  /** Call it before NpcAssets.dispose(). */
+  dispose(): void {
+    this.disposed = true;
+    this.clear();
+    this.listeners.clear();
+  }
+
+  // ---- Private
+
+  private load(): Promise<number> {
+    return this.factory.load(() => !this.disposed);
+  }
+
+  /** Those who were asked for. The player has not looked round yet, or whoever asked wants them now. */
+  private letCome(): void {
+    const { perStep } = this.config;
+    for (let i = 0; i < perStep && this.wanted > 0; i++) {
+      this.wanted--;
+      this.bringOut(false);
+    }
+  }
+
+  /** Replaces those who are gone. */
+  private maintain(dt: number): void {
+    const { interval, minimum, target, perStep } = this.config;
+    this.nextSpawn -= dt;
+    if (this.nextSpawn > 0) return;
+    this.nextSpawn = interval;
+    const missing = target - this.size;
+    if (missing <= 0) return;
+    const batch = this.size < minimum ? Math.min(perStep, missing) : 1;
+    for (let i = 0; i < batch; i++) this.bringOut(true);
+  }
+
+  private sweep(): void {
+    const { despawnAt, protection, detailWithin } = this.config;
+    const player = this.host.player();
+    for (const npc of this.people.values()) {
+      const { x, z } = npc.character.root.position;
+      const distance = Math.hypot(x - player.x, z - player.z);
+      npc.character.outlined = distance < detailWithin;
+      if (distance > despawnAt && npc.age >= protection && !this.host.sees({ x, z })) this.sendHome(npc, 'far');
+    }
+  }
+
+  /** unseen: only where the player does not look. */
+  private bringOut(unseen: boolean, kind?: NpcId): StreetNpc | null {
+    const { host, factory, config, random } = this;
+    if (!this.opened) return null;
+    if (this.size >= config.maximum) return this.fail('full');
+    const { zones, variants } = this.census();
+    const allowed = kind === undefined || (factory.ready(kind) && (variants.get(kind) ?? 0) < config.perVariant);
+    const chosen = allowed ? (kind ?? factory.choose(variants, config.perVariant, random)) : null;
+    if (!chosen) return this.fail('character');
+    const player = host.player();
+    const { place, misses } = this.places.find(
+      {
+        player,
+        others: [...host.others(), ...[...this.people.values()].map((n) => n.character.root.position)],
+        standing: zones,
+        unseen: unseen ? (at) => !host.sees(at) : null,
+      },
+      config,
+      random,
+    );
+    if (!place) return this.fail('place', misses);
+
+    let npc: StreetNpc | null = null;
+    try {
+      npc = factory.make(chosen, place, random);
+      npc.character.outlined = Math.hypot(place.x - player.x, place.z - player.z) < config.detailWithin;
+      host.scene.add(npc.character.root);
+    } catch (error) {
+      if (npc) factory.takeBack(npc);
+      console.warn(`"${chosen}" could not come out on the street.`, error);
+      return this.fail('character');
+    }
+    // Only now is there somebody to speak of.
+    npc.advance('ACTIVE');
+    this.people.set(npc.id, npc);
+    this.totals.spawned++;
+    this.tell({ type: 'spawn', id: npc.id, kind: chosen, zone: place.zone, x: place.x, z: place.z });
+    return npc;
+  }
+
+  private sendHome(npc: StreetNpc | undefined, reason: 'far' | 'asked'): boolean {
+    if (!npc?.advance('DESPAWNING')) return false;
+    this.totals.despawned++;
+    this.tell({ type: 'despawn', id: npc.id, reason });
+    return true;
+  }
+
+  private finish(npc: StreetNpc): void {
+    this.people.delete(npc.id);
+    this.factory.takeBack(npc);
+  }
+
+  private fail(reason: 'full' | 'character' | 'place', misses?: Misses): null {
+    this.totals.failed++;
+    this.tell({ type: 'failed', reason, ...(misses && { misses }) });
+    return null;
+  }
+
+  private tell(event: PopulationEvent): void {
+    for (const listener of this.listeners) listener(event);
+  }
+
+  /** Who is where. Those about to go still take up their place. */
+  private census(): Pick<PopulationStats, 'zones' | 'variants'> {
+    const zones = new Map<string, number>();
+    const variants = new Map<NpcId, number>();
+    for (const { place, character } of this.people.values()) {
+      const { id } = character.definition;
+      zones.set(place.zone, (zones.get(place.zone) ?? 0) + 1);
+      variants.set(id, (variants.get(id) ?? 0) + 1);
+    }
+    return { zones, variants };
+  }
+}

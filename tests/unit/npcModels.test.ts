@@ -1,8 +1,5 @@
-import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ModelLoader, type Model } from '../../src/game/assets/ModelLoader';
 import { variedAppearance } from '../../src/game/characters/npc/appearance';
 import { NPC_DEFINITIONS, NPC_IDS } from '../../src/game/characters/npc/definitions';
 import { CLIP_OF, NPC_STATES, NpcAnimation } from '../../src/game/characters/npc/NpcAnimation';
@@ -12,38 +9,15 @@ import { partsOf } from '../../src/game/characters/npc/NpcLooks';
 import type { NpcAppearance, NpcId } from '../../src/game/characters/npc/types';
 import { modelSkinMat } from '../../src/game/characters/materials';
 import { mulberry } from '../../src/game/core/random';
+import { files, models, readModels, TestLoader } from './npcModelFiles';
 
 const DT = 1 / 60;
 /** The ball of the foot, seen from the ankle, for a foot of the usual length; and its height on the ground. */
 const BALL_HEIGHT = 0.03;
-const files = new Map<string, Buffer>();
-const models = new Map<string, Model>();
 
-beforeAll(async () => {
-  await Promise.all(
-    NPC_IDS.map(async (id) => {
-      const url = NPC_DEFINITIONS[id].model;
-      const file = readFileSync(`public/${url}`);
-      const bytes = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength);
-      const { scene, animations } = await new GLTFLoader().parseAsync(bytes, '');
-      files.set(url, file);
-      models.set(url, { scene, clips: new Map(animations.map((c) => [c.name, c])) });
-    }),
-  );
-});
+beforeAll(readModels);
 
 const modelOf = (id: NpcId) => models.get(NPC_DEFINITIONS[id].model)!;
-
-/** Loads from the files read above and counts how often. */
-class TestLoader extends ModelLoader {
-  readonly asked: string[] = [];
-  broken: string | null = null;
-  protected override fetch(url: string): Promise<Model> {
-    this.asked.push(url);
-    if (url === this.broken) return Promise.reject(new Error('404'));
-    return Promise.resolve(models.get(url)!);
-  }
-}
 
 let loader: TestLoader;
 let assets: NpcAssets;
@@ -184,13 +158,13 @@ describe('loading street characters', () => {
 
   it('goes on without a file that cannot be loaded, and can try again', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    loader.broken = NPC_DEFINITIONS.runner.model;
+    loader.broken.add(NPC_DEFINITIONS.runner.model);
     expect(await assets.preload(['nervous', 'runner'])).toEqual(['nervous']);
     expect(assets.stats()).toMatchObject({ ready: ['nervous'], failed: ['runner'] });
     expect(assets.error('runner')?.message).toBe('404');
     expect(warn).toHaveBeenCalledOnce();
     expect(() => assets.create('runner')).toThrow('not loaded');
-    loader.broken = null;
+    loader.broken.clear();
     await assets.load('runner');
     expect(assets.state('runner')).toBe('ready');
     expect(assets.error('runner')).toBeNull();

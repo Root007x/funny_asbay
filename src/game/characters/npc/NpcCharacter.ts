@@ -74,6 +74,14 @@ export class NpcCharacter {
     this.expression.lookX = x;
   }
 
+  /** Whether it has its dark edge. From afar nobody misses it, and without it half the triangles are saved. */
+  get outlined(): boolean {
+    return this.figure.outline.visible;
+  }
+  set outlined(on: boolean) {
+    this.figure.outline.visible = on;
+  }
+
   update(dt: number): void {
     const { animation, expression, appearance, root } = this;
     animation.update(dt);

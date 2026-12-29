@@ -66,3 +66,17 @@
   font-size: 0.85em;
   transform: translate(-50%, -100%);
 }
+
+.population-panel {
+  position: absolute;
+  left: 1em;
+  bottom: 1em;
+  width: 32em;
+  margin: 0;
+  white-space: pre-wrap;
+  padding: 0.6em 0.9em;
+  font:
+    10px/1.35 ui-monospace,
+    monospace;
+  text-align: left;
+}

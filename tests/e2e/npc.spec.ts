@@ -171,7 +171,7 @@ test.describe('the test area for street characters', () => {
   });
 });
 
-test('nobody loads the street characters without asking for them', async ({ page }) => {
+test('nobody loads the street characters when no population is wanted', async ({ page }) => {
   const asked = watchFiles(page);
   await openManual(page, 'scene=play&seed=1');
   await page.evaluate(() => window.game!.step(120));

@@ -63,4 +63,5 @@ movement or rules it fails by design: look at the change, then run `npm run test
 
 [docs/architecture.md](docs/architecture.md) explains how the parts work together, and
 [docs/player-model.md](docs/player-model.md) the player's model and how to replace it.
-[docs/npc-characters.md](docs/npc-characters.md) is about the street characters; open `?npcs=1` to see them.
+[docs/npc-characters.md](docs/npc-characters.md) is about the street characters; open `?npcs=1` to see
+them side by side, and `?spawns=1` to see where they appear in the street.

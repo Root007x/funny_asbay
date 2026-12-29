@@ -23,6 +23,10 @@ function createGame(): Game | null {
     // Fetched only when it is asked for: players never load it.
     if (options.collision || options.debug)
       void import('../game/debug/CollisionDebug').then((m) => m.installCollisionDebug(game, options.collision));
+    if (options.spawns || options.debug)
+      void import('../game/debug/PopulationDebug').then((m) =>
+        m.installPopulationDebug(game, element('bubbles'), options.spawns),
+      );
     if (options.npcs)
       void import('../game/debug/NpcTestArea').then((m) => m.installNpcTestArea(game, element('bubbles')));
     return game;

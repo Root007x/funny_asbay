@@ -24,7 +24,7 @@ export class PlayScene implements GameScene {
 
   update(dt: number): void {
     const { game } = this;
-    const { input, particles, bubbles, feedback, player, cameraRig, crowd, events, run, sound } = game;
+    const { input, particles, bubbles, feedback, player, cameraRig, crowd, events, population, run, sound } = game;
     if (input.pressed('pause')) {
       game.go('pause');
       return;
@@ -49,6 +49,7 @@ export class PlayScene implements GameScene {
     this.announceNewcomers();
     this.startRequestedEvent();
     events.update(dt);
+    population.update(dt);
     this.stepCow(dt);
     sound.heat = clamp(run.combo, 0, 8);
   }

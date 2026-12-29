@@ -5,6 +5,7 @@ import { PersonPool } from './characters/PersonPool';
 import { NpcAssets } from './characters/npc/NpcAssets';
 import { lacks, PLAYER_MODEL, playerFigure } from './characters/playerModel';
 import { SoundSystem } from './audio/SoundSystem';
+import { crowdOf, populationConfig } from './config/population';
 import { DEFAULT_SEED, tune } from './config/tuning';
 import { CameraRig } from './core/CameraRig';
 import type { GameContext, LogEntry, SceneName } from './core/context';
@@ -31,6 +32,10 @@ import { InputController } from './input/InputController';
 import { Crowd } from './npc/Crowd';
 import { PLAYER_RADIUS } from './player/movement';
 import { Player, PLAYER_START } from './player/Player';
+import { NpcFactory } from './population/NpcFactory';
+import { NpcPopulation } from './population/NpcPopulation';
+import { inSight } from './population/sight';
+import { SpawnPlaces } from './population/SpawnPlaces';
 import { FiguresScene } from './scenes/FiguresScene';
 import { PauseScene } from './scenes/PauseScene';
 import { PlayScene } from './scenes/PlayScene';
@@ -40,6 +45,7 @@ import { buildStreet, type Street } from './world/buildStreet';
 import { FONT_FAMILY } from './world/fonts';
 import { NavGrid } from './world/NavGrid';
 import { AREAS, hullOf } from './world/areas';
+import { SPAWN_ZONES } from './world/spawnZones';
 import { createGameStore, type FrameValues, type GameStore } from '../store/gameStore';
 
 /** Decoration has its own chances, so puffs and paint never change the chase. */
@@ -77,7 +83,7 @@ export class Game implements GameContext {
   readonly input: InputController;
   readonly people: PersonPool;
   readonly models = new ModelLoader();
-  /** The models of the street characters. None is loaded until somebody asks for it. */
+  /** The models of the street characters. They are loaded once the player's own is here. */
   readonly npcAssets: NpcAssets;
   readonly particles: Particles;
   readonly bubbles: SpeechBubbles;
@@ -88,6 +94,7 @@ export class Game implements GameContext {
   readonly feedback = new Feedback();
   readonly player: Player = new Player(this);
   readonly crowd: Crowd = new Crowd(this);
+  readonly population: NpcPopulation;
   readonly log: LogEntry[] = [];
   run: RunState = newRun(settings.best);
 
@@ -128,6 +135,7 @@ export class Game implements GameContext {
     this.bubbles = new SpeechBubbles(hosts.bubbles);
     this.people = new PersonPool(scene, shadows);
     this.npcAssets = new NpcAssets(this.models, shadows);
+    this.population = this.settlePeople();
     this.props = stockEventProps(scene, shadows);
     this.marker = this.props.take('marker');
 
@@ -227,6 +235,7 @@ export class Game implements GameContext {
     this.sound.dispose();
     this.bubbles.dispose();
     this.people.dispose();
+    this.population.dispose();
     this.npcAssets.dispose();
     this.models.dispose();
     this.street.dispose();
@@ -279,11 +288,14 @@ export class Game implements GameContext {
     this.feedback.clear();
     this.crowd.openingCast();
     this.cameraRig.snapTo(this.player, this.stage.wide);
+    // Until then finishLoading() does it, so that nobody holds up the player's model.
+    if (!this.store.get().loading) void this.population.initialize();
   }
 
   clearStreet(): void {
     this.events.reset();
     this.crowd.clear();
+    this.population.clear();
     this.player.leave();
     this.bubbles.hideAll();
     this.feedback.clearWords();
@@ -396,6 +408,25 @@ export class Game implements GameContext {
     this.store.set({ loading: false });
     if (this.options.manual) this.draw(1);
     if (this.startWanted) this.start();
+    else if (this.scene === 'play') void this.population.initialize();
+    else void this.population.preload();
+  }
+
+  /** The people who stand about. They are told about the chase and cannot change it. */
+  private settlePeople(): NpcPopulation {
+    const { street, nav, options } = this;
+    const changes = { seed: options.seed };
+    return new NpcPopulation(
+      {
+        scene: this.stage.scene,
+        player: () => this.player,
+        others: () => [...this.crowd.npcs, ...this.events.actors],
+        sees: (at) => inSight(this.player, this.cameraRig.heading, at),
+      },
+      new NpcFactory(this.npcAssets),
+      new SpawnPlaces(SPAWN_ZONES, { collision: street.collision, nav }, [...street.spots, street.tea, street.cow]),
+      options.population === null ? populationConfig(changes) : crowdOf(options.population, changes),
+    );
   }
 
   private placeBody(o: Moving & { yaw: number }, root: THREE.Object3D, alpha: number, lift = 0): void {

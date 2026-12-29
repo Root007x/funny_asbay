@@ -10,9 +10,14 @@ export function watchErrors(page: Page): () => void {
   return () => expect(errors).toEqual([]);
 }
 
-/** Opens the game with its loop stopped: the test takes every step itself. */
+/**
+ * Opens the game with its loop stopped: the test takes every step itself. The street is empty of people who have
+ * nothing to do with the chase, unless the query asks for a population; population.spec.ts checks that they change
+ * nothing.
+ */
 export async function openManual(page: Page, query: string): Promise<void> {
-  await page.goto(`/?manual=1&render=cheap&${query}`);
+  const people = query.includes('population=') ? '' : '&population=0';
+  await page.goto(`/?manual=1&render=cheap&${query}${people}`);
   // The game starts as the page loads, so a missing handle means that it failed.
   await page.waitForFunction(() => window.game?.game.store.get().loading === false, null, { timeout: 15_000 });
 }

@@ -31,15 +31,17 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | `scenes` | Title, play, pause, and `figures` for looking at the models |
 | `input`, `player`, `npc` | The keys and stick, the player, everybody who runs away |
 | `world` | The street by district, walls, path finding: [street.md](street.md) |
-| `debug` | The view of the collision shapes and the test area for street characters; loaded only when asked for |
+| `debug` | The views of the collision shapes and of the population, and the test area for street characters; loaded only when asked for |
 | `assets` | Loads models from files |
 | `characters` | The cast, their bodies, faces and animation clips. The player's comes from a file: [player-model.md](player-model.md) |
-| `characters/npc` | Six street characters from files; so far only for looking at: [npc-characters.md](npc-characters.md) |
+| `characters/npc` | Six street characters from files: [npc-characters.md](npc-characters.md) |
+| `population` | How many of them stand about, where they come and when they go: [the same page](npc-characters.md#the-population) |
 | `events/engine` | One random event at a time: choice, phases, lines, rewards |
 | `events/definitions` | The twelve events, one file each |
 | `events/props` | The things that events bring |
 | `effects`, `audio`, `dialogue` | Puffs and bubbles, sound made in code, all spoken lines |
 | `config/tuning.ts` | Every number that changes how the game feels |
+| `config/population.ts` | The numbers of the population |
 
 A system gets the others through `GameContext`. Events see only `EventWorld`, a smaller set.
 
@@ -51,7 +53,7 @@ A system gets the others through `GameContext`. Events see only `EventWorld`, a 
 - Movement happens in `step`, never in `draw`.
 
 There is one loop (`core/GameLoop.ts`). In a step of the chase (`PlayScene.update`) come, in this order: input, looking
-around, the player with their attack and animation, the camera, the crowd, the event. Then the frame is drawn between the
+around, the player with their attack and animation, the camera, the crowd, the event, the population. Then the frame is drawn between the
 last two steps. `core/disposeTree.ts` frees whatever a tree of objects keeps in the graphics card.
 
 ## Adding a random event
@@ -67,11 +69,13 @@ last two steps. `core/disposeTree.ts` frees whatever a tree of objects keeps in 
 | --- | --- |
 | `?scene=play`, `?scene=figures` | Opens there |
 | `?npcs=1` | The street characters stand in front of the player. N: next state, V: other looks |
+| `?population=<n>` | That many people stand about, at most 12. 0: none, and their models are not loaded |
+| `?spawns=1` | Shows where they appear, their numbers and what happens; also in the console. Z hides it |
 | `?event=<id>` | That event comes first |
 | `?seed=<n>` | The same chances every time |
 | `?touch=1` | Phone controls anywhere |
 | `?render=cheap` | Small and without shadows |
-| `?debug=1` | `window.game` for the console; the C key shows the collision shapes |
+| `?debug=1` | `window.game` for the console; C shows the collision shapes, Z the spawn zones |
 | `?collision=1` | The same, with the collision shapes shown from the start |
 | `?manual=1` | The loop stands still; `window.game.step(n)` moves it |
 

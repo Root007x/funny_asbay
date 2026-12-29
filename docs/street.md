@@ -22,9 +22,10 @@ The map goes from x −38.9 to 38.9 and from z −32.2 to 36; its parts are list
 
 `ground.ts` lays roads, pavements, markings, drains and puddles. `buildStreet.ts` calls them all.
 
-Two things to keep when changing it:
+Three things to keep when changing it:
 
 - Events look for open ground in x −34..34, z −5..9 (`openGround.ts`). Leave the carriageway free.
+- People stand about in the zones of `spawnZones.ts`. After moving a wall, look at them with `?spawns=1`.
 - The title and the line-up are filmed from about (−18, 14). Keep that corner low.
 
 ## Building with it

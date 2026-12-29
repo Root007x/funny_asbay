@@ -6,6 +6,7 @@ import type { RandomEventManager } from '../events/engine/RandomEventManager';
 import type { InputController } from '../input/InputController';
 import type { Crowd } from '../npc/Crowd';
 import type { Player } from '../player/Player';
+import type { NpcPopulation } from '../population/NpcPopulation';
 import type { NavGrid } from '../world/NavGrid';
 import type { Street } from '../world/buildStreet';
 import type { CameraRig } from './CameraRig';
@@ -32,6 +33,8 @@ export interface GameContext {
   readonly feedback: Feedback;
   readonly player: Player;
   readonly crowd: Crowd;
+  /** The people who only stand about. They have no part in the chase. */
+  readonly population: NpcPopulation;
   readonly events: RandomEventManager;
   /** The current run; replaced on every restart. */
   readonly run: RunState;

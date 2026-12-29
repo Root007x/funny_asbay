@@ -3,8 +3,8 @@
 Six made-up people, each a rigged `.glb` in `public/models/npc`. Nobody real is meant. No artist made them and nothing
 was downloaded: the scripts in `tools/character` build them in code, like the player ([player-model.md](player-model.md)).
 
-They are models, looks and movements only. **Nothing spawns them, and they have no senses, no mind and no collision
-yet.** The people who run about in the chase are still the simple figures.
+They stand about in the street; see [the population](#the-population). **They have no senses, no mind and no collision
+yet**, and the broom does not hit them. The people who run about in the chase are still the simple figures.
 
 | Id | Name | Looks | Hairstyles | Accessories |
 | --- | --- | --- | --- | --- |
@@ -76,6 +76,51 @@ made hands jump by 0.8 units in one frame.
 - A fixed sphere (`REACH`) round everything the clips do decides whether a character is in the picture. A test checks
   that no clip leaves it.
 
+## The population
+
+`NpcPopulation` (`game.population`) decides how many are out, who comes, where, and who goes.
+
+| File | What it does |
+| --- | --- |
+| `config/population.ts` | Every number, checked for contradictions by `populationConfig()` |
+| `world/spawnZones.ts` | `SPAWN_ZONES`: 19 parts of the street, each with a limit, a weight and a way to face |
+| `population/SpawnPlaces.ts` | Finds a free place in a zone |
+| `population/NpcFactory.ts` | Chooses a character and puts one together from `NpcAssets` |
+| `population/StreetNpc.ts` | One person: number, place, age and stage of life |
+| `population/NpcPopulation.ts` | The people who are out, their number, replacements and events |
+| `population/sight.ts` | Whether a place is ahead of the camera |
+| `debug/PopulationDebug.ts` | The view with `?spawns=1` |
+
+```ts
+const npc = game.population.spawn('lazy'); // now; null if there is no room, no place or no model
+game.population.spawnMany(3); // two in each step; gives how many there is room for
+game.population.byId('npc-7');
+game.population.despawn('npc-7'); // with the next step; safe while going through npcs
+game.population.remove('npc-7'); // at once
+const stop = game.population.on((e) => e.type === 'spawn' && greet(e.id));
+```
+
+**A run.** `Game.reset()` calls `initialize()`: it waits for the models, which come one after another so that the game does not halt, then lets the first 8 come, two in each step.
+From then on one comes every 2.5 seconds while there are fewer than `target`, or two while there are fewer than
+`minimum`. There are never more than `maximum`, whoever asks. `Game.clearStreet()` calls `clear()`.
+
+**A place** is a free square of the path grid inside a zone, and a random point in it. Zones are chosen by weight; one
+that holds somebody is less likely, a full one is left out. The free squares are worked out once: one can walk there,
+nothing solid is within 0.7, and hiding places are 1.3 away. Each point is then checked again, also against the things of
+the running event, the player, the crowd and everybody else. After 16 failures nobody comes until the next time.
+
+**Out of sight.** Replacements appear, and people who are far away vanish, only where the camera does not look. Walls
+are not taken into account, so this errs on the safe side.
+
+**A life** goes `CREATED`, `INITIALIZED`, `ACTIVE`, `DESPAWNING`, `DISPOSED`, and never back, so nothing is freed twice.
+Only `ACTIVE` people are in `npcs`. Taking somebody back is left to `NpcAssets.release`, which keeps what others share.
+
+**Chance.** The population has its own generator and only reads from the chase, so recorded runs do not change. With
+`?seed=` the same people stand in the same places if one also plays the same way; otherwise each run has others.
+
+**To add a zone,** add a line to `SPAWN_ZONES` and look at it with `?spawns=1`. A browser test checks that it has enough
+free squares and that one can walk to them.
+
 ## Changing or adding one
 
 ```sh
@@ -104,7 +149,11 @@ come after everything that is always worn.
 ## Limits
 
 - One level of detail. A crowd of dozens would need lighter versions for the distance.
-- A new character is a new body. For many that come and go, keep those that left and use them again.
+- A new character is a new body, which takes about half a millisecond. For many that come and go, let
+  `NpcFactory.takeBack` keep those that left and `make` use them again.
+- With 8 people the heaviest view has about 430,000 triangles, 325,000 without. Beyond 20 units they lose their ink
+  line, which is half of theirs. Raise `maximum` only with lighter versions for the distance.
+- One can walk through them, and so can everybody else. Things of an event may be put down where somebody stands.
 - Clothes follow the joints and are not simulated. In the deepest crouches a hem or knee presses a little into the
   ground.
 - Faces are moved by scale and position; there are no lip movements.
