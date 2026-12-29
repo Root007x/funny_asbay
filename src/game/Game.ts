@@ -333,6 +333,8 @@ export class Game implements GameContext {
       a.mouth.set(root.position.x, height * a.size + a.lift + 0.15, root.position.z);
     }
 
+    this.population.draw(alpha);
+
     scene.aimCamera(alpha);
     const { x, y, z } = player.person.root.position;
     const { attack } = player;

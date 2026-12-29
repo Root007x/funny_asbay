@@ -44,7 +44,8 @@ for (const [name, start] of Object.entries(STARTS)) {
           return Math.abs(now.x - now.drawnX);
         })
         .toBeLessThan(0.3);
-      expect((await look(page)).frames).toBeGreaterThan(before.frames + 5);
+      // Waited for: in software, with people in the street, a busy computer draws only a few frames a second.
+      await expect.poll(async () => (await look(page)).frames).toBeGreaterThan(before.frames + 5);
 
       await page.keyboard.press('KeyP');
       await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();

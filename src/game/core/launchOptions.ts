@@ -12,11 +12,13 @@ export interface LaunchOptions {
   population: number | null;
   /** ?spawns=1 shows where they appear and what the population does; see PopulationDebug. */
   spawns: boolean;
+  /** ?ai=1 shows what is on their minds; see AiDebug. */
+  ai: boolean;
   /** ?render=cheap draws small and without shadows, for headless runs. */
   cheap: boolean;
   /** ?seed=<n> replays the same chances. */
   seed: number | null;
-  /** ?scene=play|figures opens there instead of on the title. ?npcs=1 and ?spawns=1 go to the street by themselves. */
+  /** ?scene=play|figures opens there instead of on the title. ?npcs=1, ?spawns=1 and ?ai=1 go to the street by themselves. */
   scene: string | null;
   /** ?event=<id> starts that random event first. */
   event: string | null;
@@ -28,6 +30,7 @@ export function readLaunchOptions(search: string): LaunchOptions {
   const params = new URLSearchParams(search);
   const npcs = params.get('npcs') === '1';
   const spawns = params.get('spawns') === '1';
+  const ai = params.get('ai') === '1';
   const people = params.get('population');
   return {
     manual: params.get('manual') === '1',
@@ -37,9 +40,10 @@ export function readLaunchOptions(search: string): LaunchOptions {
     // The test area has its own people.
     population: people !== null ? Math.max(0, Number(people) || 0) : npcs ? 0 : null,
     spawns,
+    ai,
     cheap: params.get('render') === 'cheap',
     seed: Number(params.get('seed')) || null,
-    scene: params.get('scene') ?? (npcs || spawns ? 'play' : null),
+    scene: params.get('scene') ?? (npcs || spawns || ai ? 'play' : null),
     event: params.get('event'),
     touch: params.has('touch'),
   };

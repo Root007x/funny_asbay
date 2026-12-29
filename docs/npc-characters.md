@@ -3,8 +3,8 @@
 Six made-up people, each a rigged `.glb` in `public/models/npc`. Nobody real is meant. No artist made them and nothing
 was downloaded: the scripts in `tools/character` build them in code, like the player ([player-model.md](player-model.md)).
 
-They stand about in the street; see [the population](#the-population). **They have no senses, no mind and no collision
-yet**, and the broom does not hit them. The people who run about in the chase are still the simple figures.
+They stand and walk about in the street; see [the population](#the-population) and [the mind](#the-mind). **They have
+no senses yet**, one can walk through them, and the broom does not hit them. The people who run about in the chase are still the simple figures.
 
 | Id | Name | Looks | Hairstyles | Accessories |
 | --- | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ made hands jump by 0.8 units in one frame.
 | `world/spawnZones.ts` | `SPAWN_ZONES`: 19 parts of the street, each with a limit, a weight and a way to face |
 | `population/SpawnPlaces.ts` | Finds a free place in a zone |
 | `population/NpcFactory.ts` | Chooses a character and puts one together from `NpcAssets` |
-| `population/StreetNpc.ts` | One person: number, place, age and stage of life |
+| `population/StreetNpc.ts` | One person: number, body, mind, age and stage of life |
 | `population/NpcPopulation.ts` | The people who are out, their number, replacements and events |
 | `population/sight.ts` | Whether a place is ahead of the camera |
 | `debug/PopulationDebug.ts` | The view with `?spawns=1` |
@@ -121,6 +121,55 @@ Only `ACTIVE` people are in `npcs`. Taking somebody back is left to `NpcAssets.r
 **To add a zone,** add a line to `SPAWN_ZONES` and look at it with `?spawns=1`. A browser test checks that it has enough
 free squares and that one can walk to them.
 
+## The mind
+
+Everybody in the population has an `NpcBrain` (`npc.brain`) with a state machine of their own. `NpcPopulation.update`
+asks each once in every step. Nothing else does.
+
+| File | What it does |
+| --- | --- |
+| `config/npcAi.ts` | The states, the table of changes, the clips and all times, checked by `npcAiConfig()` |
+| `ai/StateMachine.ts` | One state at a time, checked changes, cooldown, history. Knows nothing of characters |
+| `ai/states/*.ts` | One file for each state: `enter`, `update`, `exit` |
+| `ai/types.ts` | `NpcAiContext`, what the states may use, and `NpcOrder`, what goes with a change |
+| `ai/NpcBrain.ts` | Builds the context and the machine of one person |
+| `ai/NpcMover.ts` | Walks straight to a point, with the collision of the player |
+| `debug/AiDebug.ts` | The view with `?ai=1` |
+
+| State | What happens | Clip | Ends | May go on to |
+| --- | --- | --- | --- | --- |
+| `IDLE` | Stands | `idle` | After 4 to 11 seconds in `PATROL`, if there is a route | `PATROL`, `ALERT`, `REACT` |
+| `PATROL` | Walks its route | `walk` | At the end of the route, or when something is in the way: `IDLE` | `IDLE`, `ALERT`, `REACT` |
+| `ALERT` | Stops, startled | `reaction` | With the clip, in `alertNext` (`IDLE`) | `PANIC`, `FLEE`, `IDLE` |
+| `PANIC` | Panics on the spot | `panic` | When told | `FLEE`, `HIDE`, `REACT` |
+| `FLEE` | Runs on the spot | `run` | When told | `HIDE`, `PANIC`, `REACT`, `IDLE` |
+| `HIDE` | Crouches | `hide` | When told | `ALERT`, `FLEE`, `IDLE` |
+| `REACT` | A short start | `reaction` | With the clip, in the state before if the table allows it, else `IDLE` | `IDLE`, `PANIC`, `FLEE` |
+
+**Only `IDLE` and `PATROL` come about by themselves.** The others wait for senses, ways to escape and hits:
+
+```ts
+npc.brain.request('ALERT', { next: 'PANIC' }); // false if the table or the cooldown is against it
+npc.brain.request('FLEE', { target: { x, z } }); // or { direction }; states/flee.ts does not use it yet
+npc.brain.direct({ target: other }); // a new order for the state they are in
+npc.brain.request('HIDE', { spot: { x, z } });
+npc.brain.followRoute([a, b, c]); // the points of the next walks
+const stop = game.population.onState((e) => e.type === 'change' && e.to === 'PANIC' && scream(e.id));
+```
+
+- A refused change changes nothing. `onState` reports it with a reason: `forbidden`, `same`, `soon`, `busy` or `stopped`.
+- States keep nothing themselves; what differs lies in the context. `context.data` holds the order of each state.
+- If a model lacks a clip, the next one in `shows` is played, and without any the figure goes on as before.
+- `context.player()` tells where the player is. No state asks yet.
+- A route is made when somebody appears: up to three points in their zone, in straight lines over free ground. Where
+  there is no room for one, they stay where they are. This finds no ways round anything.
+- The mind of somebody who is about to go is stopped at once, and answers every request with `false`.
+
+**To add a state,** add its name to `AI_STATES`; the compiler then asks for its changes, its clips and its file.
+
+**To look at it,** open `?ai=1`. Over each head are number, state, seconds in it and the state before; changes and
+refusals go to the console. **X** leads everybody through all states, with one refusal on the way, **B** hides the view.
+
 ## Changing or adding one
 
 ```sh
@@ -151,9 +200,9 @@ come after everything that is always worn.
 - One level of detail. A crowd of dozens would need lighter versions for the distance.
 - A new character is a new body, which takes about half a millisecond. For many that come and go, let
   `NpcFactory.takeBack` keep those that left and `make` use them again.
-- With 8 people the heaviest view has about 430,000 triangles, 325,000 without. Beyond 20 units they lose their ink
+- With 8 people the heaviest view has 430,000 to 470,000 triangles, 325,000 without. Beyond 20 units they lose their ink
   line, which is half of theirs. Raise `maximum` only with lighter versions for the distance.
-- One can walk through them, and so can everybody else. Things of an event may be put down where somebody stands.
+- One can walk through them, and so can the people of the chase. They stop only for each other. Things of an event may be put down where somebody stands.
 - Clothes follow the joints and are not simulated. In the deepest crouches a hem or knee presses a little into the
   ground.
 - Faces are moved by scale and position; there are no lip movements.

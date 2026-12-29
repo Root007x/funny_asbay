@@ -1,13 +1,17 @@
+import { NpcBrain, type BrainParts } from '../ai/NpcBrain';
 import { variedAppearance } from '../characters/npc/appearance';
 import { NPC_DEFINITIONS, NPC_IDS } from '../characters/npc/definitions';
 import type { NpcAssets } from '../characters/npc/NpcAssets';
 import type { NpcId } from '../characters/npc/types';
-import type { Rng } from '../core/random';
+import { mulberry, type Rng } from '../core/random';
 import { pickWeighted, type SpawnPlace } from './SpawnPlaces';
 import { StreetNpc } from './StreetNpc';
 
 /** Nobody starts in step with anybody else. */
 const HEAD_START = 4;
+
+/** What the minds of people need from around them. */
+export type Surroundings = Pick<BrainParts, 'config' | 'collision' | 'player' | 'inTheWay' | 'changed' | 'refused'>;
 
 /** Puts people together out of what NpcAssets has: chooses who, dresses them and stands them in their place. */
 export class NpcFactory {
@@ -45,17 +49,25 @@ export class NpcFactory {
     return pickWeighted(this.cast, weight, random);
   }
 
-  /** Makes somebody who stands ready in their place, but is in no scene yet. */
-  make(kind: NpcId, place: SpawnPlace, random: Rng): StreetNpc {
+  /** Makes somebody who stands ready in their place, but is in no scene yet. Their mind begins in IDLE. */
+  make(kind: NpcId, place: SpawnPlace, random: Rng, around: Surroundings): StreetNpc {
+    const id = `npc-${++this.made}`;
     const character = this.assets.create(kind, variedAppearance(NPC_DEFINITIONS[kind], random));
-    const npc = new StreetNpc(`npc-${++this.made}`, character, place);
-    const { root } = character;
-    root.position.set(place.x, place.y, place.z);
-    root.rotation.y = place.yaw;
-    character.enter('IDLE', 0);
-    character.update(random() * HEAD_START);
-    npc.advance('INITIALIZED');
-    return npc;
+    try {
+      const { x, y, z, yaw } = place;
+      const body = { x, y, z, yaw, px: x, py: y, pz: z, pyaw: yaw };
+      const chances = mulberry(Math.floor(random() * 2 ** 32));
+      const brain = new NpcBrain({ ...around, id, character, body, spawn: place, random: chances });
+      const npc = new StreetNpc(id, character, place, body, brain);
+      npc.draw(1);
+      brain.start();
+      character.update(random() * HEAD_START);
+      npc.advance('INITIALIZED');
+      return npc;
+    } catch (error) {
+      this.assets.release(character);
+      throw error;
+    }
   }
 
   /** Stops the movements, takes the figure out of its scene and frees what only it used. Twice does no harm. */

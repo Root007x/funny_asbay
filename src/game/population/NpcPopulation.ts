@@ -1,9 +1,12 @@
 import type * as THREE from 'three';
+import type { NpcBody } from '../ai/NpcMover';
+import type { Change, Refusal } from '../ai/StateMachine';
 import type { NpcId } from '../characters/npc/types';
+import { npcAiConfig, type AiState, type NpcAiConfig } from '../config/npcAi';
 import type { PopulationConfig } from '../config/population';
 import type { Point } from '../core/math';
 import { mulberry, type Rng } from '../core/random';
-import type { NpcFactory } from './NpcFactory';
+import type { NpcFactory, Surroundings } from './NpcFactory';
 import type { Misses, SpawnPlaces } from './SpawnPlaces';
 import type { StreetNpc } from './StreetNpc';
 
@@ -25,6 +28,10 @@ export type PopulationEvent =
   /** full: the maximum is reached. character: none is ready and allowed. place: no free one was found; see misses. */
   | { type: 'failed'; reason: 'full' | 'character' | 'place'; misses?: Misses };
 
+/** Somebody's mind has changed, or was asked for a change that is not allowed. */
+export type AiEvent =
+  ({ type: 'change'; id: string } & Change<AiState>) | ({ type: 'refused'; id: string } & Refusal<AiState>);
+
 export interface PopulationStats {
   active: number;
   maximum: number;
@@ -37,12 +44,15 @@ export interface PopulationStats {
 }
 
 /**
- * The people who stand about in the street: how many there are, who comes, where, and who goes. They have no mind yet.
+ * The people who stand about in the street: how many there are, who comes, where, and who goes. Each has a mind of their
+ * own, an NpcBrain, which is asked once in every step from here.
  * It takes its chances from a generator of its own and only reads from the chase, so it cannot change a recorded run.
  */
 export class NpcPopulation {
   private readonly people = new Map<string, StreetNpc>();
   private readonly listeners = new Set<(event: PopulationEvent) => void>();
+  private readonly stateListeners = new Set<(event: AiEvent) => void>();
+  private readonly around: Surroundings;
   private random: Rng = mulberry(0);
   /** Counts the starts, so that one that was called off is recognised. */
   private session = 0;
@@ -59,7 +69,18 @@ export class NpcPopulation {
     private readonly factory: NpcFactory,
     readonly places: SpawnPlaces,
     readonly config: Readonly<PopulationConfig>,
-  ) {}
+    /** How the minds work. */
+    readonly ai: Readonly<NpcAiConfig> = npcAiConfig(),
+  ) {
+    this.around = {
+      config: ai,
+      collision: places.ground.collision,
+      player: () => host.player(),
+      inTheWay: (body) => this.inTheWay(body),
+      changed: (id, change) => this.tellState({ type: 'change', id, ...change }),
+      refused: (id, refusal) => this.tellState({ type: 'refused', id, ...refusal }),
+    };
+  }
 
   /** Whether people come by themselves: from the end of initialize() until clear(). */
   get open(): boolean {
@@ -159,6 +180,17 @@ export class NpcPopulation {
     return () => this.listeners.delete(listener);
   }
 
+  /** Calls back whenever the mind of anybody changes, or refuses to. Call the result to stop. */
+  onState(listener: (event: AiEvent) => void): () => void {
+    this.stateListeners.add(listener);
+    return () => this.stateListeners.delete(listener);
+  }
+
+  /** Puts everybody between their last two steps. alpha: how far. */
+  draw(alpha: number): void {
+    for (const npc of this.people.values()) npc.draw(alpha);
+  }
+
   stats(): PopulationStats {
     const { count, totals, config } = this;
     return { active: count, maximum: config.maximum, ...totals, ...this.census() };
@@ -177,6 +209,7 @@ export class NpcPopulation {
     this.disposed = true;
     this.clear();
     this.listeners.clear();
+    this.stateListeners.clear();
   }
 
   // ---- Private
@@ -210,7 +243,7 @@ export class NpcPopulation {
     const { despawnAt, protection, detailWithin } = this.config;
     const player = this.host.player();
     for (const npc of this.people.values()) {
-      const { x, z } = npc.character.root.position;
+      const { x, z } = npc.body;
       const distance = Math.hypot(x - player.x, z - player.z);
       npc.character.outlined = distance < detailWithin;
       if (distance > despawnAt && npc.age >= protection && !this.host.sees({ x, z })) this.sendHome(npc, 'far');
@@ -230,7 +263,7 @@ export class NpcPopulation {
     const { place, misses } = this.places.find(
       {
         player,
-        others: [...host.others(), ...[...this.people.values()].map((n) => n.character.root.position)],
+        others: [...host.others(), ...[...this.people.values()].map((n) => n.body)],
         standing: zones,
         unseen: unseen ? (at) => !host.sees(at) : null,
       },
@@ -241,7 +274,7 @@ export class NpcPopulation {
 
     let npc: StreetNpc | null = null;
     try {
-      npc = factory.make(chosen, place, random);
+      npc = factory.make(chosen, place, random, this.around);
       npc.character.outlined = Math.hypot(place.x - player.x, place.z - player.z) < config.detailWithin;
       host.scene.add(npc.character.root);
     } catch (error) {
@@ -250,6 +283,7 @@ export class NpcPopulation {
       return this.fail('character');
     }
     // Only now is there somebody to speak of.
+    npc.brain.followRoute(this.places.route(place, this.ai, npc.brain.context.random));
     npc.advance('ACTIVE');
     this.people.set(npc.id, npc);
     this.totals.spawned++;
@@ -277,6 +311,22 @@ export class NpcPopulation {
 
   private tell(event: PopulationEvent): void {
     for (const listener of this.listeners) listener(event);
+  }
+
+  private tellState(event: AiEvent): void {
+    for (const listener of this.stateListeners) listener(event);
+  }
+
+  /** Whether somebody of the population stands close ahead of a body. */
+  private inTheWay(body: NpcBody): boolean {
+    const [aheadX, aheadZ] = [Math.sin(body.yaw), Math.cos(body.yaw)];
+    for (const { body: other } of this.people.values()) {
+      if (other === body) continue;
+      const [dx, dz] = [other.x - body.x, other.z - body.z];
+      const distance = Math.hypot(dx, dz);
+      if (distance < this.ai.personalSpace && dx * aheadX + dz * aheadZ > distance * 0.5) return true;
+    }
+    return false;
   }
 
   /** Who is where. Those about to go still take up their place. */

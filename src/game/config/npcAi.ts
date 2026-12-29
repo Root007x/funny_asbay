@@ -1,0 +1,92 @@
+import type { NpcState } from '../characters/npc/types';
+
+/** What can be on the mind of a street character. The states of its body, NpcState, are the clips that show them. */
+export const AI_STATES = ['IDLE', 'PATROL', 'ALERT', 'PANIC', 'FLEE', 'HIDE', 'REACT'] as const;
+export type AiState = (typeof AI_STATES)[number];
+
+/** How the minds of street characters work. Lengths in units, times in seconds. */
+export interface NpcAiConfig {
+  /** Which states may follow which. Everything else is refused. */
+  transitions: Readonly<Record<AiState, readonly AiState[]>>;
+  /** What shows each state, the best first: the first one is taken that the model has a clip for. */
+  shows: Readonly<Record<AiState, readonly NpcState[]>>;
+  /** The least time between two changes. */
+  cooldown: number;
+  /** Whether people go for walks by themselves. */
+  patrol: boolean;
+  /** How long they stand between two walks. */
+  restMin: number;
+  restMax: number;
+  /** The most points of a walk besides the one where it begins. */
+  patrolStops: number;
+  /** From one point to the next. */
+  legMin: number;
+  legMax: number;
+  /** Walkers stop when somebody is this near ahead of them. */
+  personalSpace: number;
+  /** null: as long as the clip lasts. */
+  alertTime: number | null;
+  /** What an alert leads to when nobody asked for anything else meanwhile. */
+  alertNext: AiState;
+  /** null: as long as the clip lasts. */
+  reactTime: number | null;
+}
+
+export const NPC_AI: Readonly<NpcAiConfig> = {
+  transitions: {
+    IDLE: ['PATROL', 'ALERT', 'REACT'],
+    PATROL: ['IDLE', 'ALERT', 'REACT'],
+    ALERT: ['PANIC', 'FLEE', 'IDLE'],
+    PANIC: ['FLEE', 'HIDE', 'REACT'],
+    FLEE: ['HIDE', 'PANIC', 'REACT', 'IDLE'],
+    HIDE: ['ALERT', 'FLEE', 'IDLE'],
+    REACT: ['IDLE', 'PANIC', 'FLEE'],
+  },
+  shows: {
+    IDLE: ['IDLE'],
+    PATROL: ['WALK', 'IDLE'],
+    ALERT: ['REACTION', 'IDLE'],
+    PANIC: ['PANIC', 'REACTION', 'IDLE'],
+    FLEE: ['RUN', 'PANIC', 'IDLE'],
+    HIDE: ['HIDE', 'IDLE'],
+    REACT: ['REACTION', 'IDLE'],
+  },
+  cooldown: 0.15,
+  patrol: true,
+  restMin: 4,
+  restMax: 11,
+  patrolStops: 2,
+  legMin: 2.5,
+  legMax: 9,
+  personalSpace: 1.4,
+  alertTime: null,
+  alertNext: 'IDLE',
+  reactTime: null,
+};
+
+const AMOUNTS = ['cooldown', 'restMin', 'restMax', 'patrolStops', 'legMin', 'legMax', 'personalSpace'] as const;
+
+/** The usual settings with some changed. Throws when somebody could get stuck with them. */
+export function npcAiConfig(changes: Partial<NpcAiConfig> = {}): NpcAiConfig {
+  const c = { ...NPC_AI, ...changes };
+  const { transitions, alertNext } = c;
+  const wrong = [
+    ...AI_STATES.flatMap((from) => [
+      ...transitions[from]
+        .filter((to) => !AI_STATES.includes(to))
+        .map((to) => `${from} leads to ${to}, which is no state`),
+      transitions[from].includes(from) && `${from} leads to itself`,
+    ]),
+    // These end by themselves.
+    ...(['PATROL', 'REACT'] as const).map(
+      (from) => !transitions[from].includes('IDLE') && `${from} cannot go back to IDLE`,
+    ),
+    !transitions.ALERT.includes(alertNext) && `ALERT cannot go on to ${alertNext}`,
+    ...AMOUNTS.map((key) => !(c[key] >= 0) && `${key} is no amount`),
+    ...(['alertTime', 'reactTime'] as const).map((key) => c[key] !== null && !(c[key] >= 0) && `${key} is no time`),
+    c.restMin > c.restMax && 'restMin is above restMax',
+    c.legMin > c.legMax && 'legMin is above legMax',
+  ].filter((problem) => problem !== false);
+  if (wrong.length) throw new Error(`Minds cannot be set up like this: ${wrong.join(', ')}.`);
+  return c;
+}

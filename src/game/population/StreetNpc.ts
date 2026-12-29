@@ -1,4 +1,7 @@
+import type { NpcBrain } from '../ai/NpcBrain';
+import type { NpcBody } from '../ai/NpcMover';
 import type { NpcCharacter } from '../characters/npc/NpcCharacter';
+import { lerp, lerpAngle, markPrevious } from '../core/math';
 import type { SpawnPlace } from './SpawnPlaces';
 
 /** From being made to being gone. It only ever goes forward. */
@@ -17,6 +20,9 @@ export class StreetNpc {
     readonly character: NpcCharacter,
     /** Where they appeared. */
     readonly place: SpawnPlace,
+    /** Where they are now. The figure follows when it is drawn. */
+    readonly body: NpcBody,
+    readonly brain: NpcBrain,
   ) {}
 
   get life(): NpcLife {
@@ -27,11 +33,32 @@ export class StreetNpc {
   advance(to: NpcLife): boolean {
     if (NPC_LIFE.indexOf(to) <= NPC_LIFE.indexOf(this.stage)) return false;
     this.stage = to;
+    // Whoever is about to go has nothing on their mind any more.
+    if (to === 'DESPAWNING' || to === 'DISPOSED') this.brain.stop();
     return true;
   }
 
   update(dt: number): void {
+    if (this.stage !== 'ACTIVE') return;
+    const { body } = this;
     this.age += dt;
+    markPrevious(body);
+    body.py = body.y;
+    body.pyaw = body.yaw;
+    // The clips first: one that ends in this step and the state that lasts as long then change together. The mind last,
+    // because somebody who hears of a change may send them home.
     this.character.update(dt);
+    this.brain.update(dt);
+  }
+
+  /** Puts the figure between the last two steps. */
+  draw(alpha: number): void {
+    const { body, character } = this;
+    character.root.position.set(
+      lerp(body.px, body.x, alpha),
+      lerp(body.py, body.y, alpha),
+      lerp(body.pz, body.z, alpha),
+    );
+    character.root.rotation.y = lerpAngle(body.pyaw, body.yaw, alpha);
   }
 }

@@ -39,6 +39,8 @@ export class NpcAnimation {
   private shown: NpcState | null = null;
   /** What to go on with after a clip that plays once. */
   private before: NpcState | null = null;
+  /** The same, if somebody said what. */
+  private then: NpcState | null = null;
   /** Seconds left of a clip that plays once. */
   private left = Infinity;
   private speed: number | null = null;
@@ -63,9 +65,9 @@ export class NpcAnimation {
 
   /**
    * Changes to a state. False, and nothing changes, if the model has no clip for it. A REACTION plays once and goes
-   * back to the state before; asked for again, it starts over.
+   * back to the state before, or to `then`; asked for again, it starts over.
    */
-  enter(state: NpcState, fade = FADE): boolean {
+  enter(state: NpcState, fade = FADE, then: NpcState | null = null): boolean {
     const clip = this.clips.get(CLIP_OF[state]);
     if (!clip) return false;
     const once = notesOf(clip).loop === false;
@@ -75,6 +77,7 @@ export class NpcAnimation {
     const share = from ? from.time / from.getClip().duration : 0;
     if (once) {
       if (state !== shown) this.before = shown;
+      this.then = then;
       this.left = clip.duration - fade;
     } else this.left = Infinity;
     this.blend.begin(shown ? fade : 0);
@@ -92,6 +95,13 @@ export class NpcAnimation {
     return ((clip && notesOf(clip).speed) ?? 0) * this.stride;
   }
 
+  /** Seconds that the clip of a state shows, or 0 without one. One that plays once gives way just before its end. */
+  lengthOf(state: NpcState): number {
+    const clip = this.clips.get(CLIP_OF[state]);
+    if (!clip) return 0;
+    return notesOf(clip).loop === false ? clip.duration - FADE : clip.duration;
+  }
+
   /** Lets the steps keep time with the ground. speed: units a second, or null for the pace the clips are drawn in. */
   moveAt(speed: number | null): void {
     this.speed = speed;
@@ -100,7 +110,7 @@ export class NpcAnimation {
 
   update(dt: number): void {
     this.left -= dt;
-    if (this.left <= 0) this.enter(this.before ?? 'IDLE');
+    if (this.left <= 0) this.enter(this.then ?? this.before ?? 'IDLE');
     this.blend.undo();
     this.animator.update(dt);
     this.blend.apply(dt);

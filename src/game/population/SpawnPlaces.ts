@@ -1,3 +1,4 @@
+import type { NpcAiConfig } from '../config/npcAi';
 import type { PopulationConfig } from '../config/population';
 import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
@@ -11,6 +12,10 @@ export const ROOM = 0.7;
 const CLEAR = 1.3;
 /** People look up to this far to either side of where their zone faces. */
 const TURN = 1.1;
+/** Points looked at for a whole route. */
+const LEG_TRIES = 24;
+/** Between two looks along a leg. */
+const BIT = 0.3;
 
 /** Where somebody appears, standing on the ground. */
 export interface SpawnPlace extends Point {
@@ -86,7 +91,7 @@ export class SpawnPlaces {
 
   constructor(
     zones: readonly SpawnZone[],
-    private readonly ground: Ground,
+    readonly ground: Ground,
     /** What must stay free, such as hiding places. */
     private readonly keepClear: readonly Point[],
   ) {
@@ -142,6 +147,31 @@ export class SpawnPlaces {
       }
     }
     return { place: null, misses };
+  }
+
+  /**
+   * Points to walk between within a zone, beginning at a place, each in a straight line and with free ground from the
+   * last. Fewer than two where there is no room for that.
+   */
+  route(from: SpawnPlace, { patrolStops, legMin, legMax }: NpcAiConfig, random: Rng): Point[] {
+    const stops: Point[] = [{ x: from.x, z: from.z }];
+    const squares = this.prepared.find(({ zone }) => zone.name === from.zone)?.squares ?? [];
+    for (let i = 0; i < LEG_TRIES && squares.length && stops.length <= patrolStops; i++) {
+      const last = stops[stops.length - 1];
+      const next = squares[Math.floor(random() * squares.length)];
+      const leg = Math.hypot(next.x - last.x, next.z - last.z);
+      if (leg >= legMin && leg <= legMax && this.freeBetween(last, next, leg)) stops.push(next);
+    }
+    return stops;
+  }
+
+  private freeBetween(a: Point, b: Point, length: number): boolean {
+    const bits = Math.ceil(length / BIT);
+    for (let i = 1; i < bits; i++) {
+      const k = i / bits;
+      if (!this.free({ x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k })) return false;
+    }
+    return true;
   }
 
   private squaresOf({ x0, x1, z0, z1 }: SpawnZone): Point[] {

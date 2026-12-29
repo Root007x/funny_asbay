@@ -142,7 +142,7 @@ test.describe('the population of the street', () => {
         if (e.type === 'spawn' && ahead(e.x, e.z)) seen.push(`${e.id} came`);
         if (e.type !== 'despawn') return;
         sentHome++;
-        const { x, z } = population.byId(e.id)!.place;
+        const { x, z } = population.byId(e.id)!.body;
         if (ahead(x, z)) seen.push(`${e.id} went`);
       });
       const far: number[] = [];
@@ -157,7 +157,7 @@ test.describe('the population of the street', () => {
         cameraRig.snapTo(player, 1);
         cameraRig.face(x > 0 ? -Math.PI / 2 : Math.PI / 2);
         step(60 * 30, false);
-        far.push(Math.max(...population.npcs.map((n) => Math.hypot(n.place.x - x, n.place.z - z))));
+        far.push(Math.max(...population.npcs.map((n) => Math.hypot(n.body.x - x, n.body.z - z))));
       }
       return { seen, sentHome, far, count: population.count };
     });
@@ -242,7 +242,9 @@ test.describe('the population of the street', () => {
     test.info().annotations.push({ type: 'heaviest', description: JSON.stringify(heaviest) });
     console.log('heaviest view', heaviest);
     expect(heaviest.calls).toBeLessThan(230);
-    expect(heaviest.triangles).toBeLessThan(460_000);
+    // The street alone stays below 380,000, see street.spec.ts. People walk about, so at worst all eight are near, with
+    // 20,000 each on average.
+    expect(heaviest.triangles).toBeLessThan(540_000);
   });
 
   test('gives back what it took from the graphics card, run after run', async ({ page }) => {

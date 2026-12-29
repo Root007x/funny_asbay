@@ -27,6 +27,8 @@ function createGame(): Game | null {
       void import('../game/debug/PopulationDebug').then((m) =>
         m.installPopulationDebug(game, element('bubbles'), options.spawns),
       );
+    if (options.ai || options.debug)
+      void import('../game/debug/AiDebug').then((m) => m.installAiDebug(game, element('bubbles'), options.ai));
     if (options.npcs)
       void import('../game/debug/NpcTestArea').then((m) => m.installNpcTestArea(game, element('bubbles')));
     return game;

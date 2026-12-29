@@ -64,9 +64,12 @@ export class NpcCharacter {
     return this.animation.state;
   }
 
-  /** Shows a state, with the face that goes with it. False if the model has no clip for it. */
-  enter(state: NpcState, fade?: number): boolean {
-    return this.animation.enter(state, fade);
+  /**
+   * Shows a state, with the face that goes with it. False if the model has no clip for it. then: what follows a clip
+   * that plays once, instead of what was before it.
+   */
+  enter(state: NpcState, fade?: number, then?: NpcState): boolean {
+    return this.animation.enter(state, fade, then);
   }
 
   /** Where the pupils look, -1 to 1. */

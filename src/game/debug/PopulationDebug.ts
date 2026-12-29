@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { disposeTree } from '../core/disposeTree';
 import type { Game } from '../Game';
 import type { PopulationEvent } from '../population/NpcPopulation';
-import type { StreetNpc } from '../population/StreetNpc';
 import { CELL } from '../world/NavGrid';
 import type { SpawnZone } from '../world/spawnZones';
+import { NpcTags } from './NpcTags';
 
 /** Shows or hides the view. Works only where installPopulationDebug() was called. */
 const KEY = 'KeyZ';
@@ -34,13 +34,14 @@ export class PopulationDebug {
   private stop: (() => void) | null = null;
   private last: string[] = [];
   private nextLook = 0;
-  private readonly tags = new Map<StreetNpc, HTMLElement>();
-  private readonly projected = new THREE.Vector3();
+  private readonly tags: NpcTags;
 
   constructor(
     private readonly game: Game,
     private readonly container: HTMLElement,
-  ) {}
+  ) {
+    this.tags = new NpcTags(game, container, 'population-tag', 0.45);
+  }
 
   toggle(): void {
     if (this.group) this.hide();
@@ -76,7 +77,6 @@ export class PopulationDebug {
     this.group.removeFromParent();
     disposeTree(this.group);
     this.panel?.remove();
-    for (const tag of this.tags.values()) tag.remove();
     this.tags.clear();
     this.group = this.panel = this.stop = null;
   }
@@ -84,7 +84,7 @@ export class PopulationDebug {
   /** Call it once a frame; it does nothing while hidden. */
   update(): void {
     if (!this.group) return;
-    this.moveTags();
+    this.tags.update((npc) => npc.id);
     const now = performance.now() / 1000;
     if (now < this.nextLook) return;
     this.nextLook = now + EVERY;
@@ -101,31 +101,6 @@ export class PopulationDebug {
       `characters: ${list(variants)}`,
       ...this.last,
     ].join('\n');
-  }
-
-  private moveTags(): void {
-    const { population, stage } = this.game;
-    const { npcs } = population;
-    for (const [npc, tag] of this.tags) {
-      if (npcs.includes(npc)) continue;
-      tag.remove();
-      this.tags.delete(npc);
-    }
-    for (const npc of npcs) {
-      let tag = this.tags.get(npc);
-      if (!tag) {
-        tag = document.createElement('div');
-        tag.className = 'figure-name npc-name population-tag panel';
-        tag.textContent = npc.id;
-        this.container.append(tag);
-        this.tags.set(npc, tag);
-      }
-      const { x, y, z } = npc.character.root.position;
-      const p = this.projected.set(x, y + npc.character.height + 0.45, z).project(stage.camera);
-      tag.hidden = p.z > 1;
-      tag.style.left = `${(p.x * 0.5 + 0.5) * innerWidth}px`;
-      tag.style.top = `${(0.5 - p.y * 0.5) * innerHeight}px`;
-    }
   }
 
   private frame({ x0, x1, z0, z1 }: SpawnZone, color: THREE.Color): THREE.LineSegments {
