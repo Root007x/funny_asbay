@@ -3,8 +3,8 @@
 Six made-up people, each a rigged `.glb` in `public/models/npc`. Nobody real is meant. No artist made them and nothing
 was downloaded: the scripts in `tools/character` build them in code, like the player ([player-model.md](player-model.md)).
 
-They stand and walk about in the street; see [the population](#the-population) and [the mind](#the-mind). **They have
-no senses yet**, one can walk through them, and the broom does not hit them. The people who run about in the chase are still the simple figures.
+They stand and walk about in the street; see [the population](#the-population) and [the mind](#the-mind). They
+[notice the player](#the-senses). One can walk through them, and the broom does not hit them. The people who run about in the chase are still the simple figures.
 
 | Id | Name | Looks | Hairstyles | Accessories |
 | --- | --- | --- | --- | --- |
@@ -140,13 +140,14 @@ asks each once in every step. Nothing else does.
 | --- | --- | --- | --- | --- |
 | `IDLE` | Stands | `idle` | After 4 to 11 seconds in `PATROL`, if there is a route | `PATROL`, `ALERT`, `REACT` |
 | `PATROL` | Walks its route | `walk` | At the end of the route, or when something is in the way: `IDLE` | `IDLE`, `ALERT`, `REACT` |
-| `ALERT` | Stops, startled | `reaction` | With the clip, in `alertNext` (`IDLE`) | `PANIC`, `FLEE`, `IDLE` |
+| `ALERT` | Stops, startled | `reaction` | Once calm again, but not before the clip: `alertNext` (`IDLE`) | `PANIC`, `FLEE`, `IDLE` |
 | `PANIC` | Panics on the spot | `panic` | When told | `FLEE`, `HIDE`, `REACT` |
 | `FLEE` | Runs on the spot | `run` | When told | `HIDE`, `PANIC`, `REACT`, `IDLE` |
 | `HIDE` | Crouches | `hide` | When told | `ALERT`, `FLEE`, `IDLE` |
 | `REACT` | A short start | `reaction` | With the clip, in the state before if the table allows it, else `IDLE` | `IDLE`, `PANIC`, `FLEE` |
 
-**Only `IDLE` and `PATROL` come about by themselves.** The others wait for senses, ways to escape and hits:
+`IDLE` and `PATROL` come about by themselves, `ALERT` and `PANIC` when they notice the player. **The others wait** for
+ways to escape, hiding places and hits:
 
 ```ts
 npc.brain.request('ALERT', { next: 'PANIC' }); // false if the table or the cooldown is against it
@@ -160,7 +161,7 @@ const stop = game.population.onState((e) => e.type === 'change' && e.to === 'PAN
 - A refused change changes nothing. `onState` reports it with a reason: `forbidden`, `same`, `soon`, `busy` or `stopped`.
 - States keep nothing themselves; what differs lies in the context. `context.data` holds the order of each state.
 - If a model lacks a clip, the next one in `shows` is played, and without any the figure goes on as before.
-- `context.player()` tells where the player is. No state asks yet.
+- `context.player()` tells where the player is, or `null` between two runs. `context.senses` is what they noticed.
 - A route is made when somebody appears: up to three points in their zone, in straight lines over free ground. Where
   there is no room for one, they stay where they are. This finds no ways round anything.
 - The mind of somebody who is about to go is stopped at once, and answers every request with `false`.
@@ -169,6 +170,54 @@ const stop = game.population.onState((e) => e.type === 'change' && e.to === 'PAN
 
 **To look at it,** open `?ai=1`. Over each head are number, state, seconds in it and the state before; changes and
 refusals go to the console. **X** leads everybody through all states, with one refusal on the way, **B** hides the view.
+Meanwhile they do not notice the player.
+
+## The senses
+
+Everybody has `NpcSenses` (`npc.brain.context.senses`) of their own. They only notice; `NpcAiConfig.notices` says which
+state that leads to. They read the player and change nothing about the chase.
+
+| File | What it does |
+| --- | --- |
+| `config/npcSenses.ts` | All numbers: `NPC_SENSES` for everybody, `SENSES_OF` for what differs by character |
+| `ai/NpcSenses.ts` | Range, angle, awareness and events of one person |
+| `ai/LineOfSight.ts` | One `THREE.Raycaster` for all, and what blocks the view |
+| `world/sightBlockers.ts` | Which shapes of the street do, and the large things of random events |
+| `debug/SensesDebug.ts` | The view with `?senses=1` |
+
+A look goes through these, the cheapest first, and ends at the first that fails:
+
+1. **Range:** `range` (12 to 18), or `alertRange` in every state but `IDLE` and `PATROL`; never above `maxRange`.
+2. **Angle:** `fov` (100 to 120 degrees) around the way they face, by a dot product. Within `closeRange` on every side.
+3. **Line of sight:** one ray from the eyes to the player's chest.
+
+They look every 0.15 seconds, each at a different moment, and less often the farther away the player is, but never too
+late for a sprinter. Awareness changes in every step: up by `rise` a second while the player is seen, twice as fast when
+close and half as fast at the end of the range, and down by `fall` a second otherwise.
+
+| Awareness | Level | Leads to |
+| --- | --- | --- |
+| 0 to 20 | `UNAWARE` | |
+| 21 to 50 | `SUSPICIOUS` | `IDLE` or `PATROL` to `ALERT` |
+| 51 to 80 | `ALERT` | |
+| 81 to 100 | `FULLY_AWARE` | `ALERT` to `PANIC` |
+
+```ts
+const stop = game.population.onSense((e) => e.type === 'PLAYER_CLOSE' && scream(e.id));
+npc.brain.context.senses.configure({ fov: 90 }); // for this one person
+npc.brain.context.senses.attentive = false; // looks no more, and forgets
+const letThrough = game.sight.block(mesh); // one more thing that blocks the view
+```
+
+- Events: `PLAYER_ENTERED_VISION` and `PLAYER_LEFT_VISION` are about range and angle alone, `PLAYER_VISIBLE` and
+  `PLAYER_LOST` also about what is in between. `PLAYER_CLOSE`, `AWARENESS_INCREASED` (at every 10) and
+  `AWARENESS_LEVEL_CHANGED` tell the rest. Each comes once, when something changes.
+- Everything large that goes through `put()` blocks the view with its true shape. The camera's `viewBoxes` are not used:
+  the camera may pass through much that is solid. Small things and those from `many()` never block it.
+- Nobody calms down from `PANIC`: the table has no way from there to `IDLE`, and leaving it is up to the escape.
+
+**To look at it,** open `?senses=1`: the cone is blue without the player in it, orange when something is in between, green
+when the player is seen. The ring is `closeRange`. **V** hides the view.
 
 ## Changing or adding one
 
@@ -202,7 +251,10 @@ come after everything that is always worn.
   `NpcFactory.takeBack` keep those that left and `make` use them again.
 - With 8 people the heaviest view has 430,000 to 470,000 triangles, 325,000 without. Beyond 20 units they lose their ink
   line, which is half of theirs. Raise `maximum` only with lighter versions for the distance.
-- One can walk through them, and so can the people of the chase. They stop only for each other. Things of an event may be put down where somebody stands.
+- One can walk through them, and so can the people of the chase. They stop only for each other.
+  Things of an event may be put down where somebody stands.
+- One ray to the chest decides whether the player is seen: a head over a wall is not noticed, and a gap in between can be.
+- Nobody turns toward the player, and fleeing, hiding and calming down from a panic are still to come.
 - Clothes follow the joints and are not simulated. In the deepest crouches a hem or knee presses a little into the
   ground.
 - Faces are moved by scale and position; there are no lip movements.

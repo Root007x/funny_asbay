@@ -25,6 +25,8 @@ export interface Street {
   collision: CollisionWorld;
   /** What the camera must not look through. */
   viewBoxes: readonly ViewBox[];
+  /** What people cannot see through. Never drawn. */
+  sightBlockers: readonly THREE.Object3D[];
   spots: HidingSpot[];
   /** Where the tea drinker stands at the start. */
   tea: Point;
@@ -58,6 +60,7 @@ export function buildStreet(scene: THREE.Scene, shadows: boolean, rand: Rng): St
   return {
     collision: new CollisionWorld([...s.colliders, ...outsideOf(AREAS)], s.floors),
     viewBoxes,
+    sightBlockers: s.sightBlockers,
     spots: s.spots,
     tea,
     cow,

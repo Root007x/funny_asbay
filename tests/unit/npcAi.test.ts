@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LineOfSight } from '../../src/game/ai/LineOfSight';
+import type { PlayerPlace, SenseEvent } from '../../src/game/ai/NpcSenses';
 import { STATES } from '../../src/game/ai/states';
 import { NPC_IDS } from '../../src/game/characters/npc/definitions';
 import { NpcAssets } from '../../src/game/characters/npc/NpcAssets';
@@ -38,12 +40,19 @@ let assets: NpcAssets;
 let scene: THREE.Scene;
 let events: AiEvent[];
 let player: Point;
+/** The player as those see them who look out for them. */
+let target: PlayerPlace | null;
+let sight: LineOfSight;
+let sensed: SenseEvent[];
 const all: NpcPopulation[] = [];
 beforeEach(() => {
   assets = new NpcAssets(new TestLoader(), false);
   scene = new THREE.Scene();
   events = [];
   player = { x: 0, z: 30 };
+  target = null;
+  sight = new LineOfSight();
+  sensed = [];
 });
 afterEach(() => {
   all.splice(0).forEach((p) => p.dispose());
@@ -53,13 +62,14 @@ afterEach(() => {
 
 async function open(ai: Partial<NpcAiConfig> = {}, changes: Partial<PopulationConfig> = {}, zones = SQUARE) {
   const population = new NpcPopulation(
-    { scene, player: () => player, others: () => [], sees: () => false },
+    { scene, player: () => player, others: () => [], sees: () => false, target: () => target, sight },
     new NpcFactory(assets, NPC_IDS, 0),
     new SpawnPlaces(zones, { collision, nav }, []),
     populationConfig({ seed: 1, playerGap: 5, reach: 60, despawnAt: 90, ...changes }),
     npcAiConfig(ai),
   );
   population.onState((e) => events.push(e));
+  population.onSense((e) => sensed.push(e));
   all.push(population);
   await population.initialize();
   return population;
@@ -117,6 +127,10 @@ describe('the settings of the mind', () => {
     [{ legMin: 9, legMax: 2 }, 'legMin'],
     [{ cooldown: -1 }, 'cooldown'],
     [{ reactTime: NaN }, 'reactTime'],
+    [{ notices: { HIDE: { at: 50, to: 'PANIC' } } }, 'HIDE cannot go on to PANIC'],
+    [{ notices: { IDLE: { at: 120, to: 'ALERT' } } }, 'IDLE'],
+    [{ calmAt: 30 }, 'calmAt'],
+    [{ sensesOf: { lazy: { fov: -1 } } }, 'fov'],
   ])('refuse %o', (changes, words) => {
     expect(() => npcAiConfig(changes)).toThrow(words);
   });
@@ -158,13 +172,12 @@ describe('the mind of each person', () => {
     expect(context.spawn).toBe(npc.place);
     expect(context.config.cooldown).toBe(NPC_AI.cooldown);
     expect([context.state, context.previous]).toEqual(['IDLE', null]);
-    player = { x: 3, z: 4 };
-    expect(context.player()).toEqual({ x: 3, z: 4 });
-    // Right beside the player nothing happens: nobody has senses yet.
-    player = npc.body;
+    expect(context.player()).toBeNull();
     run(population, 5);
     expect(brain.state).toBe('IDLE');
     expect(events).toEqual([]);
+    target = { x: 3, y: 0, z: 4, yaw: 1 };
+    expect(context.player()).toBe(target);
   });
 
   it('goes every way that the table allows, and no other', async () => {
@@ -537,5 +550,174 @@ describe('a patrol', () => {
     expect(Math.hypot(x - px, z - pz)).toBeGreaterThan(0.01);
     population.draw(0.5);
     expect(npc.character.root.position.z).toBeCloseTo((z + pz) / 2, 6);
+  });
+});
+
+describe('noticing the player', () => {
+  /** Somebody in the open who looks along +z, with nothing in the way until something is registered. */
+  async function watcher(kind: NpcId = 'nervous', ai: Partial<NpcAiConfig> = {}) {
+    const found = await one(kind, ai);
+    Object.assign(found.npc.body, { x: 12, z: -10, px: 12, pz: -10, y: 0, yaw: 0, pyaw: 0 });
+    const see = (distance: number, side = 0) => (target = { x: 12 + side, y: 0, z: -10 + distance, yaw: 0 });
+    /** The states they go through, with the awareness at each change. */
+    const way = (seconds: number) => {
+      const seen: [AiState | null, number][] = [];
+      run(found.population, seconds, DT, () => {
+        const { state, context } = found.brain;
+        if (seen.at(-1)?.[0] !== state) seen.push([state, context.senses.awareness]);
+      });
+      return seen;
+    };
+    return { ...found, see, way };
+  }
+
+  it('leads from IDLE to an alert and on to a panic, each at its threshold', async () => {
+    const { see, way, brain, npc } = await watcher();
+    see(9);
+    const seen = way(6);
+    expect(seen.map(([state]) => state)).toEqual(['IDLE', 'ALERT', 'PANIC']);
+    expect(seen[1][1]).toBeGreaterThanOrEqual(NPC_AI.notices.IDLE!.at);
+    expect(seen[1][1]).toBeLessThan(NPC_AI.notices.IDLE!.at + 4);
+    expect(seen[2][1]).toBeGreaterThanOrEqual(NPC_AI.notices.ALERT!.at);
+    expect(npc.character.state).toBe('PANIC');
+    // It is up to later steps what comes after that.
+    target = null;
+    way(20);
+    expect(brain.state).toBe('PANIC');
+    expect(brain.context.senses.awareness).toBe(0);
+    expect(events.filter((e) => e.type === 'refused')).toEqual([]);
+    expect(events).toHaveLength(2);
+  });
+
+  it('stops a walk', async () => {
+    const { see, way, brain, npc } = await watcher();
+    brain.followRoute([npc.body, { x: 12, z: 11 }]);
+    expect(brain.request('PATROL')).toBe(true);
+    way(0.5);
+    see(12);
+    expect(way(1.2).map(([state]) => state)).toEqual(['PATROL', 'ALERT']);
+    const { x, z } = npc.body;
+    way(0.5);
+    expect(npc.body).toMatchObject({ x, z });
+  });
+
+  it('keeps an alert going while they are still wary, and then lets them calm down', async () => {
+    const { see, way, brain } = await watcher('nervous');
+    see(9);
+    for (let i = 0; i < 120 && brain.state !== 'ALERT'; i++) way(DT);
+    expect(brain.state).toBe('ALERT');
+    way(0.2);
+    target = null;
+    const { awareness } = brain.context.senses;
+    const seen = way(20);
+    expect(seen.map(([state]) => state)).toEqual(['ALERT', 'IDLE']);
+    // Longer than the clip: awareness decides.
+    expect(brain.history.at(-1)!.after).toBeGreaterThan(1.4);
+    expect(awareness).toBeGreaterThan(21);
+    expect(seen[1][1]).toBeLessThanOrEqual(NPC_AI.calmAt);
+  });
+
+  it('does not happen after a mere glimpse', async () => {
+    const { see, way, brain } = await watcher('lazy');
+    see(9);
+    way(0.3);
+    target = null;
+    way(5);
+    expect(brain.state).toBe('IDLE');
+    expect(sensed.map((e) => e.type)).toContain('PLAYER_VISIBLE');
+    expect(events).toEqual([]);
+  });
+
+  it('does not happen through a wall, behind their back or from afar', async () => {
+    const { see, way, brain } = await watcher();
+    const shape = new THREE.BoxGeometry(20, 3, 0.3).translate(12, 1.5, -5);
+    const letGo = sight.block(new THREE.Mesh(shape, new THREE.MeshBasicMaterial()));
+    see(9);
+    way(4);
+    see(-6);
+    way(4);
+    see(30);
+    way(4);
+    expect(brain.state).toBe('IDLE');
+    expect(brain.context.senses.awareness).toBe(0);
+    see(9);
+    letGo();
+    way(4);
+    expect(brain.state).toBe('PANIC');
+  });
+
+  it('is quicker for some than for others', async () => {
+    const times: Partial<Record<NpcId, number>> = {};
+    for (const kind of NPC_IDS) {
+      const { see, way, brain, population } = await watcher(kind);
+      see(9);
+      for (times[kind] = 0; brain.state !== 'PANIC' && times[kind] < 15; times[kind] += DT) way(DT);
+      population.dispose();
+    }
+    expect(times.nervous).toBeLessThan(times.overconfident!);
+    expect(times.overconfident).toBeLessThan(times.lazy!);
+    expect(times.lazy).toBeLessThan(6);
+  });
+
+  it('waits for the cooldown without asking in vain, however fast awareness rises', async () => {
+    const { see, way, brain } = await watcher();
+    brain.context.senses.configure({ rise: 9000 });
+    see(5);
+    expect(way(1).map(([state]) => state)).toEqual(['IDLE', 'ALERT', 'PANIC']);
+    expect(brain.history.at(-1)!.after).toBeGreaterThanOrEqual(NPC_AI.cooldown);
+    expect(events.map((e) => e.type)).toEqual(['change', 'change']);
+  });
+
+  it('is up to each of them', async () => {
+    const population = await open({ patrol: false }, { initial: 3, target: 3, minimum: 3 });
+    run(population, MOMENT);
+    const [a, b, c] = population.npcs;
+    Object.assign(a.body, { x: 12, z: -10, yaw: 0 });
+    Object.assign(b.body, { x: 14, z: 4, yaw: Math.PI });
+    Object.assign(c.body, { x: 10, z: 4, yaw: 0 });
+    target = { x: 12, y: 0, z: -2, yaw: 0 };
+    run(population, 8);
+    expect([a, b, c].map((n) => n.brain.state)).toEqual(['PANIC', 'PANIC', 'IDLE']);
+    expect(new Set(sensed.map((e) => e.id))).toEqual(new Set([a.id, b.id]));
+  });
+
+  it('ends when somebody goes, even if an event is the reason', async () => {
+    const { population, npc, see, way, brain } = await watcher();
+    see(3);
+    population.onSense(() => population.remove(npc.id));
+    way(2);
+    expect(sensed).toHaveLength(1);
+    expect(brain.state).toBeNull();
+    const { rays } = sight;
+    npc.update(DT);
+    npc.brain.update(1);
+    expect(sight.rays).toBe(rays);
+    expect(population.count).toBe(0);
+  });
+
+  it('leaves alone who is told not to look, and whoever asks for states by hand', async () => {
+    const { see, way, brain, go } = await watcher();
+    see(5);
+    brain.context.senses.attentive = false;
+    way(3);
+    go('ALERT', 'FLEE', 'HIDE', 'IDLE');
+    expect(sensed).toEqual([]);
+    brain.context.senses.attentive = true;
+    way(5);
+    expect(brain.state).toBe('PANIC');
+    go('FLEE', 'HIDE');
+    way(3);
+    expect(brain.state).toBe('HIDE');
+    expect(events.filter((e) => e.type === 'refused')).toEqual([]);
+  });
+
+  it('gives times since the start of the street', async () => {
+    const { see, way, population } = await watcher();
+    const before = population.time;
+    way(1);
+    see(9);
+    way(0.5);
+    expect(sensed[0].at).toBeGreaterThan(before + 1);
+    expect(sensed[0].at).toBeLessThan(before + 1.3);
   });
 });

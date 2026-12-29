@@ -9,6 +9,7 @@ import { SignAtlas } from './SignAtlas';
 import type { SignLook } from './signPainter';
 import { createStreetMaterial, type Surface } from './surfaces';
 import type { HidingSpot } from './types';
+import { sightBlocker } from './sightBlockers';
 import { toViewBox, type ViewBox } from './viewBlockers';
 
 /** The street is merged in squares of this size, so that what is out of the picture is not drawn. */
@@ -63,7 +64,7 @@ export interface Place {
   blockRound: (x: number, z: number, r: number, o?: BlockOptions) => void;
   /** Ground that lies y higher than the place itself: paving, a step. */
   floor: (x: number, z: number, w: number, d: number, y: number) => void;
-  /** Something the camera must not enter, for shapes that do not go through put(). */
+  /** Something that neither the camera nor people look through, for shapes that do not go through put(). */
   blockView: (box: ViewBox) => void;
   /** A hiding place at x, z; whoever is there leans out by px, pz to look. */
   hide: (x: number, z: number, px: number, pz: number) => void;
@@ -84,6 +85,8 @@ export interface BuiltStreet {
   spots: HidingSpot[];
   /** Everything large that was put, for the camera. Complete once finished. */
   viewBoxes: ViewBox[];
+  /** Everything large that was put, for the eyes of people: also what the camera may pass through. */
+  sightBlockers: THREE.Mesh[];
   /** Merges everything that was put into the scene. */
   finish: () => void;
   /** Paints every sign again, once the game's own Bengali font has loaded. */
@@ -107,6 +110,7 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
   const floors: Floor[] = [];
   const spots: HidingSpot[] = [];
   const viewBoxes: ViewBox[] = [];
+  const sightBlockers: THREE.Mesh[] = [];
   const signs = new SignAtlas();
   const street = createStreetMaterial();
   /** Meshes of small things with the circle they are in. */
@@ -138,6 +142,9 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
   const placeAt = (frame: THREE.Matrix4): Place => ({
     rand,
     put(shape, color, x, y, z, o = {}) {
+      shape.computeBoundingBox();
+      const size = shape.boundingBox!.getSize(new THREE.Vector3());
+      size.multiply({ x: o.sx || 1, y: o.sy || 1, z: o.sz || 1 });
       shape.applyMatrix4(transform(x, y, z, o).premultiply(frame));
       shape.computeBoundingBox();
       const bounds = shape.boundingBox!;
@@ -146,6 +153,8 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
       (o.small ? small : large).add(shape, color, o.of ?? 'plain');
       const box = o.small || o.view === false ? null : toViewBox(bounds);
       if (box) viewBoxes.push(box);
+      const blocker = o.small ? null : sightBlocker(shape, size);
+      if (blocker) sightBlockers.push(blocker);
     },
     many(kind, x, y, z, { ry = 0, size = 1, color } = {}) {
       const [sx, sy, sz] = typeof size === 'number' ? [size, size, size] : size;
@@ -181,7 +190,12 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
       floors.push({ x0, x1, z0, z1, y: y1 });
     },
     blockView(box) {
-      viewBoxes.push(turned(frame, box));
+      const { x0, x1, y0, y1, z0, z1 } = turned(frame, box);
+      viewBoxes.push({ x0, x1, y0, y1, z0, z1 });
+      const size = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0);
+      const shape = new THREE.BoxGeometry(size.x, size.y, size.z);
+      const blocker = sightBlocker(shape.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), size);
+      if (blocker) sightBlockers.push(blocker);
     },
     hide(x, z, px, pz) {
       const spot = new THREE.Vector3(x, 0, z).applyMatrix4(frame);
@@ -212,6 +226,7 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
     floors,
     spots,
     viewBoxes,
+    sightBlockers,
     finish() {
       for (const { large, small } of squares.values()) {
         if (!large.empty) addMesh(new THREE.Mesh(large.build(), street.material), false);

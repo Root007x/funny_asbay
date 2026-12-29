@@ -1,8 +1,15 @@
-import type { NpcState } from '../characters/npc/types';
+import type { NpcId, NpcState } from '../characters/npc/types';
+import { FULL, SENSES_OF, sensesConfig, type SensesConfig } from './npcSenses';
 
 /** What can be on the mind of a street character. The states of its body, NpcState, are the clips that show them. */
 export const AI_STATES = ['IDLE', 'PATROL', 'ALERT', 'PANIC', 'FLEE', 'HIDE', 'REACT'] as const;
 export type AiState = (typeof AI_STATES)[number];
+
+/** At this much awareness of the player, on to that state. */
+export interface Notice {
+  at: number;
+  to: AiState;
+}
 
 /** How the minds of street characters work. Lengths in units, times in seconds. */
 export interface NpcAiConfig {
@@ -30,6 +37,12 @@ export interface NpcAiConfig {
   alertNext: AiState;
   /** null: as long as the clip lasts. */
   reactTime: number | null;
+  /** In which states the player is noticed, and what that leads to. In the others awareness changes nothing. */
+  notices: Readonly<Partial<Record<AiState, Notice>>>;
+  /** An alert goes on for as long as awareness is above this. */
+  calmAt: number;
+  /** How the senses of each character differ from NPC_SENSES. */
+  sensesOf: Readonly<Partial<Record<NpcId, Partial<SensesConfig>>>>;
 }
 
 export const NPC_AI: Readonly<NpcAiConfig> = {
@@ -62,14 +75,32 @@ export const NPC_AI: Readonly<NpcAiConfig> = {
   alertTime: null,
   alertNext: 'IDLE',
   reactTime: null,
+  notices: {
+    IDLE: { at: 21, to: 'ALERT' },
+    PATROL: { at: 21, to: 'ALERT' },
+    ALERT: { at: 81, to: 'PANIC' },
+  },
+  calmAt: 10,
+  sensesOf: SENSES_OF,
 };
 
-const AMOUNTS = ['cooldown', 'restMin', 'restMax', 'patrolStops', 'legMin', 'legMax', 'personalSpace'] as const;
+const AMOUNTS = [
+  'cooldown',
+  'restMin',
+  'restMax',
+  'patrolStops',
+  'legMin',
+  'legMax',
+  'personalSpace',
+  'calmAt',
+] as const;
 
 /** The usual settings with some changed. Throws when somebody could get stuck with them. */
 export function npcAiConfig(changes: Partial<NpcAiConfig> = {}): NpcAiConfig {
   const c = { ...NPC_AI, ...changes };
   const { transitions, alertNext } = c;
+  for (const senses of Object.values(c.sensesOf)) sensesConfig(senses);
+  const notices = Object.entries(c.notices) as [AiState, Notice][];
   const wrong = [
     ...AI_STATES.flatMap((from) => [
       ...transitions[from]
@@ -82,6 +113,11 @@ export function npcAiConfig(changes: Partial<NpcAiConfig> = {}): NpcAiConfig {
       (from) => !transitions[from].includes('IDLE') && `${from} cannot go back to IDLE`,
     ),
     !transitions.ALERT.includes(alertNext) && `ALERT cannot go on to ${alertNext}`,
+    ...notices.flatMap(([from, { at, to }]) => [
+      !transitions[from].includes(to) && `${from} cannot go on to ${to}`,
+      !(at > 0 && at <= FULL) && `${from} notices the player at ${at}`,
+      from !== 'ALERT' && at <= c.calmAt && `calmAt is not below what ${from} needs`,
+    ]),
     ...AMOUNTS.map((key) => !(c[key] >= 0) && `${key} is no amount`),
     ...(['alertTime', 'reactTime'] as const).map((key) => c[key] !== null && !(c[key] >= 0) && `${key} is no time`),
     c.restMin > c.restMax && 'restMin is above restMax',

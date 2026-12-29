@@ -1,13 +1,19 @@
 import type { NpcCharacter } from '../characters/npc/NpcCharacter';
 import { AI_STATES, type AiState, type NpcAiConfig } from '../config/npcAi';
+import { sensesConfig } from '../config/npcSenses';
 import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
 import type { SpawnPlace } from '../population/SpawnPlaces';
 import type { CollisionWorld } from '../world/collision/CollisionWorld';
 import { NpcMover, type NpcBody } from './NpcMover';
+import type { LineOfSight } from './LineOfSight';
+import { NpcSenses, type PlayerPlace, type SenseEvent } from './NpcSenses';
 import { StateMachine, type Change, type Refusal } from './StateMachine';
 import { STATES } from './states';
 import type { NpcAiContext, NpcOrder } from './types';
+
+/** Where the eyes of all six are, as a share of their height. */
+const EYES = 0.79;
 
 const NOTHING: NpcOrder = Object.freeze({});
 
@@ -20,14 +26,20 @@ export interface BrainParts {
   config: Readonly<NpcAiConfig>;
   collision: CollisionWorld;
   random: Rng;
-  player: () => Readonly<Point>;
+  /** null while there is no player on the street. */
+  player: () => Readonly<PlayerPlace> | null;
+  sight: LineOfSight;
+  clock: () => number;
+  /** 0 to 1, different for each, so that they do not all look in the same step. */
+  stagger: number;
   /** Whether somebody stands right ahead of this body. */
   inTheWay(body: NpcBody): boolean;
   changed(id: string, change: Change<AiState>): void;
   refused(id: string, refusal: Refusal<AiState>): void;
+  sensed(event: SenseEvent): void;
 }
 
-/** The mind of one street character: its state machine, and what the states have to work with. */
+/** The mind of one street character: its state machine, its senses, and what the states have to work with. */
 export class NpcBrain {
   readonly context: NpcAiContext;
   private readonly machine: StateMachine<AiState, NpcAiContext>;
@@ -40,6 +52,12 @@ export class NpcBrain {
     const previous = () => this.previous;
     this.context = {
       ...{ id, character, body, spawn, config, random, player },
+      senses: new NpcSenses({
+        ...{ id, body, player, state, eyes: character.height * EYES },
+        ...{ sight: parts.sight, clock: parts.clock, stagger: parts.stagger },
+        config: sensesConfig(config.sensesOf[character.definition.id]),
+        tell: (event) => parts.sensed(event),
+      }),
       mover: new NpcMover(body, character.animation, parts.collision, () => parts.inTheWay(body)),
       patrol: { stops: [], next: 0, way: 1 },
       data: Object.fromEntries(AI_STATES.map((name) => [name, NOTHING])) as Record<AiState, NpcOrder>,
@@ -110,11 +128,24 @@ export class NpcBrain {
 
   /** Only StreetNpc calls it, once in every step. */
   update(dt: number): void {
+    this.context.senses.update(dt);
+    this.notice();
     this.machine.update(dt);
   }
 
   /** Ends it for good: no update and no request does anything afterwards. */
   stop(): void {
+    this.context.senses.stop();
     this.machine.stop();
+  }
+
+  /** Goes on to what their awareness of the player leads to, if the table and the cooldown allow it. */
+  private notice(): void {
+    const { state, context } = this;
+    const { senses, config } = context;
+    const notice = state && config.notices[state];
+    if (!notice || !senses.attentive || senses.awareness < notice.at) return;
+    // Asking first keeps what is not allowed yet from being reported in every step.
+    if (this.can(notice.to)) this.request(notice.to);
   }
 }

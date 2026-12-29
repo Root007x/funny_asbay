@@ -4,6 +4,7 @@ import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
 import type { SpawnPlace } from '../population/SpawnPlaces';
 import type { NpcBody, NpcMover } from './NpcMover';
+import type { NpcSenses, PlayerPlace } from './NpcSenses';
 import type { State } from './StateMachine';
 
 /** What goes with a state for this one time. Each state reads only what concerns it. */
@@ -38,8 +39,10 @@ export interface NpcAiContext {
   readonly config: Readonly<NpcAiConfig>;
   /** Where they appeared, and in which zone. */
   readonly spawn: SpawnPlace;
-  /** Where the player is. For senses, later: no state asks yet. */
-  readonly player: () => Readonly<Point>;
+  /** The one player there is, or null while they are not on the street. */
+  readonly player: () => Readonly<PlayerPlace> | null;
+  /** What they have noticed of the player. */
+  readonly senses: NpcSenses;
   /** Their own chances. */
   readonly random: Rng;
   readonly patrol: PatrolRoute;

@@ -31,7 +31,7 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | `scenes` | Title, play, pause, and `figures` for looking at the models |
 | `input`, `player`, `npc` | The keys and stick, the player, everybody who runs away |
 | `world` | The street by district, walls, path finding: [street.md](street.md) |
-| `debug` | The views of the collision shapes, of the population and of their minds, and the test area for street characters; loaded only when asked for |
+| `debug` | The views of the collision shapes, of the population, of their minds and senses, and the test area for street characters; loaded only when asked for |
 | `assets` | Loads models from files |
 | `characters` | The cast, their bodies, faces and animation clips. The player's comes from a file: [player-model.md](player-model.md) |
 | `characters/npc` | Six street characters from files: [npc-characters.md](npc-characters.md) |
@@ -42,7 +42,7 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | `events/props` | The things that events bring |
 | `effects`, `audio`, `dialogue` | Puffs and bubbles, sound made in code, all spoken lines |
 | `config/tuning.ts` | Every number that changes how the game feels |
-| `config/population.ts`, `config/npcAi.ts` | The numbers of the population and of their minds |
+| `config/population.ts`, `config/npcAi.ts`, `config/npcSenses.ts` | The numbers of the population, their minds and senses |
 
 A system gets the others through `GameContext`. Events see only `EventWorld`, a smaller set.
 
@@ -73,11 +73,12 @@ last two steps. `core/disposeTree.ts` frees whatever a tree of objects keeps in 
 | `?population=<n>` | That many people stand about, at most 12. 0: none, and their models are not loaded |
 | `?spawns=1` | Shows where they appear, their numbers and what happens; also in the console. Z hides it |
 | `?ai=1` | Shows what is on their minds; also in the console. X: all states in turn, B hides it |
+| `?senses=1` | Shows what they see of the player and how aware they are; also in the console. V hides it |
 | `?event=<id>` | That event comes first |
 | `?seed=<n>` | The same chances every time |
 | `?touch=1` | Phone controls anywhere |
 | `?render=cheap` | Small and without shadows |
-| `?debug=1` | `window.game` for the console; C shows the collision shapes, Z the spawn zones, B the minds |
+| `?debug=1` | `window.game` for the console; C shows the collision shapes, Z the spawn zones, B the minds, V the senses |
 | `?collision=1` | The same, with the collision shapes shown from the start |
 | `?manual=1` | The loop stands still; `window.game.step(n)` moves it |
 

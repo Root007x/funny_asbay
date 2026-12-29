@@ -76,6 +76,11 @@ export class Player implements PlayerBody {
     return this.body;
   }
 
+  /** Whether there is a player to see: not between two runs. */
+  get onStreet(): boolean {
+    return this.body !== null;
+  }
+
   /** Steps onto the street, forgetting the last run. */
   enter(at: Point, yaw: number): void {
     this.leave();

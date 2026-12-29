@@ -9,9 +9,14 @@ import { StreetNpc } from './StreetNpc';
 
 /** Nobody starts in step with anybody else. */
 const HEAD_START = 4;
+/** Multiples of the golden ratio, without what is before the point, lie evenly spread however many there are. */
+const GOLDEN = 0.618034;
 
 /** What the minds of people need from around them. */
-export type Surroundings = Pick<BrainParts, 'config' | 'collision' | 'player' | 'inTheWay' | 'changed' | 'refused'>;
+export type Surroundings = Pick<
+  BrainParts,
+  'config' | 'collision' | 'player' | 'sight' | 'clock' | 'inTheWay' | 'changed' | 'refused' | 'sensed'
+>;
 
 /** Puts people together out of what NpcAssets has: chooses who, dresses them and stands them in their place. */
 export class NpcFactory {
@@ -57,7 +62,15 @@ export class NpcFactory {
       const { x, y, z, yaw } = place;
       const body = { x, y, z, yaw, px: x, py: y, pz: z, pyaw: yaw };
       const chances = mulberry(Math.floor(random() * 2 ** 32));
-      const brain = new NpcBrain({ ...around, id, character, body, spawn: place, random: chances });
+      const brain = new NpcBrain({
+        ...around,
+        id,
+        character,
+        body,
+        spawn: place,
+        random: chances,
+        stagger: (this.made * GOLDEN) % 1,
+      });
       const npc = new StreetNpc(id, character, place, body, brain);
       npc.draw(1);
       brain.start();

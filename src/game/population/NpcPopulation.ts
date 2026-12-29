@@ -1,5 +1,7 @@
 import type * as THREE from 'three';
+import type { LineOfSight } from '../ai/LineOfSight';
 import type { NpcBody } from '../ai/NpcMover';
+import type { PlayerPlace, SenseEvent } from '../ai/NpcSenses';
 import type { Change, Refusal } from '../ai/StateMachine';
 import type { NpcId } from '../characters/npc/types';
 import { npcAiConfig, type AiState, type NpcAiConfig } from '../config/npcAi';
@@ -13,8 +15,12 @@ import type { StreetNpc } from './StreetNpc';
 /** What the population may know of the game around it. It changes nothing there except the scene. */
 export interface PopulationHost {
   readonly scene: THREE.Object3D;
-  /** Whoever the population is there for. */
+  /** Whoever the population is there for: people come and go by where they are. */
   player(): Point;
+  /** The same player as somebody to notice, or null while they are not on the street. */
+  target(): Readonly<PlayerPlace> | null;
+  /** What people cannot see through. */
+  readonly sight: LineOfSight;
   /** Other people it must not stand on. */
   others(): readonly Point[];
   /** Whether the player might see what happens at a place. */
@@ -52,11 +58,13 @@ export class NpcPopulation {
   private readonly people = new Map<string, StreetNpc>();
   private readonly listeners = new Set<(event: PopulationEvent) => void>();
   private readonly stateListeners = new Set<(event: AiEvent) => void>();
+  private readonly senseListeners = new Set<(event: SenseEvent) => void>();
   private readonly around: Surroundings;
   private random: Rng = mulberry(0);
   /** Counts the starts, so that one that was called off is recognised. */
   private session = 0;
   private opened = false;
+  private clock = 0;
   private disposed = false;
   /** Those who were asked for and have not come yet. */
   private wanted = 0;
@@ -75,16 +83,24 @@ export class NpcPopulation {
     this.around = {
       config: ai,
       collision: places.ground.collision,
-      player: () => host.player(),
+      player: () => host.target(),
+      sight: host.sight,
+      clock: () => this.clock,
       inTheWay: (body) => this.inTheWay(body),
       changed: (id, change) => this.tellState({ type: 'change', id, ...change }),
       refused: (id, refusal) => this.tellState({ type: 'refused', id, ...refusal }),
+      sensed: (event) => this.tellSense(event),
     };
   }
 
   /** Whether people come by themselves: from the end of initialize() until clear(). */
   get open(): boolean {
     return this.opened;
+  }
+
+  /** Seconds since the last initialize(). */
+  get time(): number {
+    return this.clock;
   }
 
   /** Everybody who is out and not about to go. A new list each time. */
@@ -126,6 +142,7 @@ export class NpcPopulation {
     const { seed, initial, interval, sweepEvery } = this.config;
     this.random = mulberry(seed ?? Date.now());
     this.opened = true;
+    this.clock = 0;
     this.wanted = initial;
     this.nextSpawn = interval;
     this.nextSweep = sweepEvery;
@@ -161,6 +178,7 @@ export class NpcPopulation {
   /** Call it in every step of the game. */
   update(dt: number): void {
     if (!this.opened) return;
+    this.clock += dt;
     for (const npc of this.people.values()) {
       if (npc.life === 'DESPAWNING') this.finish(npc);
       else npc.update(dt);
@@ -184,6 +202,12 @@ export class NpcPopulation {
   onState(listener: (event: AiEvent) => void): () => void {
     this.stateListeners.add(listener);
     return () => this.stateListeners.delete(listener);
+  }
+
+  /** Calls back for what anybody notices of the player. Call the result to stop. */
+  onSense(listener: (event: SenseEvent) => void): () => void {
+    this.senseListeners.add(listener);
+    return () => this.senseListeners.delete(listener);
   }
 
   /** Puts everybody between their last two steps. alpha: how far. */
@@ -210,6 +234,7 @@ export class NpcPopulation {
     this.clear();
     this.listeners.clear();
     this.stateListeners.clear();
+    this.senseListeners.clear();
   }
 
   // ---- Private
@@ -315,6 +340,10 @@ export class NpcPopulation {
 
   private tellState(event: AiEvent): void {
     for (const listener of this.stateListeners) listener(event);
+  }
+
+  private tellSense(event: SenseEvent): void {
+    for (const listener of this.senseListeners) listener(event);
   }
 
   /** Whether somebody of the population stands close ahead of a body. */

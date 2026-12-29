@@ -29,6 +29,10 @@ function createGame(): Game | null {
       );
     if (options.ai || options.debug)
       void import('../game/debug/AiDebug').then((m) => m.installAiDebug(game, element('bubbles'), options.ai));
+    if (options.senses || options.debug)
+      void import('../game/debug/SensesDebug').then((m) =>
+        m.installSensesDebug(game, element('bubbles'), options.senses),
+      );
     if (options.npcs)
       void import('../game/debug/NpcTestArea').then((m) => m.installNpcTestArea(game, element('bubbles')));
     return game;

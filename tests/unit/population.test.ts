@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NPC_DEFINITIONS, NPC_IDS } from '../../src/game/characters/npc/definitions';
+import { LineOfSight } from '../../src/game/ai/LineOfSight';
 import { NpcAssets } from '../../src/game/characters/npc/NpcAssets';
 import type { NpcId } from '../../src/game/characters/npc/types';
 import { crowdOf, POPULATION, populationConfig, type PopulationConfig } from '../../src/game/config/population';
@@ -224,7 +225,7 @@ describe('the population', () => {
 
   const make = (changes: Partial<PopulationConfig> = {}) => {
     const population = new NpcPopulation(
-      { scene, player: () => player, others: () => [], sees: () => seen },
+      { scene, player: () => player, others: () => [], sees: () => seen, target: () => null, sight: new LineOfSight() },
       new NpcFactory(assets, NPC_IDS, 0),
       new SpawnPlaces(ZONES, { collision, nav }, []),
       populationConfig({ seed: 1, ...changes }),

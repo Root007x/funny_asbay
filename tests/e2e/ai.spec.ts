@@ -24,6 +24,10 @@ test.describe('the minds of the street characters', () => {
       const seen = { minds: new Set(npcs.map((n) => n.brain)).size, bad: [] as string[], walkers: new Set<string>() };
       const refused: string[] = [];
       population.onState((e) => e.type === 'refused' && refused.push(`${e.id} ${e.to} ${e.reason}`));
+      // Left alone: senses.spec.ts is about noticing the player.
+      const ignore = () => population.npcs.forEach((n) => (n.brain.context.senses.attentive = false));
+      ignore();
+      population.on((e) => e.type === 'spawn' && ignore());
       let nearest = 99;
       for (let i = 0; i < 60 * 60; i++) {
         window.game!.step(1, false);
@@ -53,24 +57,6 @@ test.describe('the minds of the street characters', () => {
     expect(found.nearest).toBeGreaterThan(0.8);
     expect(found.off).toBe(0);
     noErrors();
-  });
-
-  test('do not notice the player', async ({ page }) => {
-    await openStreet(page, 4);
-    const states = await page.evaluate(() => {
-      const { player, population } = window.game!.game;
-      const [npc] = population.npcs;
-      const seen = new Set<string | null>();
-      for (let i = 0; i < 600; i++) {
-        const { x, z } = npc.body;
-        Object.assign(player, { x, z, px: x, pz: z });
-        if (i % 60 === 0) window.game!.press('KeyF');
-        window.game!.step(1, false);
-        seen.add(npc.brain.state);
-      }
-      return [...seen];
-    });
-    expect(states.filter((s) => s !== 'IDLE' && s !== 'PATROL')).toEqual([]);
   });
 
   test('go through every state with X, each with its own clip, and refuse what is not allowed', async ({ page }) => {

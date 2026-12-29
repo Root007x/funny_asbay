@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import { LineOfSight } from './ai/LineOfSight';
 import { CAST } from './characters/cast';
 import { ModelLoader } from './assets/ModelLoader';
 import { PersonPool } from './characters/PersonPool';
@@ -45,6 +46,7 @@ import { buildStreet, type Street } from './world/buildStreet';
 import { FONT_FAMILY } from './world/fonts';
 import { NavGrid } from './world/NavGrid';
 import { AREAS, hullOf } from './world/areas';
+import { EventBlockers } from './world/sightBlockers';
 import { SPAWN_ZONES } from './world/spawnZones';
 import { createGameStore, type FrameValues, type GameStore } from '../store/gameStore';
 
@@ -80,6 +82,8 @@ export class Game implements GameContext {
   readonly random: SeededRandom;
   readonly street: Street;
   readonly nav: NavGrid;
+  /** What the street characters can see past, and what not. */
+  readonly sight = new LineOfSight();
   readonly input: InputController;
   readonly people: PersonPool;
   readonly models = new ModelLoader();
@@ -126,6 +130,7 @@ export class Game implements GameContext {
     const decor = mulberry(DECOR_SEED);
     this.street = buildStreet(scene, shadows, decor);
     const { collision } = this.street;
+    this.sight.block(...this.street.sightBlockers, new EventBlockers(() => this.events.solids));
     this.nav = new NavGrid(hullOf(AREAS), (x, z) => collision.solidAt(x, z, PLAYER_RADIUS));
     this.nav.seal(PLAYER_START);
     this.nav.settle([...this.street.spots, this.street.tea], PLAYER_START);
@@ -414,7 +419,7 @@ export class Game implements GameContext {
     else void this.population.preload();
   }
 
-  /** The people who stand about. They are told about the chase and cannot change it. */
+  /** The people who stand about. They see the player and cannot change the chase. */
   private settlePeople(): NpcPopulation {
     const { street, nav, options } = this;
     const changes = { seed: options.seed };
@@ -422,6 +427,8 @@ export class Game implements GameContext {
       {
         scene: this.stage.scene,
         player: () => this.player,
+        target: () => (this.player.onStreet ? this.player : null),
+        sight: this.sight,
         others: () => [...this.crowd.npcs, ...this.events.actors],
         sees: (at) => inSight(this.player, this.cameraRig.heading, at),
       },

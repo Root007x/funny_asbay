@@ -9,8 +9,8 @@ const KEY = 'KeyB';
 const SEQUENCE_KEY = 'KeyX';
 
 /**
- * One change after another, for looking at them: nobody has senses yet, so nothing else brings them about. HIDE to PANIC
- * is not in the table and is refused.
+ * One change after another, for looking at them: only ALERT and PANIC come about by themselves. HIDE to PANIC is not in
+ * the table and is refused.
  */
 export const SEQUENCE: readonly AiState[] = [
   'ALERT',
@@ -70,9 +70,12 @@ export class AiDebug {
     this.tags.clear();
   }
 
-  /** Leads everybody who is out through the sequence, each in their own time. */
+  /** Leads everybody who is out through the sequence, each in their own time. Meanwhile they do not notice the player. */
   play(): void {
-    for (const npc of this.game.population.npcs) this.parts.set(npc, 0);
+    for (const npc of this.game.population.npcs) {
+      this.parts.set(npc, 0);
+      npc.brain.context.senses.attentive = false;
+    }
   }
 
   /** Call it once a frame. */
@@ -86,9 +89,13 @@ export class AiDebug {
 
   private lead(npc: StreetNpc, part: number): void {
     const { brain } = npc;
-    if (npc.life !== 'ACTIVE' || part >= SEQUENCE.length) this.parts.delete(npc);
+    if (npc.life !== 'ACTIVE' || part >= SEQUENCE.length) {
+      this.parts.delete(npc);
+      brain.context.senses.attentive = true;
+      return;
+    }
     // A reaction finds its own way back; that is a part of what there is to see.
-    else if (brain.elapsed >= HOLD && brain.state !== 'REACT') {
+    if (brain.elapsed >= HOLD && brain.state !== 'REACT') {
       brain.request(SEQUENCE[part]);
       this.parts.set(npc, part + 1);
     }
