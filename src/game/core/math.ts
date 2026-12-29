@@ -33,3 +33,6 @@ export function turnToward(o: { yaw: number }, angle: number, rate: number, dt: 
   if (d < 0) d += TAU;
   o.yaw += (d - Math.PI) * (1 - Math.exp(-rate * dt));
 }
+
+/** A whole number in Bengali digits. */
+export const toBengali = (n: number): string => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);

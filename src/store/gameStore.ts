@@ -32,6 +32,8 @@ export interface GameSnapshot {
   cheer: string;
   news: string;
   hint: string;
+  /** The big name to be found, and where to look. */
+  wanted: string;
   event: EventCardState | null;
   ribbon: RibbonState | null;
   /** What the arrow at the edge of the screen points to. */
@@ -61,6 +63,7 @@ export const createGameStore = (initial: Pick<GameSnapshot, 'touch' | 'muted'>):
     cheer: '',
     news: '',
     hint: '',
+    wanted: '',
     event: null,
     ribbon: null,
     arrow: null,

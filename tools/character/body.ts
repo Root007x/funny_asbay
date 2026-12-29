@@ -12,7 +12,6 @@ import {
   grow,
   lerp,
   pair,
-  shell,
   smoothstep,
   sphere,
   union,
@@ -42,15 +41,16 @@ export interface Part {
 
 const SKIN = '#b9783f';
 const HAIR = '#1f1420';
-const SHIRT = '#ffcf1c';
-const TRIM = '#ff7f1a';
-const LUNGI = '#1c69cc';
-const LUNGI_LIGHT = '#eef3ff';
-const LUNGI_DARK = '#0f3f88';
-const RED = '#e02239';
-const CREAM = '#fff4dc';
-const LEATHER = '#6e3418';
-const SOLE = '#3a1d12';
+const HAIR_GREY = '#8b8792';
+const SUIT = '#22304f';
+const SUIT_DARK = '#152038';
+const SHIRT = '#ffffff';
+const TIE = '#d9b23c';
+const TROUSERS = '#1d2740';
+const BELT = '#141018';
+const FRAME = '#59606e';
+const SHOE = '#17131a';
+const SOLE = '#0b090c';
 
 const only =
   (joint: JointName): Part['weights'] =>
@@ -81,7 +81,7 @@ const face = union(
   cut(
     0.07,
     union(0.16, skull, jaw, pair(sphere([0.19, 1.545, 0.19], 0.135))),
-    pair(sphere([eyeAt[0], eyeAt[1], 0.455], 0.12)),
+    pair(sphere([eyeAt[0], eyeAt[1], 0.47], 0.1)),
   ),
   nose,
   sphere([0, 1.375, 0.185], 0.06),
@@ -95,52 +95,61 @@ export function faceDepth(x: number, y: number): number {
   return z;
 }
 
-// The band is tied round the head, higher in front than at the back.
-const BAND_TILT: Vec = [0, 1, -0.2];
-const bandHeight = below([0, 1.905, 0], BAND_TILT);
-const roundHead = union(0.1, skull, ellipsoid([0, 1.72, -0.04], [0.405, 0.4, 0.375]));
-const headband = both(0.02, shell(roundHead, 0.026, 0.05), (x, y, z) => Math.abs(bandHeight(x, y, z)) - 0.058);
-
-const tuft = (from: Vec, mid: Vec, to: Vec, r: number): Sdf => chain([from, mid, to], [r, r * 0.72, 0.012], 0.03);
 const hair = union(
   0.045,
   cut(
     0.03,
     ellipsoid([0, 1.735, -0.035], [0.422, 0.408, 0.4]),
     // The hairline: high on the forehead, down to the neck behind the ears.
-    below([0, 1.9, 0.2], [0, 1, -1.5]),
+    below([0, 1.93, 0.2], [0, 1, -1.5]),
     pair(ellipsoid([0.43, 1.6, 0.02], [0.1, 0.13, 0.13])),
   ),
-  tuft([0, 2.02, 0.05], [0.03, 2.2, 0.12], [0.12, 2.29, 0.26], 0.13),
-  tuft([0.12, 2.0, 0.02], [0.2, 2.15, 0.08], [0.33, 2.2, 0.17], 0.115),
-  tuft([-0.12, 2.0, 0.04], [-0.17, 2.17, 0.11], [-0.13, 2.27, 0.24], 0.115),
-  tuft([-0.2, 1.97, -0.02], [-0.31, 2.1, 0.02], [-0.42, 2.13, 0.1], 0.105),
-  tuft([0.02, 2.02, -0.12], [0.08, 2.2, -0.16], [0.18, 2.26, -0.2], 0.115),
-  tuft([-0.12, 1.99, -0.16], [-0.19, 2.15, -0.23], [-0.2, 2.18, -0.36], 0.11),
-  tuft([0.2, 1.93, -0.16], [0.32, 2.03, -0.22], [0.42, 2.03, -0.28], 0.1),
+  // Short hair combed from a parting to one side, not standing high.
+  chain(
+    [
+      [0.19, 2.03, 0.17],
+      [-0.03, 2.075, 0.17],
+      [-0.26, 1.99, 0.12],
+    ],
+    [0.05, 0.065, 0.04],
+    0.05,
+  ),
+  ellipsoid([0.26, 1.98, 0.08], [0.09, 0.07, 0.14]),
 );
 
-const knotAt = jointAt('tails');
-const tail = (side: number, long: number): Sdf => {
-  const path: Vec[] = [
-    knotAt,
-    [side * 0.07, 1.74, -0.5],
-    [side * 0.1, 1.74 - long * 0.5, -0.53],
-    [side * 0.13, 1.74 - long, -0.565],
-  ];
-  // Flat cloth: thin from front to back.
-  const round = chain(path, [0.03, 0.05, 0.058, 0.062], 0.02);
-  const middle = chain(path, [0, 0, 0, 0], 0.02);
-  return both(0.015, round, (x, y, z) => {
-    const d = middle(x, y, z);
-    return (
-      Math.abs(z - (-0.42 - smoothstep(1.82, 1.74, y) * 0.08 - (1.74 - Math.min(y, 1.74)) * 0.22)) - 0.016 + d * 0.05
-    );
-  });
-};
-const bandTails = union(0.012, ellipsoid(knotAt, [0.062, 0.055, 0.045]), tail(1, 0.3), tail(-1, 0.23));
+// ---- Glasses
 
-// ---- Shirt and gamchha
+const lensAt = jointAt('pupilL');
+const LENS = 0.122;
+const frameZ = lensAt[2] + 0.062;
+/** A thin frame, wider than it is high, with rounded corners. */
+const rim: Sdf = (x, y, z) => {
+  const across = Math.abs(Math.abs(x) - lensAt[0]) / (LENS * 1.06);
+  const up = Math.abs(y - lensAt[1]) / (LENS * 0.8);
+  const ring = ((across ** 4 + up ** 4) ** 0.25 - 1) * LENS * 0.85;
+  return Math.hypot(ring, z - frameZ) - 0.0085;
+};
+const bridge = chain(
+  [
+    [-lensAt[0] + LENS * 0.95, lensAt[1] + 0.035, frameZ],
+    [0, lensAt[1] + 0.06, frameZ + 0.012],
+    [lensAt[0] - LENS * 0.95, lensAt[1] + 0.035, frameZ],
+  ],
+  [0.0105, 0.0105, 0.0105],
+  0.01,
+);
+const temple = chain(
+  [
+    [lensAt[0] + LENS, lensAt[1] + 0.02, frameZ],
+    [0.415, lensAt[1] + 0.03, 0.24],
+    [0.45, lensAt[1] + 0.01, -0.01],
+  ],
+  [0.011, 0.011, 0.011],
+  0.01,
+);
+const glasses = union(0.008, rim, bridge, pair(temple));
+
+// ---- Shirt
 
 const torso = union(
   0.1,
@@ -167,36 +176,21 @@ const shirt = cut(
   ellipsoid([0, 1.3, 0.05], [0.15, 0.13, 0.17]),
 );
 
-const scarfRing: Sdf = (x, y, z) => {
-  const ring = Math.hypot(x / 1.12, z + 0.005) - 0.165;
-  const dip = y - 1.215 + z * 0.35 + Math.abs(x) * 0.12;
-  const fold = Math.sin(Math.atan2(z, x) * 7 + dip * 60) * 0.006;
-  return Math.hypot(ring, dip * 0.8) - 0.056 - fold;
-};
-const drape = (side: number, from: number, to: number): Sdf => {
-  const front = grow(shirtSolid, 0.022);
-  return (x, y, z) => {
-    const middle = side * (0.105 + (1.15 - y) * 0.1);
-    const fold = Math.cos((x - middle) * 75) * 0.006;
-    const cloth = Math.abs(front(x, y, z) - 0.004 - fold) - 0.017;
-    const width = Math.abs(x - middle) - 0.062 - (1.15 - y) * 0.03;
-    return -Math.min(-Math.max(cloth, width, y - from, to - y), z + 0.02);
-  };
-};
-const gamchha = union(0.03, scarfRing, drape(1, 1.2, 0.86), drape(-1, 1.2, 0.95));
+const collarFlap = chain(
+  [
+    [0.045, 1.215, 0.16],
+    [0.125, 1.175, 0.195],
+    [0.185, 1.215, 0.135],
+  ],
+  [0.024, 0.038, 0.02],
+  0.015,
+);
+const collar = union(0.012, pair(collarFlap));
 
-// ---- Lungi
+// ---- Trousers
 
-/** 0 at the waist, 1 at the hem. */
-const downLungi = (y: number) => (0.83 - y) / 0.43;
-const lungiOuter: Sdf = (x, y, z) => {
-  const k = downLungi(y);
-  const angle = Math.atan2(z, x);
-  const fold = (Math.cos(angle * 9 + 0.6) * 0.5 + Math.cos(angle * 5) * 0.5) * 0.017 * smoothstep(0.1, 1, k);
-  const r = 0.208 + Math.sin(Math.min(1, Math.max(0, k)) * 1.45) * 0.092 + fold;
-  return Math.max((Math.hypot(x, z / 0.84) - r) * 0.86, y - 0.83, 0.4 - y);
-};
-const lungi = cut(0.012, lungiOuter, (x, y, z) => Math.max(lungiOuter(x, Math.max(y, 0.5), z) + 0.042, y - 0.56));
+/** The top of the trousers, from the thighs to the belt. */
+const waist: Sdf = (x, y, z) => Math.max((Math.hypot(x, z / 0.84) - 0.232) * 0.86, y - 0.84, 0.6 - y);
 
 // ---- Arms
 
@@ -204,6 +198,14 @@ const ARM: Arm = { shoulder, elbow, wrist, radii: [0.07, 0.058, 0.063, 0.044] };
 const armSkin = skinOfArm(ARM);
 const openHand = handOf(ARM, OPEN);
 const fist = handOf(ARM, FIST);
+
+/** The long sleeve of the jacket, from the shoulder to just short of the hand. */
+const WRIST_AT = 0.45;
+const longSleeve = both(
+  0.012,
+  chain([along(shoulder, [DOWN_ARM, -0.02]), elbow, wrist], [0.108, 0.082, 0.064], 0.03),
+  (x, y) => alongArm(x, y) - WRIST_AT,
+);
 
 // ---- Legs and sandals. Others wear the same sandals.
 
@@ -267,10 +269,10 @@ export const strap = union(0.015, strapTo(-1), strapTo(1), sphere(instep(FX - 0.
 
 // ---- Face parts, moved by the moods
 
-const EYE: Vec = [0.128, 0.142, 0.1];
+const EYE: Vec = [0.096, 0.1, 0.092];
 const eyeWhite = ellipsoid(eyeAt, EYE);
 const pupilAt = jointAt('pupilL');
-const pupil = ellipsoid([pupilAt[0], pupilAt[1], pupilAt[2] - 0.006], [0.062, 0.072, 0.024]);
+const pupil = ellipsoid([pupilAt[0], pupilAt[1], pupilAt[2] - 0.006], [0.047, 0.054, 0.022]);
 const shine = union(
   0,
   ellipsoid([pupilAt[0] + 0.022, pupilAt[1] + 0.028, pupilAt[2] + 0.012], [0.02, 0.023, 0.011]),
@@ -329,9 +331,9 @@ const shirtWeights = (x: number, y: number): Weights => {
   w[x > 0 ? 'upperArmL' : 'upperArmR'] = k;
   return w;
 };
-/** The cloth hangs from the hips and is pushed along by both thighs. */
-const lungiWeights = (x: number, y: number): Weights => {
-  const cloth = smoothstep(0.7, 0.5, y) * 0.86;
+/** The waist of the trousers hangs from the hips and is pushed along by both thighs. */
+const waistWeights = (x: number, y: number): Weights => {
+  const cloth = smoothstep(0.76, 0.6, y) * 0.86;
   const left = smoothstep(-0.13, 0.13, x);
   return { hips: 1 - cloth, thighL: cloth * left, thighR: cloth * (1 - left) };
 };
@@ -369,11 +371,10 @@ export const SOLIDS: Sdf = (x, y, z) => {
     headSkin(x, y, z),
     hair(x, y, z),
     shirtSolid(x, y, z),
-    lungiOuter(x, y, z),
+    waist(x, y, z),
     armSkin(at, y, z),
     legSkin(at, y, z),
-    gamchha(x, y, z),
-    headband(x, y, z),
+    collar(x, y, z),
   );
 };
 
@@ -408,60 +409,51 @@ export function sculpt(): Part[] {
     },
     { tint: blush },
   );
-  add('hair', hair, box([-0.5, 0.5], [1.4, 2.36], [-0.5, 0.42]), 0.034, HAIR, only('head'));
-  add('headband', headband, box([-0.5, 0.5], [1.7, 2.12], [-0.5, 0.5]), 0.03, RED, only('head'), {
-    outline: () => 0.8,
-    colors: (m) => paint(m, CREAM, bandHeight, -0.014, 0.014),
-  });
-  add(
-    'tails',
-    bandTails,
-    box([-0.25, 0.25], [1.38, 1.9], [-0.66, -0.34]),
-    0.017,
-    RED,
-    (_x, y) => blend('tails', 'head', smoothstep(1.76, 1.82, y)),
-    { outline: () => 0.7, colors: (m) => paint(m, CREAM, (_x, y) => y, 1.515, 1.545) },
-  );
-
-  add('shirt', shirt, box([-0.52, 0.52], [0.62, 1.32], [-0.26, 0.3]), 0.026, SHIRT, shirtWeights, {
+  add('hair', hair, box([-0.5, 0.5], [1.4, 2.26], [-0.5, 0.42]), 0.028, HAIR, only('head'), {
     colors: (m) => {
-      // The hem of the sleeves, but not the belly, which is as far along the arm.
-      paint(
-        m,
-        TRIM,
-        (x, y) => Math.min(alongArm(Math.abs(x), y) - SLEEVE_END + 0.036, (overArm(Math.abs(x), y) + 0.16) * 3),
-        0,
-      );
-      paint(m, TRIM, (_x, y, z) => z * 0.06 - y, -0.755);
+      const atTemple: Sdf = (x, y, z) => Math.max(0.27 - Math.abs(x), y - 1.93, -0.24 - z);
+      paint(m, HAIR_GREY, atTemple, -1, 0);
     },
   });
+  add('glasses', glasses, box([-0.49, 0.49], [1.5, 1.9], [-0.05, 0.62]), 0.0095, FRAME, only('head'), {
+    keep: 0.22,
+    bright: true,
+    outline: () => 0.3,
+  });
+
+  add('shirt', shirt, box([-0.52, 0.52], [0.62, 1.32], [-0.26, 0.3]), 0.022, SUIT, shirtWeights, {
+    keep: 0.24,
+    colors: (m) => {
+      // The front of the shirt shows in a V between the two sides of the jacket, with the tie down its middle.
+      const vee: Sdf = (x, y) => Math.abs(x) - (y - 0.86) * 0.34;
+      const front = (_x: number, _y: number, z: number) => z > 0.06;
+      paint(m, SUIT_DARK, vee, -1, 0.04, front);
+      paint(m, SHIRT, vee, -1, 0, front);
+      paint(m, TIE, (x, y) => Math.max(Math.abs(x) - 0.028 - (1.14 - y) * 0.05, 0.9 - y), -1, 0, front);
+    },
+  });
+  for (const side of ['L', 'R'] as const) {
+    const sleeveOf = side === 'L' ? longSleeve : flip(longSleeve);
+    add(`sleeve${side}`, sleeveOf, side === 'L' ? ARM_BOX : mirrorBox(ARM_BOX), 0.014, SUIT, armWeights(side), {
+      keep: 0.16,
+      outline: handLine,
+      // The white cuff of the shirt.
+      colors: (m) => paint(m, SHIRT, (x, y) => alongArm(Math.abs(x), y), WRIST_AT - 0.03),
+    });
+  }
   add(
-    'gamchha',
-    gamchha,
-    box([-0.32, 0.32], [0.8, 1.36], [-0.28, 0.34]),
-    0.02,
-    RED,
-    (x, y) => {
-      if (y > 1.17) return blend('chest', 'neck', smoothstep(1.17, 1.3, y) * 0.5);
-      return shirtWeights(x * 0.5, y);
-    },
-    {
-      outline: () => 0.7,
-      colors: (m) => {
-        for (const y of [0.9, 0.99, 1.08]) paint(m, CREAM, (_x, at) => at, y - 0.011, y + 0.011);
-        paint(m, CREAM, (_x, y, z) => y - 1.215 + z * 0.35, 0.012, 0.034);
-      },
-    },
+    'collar',
+    collar,
+    box([-0.24, 0.24], [1.12, 1.28], [0.08, 0.26]),
+    0.012,
+    SHIRT,
+    (_x, y) => blend('chest', 'neck', smoothstep(1.17, 1.3, y) * 0.5),
+    { outline: () => 0.6 },
   );
 
-  add('lungi', lungi, box([-0.36, 0.36], [0.36, 0.86], [-0.32, 0.32]), 0.024, LUNGI, lungiWeights, {
+  add('waist', waist, box([-0.28, 0.28], [0.56, 0.88], [-0.24, 0.24]), 0.024, TROUSERS, waistWeights, {
     keep: 0.26,
-    colors: (m) => {
-      const height: Sdf = (_x, y) => y;
-      paint(m, LUNGI_LIGHT, height, 0.505, 0.566);
-      paint(m, LUNGI_DARK, height, 0.6, 0.64);
-      paint(m, LUNGI_LIGHT, height, 0.43, 0.456);
-    },
+    colors: (m) => paint(m, BELT, (_x, y) => y, 0.79, 0.84),
   });
 
   add('handL', openHand, ARM_BOX, 0.0105, SKIN, armWeights('L'), { keep: 0.13, outline: handLine });
@@ -475,6 +467,7 @@ export function sculpt(): Part[] {
     add(`leg${side}`, turn(legSkin), place, 0.013, SKIN, legWeights(side), {
       keep: 0.13,
       outline: (_x, y) => lerp(0.42, 1, smoothstep(0.1, 0.24, y)),
+      colors: (m) => paint(m, TROUSERS, (_x, y) => y, 0.14),
     });
     add(
       `sole${side}`,
@@ -484,7 +477,7 @@ export function sculpt(): Part[] {
         [high[0], 0.06, high[2]],
       ],
       0.018,
-      LEATHER,
+      SHOE,
       only(`foot${side}`),
       {
         outline: () => 0.6,
@@ -492,16 +485,16 @@ export function sculpt(): Part[] {
       },
     );
     add(
-      `strap${side}`,
-      turn(strap),
+      `shoe${side}`,
+      turn(both(0.01, grow(foot, 0.013), (_x, y) => y - 0.135)),
       [
-        [low[0], 0, low[2]],
-        [high[0], 0.16, high[2]],
+        [low[0], -0.01, low[2]],
+        [high[0], 0.17, high[2]],
       ],
-      0.0095,
-      RED,
+      0.012,
+      SHOE,
       only(`foot${side}`),
-      { keep: 0.25, outline: () => 0.35 },
+      { keep: 0.16, outline: () => 0.6 },
     );
 
     const sx = side === 'L' ? 1 : -1;
@@ -535,11 +528,11 @@ export function sculpt(): Part[] {
   }
 
   const mouthBox = box([-0.2, 0.2], [1.32, 1.6], [0.24, 0.5]);
-  add('lips', smile(0.15, 0.132, 0.05, -0.012), mouthBox, 0.017, '#3b0d16', only('mouth'), {
+  add('lips', smile(0.118, 0.1, 0.05, -0.012), mouthBox, 0.017, '#3b0d16', only('mouth'), {
     ink: false,
     bright: true,
   });
-  add('mouth', smile(0.133, 0.116, 0.05), mouthBox, 0.017, '#7c1426', only('mouth'), {
+  add('mouth', smile(0.104, 0.086, 0.05), mouthBox, 0.017, '#7c1426', only('mouth'), {
     ink: false,
     bright: true,
     colors: (m) => {

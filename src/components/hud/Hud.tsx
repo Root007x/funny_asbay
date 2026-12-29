@@ -11,6 +11,7 @@ export function Hud() {
   const game = useGame();
   const cheer = useGameState((s) => s.cheer);
   const hint = useGameState((s) => s.hint);
+  const wanted = useGameState((s) => s.wanted);
   const news = useGameState((s) => s.news);
   const combo = useGameState((s) => s.combo);
   const event = useGameState((s) => s.event);
@@ -27,6 +28,7 @@ export function Hud() {
       {event && <EventCard event={event} />}
       {ribbon && <EventRibbon ribbon={ribbon} />}
       {cheer && <Cheer words={cheer} />}
+      {wanted && <div className="wanted panel">{wanted}</div>}
       {hint && <div className="hint panel">{hint}</div>}
       {news && <div className="news panel">{news}</div>}
       {arrow && <GoalArrow target={arrow} />}

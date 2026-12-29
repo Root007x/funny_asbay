@@ -31,7 +31,7 @@ interface State {
 export const countdown = defineEvent<State>({
   id: 'countdown',
   title: 'তারিখ রিসেট!',
-  task: 'Guard the red button until the clock reaches zero. Swing at the sneaks!',
+  task: 'ঘড়ি শূন্য হওয়া পর্যন্ত লাল বোতাম পাহারা দিন। চোরাদের বাড়ি দিন!',
   limit: 32,
   need: CLOCK,
   count: ({ data }) => bengaliDigits(Math.ceil(data.clock)),

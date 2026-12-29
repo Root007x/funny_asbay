@@ -189,7 +189,28 @@ test.describe('the mouse attacks', () => {
       Object.assign(player, { x: npc.x + 0.6, z: npc.z + 0.6, vx: 0, vz: 0 });
     });
     await page.mouse.click(320, 180);
-    expect((await step(page, 60)).score).toBeGreaterThan(0);
+    expect((await step(page, 60)).score).toBe(0);
+    expect(await page.evaluate(() => window.game!.game.crowd.npcs[0].hits)).toBe(1);
+  });
+
+  test('it takes several swings to knock somebody down, and one swing counts once', async ({ page }) => {
+    await standAt(page, 2);
+    const state = () =>
+      page.evaluate(() => {
+        const { crowd, run } = window.game!.game;
+        return { hits: crowd.npcs[0]?.hits, tags: run.tags };
+      });
+    for (let swing = 1; swing <= 4; swing++) {
+      // Back within reach, wherever the last one shoved them.
+      await page.evaluate(() => {
+        const { player, crowd } = window.game!.game;
+        const [npc] = crowd.npcs;
+        Object.assign(player, { x: npc.x, z: npc.z + 1.5, vx: 0, vz: 0 });
+      });
+      await page.mouse.click(320, 180);
+      await step(page, 40);
+      expect(await state()).toEqual({ hits: swing, tags: swing < 4 ? 0 : 1 });
+    }
   });
 
   /** Stands somebody still on open ground, ahead of the player, who looks along -z, or behind. */
@@ -219,6 +240,8 @@ test.describe('the mouse attacks', () => {
 
   test('a heavy attack knocks people away, and out of the park at full power', async ({ page }) => {
     await standAt(page, 2);
+    // One hit short of down.
+    await page.evaluate(() => (window.game!.game.crowd.npcs[0].hits = 3));
     await page.mouse.click(320, 180, { button: 'right' });
     const tap = await follow(page);
     expect(tap).toMatchObject({ tags: 1, landed: true, left: false, away: true });
@@ -232,6 +255,8 @@ test.describe('the mouse attacks', () => {
     await standAt(page, 30);
     await step(page, 60);
     await standAt(page, 2);
+    // A full charge counts twice.
+    await page.evaluate(() => (window.game!.game.crowd.npcs[0].hits = 2));
     await page.mouse.up({ button: 'right' });
     const six = await follow(page);
     expect(six).toMatchObject({ tags: 2, landed: false, left: false, away: true });
@@ -274,7 +299,7 @@ test.describe('the mouse attacks', () => {
     await page.getByRole('button', { name: 'Pause' }).click();
     await page.mouse.click(320, 30);
     expect((await step(page, 2)).scene).toBe('pause');
-    await page.getByRole('button', { name: 'Keep chasing' }).click();
+    await page.getByRole('button', { name: 'আবার দৌড়ান' }).click();
     expect((await step(page, 5)).calls).toBe('');
     const finger = { pointerId: 5, pointerType: 'touch', bubbles: true, button: 0, buttons: 1 };
     await page.dispatchEvent('.game-canvas', 'pointerdown', { ...finger, clientX: 200, clientY: 200 });
@@ -317,7 +342,7 @@ test.describe('capturing the mouse', () => {
     expect((await step(page, 2)).scene).toBe('pause');
     await expect.poll(() => isCaptured(page)).toBe(false);
 
-    await page.getByRole('button', { name: 'Keep chasing' }).click();
+    await page.getByRole('button', { name: 'আবার দৌড়ান' }).click();
     await captureMouse(page);
     const before = await step(page, 60);
     expect(before.scene).toBe('play');
@@ -344,7 +369,7 @@ test.describe('capturing the mouse', () => {
         else document.addEventListener('pointerlockchange', lost);
         document.exitPointerLock();
       }, order);
-      await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'খেলা থামানো' })).toBeVisible();
       expect((await step(page, 3)).scene).toBe('pause');
     });
   }

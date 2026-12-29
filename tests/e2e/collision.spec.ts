@@ -213,7 +213,8 @@ test.describe('collision in the running game', () => {
   test('the player runs into the barricade at the end of the road and stays in the game', async ({ page }) => {
     for (const [x, heading, edge] of [
       [-32, 90, -38.4],
-      [32, 270, 38.4],
+      // The east end is the border.
+      [30, 270, 34.3],
     ] as const) {
       await stand(page, x, 2, heading);
       const way = await run(page, ['KeyW', 'ShiftLeft', 'Space'], 120);

@@ -21,6 +21,7 @@ export class PersonPool {
   borrow(kind: CharacterKind): Person {
     const person = this.idle.get(kind)?.pop() ?? this.make(kind);
     person.refresh();
+    person.hidden = this.hidden.has(kind);
     this.scene.add(person.root);
     return person;
   }

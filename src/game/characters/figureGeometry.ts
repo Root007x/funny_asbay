@@ -1,4 +1,4 @@
-import type * as THREE from 'three';
+import * as THREE from 'three';
 import { CAST, type CharacterKind } from './cast';
 import { broomParts } from './figures/broom';
 import { FIGURES } from './figures';
@@ -10,6 +10,8 @@ export interface FigureGeometry {
   spec: FigureSpec;
   torso: THREE.BufferGeometry;
   head: THREE.BufferGeometry;
+  /** Fine things on the face, drawn without the outline. Empty until a sculpted head brings them. */
+  detail: THREE.BufferGeometry;
   armL: THREE.BufferGeometry;
   armR: THREE.BufferGeometry;
   legL: THREE.BufferGeometry;
@@ -50,6 +52,7 @@ export function figureGeometry(kind: CharacterKind): FigureGeometry {
     spec: p,
     torso: p.torso.build(),
     head: p.head.build(),
+    detail: new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(), 3)),
     armL: p.armL.build(),
     armR: p.armR.build(),
     legL: p.legL.build(),
@@ -59,7 +62,9 @@ export function figureGeometry(kind: CharacterKind): FigureGeometry {
       .add(ball(p.eye * 0.5, 10, 8), '#1a0f14')
       .add(ball(p.eye * 0.16, 6, 5), '#ffffff', p.eye * 0.2, p.eye * 0.22, p.eye * 0.38)
       .build(),
-    brow: new Parts().add(pill(0.04, 0.2, 6), INK, 0, 0, 0, { rz: Math.PI / 2 }).build(),
+    brow: new Parts()
+      .add(pill(p.brow ? 0.024 : 0.04, p.brow ? 0.13 : 0.2, 6), p.brow ?? INK, 0, 0, 0, { rz: Math.PI / 2 })
+      .build(),
     mouth: new Parts()
       .add(ball(0.14, 14, 10), '#5b0f1e', 0, 0, 0, { sz: 0.55 })
       .add(ball(0.09, 10, 8), '#ff6b7d', 0, -0.06, 0.035, { sz: 0.6, sy: 0.6 })
@@ -67,7 +72,7 @@ export function figureGeometry(kind: CharacterKind): FigureGeometry {
       .build(),
     ghost: new Parts()
       .add(pill(0.36, leg + 0.5, 8), '#ffffff', 0, (leg + 1) / 2, 0)
-      .add(ball(0.46, 12, 8), '#ffffff', 0, leg + p.neck + 0.42, 0)
+      .add(ball(0.46 * (p.headScale ?? 1), 12, 8), '#ffffff', 0, leg + p.neck + 0.42 * (p.headScale ?? 1), 0)
       .build(),
     broom: kind === 'player' ? broomParts().build() : null,
   };

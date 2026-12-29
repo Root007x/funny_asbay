@@ -1,30 +1,30 @@
 {
  "query": "seed=3&event=rumour",
- "inputs": "10x6 8x69 24x1 8x14 10x12 2x12 6x6 2x6 10x12 9x18 8x42 10x1 8x2 10x3 8x16 10x2 4x18 5x6 4x12 6x6 4x42 5x18 1x18 5x7 4x39 5x2 21x2 22x6 16x19 4x14 5x6 21x1 17x4 21x3 25x3 16x21 6x14 22x7 16x5 18x4 16x22 1x20 17x3 21x3 16x52 17x6 16x20 5x5 9x54 1x6 9x12 1x6 9x6 1x38 17x1 1x3 6x12 2x12 10x6 2x24 10x12",
+ "inputs": "10x6 8x69 24x13 16x14 10x12 2x12 6x6 2x6 10x12 9x12 8x12 10x6 8x6 10x6 24x2 26x4 24x3 26x2 24x1 16x15 10x3 9x6 5x12 4x12 6x6 4x12 6x6 4x12 5x24 1x18 5x7 4x48 20x6 16x21 4x18 20x4 22x2 16x28 20x8 16x18 5x5 1x7 5x4 1x4 5x3 17x3 21x2 17x1 16x23 9x2 25x7 17x1 16x42 8x10 24x6 16x10 5x4 9x42 1x6 9x18 10x6 8x30 9x10 8x8 10x10 8x7 24x14 16x13 8x29",
  "samples": [
-  "-21.994,0,-6.858,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.994,-6.087,9.5,14,0 # neta,detected,-22.05,-11.5,0.011,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.49,peek,sly # rumour;announce;0;28;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-19.94:-3.947 gossip:-19.963:-3.93 truth:-20:-3.941 gossip:-20.042:-3.931 gossip:-20.061:-3.941 truth:-20.025:-3.961 gossip:-20.017:-3.989 gossip:-19.987:-3.985 truth:-19.971:-3.956;selfie,,-17.7,-3.9,-0.2,orate,sly # অ্যাঁ!|গুজব নেন, তাজা গুজব!",
-  "-24.917,0,-12.34,-1.017,-6.644,3.732,run,happy # 10,1,1,1,7.333,-24.27,-12.41,9.44,46,1 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.582,shock,shock # rumour;announce;0;28;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-17.002:-1.068 gossip:-18.259:0.081 truth:-20.395:-0.565 gossip:-22.755:0.078 gossip:-23.416:-0.438 truth:-21.584:-1.611 gossip:-21:-3.162 gossip:-19.228:-2.966 truth:-18.616:-1.66;selfie,,-17.7,-3.9,-0.2,orate,sly # আপা আসবে! আপা আসবে!|গুজব নেন, তাজা গুজব!|+10|সর্বনাশ!",
-  "-25.718,0,-17.667,-3.146,0.067,-8.369,run,calm # 10,1,1,1,6.333,-25.753,-16.912,9.453,61,0 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-26.5,-21.998,3.004,flail,scared|neta,innocent,-33.98,-21.4,0.196,whistle,innocent # rumour;announce;0;28;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-16.755:-0.246 gossip:-17.873:1.406 truth:-20.58:0.589 gossip:-23.475:1.415 gossip:-23.817:0.715 truth:-21.734:-0.712 gossip:-20.829:-2.701 gossip:-18.546:-2.47 truth:-18.861:-1.134;selfie,,-17.7,-3.9,-0.2,orate,sly # ভাই, একটু কথা শুনেন!|গুজব নেন, তাজা গুজব!",
-  "-26.5,0,-21.967,-0.058,-0.074,7.812,run,calm # 10,1,1,1,5.333,-26.474,-22.492,9.496,88,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-28.695,-28.116,3.809,flail,scared|neta,innocent,-33.98,-21.4,2.362,whistle,innocent # rumour;active;0;27.65;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-16.872:-0.033 gossip:-17.444:1.669 truth:-20.157:0.853 gossip:-22.995:1.665 gossip:-23.233:0.77 truth:-21.14:-0.534 gossip:-20.224:-2.603 gossip:-17.954:-2.4 truth:-19.259:-1.035;selfie,,-17.7,-3.9,-0.2,orate,sly # ভাই, একটু কথা শুনেন!|ভাই, ফোনটা ধরেন!",
-  "-26.506,0,-14.108,0,-0.005,8.398,run,calm # 10,1,1,1,4.333,-26.502,-14.878,9.478,104,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-34.241,-30.34,4.398,flail,scared|neta,innocent,-33.98,-21.4,0.745,whistle,innocent # rumour;active;0;26.65;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-16.477:0.241 gossip:-16.838:1.819 truth:-19.551:1.006 gossip:-22.403:1.785 gossip:-23.005:0.639 truth:-20.667:-0.531 gossip:-19.907:-2.693 gossip:-17.695:-2.518 truth:-19.145:-0.795;selfie,,-17.7,-3.9,-0.2,orate,sly # ভাই, ফোনটা ধরেন!",
-  "-21.582,0,-9.938,0.088,0.879,7.705,run,calm # 10,1,1,1,3.333,-21.838,-10.488,9.5,117,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-37.614,-30.799,7.048,flail,scared|neta,innocent,-33.98,-21.4,0.21,whistle,innocent # rumour;active;0;25.65;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-15.869:0.448 gossip:-16.515:1.786 truth:-19.22:0.977 gossip:-22.147:1.718 gossip:-23.306:0.384 truth:-20.674:-0.706 gossip:-20.118:-2.928 gossip:-17.967:-2.767 truth:-18.606:-0.526;selfie,,-17.7,-3.9,-0.2,orate,sly # ভাই, কয়টা বাজে?",
-  "-21.902,0.03,-4.436,0.382,-0.079,3.643,run,angry # 10,1,1,1,7.95,-21.87,-4.58,9.499,11,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-34.229,-29.109,7.069,tired,sly|neta,innocent,-33.98,-21.4,0.2,whistle,innocent # rumour;active;1;24.65;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-15.507:0.491 gossip:-16.719:1.585 truth:-19.414:0.78 gossip:-22.421:1.496 gossip:-23.908:0.124 truth:-21.155:-0.976 gossip:-18.563:-3.032 truth:-18.049:-0.355;selfie,,-17.7,-3.9,-0.2,orate,sly # ভাই, কয়টা বাজে?|একটু পানি খাই?|1 / 6|ওইটা আমার কাজিন বলছিল!",
-  "-20.725,0,-1.239,5.214,-5.132,5.149,run,calm # 10,1,1,1,7.817,-20.413,-1.566,9.496,58,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-31.642,-26.522,7.069,tired,sly|neta,innocent,-33.98,-21.4,0.2,whistle,innocent # rumour;active;2;20.65;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-15.666:0.348 gossip:-17.295:1.311 truth:-19.987:0.506 gossip:-23.017:1.222 gossip:-24.355:-0.018 truth:-17.896:-0.362;selfie,,-17.7,-3.9,-0.2,orate,sly # সত্যি কথা ফাটাইলেন!|2 / 6",
-  "-20.714,0,0.177,-4.663,8.139,0.001,run,angry # 10,1,1,1,7.683,-21.37,0.176,9.5,112,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-29.056,-23.935,7.069,tired,sly|neta,innocent,-33.98,-21.4,0.2,whistle,innocent # rumour;active;4;19.65;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-16.225:0.089 gossip:-17.808:1.093 truth:-20.505:0.285 truth:-18.263:-0.544;selfie,,-17.7,-3.9,-0.2,orate,sly # ফুস! গুজব শেষ!|3 / 6|4 / 6",
-  "-19.16,0,0.474,1.246,1.408,0,run,angry # 10,1,1,1,7.983,-19.18,0.474,9.5,29,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-26.469,-21.349,7.069,tired,sly|neta,innocent,-33.98,-21.4,0.2,whistle,innocent # rumour;active;5;12.65;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4 gossip:-16.762:-0.167;selfie,,-17.7,-3.9,-0.2,orate,sly # ফেসবুকে দেখছি তো!|5 / 6",
-  "-15.37,0,-1.512,2.354,5.93,-5.901,run,happy # 85,1,1,1,7.417,-15.908,-0.992,9.5,88,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,returning,-23.043,-20.788,7.854,tired,sly|neta,innocent,-33.98,-21.4,0.2,whistle,innocent # rumour;won;6;12.233;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4;selfie,,-17.7,-3.9,-0.2,weep,sly # বাজার বন্ধ! সবাই সত্যি বলতেছে!",
-  "-8.839,0.03,-5.339,1.742,7.774,-0.614,run,calm # 85,1,1,1,6.417,-9.504,-5.197,9.5,102,0 # chakhor,innocent,-2,-6.1,-0.465,sip,innocent|chamcha,returning,-19.385,-20.788,7.854,tired,sly|neta,innocent,-33.98,-21.4,0.2,whistle,innocent # rumour;won;6;12.233;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4;selfie,,-17.7,-3.9,-0.2,weep,sly # বাজার বন্ধ! সবাই সত্যি বলতেছে!|আজকে আবহাওয়াটা ভালো!",
-  "-5.466,0.03,-4.418,-1.494,-7.876,0.558,run,angry # 105,2,2,2,7.617,-4.903,-4.563,9.5,138,1 # chakhor,caught,-2,-6.1,-1.268,fly,dizzy|chamcha,returning,-15.971,-20.788,7.854,tired,sly|neta,innocent,-33.98,-21.4,0.2,whistle,innocent # rumour;won;6;12.233;Pop 6 red rumours. Leave the green truths alone!;1;rumourStall:-20:-4;selfie,,-17.7,-3.9,-0.2,weep,sly # বাজার বন্ধ! সবাই সত্যি বলতেছে!|আপা আসবে! আপা আসবে!|+20 (x2)",
-  "-10.746,0.03,-5.715,-2.298,-6.21,-5.287,run,happy # 105,2,2,2,6.917,-10.121,-5.362,9.5,16,0 # chakhor,caught,-2,-6.1,-1.268,fly,dizzy|chamcha,returning,-13.59,-20.355,7.484,tired,sly|neta,innocent,-33.98,-21.4,0.2,whistle,innocent|chakhor,hiding,-11.7,-19.2,0.025,peek,sly #  # ভাই, ফোনটা ধরেন!"
+  "-21.994,0,-6.858,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.994,-6.087,9.5,14,0 # chatro,detected,-22.05,-11.5,0.011,shock,shock|jubo,innocent,-2,-6.1,0.196,sip,innocent|chatro,hiding,-28.4,-18.3,0.49,peek,sly|neta,hiding,35.529,-14.924,-1.392,peek,sly # rumour;announce;0;28;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-18.943:-2.943 gossip:-18.966:-2.921 truth:-18.997:-2.941 gossip:-19.03:-2.923 gossip:-19.053:-2.945 truth:-19.022:-2.963 gossip:-19.014:-2.98 gossip:-18.971:-2.986 truth:-18.986:-2.951;selfie,,-16.7,-2.9,-0.2,orate,sly # আরাফাত: গুজব নেন, তাজা গুজব!|🔊",
+  "-23.063,0,-12.427,-1.807,-7.141,-1.622,run,calm # 10,1,1,1,7.767,-22.596,-12.161,9.413,44,1 # chatro,caught,-22.183,-12.196,0.321,faint,dizzy|jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,hiding,-28.4,-18.3,0.747,peek,sly|neta,hiding,35,-15,-1.514,peek,sly # rumour;announce;0;28;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-16.166:0.158 gossip:-17.478:1.376 truth:-19.287:0.352 gossip:-20.748:1.185 gossip:-22.415:0.234 truth:-20.457:-0.731 gossip:-19.696:-2.063 gossip:-17.775:-2.149 truth:-17.784:-0.184;selfie,,-16.7,-2.9,-0.2,orate,sly # আরাফাত: গুজব নেন, তাজা গুজব!|🔊|+10",
+  "-26.208,0,-16.065,-2.584,-3.793,-6.665,run,happy # 10,1,1,1,6.767,-26.094,-15.405,9.438,63,0 # chatro,caught,-22.183,-12.196,0.321,faint,dizzy|jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,running,-28.547,-20.006,2.727,sprint,scared|neta,hiding,35,-15,-1.567,peek,sly|chatro,hiding,-11.7,-19.2,-1.246,peek,sly # rumour;announce;0;28;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-15.916:1.077 gossip:-17.647:2.547 truth:-19.737:1.392 gossip:-21.695:2.066 gossip:-23.369:1.339 truth:-20.57:0.136 gossip:-20.25:-2.072 gossip:-17.593:-1.687 truth:-17.004:0.444;selfie,,-16.7,-2.9,-0.2,orate,sly # আরাফাত: গুজব নেন, তাজা গুজব!|🔊",
+  "-26.331,0,-19.512,-5.353,5.664,4.852,run,calm # 30,2,2,2,7.717,-26.765,-19.75,9.5,110,1 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,caught,-27.606,-19.993,1.232,beg,scared|neta,hiding,36.4,-14.8,-1.647,peek,sly|chatro,hiding,-10.8,-19.6,-1.574,peek,sly # rumour;active;0;27.717;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-15.963:1.294 gossip:-17.839:2.721 truth:-19.62:1.639 gossip:-22.252:2 gossip:-22.969:1.585 truth:-20.016:0.306 gossip:-20.82:-2.202 gossip:-17.253:-1.433 truth:-17.013:0.215;selfie,,-16.7,-2.9,-0.2,orate,sly # তারেক জিয়া: আই হ্যাভ আ প্ল্যান!|🔊|+20 (x2)",
+  "-26.295,0,-12.207,-5.559,5.231,6.191,run,happy # 30,2,2,2,6.717,-26.62,-12.824,9.463,124,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,caught,-27.606,-19.993,0.138,beg,scared|neta,hiding,36.4,-14.8,-1.551,peek,sly|chatro,hiding,-10.8,-19.6,-1.209,peek,sly|chatro,hiding,-13.1,-9.3,-1.715,peek,sly # rumour;active;0;26.717;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-15.532:1.566 gossip:-17.533:2.992 truth:-19.084:1.892 gossip:-22.531:2.112 gossip:-22.362:1.74 truth:-19.523:0.319 gossip:-21.234:-2.162 gossip:-16.645:-1.249 truth:-17.484:-0.053;selfie,,-16.7,-2.9,-0.2,orate,sly # তারেক জিয়া: আই হ্যাভ আ প্ল্যান!|🔊",
+  "-21.467,0,-8.241,-6.277,0.097,8.328,run,calm # 30,2,2,2,5.717,-21.52,-8.971,9.07,11,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,35,-15,-1.475,peek,sly|chatro,hiding,-11.354,-19.354,-0.826,peek,sly|chatro,detected,-14.59,-9.499,-1.454,shock,shock # rumour;active;0;25.717;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-14.927:1.755 gossip:-16.93:3.226 truth:-18.525:2.016 gossip:-22.28:2.359 gossip:-22.021:1.712 truth:-19.498:0.153 gossip:-21.142:-1.957 gossip:-16.237:-1.238 truth:-18.079:-0.222;selfie,,-16.7,-2.9,-0.2,orate,sly # ",
+  "-21.459,0,-2.629,0.082,0,6.503,run,angry # 30,2,2,2,7.867,-21.459,-2.993,9.493,44,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,35,-15,-1.367,peek,sly|chatro,hiding,-11.7,-19.2,-0.552,peek,sly|chatro,running,-9.767,-10.516,1.869,sprint,scared # rumour;active;1;24.717;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-14.606:1.772 gossip:-16.487:3.312 truth:-18.365:1.954 gossip:-21.689:2.624 gossip:-22.205:1.515 truth:-19.959:-0.115 gossip:-16.338:-1.406 truth:-18.348:-0.211;selfie,,-16.7,-2.9,-0.2,orate,sly # আরাফাত: ওইটা আমার কাজিন বলছিল!|🔊|1 / 6",
+  "-21.657,0,1.064,-0.113,-0.001,1.493,run,calm # 30,2,2,2,7.733,-21.656,0.794,9.5,89,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,36.4,-14.8,-1.31,peek,sly|chatro,hiding,-10.8,-19.6,-0.489,peek,sly|chatro,running,-4.411,-11.233,1.571,sprint,scared # rumour;active;2;20.717;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-14.813:1.608 gossip:-16.539:3.21 truth:-18.726:1.734 gossip:-21.206:2.785 gossip:-16.871:-1.674 truth:-18.086:-0.027;selfie,,-16.7,-2.9,-0.2,orate,sly # আরাফাত: আরে! ওইটা সত্যি ছিল!|🔊|2 / 6",
+  "-18.184,0,2.568,1.161,0.154,0.057,idle,angry # 30,2,2,2,7.167,-18.257,2.541,9.5,135,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,36.4,-14.8,-1.267,peek,sly|chatro,hiding,-10.8,-19.6,-0.338,peek,sly|chatro,returning,-3.26,-11.49,4.705,tired,sly # rumour;active;3;16.717;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-15.39:1.341 gossip:-17.047:2.968 gossip:-17.433:-1.916 truth:-17.493:0.245;selfie,,-16.7,-2.9,-0.2,orate,sly # আরাফাত: সত্যি কথা ফাটাইলেন!|🔊|3 / 6",
+  "-17.14,0,1.306,2.826,0.001,-5.604,run,angry # 30,2,2,2,7.9,-17.141,1.548,9.5,60,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,35,-15,-1.263,peek,sly|chatro,hiding,-10.907,-19.553,-0.291,peek,sly|chatro,returning,-6.719,-11.01,5.398,tired,sly # rumour;active;5;12.717;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3 gossip:-17.599:-2.018;selfie,,-16.7,-2.9,-0.2,orate,sly # আরাফাত: ফেসবুকে দেখছি তো!|🔊|5 / 6",
+  "-13.672,0.03,-3.235,-3.927,5.936,-5.928,run,happy # 110,2,2,2,7.333,-14.214,-2.698,9.5,126,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,35,-15,-1.319,peek,sly|chatro,hiding,-11.7,-19.2,-0.175,peek,sly|chatro,detected,-9.604,-9.292,4.959,shock,shock # rumour;won;6;12.383;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3;selfie,,-16.7,-2.9,-0.2,weep,sly # আরাফাত: বাজার বন্ধ! সবাই সত্যি বলতেছে!|🔊",
+  "-10.842,0,-8.681,-3.14,-0.048,-8.349,run,calm # 110,2,2,2,6.333,-10.824,-7.936,9.5,136,0 # jubo,innocent,-2,-6.1,-0.395,sip,innocent|neta,hiding,35.936,-14.866,-1.406,peek,sly|chatro,hiding,-10.923,-19.546,0.037,peek,sly|chatro,running,-10.24,-11.965,3.426,sprint,scared # rumour;won;6;12.383;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3;selfie,,-16.7,-2.9,-0.2,weep,sly # আরাফাত: বাজার বন্ধ! সবাই সত্যি বলতেছে!|🔊",
+  "-10.847,0,-16.21,-3.141,-0.043,-3.449,run,angry # 110,2,2,2,7.7,-10.824,-15.608,9.373,19,0 # jubo,innocent,-2,-6.1,0.189,sip,innocent|neta,hiding,36.4,-14.8,-1.571,peek,sly|chatro,detected,-10.8,-19.6,-0.011,shock,shock|chatro,hurt,-10.785,-16.804,-0.054,shock,dizzy # rumour;won;6;12.383;৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!;1;rumourStall:-19:-3;selfie,,-16.7,-2.9,-0.2,weep,sly # আরাফাত: বাজার বন্ধ! সবাই সত্যি বলতেছে!|🔊|১/২",
+  "-10.843,0,-19.352,3.141,0.001,-8.328,run,happy # 140,3,3,3,7.583,-10.843,-18.62,9.335,44,1 # jubo,innocent,-2,-6.1,0.199,sip,innocent|neta,hiding,36.064,-14.848,-1.637,peek,sly|chatro,running,-11.448,-22.693,-2.907,sprint,scared|chatro,caught,-10.772,-16.895,-0.164,faint,dizzy #  # +30 (x3)"
  ],
  "sounds": {
-  "step": 62,
-  "talk": 19,
-  "gasp": 3,
+  "step": 66,
+  "talk": 10,
+  "gasp": 5,
   "opening:rumour": 1,
-  "swing": 12,
-  "tag": 2,
-  "poof": 1,
+  "swing": 16,
+  "tag": 3,
+  "poof": 2,
   "act:burst": 9,
   "act:wrong": 3,
   "prize": 1
@@ -36,20 +36,25 @@
    "phase": "announce"
   },
   {
-   "t": 1.267,
-   "tag": "neta",
+   "t": 1.7,
+   "tag": "chatro",
    "pts": 10
   },
   {
-   "t": 10.35,
-   "event": "rumour",
-   "phase": "won",
-   "pts": 75
+   "t": 3.583,
+   "tag": "chatro",
+   "pts": 20
   },
   {
-   "t": 12.483,
-   "tag": "chakhor",
-   "pts": 20
+   "t": 10.2,
+   "event": "rumour",
+   "phase": "won",
+   "pts": 80
+  },
+  {
+   "t": 13,
+   "tag": "chatro",
+   "pts": 30
   }
  ]
 }

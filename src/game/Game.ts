@@ -20,9 +20,14 @@ import { settings, type VolumeKey } from './core/settings';
 import { Stage } from './core/Stage';
 import { EVENT_LINES } from './dialogue/eventLines';
 import { BroomSweep } from './effects/BroomSweep';
+import { Sandals } from './effects/Sandals';
+import { loadSculptedHeads } from './characters/sculptedHeads';
+import { Rallies } from './rally/Rallies';
 import { BroomTrail } from './effects/BroomTrail';
 import { Particles } from './effects/Particles';
 import { SpeechBubbles, type ScreenBox, type Speaker } from './effects/SpeechBubbles';
+import { Speech, type Heed } from './dialogue/Speech';
+import { LEADERS } from './dialogue/leaders';
 import { createEventWorld } from './events/createEventWorld';
 import { EVENT_DEFINITIONS } from './events/definitions';
 import { RandomEventManager } from './events/engine/RandomEventManager';
@@ -33,6 +38,9 @@ import { InputController } from './input/InputController';
 import { Crowd } from './npc/Crowd';
 import { PLAYER_RADIUS } from './player/movement';
 import { Player, PLAYER_START } from './player/Player';
+import { Families } from './rally/Families';
+import type { Person } from './characters/Person';
+import { disposeNameTags } from './characters/nameTag';
 import { NpcFactory } from './population/NpcFactory';
 import { NpcPopulation } from './population/NpcPopulation';
 import { inSight } from './population/sight';
@@ -41,6 +49,7 @@ import { FiguresScene } from './scenes/FiguresScene';
 import { PauseScene } from './scenes/PauseScene';
 import { PlayScene } from './scenes/PlayScene';
 import { TitleScene } from './scenes/TitleScene';
+import { IntroScene } from './scenes/IntroScene';
 import type { GameScene } from './scenes/types';
 import { buildStreet, type Street } from './world/buildStreet';
 import { FONT_FAMILY } from './world/fonts';
@@ -74,6 +83,9 @@ export interface InterfaceLayout {
   titleRight: number | null;
 }
 
+/** People farther from the camera than this are not drawn. */
+const PEOPLE_SEEN = 23;
+
 /**
  * The whole game, apart from its interface. It owns the systems, the scenes and the loop.
  * React reads `store` and calls the public methods; the game never imports React.
@@ -98,6 +110,7 @@ export class Game implements GameContext {
   readonly npcAssets: NpcAssets;
   readonly particles: Particles;
   readonly bubbles: SpeechBubbles;
+  readonly speech: Speech;
   readonly events: RandomEventManager;
   readonly props: PropStock;
   readonly cameraRig = new CameraRig();
@@ -106,14 +119,18 @@ export class Game implements GameContext {
   readonly player: Player = new Player(this);
   readonly crowd: Crowd = new Crowd(this);
   readonly population: NpcPopulation;
+  readonly rallies: Rallies = new Rallies(this);
+  readonly families: Families;
+  readonly sandals: Sandals;
   readonly log: LogEntry[] = [];
   run: RunState = newRun(settings.best);
 
   private scene: SceneName = 'title';
   private disposed = false;
   /** The start was asked for before the player's model was here. */
-  private startWanted = false;
+  private startWanted: 'start' | 'broadcast' | null = null;
   private readonly scenes: Record<SceneName, GameScene>;
+  private readonly intro: IntroScene;
   private readonly sweep: BroomSweep;
   private readonly trail: BroomTrail;
   private readonly marker: Prop<'marker'>;
@@ -146,9 +163,13 @@ export class Game implements GameContext {
     this.visitingCovers = new VisitingCovers(this.covers, coverSource);
     this.particles = new Particles(scene, decor);
     this.sweep = new BroomSweep(scene);
+    this.sandals = new Sandals(scene, decor);
+    this.families = new Families(this, scene);
     this.trail = new BroomTrail(scene);
     this.bubbles = new SpeechBubbles(hosts.bubbles);
+    this.speech = new Speech(this.bubbles, this.sound);
     this.people = new PersonPool(scene, shadows);
+    loadSculptedHeads();
     this.npcAssets = new NpcAssets(this.models, shadows);
     this.population = this.settlePeople();
     this.props = stockEventProps(scene, shadows);
@@ -178,8 +199,10 @@ export class Game implements GameContext {
     );
 
     const play = new PlayScene(this);
+    this.intro = new IntroScene(this);
     this.scenes = {
       title: new TitleScene(this),
+      intro: this.intro,
       play,
       pause: new PauseScene(this, play),
       figures: new FiguresScene(this, hosts.bubbles),
@@ -200,12 +223,21 @@ export class Game implements GameContext {
   /** Starts a new run, or as soon as the player's model is here. */
   start(): void {
     if (this.store.get().loading) {
-      this.startWanted = true;
+      this.startWanted = 'start';
       return;
     }
     this.reset();
     this.sound.click();
     this.go('play');
+  }
+
+  broadcast(): void {
+    if (this.store.get().loading) {
+      this.startWanted = 'broadcast';
+      return;
+    }
+    this.sound.click();
+    this.go('intro');
   }
 
   pause(): void {
@@ -232,7 +264,7 @@ export class Game implements GameContext {
   setVolume(key: VolumeKey, value: number): void {
     settings.setVolume(key, value);
     this.sound.levels();
-    if (key === 'voice_volume') this.sound.talk('আপা', 1, false);
+    if (key === 'voice_volume') this.sound.talk(LEADERS.player.lines[0], 1, 'player');
     else if (key === 'effects_volume') this.sound.click();
   }
 
@@ -252,6 +284,8 @@ export class Game implements GameContext {
     this.people.dispose();
     this.population.dispose();
     this.npcAssets.dispose();
+    this.intro.dispose();
+    disposeNameTags();
     this.models.dispose();
     this.street.dispose();
     this.stage.dispose();
@@ -264,7 +298,10 @@ export class Game implements GameContext {
   }
 
   go(scene: SceneName): void {
+    if (scene !== this.scene) this.scenes[this.scene].leave?.();
     this.scene = scene;
+    // Nobody talks over the pause menu.
+    if (scene === 'pause') this.speech.stop();
     this.scenes[scene].enter();
     this.store.set({ scene, touch: this.input.touching });
     // A focused button would keep the keys from the game.
@@ -275,12 +312,9 @@ export class Game implements GameContext {
     else if (!this.input.touching && navigator.userActivation?.isActive) mouse.capture();
   }
 
-  say(who: Speaker, words: string, life = 1.8, style = '', panic = false): void {
-    // The bubble may have been lent to somebody else since.
-    if (who.bubble?.at === who.mouth) who.bubble.life = 0;
-    const { bubble, voice } = CAST[who.kind];
-    who.bubble = this.bubbles.show(`bubble ${style}`, words, who.mouth, life, bubble);
-    this.sound.talk(words, voice, panic);
+  say(who: Speaker, words: string, life = 1.8, heed?: Heed): void {
+    // At a party's meeting only its own speakers are heard.
+    if (!this.rallies.drowns(who)) this.speech.say(who, words, life, this.player, heed);
   }
 
   addScore(points: number): void {
@@ -302,6 +336,8 @@ export class Game implements GameContext {
     this.player.person.play('idle', 0);
     this.feedback.clear();
     this.crowd.openingCast();
+    this.rallies.enter();
+    this.families.enter();
     this.cameraRig.snapTo(this.player, this.stage.wide);
     // Until then finishLoading() does it, so that nobody holds up the player's model.
     if (!this.store.get().loading) void this.population.initialize();
@@ -311,7 +347,11 @@ export class Game implements GameContext {
     this.events.reset();
     this.crowd.clear();
     this.population.clear();
+    this.rallies.leave();
+    this.families.leave();
+    this.sandals.clear();
     this.player.leave();
+    this.speech.stop();
     this.bubbles.hideAll();
     this.feedback.clearWords();
     this.particles.clear();
@@ -324,6 +364,7 @@ export class Game implements GameContext {
     this.street.collision.dynamic = this.events.solids;
     this.visitingCovers.update(dt, this.events.solids);
     this.scenes[this.scene].update(dt);
+    if (this.scene === 'play') this.speech.listen(this.player);
     this.input.endStep();
   }
 
@@ -340,7 +381,9 @@ export class Game implements GameContext {
     for (const n of this.crowd.npcs) {
       const { root, height } = n.body;
       this.placeBody(n, root, alpha, lerp(n.plift, n.lift, alpha));
-      n.mouth.set(root.position.x, root.position.y + height + 0.15, root.position.z);
+      // Clear of the name card, where there is one.
+      const over = CAST[n.kind].tagged ? 0.62 : 0.15;
+      n.mouth.set(root.position.x, root.position.y + height + over, root.position.z);
       if (chasing) n.body.ghost.visible = n.mode === 'running' || n.mode === 'detected';
     }
     for (const a of events.actors) {
@@ -352,6 +395,7 @@ export class Game implements GameContext {
     this.population.draw(alpha);
 
     scene.aimCamera(alpha);
+    this.cull(chasing);
     const { x, y, z } = player.person.root.position;
     const { attack } = player;
     const attacking = this.scene === 'title' ? 'IDLE' : attack.state;
@@ -425,7 +469,7 @@ export class Game implements GameContext {
     this.people.hide('player', false);
     this.store.set({ loading: false });
     if (this.options.manual) this.draw(1);
-    if (this.startWanted) this.start();
+    if (this.startWanted) this[this.startWanted]();
     else if (this.scene === 'play') void this.population.initialize();
     else void this.population.preload();
   }
@@ -461,6 +505,16 @@ export class Game implements GameContext {
   }
 
   /** A bouncing pointer over the next thing to hit or reach. */
+  /** People cost much to draw; those far from the camera are left out. */
+  private cull(chasing: boolean): void {
+    const { camera } = this.stage;
+    const seen = ({ root }: Person) =>
+      !chasing || Math.hypot(root.position.x - camera.position.x, root.position.z - camera.position.z) < PEOPLE_SEEN;
+    for (const n of this.crowd.npcs) n.body.hidden = !seen(n.body);
+    this.rallies.cull(seen);
+    this.families.cull(seen);
+  }
+
   private drawMarker(): void {
     const { goal } = this.events;
     const { group } = this.marker;

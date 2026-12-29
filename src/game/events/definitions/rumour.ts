@@ -28,7 +28,7 @@ const floating = (balloons: Balloon[]) =>
 export const rumour = defineEvent<State>({
   id: 'rumour',
   title: 'গুজবের হাট',
-  task: 'Pop 6 red rumours. Leave the green truths alone!',
+  task: '৬টা লাল গুজব ফাটান। সবুজ সত্যিতে হাত দিবেন না!',
   limit: 28,
   need: 6,
   setup(e) {

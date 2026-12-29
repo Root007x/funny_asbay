@@ -27,6 +27,8 @@ export const TUNING = {
   heavy_attack_cooldown: { value: 1.1, min: 0, max: 6, step: 0.05 },
   heavy_attack_pace: { value: 0.6, min: 0, max: 1, step: 0.05 },
   heavy_attack_reach: { value: 3.6, min: 1, max: 6, step: 0.1 }, // units: how far the bat hits
+  hurt_time: { value: 0.55, min: 0.1, max: 2, step: 0.05 }, // seconds somebody stumbles after a hit
+  hurt_push: { value: 2.6, min: 0, max: 8, step: 0.2 }, // units a second they are shoved back meanwhile
   npc_speed: { value: 5.9, min: 2, max: 12, step: 0.1 }, // units a second, before each kind's own factor
   npc_ramp: { value: 0.0011, min: 0, max: 0.01, step: 0.0001 }, // extra speed share per second played
   npc_ramp_max: { value: 0.22, min: 0, max: 0.6, step: 0.01 }, // the ramp never adds more than this
@@ -43,7 +45,6 @@ export const TUNING = {
   npc_max: { value: 5, min: 3, max: 8, step: 1 }, // the most active at once
   tags_per_extra: { value: 8, min: 1, max: 30, step: 1 }, // tags before one more joins
   respawn_delay: { value: 0.7, min: 0, max: 5, step: 0.1 }, // seconds after a tag
-  mic_at: { value: 45, min: 0, max: 300, step: 5 }, // seconds: the zigzagger joins
   selfie_at: { value: 70, min: 0, max: 300, step: 5 }, // seconds: the sprinter joins
   fake_chance: { value: 0.18, min: 0, max: 1, step: 0.02 }, // chance to act innocent, early on
   fake_chance_late: { value: 0.4, min: 0, max: 1, step: 0.02 }, // the same after two minutes
@@ -83,9 +84,9 @@ export const TUNING = {
   cam_return: { value: 3.5, min: 0.5, max: 15, step: 0.5 }, // how fast it moves back out once there is room
   // sound
   volume: { value: 0.7, min: 0, max: 1, step: 0.05 },
-  music_volume: { value: 0.45, min: 0, max: 1, step: 0.05 },
+  music_volume: { value: 0.25, min: 0, max: 1, step: 0.05 },
   effects_volume: { value: 0.8, min: 0, max: 1, step: 0.05 },
-  voice_volume: { value: 0.8, min: 0, max: 1, step: 0.05 },
+  voice_volume: { value: 1, min: 0, max: 1, step: 0.05 },
 } satisfies Record<string, TuningEntry>;
 
 export type TuningKey = keyof typeof TUNING;

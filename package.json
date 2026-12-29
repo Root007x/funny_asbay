@@ -16,6 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build:character": "node tools/character/build.ts",
+    "build:heads": "node tools/character/heads.ts",
+    "build:voice": "node tools/voice/build.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:record": "RECORD_TRACES=1 playwright test replay",

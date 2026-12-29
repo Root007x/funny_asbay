@@ -2,8 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-APA ASHBE! (আপা আসবে!) is a 3D cartoon chase game set in a Bangladeshi street. React is the interface, plain Three.js is
-the game. All characters are fictional, never likenesses of real people.
+APA ASHBE! (আপা আসবে!) is a 3D cartoon chase game set in a Bangladeshi street, a political satire. React is the
+interface, plain Three.js is the game. The leading figures are caricatures of real politicians: some of their lines are
+reported sayings, the rest are made up. Their voices are ready-made synthetic ones and must not be made to copy
+anybody's.
 
 ## Commands
 
@@ -15,6 +17,8 @@ npm run typecheck
 npm run lint
 npm run format             # Prettier; docs/ and brief.md are excluded
 npm run build:character    # rebuild public/models/*.glb; add `-- lazy` for one figure
+npm run build:heads        # sculpt public/models/heads/*.bin
+npm run build:voice        # record public/voice/*.mp3 with Gemini; needs GEMINI_API_KEY in .env and ffmpeg
 ```
 
 Tests:

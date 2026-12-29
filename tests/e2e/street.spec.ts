@@ -5,7 +5,7 @@ import { openManual, watchErrors } from './helpers';
 /** One open place in each part of the town. */
 const AREAS = {
   'main street, west': [-33, 2],
-  'main street, east': [35, 2],
+  'main street, east': [33, 2],
   'bus stand': [-24, -12.4],
   'tea stall': [-5.6, -4.8],
   'residential street, west': [-34, -25],

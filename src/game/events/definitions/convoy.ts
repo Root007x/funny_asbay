@@ -38,7 +38,7 @@ interface State {
 export const convoy = defineEvent<State>({
   id: 'convoy',
   title: 'ভিআইপি আসতেছে!',
-  task: 'Shoo 5 chickens off the road with your broom.',
+  task: 'ঝাড়ু দিয়ে ৫টা মুরগি রাস্তা থেকে তাড়ান।',
   limit: 26,
   need: 5,
   setup(e) {

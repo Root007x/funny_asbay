@@ -24,8 +24,8 @@
 - path: public/models/jharu-bhai.glb
   origin: code
   tool: "tools/character/build.ts (npm run build:character)"
-  model: "claude-opus-5-6"
-  date: 2026-12-28
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
   ships: true
 - path: public/models/npc/nervous.glb
   origin: code
@@ -62,4 +62,4149 @@
   tool: "tools/character/build.ts (npm run build:character)"
   model: "claude-opus-5-6"
   date: 2026-12-28
+  ships: true
+- path: public/models/heads/apa.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/models/heads/chakhor.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/models/heads/chamcha.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/models/heads/fakhrul.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/models/heads/hasnat.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/models/heads/jamaat.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/models/heads/mic.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/models/heads/neta.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/models/heads/patwari.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/models/heads/selfie.bin
+  origin: code
+  tool: "tools/character/heads.ts (npm run build:heads)"
+  model: "claude-sonnet-5-6"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/e-000c5896dc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-000f449ad9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-011ac8e3fe.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-01a0b03344.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-01a7319d6b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-01c6e21206.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-01cbd30113.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-02278f820a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-03263ef503.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-040807fb0a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-04809fefb2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-04c937f3dd.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-050f366519.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-05141da674.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0596263409.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-05f7b80727.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0655808779.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-068a01bfd8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-06cdde5b53.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-073a759b77.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-082f508b80.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0929623462.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0a9a8513ce.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0aec2217d4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0b5358588b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0ba82f7663.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0c503c31e7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0dd9cf71f4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0df090d271.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0e09b3005f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0eebb33b56.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0f84344376.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-0fb2485c6e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1036ec8b23.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-11017c2a0d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-110a06a2c3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-113239bd6f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-11e686382f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-12d7a9741b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-130b4810bf.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1332ca2171.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-139c62d8c1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-13cd234ce9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-140919eca1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-143ad36bd7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-150c70ecb2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-160aff0de5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-16555aa579.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1980f1af2e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1a0737b7ef.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1b80a84aa2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1baf26273a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1cb53c93b1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1dc0ddcc1c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1e53633d09.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1ef81890e4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1f6242cbe8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1f733cc79c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-1ff1d061ed.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-20c5c9feb6.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-218a04bc4d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2660dfe2da.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2777493e1e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-27d1e9ff6f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-285724c6eb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-28cae55bb6.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-28d60d96cc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-29df4bff97.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2a3f7fc871.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2a606e5ab6.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2d639d7278.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2db78a684e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2e8da6c7f9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2f39416475.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2f5cfcdd77.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2f71d9c5e7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2f7ba57b88.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-2fa4fb9e82.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-314d4b3c48.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3167a2043b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-31dc5a68f1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-31e27dc63b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-32910ee8f3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-32a231a373.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-32cfd1d141.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-35823d8da1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-35e605a203.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-361c6338dc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-36c649d67a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3702ecaa05.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-374576362c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-378d6c7891.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-38d6ad6888.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3a9f75a66b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3ab33e7cb9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3b5cbd6ed1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3b70bec675.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3c030da8b5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3c2d2618d4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3d42a123dc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3d86d8d695.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3e09c8df01.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3f419dca99.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-3fee0961aa.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-40b5d1e626.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-40e0dfe5e9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4230e53399.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-428b457946.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-440620f337.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4410136284.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4416549358.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-450b34ba2c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-45494c043a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4584deff99.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-45b693f8b3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-45f2f83409.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4739a08d09.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-487ff4e51c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-48df272bfd.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-48f118795f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-49dba6e998.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4a2f8b2a94.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4b78be95cb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4c00cf58f9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4c7bdc893c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4d55432654.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4ddad16726.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-4fcd0318c5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-502c381a94.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5089e318c8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-50b5b5be09.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-522cab80dc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-53db292d91.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-54978e28e2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5547bdd6af.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-576d6b81c3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-57c5303268.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-57cf9ba368.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-57e3bfb525.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5864681487.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-597d205580.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-599fd7e6e8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5b4e911464.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5b7df6e6fc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5cb2485d08.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5cc103cc7a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5cc9de4aac.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5d21f91dff.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5e41caa38f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-5f2d431255.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-609421fea3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-61b78b1793.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-62d57aa784.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-641df4518d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-64e14637f0.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-65c1d0d1be.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-65d44cefec.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-66acb05b4c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-67d281288b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-67ea6abefe.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-683dc5bc4c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-687b620062.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-68c5555937.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-69fba4ee60.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6b1154ee9d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6c1a9964e8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6c8faecd94.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6c962464af.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6cd0936fe9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6e1f4c7aef.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6e36addd6f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6eae4a1f91.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6f30ecfa08.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-6fef8693cf.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-704b6304b1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-71021645e8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-74478f28dc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-76dad98b97.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-773e778b45.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-777b847c8f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-77ede8e81e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-77fceb0a39.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-788681f79e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-78bc5f5aeb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-78c7675607.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7939005d5e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-796f342400.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-79be7e38b4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7b2a9a5b3b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7b60d78af7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7b63521353.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7c93499b9a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7cbc9875ea.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7d7151419e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7df56ea531.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7e595cbe27.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7e96b26429.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7e9eabd07b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-7f93f30b79.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-801cddf99f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-802010a9e2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-807f4ff394.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8081e781ee.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-809b64f0b4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-81530ea7ba.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-818a20a2bd.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8240944d91.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-82f71e06f9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-838879e823.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-84fae8a9dc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-85aa72e95f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-878f2fc48c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8888ee0295.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-88dd715a50.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-89afde8968.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8a3ea45e2b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8b0a84459c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8c1ead9448.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8cc4ef45d9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8dd81ef08c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8dfae14480.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8f0c63f445.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8f4941c444.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-8ff046b0c6.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-908c957b4c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-91013b483e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-9131d69670.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-9147ef9c34.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-92b63542b6.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-948c3276ae.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-94917289a8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-95308191ce.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-969888256a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-96d49fd255.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-99a37eb4b1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-99cf627edd.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-99e37a3814.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-9a6c0f35de.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-9cc001a469.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-9daaf2194b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-9f5c83bd30.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-9fb8f6750c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a0809ace30.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a107e9f470.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a24e95709e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a277ae8c94.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a4632deaa1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a53bc46f0e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a5f7fc29b2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a74db645c9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a7c510a561.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a7df8de313.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a90497af58.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-a923b65962.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-aaa93b0483.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ab16f69446.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-abb9f9ec78.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ac075194ea.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ac17f812c5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ac6dfbf842.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-adac0a6055.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ae1c706dbf.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-af3344f563.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-af8b44f514.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b004ac7d99.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b03769e83e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b1e4e4f53f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b225c09230.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b239d9d5c3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b35fba5ac2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b3e26ac6b7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b40fdeb841.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b43721cf71.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b48b8abf8c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b4e97f1624.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b52272ae6e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b7b96392f5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-b7ff5ca2b1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ba568bf546.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-bbcb24be7f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-bcbf1e6ddc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-bd057ec95d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-bd217ad84e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-bd51d1b5c0.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-bdf6525233.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-bead4a3f3e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-bf945f390a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c00d3d0291.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c05bdb6e29.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c0c306cb60.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c0e564eb73.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c1771222cb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c1fdbe265c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c222c44211.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c39be82fc1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c49ee02d99.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c597a5d64e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c5983fb992.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c5aed5b0e2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c7113ba612.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c718938db7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c72dffa7c7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c7c2e4bfae.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c7d3eb3ba3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c8700084e8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c88834ee64.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c9cb58cd42.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-c9d26e99b4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ca4a753c0e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-cbe36c4e26.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-cda18e8e64.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-cdfacf2fc7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-cf698c718b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d0ee834aec.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d1a1a95cd5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d255d366a5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d259ea3f33.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d2bf4af7ab.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d2e3caab3d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d3076824cc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d32516abc7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d36e6feca1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d3cda8adbb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d4420a3b7e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d4aa7adc78.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d4e4426bc5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d661fd897d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d691370456.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d748e7dba2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d789db140d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d7fdb7bb5f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d88f137259.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-d8f1d069b3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-da68afd7fd.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-dbbc23dfe1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-dc20b701cf.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-dd3225f8fc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ddac0a09d2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ddb0321008.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ddf1b2db2b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-de869f4205.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-dea9eb369f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-df747984a9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-df91b4fa63.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e00bdb0ea8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e24a157eed.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e31f130fba.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e3962a9aae.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e3f95e8e49.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e4b1e2b5f5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e4bb3b98cd.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e4df2dd476.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e4ea0bfad1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e67e282e29.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e864bbbd51.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e8bb5434a0.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e9176988aa.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e996eb46d1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e9c2437ce7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-e9f422d291.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ea0c61edcb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-eb2989006d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-eb634d2e0b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ebadcf3cb1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ece1fa8462.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ed9cb14896.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-eda4cecc70.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f013cb100e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f04aad8a85.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f181e36c86.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f1c8886938.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f1dc051e31.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f2372ee1f5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f2eb8ffa78.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f2ffdb1c1f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f33e12185c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f3835b4910.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f405740a4a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f44d29448c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f4d8f3a2e2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f5ab0632b6.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f65a7efbf3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f6e5a3cc95.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f7d9b8026b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f8caec1a5a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f8e2dba7fa.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f8f6e74c25.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-f990f50815.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fa03f8a665.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fa389f08ab.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fb837abd46.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fbe01e6412.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fc0523913b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fc42b6adf5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fc9dd3ae7c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fd1f0c3152.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fd3583fe79.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-fe46f9fada.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-feba2c2936.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ff8535d16a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/e-ffccbee0b6.mp3
+  origin: ai
+  tool: "tools/voice/build.ts, stand-in read by edge-tts"
+  model: "Microsoft Edge read-aloud Bengali voices"
+  date: 2026-12-29
+  ships: true
+  placeholder: true
+- path: public/voice/g-015a130fe7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0165de05b8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0270cdb398.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0315e2320d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-03b27f60e4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-044238da66.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-047de7f020.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-056f17e21b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-066c82d90b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-09d2124f3b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0a57d95938.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0a5fa8915d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0b58770efe.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0becf99b73.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0c61df1ad4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0e6d880f80.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0eadc21b13.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0ef65d4cfb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-0f6c8a7439.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-12ef2b3a05.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-169d385083.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-16eb934e26.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-1719195d2e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-17210351bc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-1789c861a4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-18fb53f4e2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-199d6c9cb9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-19df14611c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-1a175dab4e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-1a3c494b35.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-1e213a3467.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-1f9e039013.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-1fdcb2d6bd.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-200e762134.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-20a94beb34.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-20c95a1bcf.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-20fea19599.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-214f53fec9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-221100d0c7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-226e9304ef.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-22cad3b335.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-2497cf10d1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-24b5800415.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-26f951dede.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-2927598645.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-2a7b0d0794.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-2bef515765.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-2d24436e9d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3246970ee7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-32b5237132.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-33d0702335.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3672169ded.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3909c1e025.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-39722a9f91.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3980249608.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3a29e0d0aa.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3a6dec8986.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3aa61df12e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3adddeba1f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3c78b2fa12.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3df8616f14.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3e23b3b98a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3e271fef1c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-3fc638a90d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-40261e1223.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-407fd9760e.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-42715c665a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-44b5c44ba3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-44c62ccaad.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4683171198.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4796ec75d8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-492281b0c5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-49f9940481.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4c3335a462.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4c57eff262.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4c98889711.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4e34225b7f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4e4c4ba0bb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4e6f1962b3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4ebe203cdc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-4eeb721de2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-5048ecc241.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-5104eb40b2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-512c625ee6.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-51861e4bf4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-51cc2c6fcf.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-51f87c77ed.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-52031bbfd1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-5505351aec.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-556ffd5a14.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-57e6ce17b0.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-5861934e1c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-59a60a478c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-5a723b4c11.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-5d31455653.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-5e59b627ac.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-5fd4902d70.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-606394a976.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-606707d551.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-634afe5f26.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-66ebf1c198.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-66f44a1c00.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-6b315363e8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-6d792a236a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-6f557936c5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-700a7c5a5a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-7179572bc6.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-71cdedb354.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-721d638f3f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-72f9e78250.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-74addafe2f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-74fba09d20.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-7604b5b4d7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-788313a7a7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-78e76729ad.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-7b06b11d2f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-7c159fe8db.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-7c964d6c56.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-7d57490b17.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-7f0c1940fe.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-812b16d72f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-81582c44b5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-82f17ab6b2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-83f4b82c89.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-86c63c80aa.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-881a454a76.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-8923608035.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-89b1fc8a80.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-8b696c5148.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-8f42119017.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-92a1fda049.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-9425170505.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-94e21249a0.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-96a4e8883f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-96fbb74c50.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-97e5433961.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-99d87e7f61.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-99db4ce767.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-9a622791c3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-9c0c5213fc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-9c6ef42d16.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-9cb4a66aba.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-9d51227204.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-9dbe825e6b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-9dcd17d365.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-9f586661d3.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-a0a1819b24.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-a256575888.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-a2bffe23c2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-a549442fe9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-a57feb6785.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-ab7ba31931.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-acec46e863.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-ad8e9c2475.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-adcf7fc452.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-b569e525c5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-b62efc2222.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-b7fbfdcf2a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-b8a9d76b17.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-b8eb63778f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-ba44249695.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-bb125c363d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-bb3917334b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-bbf28c76da.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-bc59d46afa.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-bd8c29f7fa.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-c1f4a26f75.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-c2ed4516e5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-c38461ef32.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-c40afd7bb4.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-c65f0947a2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-cb86c5cdd9.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-cb9d56a42c.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-cf4347c183.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-d070d07f54.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-d26162cda1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-d4fc8f6d38.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-d614332390.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-d7e0becd08.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-d98c94a94b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-dc16af6f17.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-dc16bb1a57.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-dd803d5772.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-dfb6e327cc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-dfd8861a67.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e027b0a999.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e0f1733cc2.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e3f480ad09.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e4d2df6e6b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e604945bc8.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e6cc336a75.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e72e0818eb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e832663eba.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e98cb00ea7.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-e9c9fa3e73.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-eb6ae01bc0.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-ec8b5770fc.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-ed4ce99b1a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-ed6570e78d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-eec788a835.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-ef4e455587.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-efbd149c00.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-f44985123b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-f5fa6fd1c1.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-f7656dd04a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-f8567d57ea.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-f86b10a39b.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-f8ab57526d.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-faba69719f.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-fbb355368a.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-fdab1eaaf5.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-fed015f769.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
+  ships: true
+- path: public/voice/g-ff4334a8eb.mp3
+  origin: ai
+  tool: "tools/voice/build.ts (npm run build:voice)"
+  model: "Gemini TTS"
+  date: 2026-12-29
   ships: true

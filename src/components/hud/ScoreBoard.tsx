@@ -6,9 +6,9 @@ export function ScoreBoard() {
   const best = useGameState((s) => s.best);
   return (
     <div className="score-board">
-      <Stat label="Score" value={score} />
-      <Stat label="Tagged" value={tags} />
-      <Stat label="Best" value={best} className="best" />
+      <Stat label="স্কোর" value={score} />
+      <Stat label="ধরা" value={tags} />
+      <Stat label="সেরা" value={best} className="best" />
     </div>
   );
 }

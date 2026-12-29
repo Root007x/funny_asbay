@@ -32,8 +32,8 @@ export const suitcase = defineEvent<State>({
     const { world } = e;
     const home = world.open(1.8, 1.8);
     const wanted = Math.floor(world.rand() * 5);
-    const { name, english } = SUITCASES[wanted];
-    e.task = `Find the ${english} (${name}) suitcase and bring it back.`;
+    const { name } = SUITCASES[wanted];
+    e.task = `${name} স্যুটকেসটা খুঁজে ফেরত দিন।`;
     const owner = e.person('chamcha', home.x, home.z, 0, 'weep', 'dizzy');
     world.say(owner, `আমার ${name} স্যুটকেস!`, 2.5, 'loud');
     const taken = [home];
@@ -74,7 +74,7 @@ export const suitcase = defineEvent<State>({
         e.point(s.x, s.z);
         e.sound('found');
         e.say(d.owner, 'found', 1.8, 'loud');
-        e.task = 'Got it! Take it back to the crying man.';
+        e.task = 'পেয়েছেন! কান্নারত লোকটাকে ফেরত দিন।';
       } else {
         s.open = 0.01;
         e.sound('open');

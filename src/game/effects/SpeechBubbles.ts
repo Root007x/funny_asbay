@@ -13,6 +13,8 @@ export interface Bubble {
   age: number;
   w: number;
   h: number;
+  /** Kept for one purpose, and never lent out. */
+  kept?: boolean;
 }
 
 /** Anybody, or anything, with a mouth. */
@@ -30,13 +32,16 @@ export type ScreenBox = readonly [left: number, top: number, width: number, heig
  */
 export class SpeechBubbles {
   readonly bubbles: Bubble[] = [];
+  /** The words being spoken, at the foot of the screen; made when first wanted. */
+  subtitle: Bubble | null = null;
+  private mark: Bubble | null = null;
   private readonly projected = new THREE.Vector3();
 
   constructor(private readonly container: HTMLElement) {}
 
   /** Shows words over a point, or returns null when the screen is full. */
   show(style: string, words: string, at: Bubble['at'], life: number, color = '#fff'): Bubble | null {
-    let bubble = this.bubbles.find((b) => b.life <= 0);
+    let bubble = this.bubbles.find((b) => b.life <= 0 && !b.kept);
     if (!bubble) {
       if (this.bubbles.length >= MAX_BUBBLES) return null;
       bubble = { element: document.createElement('div'), style, at, life, age: 0, w: 0, h: 0 };
@@ -49,6 +54,44 @@ export class SpeechBubbles {
     element.style.setProperty('--c', color);
     element.hidden = false;
     return Object.assign(bubble, { style, at, life, age: 0, w: 0, h: 0 });
+  }
+
+  /** Writes what is being said, with who says it, and marks them. */
+  speak(name: string, words: string, at: Bubble['at'], life: number, color = '#fff', marked = true): Bubble {
+    const written = (this.subtitle ??= this.keep('subtitle', at));
+    const who = document.createElement('b');
+    who.textContent = `${name}: `;
+    written.element.replaceChildren(who, words);
+    this.mark ??= this.keep('talking', at);
+    this.mark.element.textContent = '🔊';
+    for (const b of [written, this.mark]) {
+      b.element.style.setProperty('--c', color);
+      b.element.hidden = false;
+      Object.assign(b, { at, life, age: 0, w: 0, h: 0 });
+    }
+    if (!marked) {
+      this.mark.life = 0;
+      this.mark.element.hidden = true;
+    }
+    return written;
+  }
+
+  /** Takes the spoken words off the screen. */
+  hush(): void {
+    for (const b of [this.subtitle, this.mark]) {
+      if (!b) continue;
+      b.life = 0;
+      b.element.hidden = true;
+    }
+  }
+
+  private keep(style: string, at: Bubble['at']): Bubble {
+    const element = document.createElement('div');
+    element.className = style;
+    this.container.append(element);
+    const bubble = { element, style, at, life: 0, age: 0, w: 0, h: 0, kept: true };
+    this.bubbles.push(bubble);
+    return bubble;
   }
 
   /** Points won, rising from where they were won. */
@@ -76,7 +119,8 @@ export class SpeechBubbles {
   draw(camera: THREE.Camera, boxes: readonly ScreenBox[], minLeft: number): void {
     const taken: ScreenBox[] = [...boxes];
     for (const b of this.bubbles) {
-      if (b.life <= 0) continue;
+      // The subtitle stays where the stylesheet puts it.
+      if (b.life <= 0 || b === this.subtitle) continue;
       const { element } = b;
       if (!b.w) {
         b.w = element.offsetWidth;
@@ -86,7 +130,8 @@ export class SpeechBubbles {
       const p = this.projected.set(b.at.x, b.at.y + rise, b.at.z).project(camera);
       let x = (p.x * 0.5 + 0.5) * innerWidth;
       let y = (0.5 - p.y * 0.5) * innerHeight - b.h - 12;
-      const off = p.z > 1 || x < -80 || x > innerWidth + 80 || y < -140 || y > innerHeight + 40;
+      // Pushed in from the side, a bubble would hang over somebody else.
+      const off = p.z > 1 || x < minLeft - 8 || x > innerWidth || y < -140 || y > innerHeight + 40;
       element.style.visibility = off ? 'hidden' : 'visible';
       if (off) continue;
 
@@ -109,5 +154,6 @@ export class SpeechBubbles {
   dispose(): void {
     for (const b of this.bubbles) b.element.remove();
     this.bubbles.length = 0;
+    this.subtitle = this.mark = null;
   }
 }

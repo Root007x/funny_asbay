@@ -33,7 +33,7 @@ interface State {
 export const press = defineEvent<State>({
   id: 'press',
   title: 'জরুরি সংবাদ সম্মেলন',
-  task: 'Be in the yellow ring when the camera flashes. 3 photos!',
+  task: 'ক্যামেরা জ্বলার সময় হলুদ গোলে থাকুন। ৩টা ছবি!',
   limit: 26,
   need: 3,
   setup(e) {

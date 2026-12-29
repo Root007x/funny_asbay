@@ -158,11 +158,13 @@ test('a start pressed while the model loads is not lost', async ({ page }) => {
     await route.continue();
   });
   await page.goto('/?debug=1&render=cheap&seed=1');
-  const button = page.getByRole('button', { name: 'Loading…' });
+  const button = page.getByRole('button', { name: 'লোড হচ্ছে…' });
   await button.click();
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => window.game!.game.sceneName)).toBe('title');
   arrive();
+  // The television clip comes first, then the chase.
+  await page.getByRole('button', { name: 'সরাসরি খেলুন' }).click();
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
   expect(await isModel(page)).toBe(true);
 });

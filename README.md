@@ -2,6 +2,9 @@
 
 An endless 3D cartoon chase through a Bangladeshi street. React and TypeScript for the interface, Three.js for the game.
 
+It is a political satire: the leading figures are cartoon caricatures of real politicians. Some of their lines are
+reported sayings, the rest are made up for the game.
+
 ## Run it
 
 Needs Node 22 or newer.
@@ -58,9 +61,18 @@ movement or rules it fails by design: look at the change, then run `npm run test
 | `src/hooks`, `src/store` | How React reads the game                                  |
 | `src/game`               | The game itself, without React                            |
 | `src/styles`             | The style sheets                                          |
-| `public`                 | Files served as they are: the font and the models         |
+| `public`                 | Files served as they are: the font, models and voices     |
 | `tools/character`        | Makes the models of the player and the street characters  |
+| `tools/voice`            | Records the spoken lines                                  |
 | `tests`                  | `unit` and `e2e`                                          |
+
+## Voices
+
+The lines are read by ready-made synthetic voices. None copies a real person's voice, and none must be made to.
+`npm run build:voice` records them; it needs `GEMINI_API_KEY` in `.env` and ffmpeg. A clip from Gemini is used only when
+the right words are heard in it. What is left is read by edge-tts, if `EDGE_TTS` holds the path to it.
+
+A recording of your own takes the place of a synthetic one: see `recordings/lines.md`.
 
 ## The street characters
 

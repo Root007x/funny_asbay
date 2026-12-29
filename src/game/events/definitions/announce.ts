@@ -25,7 +25,7 @@ interface State {
 export const announce = defineEvent<State>({
   id: 'announce',
   title: 'শেষ না হওয়া ঘোষণা',
-  task: 'Switch off all 3 loudspeakers before one wakes up again.',
+  task: 'আবার বেজে ওঠার আগে ৩টা মাইকই বন্ধ করুন।',
   limit: 32,
   need: 3,
   setup(e) {

@@ -1,30 +1,29 @@
 {
  "query": "seed=3&event=gate",
- "inputs": "10x6 8x69 24x1 8x14 10x12 2x12 6x6 2x6 10x12 9x18 8x6 10x6 8x6 10x12 2x26 6x1 22x1 10x2 9x12 5x6 4x30 5x42 1x30 5x6 4x53 6x7 4x19 5x9 1x12 5x1 6x1 2x7 1x5 2x4 1x4 2x4 1x4 2x4 1x4 2x4 1x4 2x4 1x4 2x4 1x4 2x10 6x6 2x5 6x1 1x36 2x23 4x3 9x2 4x4 9x44 1x91 17x1 9x6 8x17 9x3 10x12 2x6 6x12",
+ "inputs": "10x6 8x70 24x8 26x1 24x4 16x14 10x11 2x12 6x6 2x6 10x12 9x12 8x6 10x6 8x12 10x6 8x18 9x6 10x6 5x12 4x6 6x6 4x24 6x6 4x18 5x18 1x24 5x2 4x73 5x7 1x13 5x5 2x8 1x6 2x5 1x4 2x3 1x3 2x3 1x3 2x3 1x2 2x1 1x1 2x1 1x1 2x2 1x3 2x3 1x3 2x3 1x2 2x1 1x1 2x1 1x1 2x12 6x6 2x2 1x36 2x24 5x2 9x116 25x1 17x11 25x3 16x12 9x13 1x6 5x6 1x24 5x3",
  "samples": [
-  "-21.994,0,-6.858,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.994,-6.087,9.5,14,0 # neta,detected,-22.05,-11.5,0.011,shock,shock|chakhor,innocent,-2,-6.1,0.196,sip,innocent|chamcha,hiding,-28.4,-18.3,0.49,peek,sly # gate;announce;0;28;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # অ্যাঁ!|লাইনে দাঁড়ান, ভাই!",
-  "-24.917,0,-12.34,-1.017,-6.644,3.732,run,happy # 10,1,1,1,7.333,-24.27,-12.41,9.44,46,1 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,detected,-28.4,-18.3,0.582,shock,shock # gate;announce;0;28;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # আপা আসবে! আপা আসবে!|লাইনে দাঁড়ান, ভাই!|+10|খাইছে!",
-  "-26.542,0,-17.326,-2.532,-4.334,-6.546,run,calm # 10,1,1,1,6.333,-26.301,-16.685,9.453,61,0 # neta,caught,-22.104,-11.539,0.045,faint,dizzy|chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,running,-29.677,-18.748,5.317,flail,scared|neta,hiding,-11.7,-19.2,-1.354,peek,sly # gate;announce;0;28;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # আমার নেতা কোথায়?|লাইনে দাঁড়ান, ভাই!",
-  "-30.014,0,-18.31,-5.929,1.69,6.423,run,angry # 30,2,2,2,7.633,-30.249,-18.607,9.307,105,1 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-32.83,-17.476,1.99,fly,dizzy|neta,hiding,-10.8,-19.6,-1.524,peek,sly # gate;active;0;27.717;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # আমার নেতা কোথায়?|আপা আসবে! আপা আসবে!|+20 (x2)",
-  "-27.192,0,-11.707,-5.498,5.931,5.943,run,happy # 30,2,2,2,6.633,-27.73,-12.256,9.429,123,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|chamcha,caught,-32.83,-17.476,1.99,fly,dizzy|neta,hiding,-10.8,-19.6,-1.201,peek,sly|chamcha,hiding,-14.6,-9.5,-1.708,peek,sly # gate;active;0;26.717;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # ভাই, একটু কথা শুনেন!",
-  "-21.331,0,-8.836,-6.263,0.249,8.235,run,calm # 30,2,2,2,5.633,-21.439,-9.53,9.328,0,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-10.8,-19.6,-0.855,peek,sly|chamcha,detected,-14.6,-9.5,-1.536,shock,shock # gate;active;0;25.717;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # ভাই, একটু কথা শুনেন!|শশশ... চুপ!|ওরে বাবা!",
-  "-21.99,0,-0.731,-6.296,-0.158,8.334,run,calm # 30,2,2,2,4.633,-21.933,-1.48,9.496,15,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-11.7,-19.2,-0.542,peek,sly|chamcha,running,-9.409,-10.719,1.875,flail,scared # gate;active;0;24.717;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # ",
-  "-19.957,0,1.188,-5.642,2.952,0.003,run,calm # 30,2,2,2,3.633,-19.999,1.185,9.498,31,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-11.036,-19.495,-0.399,peek,sly|chamcha,running,-3.109,-11.543,1.85,flail,scared # gate;active;0;23.717;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # আস্তে! এইটা গেট!|আপা আসবে! আপা আসবে!",
-  "-21.142,0,1.866,-4.848,7.199,0.178,run,calm # 30,2,2,2,7.467,-21.516,1.808,9.5,55,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-10.8,-19.6,-0.462,peek,sly|chamcha,returning,-0.313,-10.446,0.028,tired,sly # gate;active;1;22.717;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # এইবার পার!|হাঁপায়ে গেছি!|1 / 3",
-  "-20.202,0,2.268,-9.358,3.733,-2.407,run,happy # 120,2,2,2,7.75,-20.247,2.224,9.5,109,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-10.8,-19.6,-0.4,peek,sly|chamcha,returning,-1.269,-7.185,-0.364,tired,sly # gate;won;3;21.967;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # গেট ঠিক! আমার চাকরি শেষ!|2 / 3",
-  "-13.744,0,-1.684,-10.989,8.356,-0.105,run,calm # 120,2,2,2,6.75,-14.493,-1.631,9.5,124,0 # chakhor,innocent,-2,-6.1,0.2,sip,innocent|neta,hiding,-11.7,-19.2,-0.194,peek,sly|chamcha,returning,-1.692,-3.702,0,tired,sly # gate;won;3;21.967;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # গেট ঠিক! আমার চাকরি শেষ!",
-  "-5.347,0,-1.693,-10.996,8.4,0,run,calm # 120,2,2,2,5.75,-6.119,-1.693,9.5,1,0 # chakhor,innocent,-2,-6.1,-0.078,sip,innocent|neta,hiding,-11.474,-19.3,0.26,peek,sly|chamcha,detected,-1.692,-1.69,-1.57,shock,shock # gate;won;3;21.967;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # গেট ঠিক! আমার চাকরি শেষ!|আমি তো পথচারী!|অ্যাঁ!",
-  "-4.809,0.03,-5.025,5.22,-6.392,3.272,run,happy # 190,4,4,4,7.617,-4.241,-4.984,9.5,49,1 # chakhor,caught,-2,-6.1,-0.327,faint,dizzy|neta,hiding,-10.8,-19.6,0.429,peek,sly|chamcha,caught,-1.553,-1.571,-1.622,twirl,dizzy|chamcha,hiding,-8.7,-23.9,0.797,peek,sly # gate;won;3;21.967;Run through the gate 3 times while the bar is UP.;2;gate:-20:1.6;guard,,-18.3,-1.3,0.2,salute,calm|chakhor,,-22.4,4.6,1.6,sip,innocent|neta,,-23.9,4.7,1.6,whistle,innocent # আপা আসবে! আপা আসবে!|আপা আসবে! আপা আসবে!|+30 (x3)|+40 (x4)",
-  "-5.428,0.03,-4.578,5.422,-6.09,5.052,run,happy # 190,4,4,4,7.517,-4.861,-4.83,9.5,51,1 # chakhor,caught,-2,-6.1,-0.327,faint,dizzy|neta,hiding,-10.8,-19.6,0.402,peek,sly|chamcha,caught,-1.553,-1.571,-1.622,twirl,dizzy|chamcha,hiding,-8.7,-23.9,0.554,peek,sly #  # আপা আসবে! আপা আসবে!|আপা আসবে! আপা আসবে!|+30 (x3)|+40 (x4)"
+  "-21.994,0,-6.858,3.142,0,-8.4,run,calm # 0,0,0,0,0,-21.994,-6.087,9.5,14,0 # chatro,detected,-22.05,-11.5,0.011,shock,shock|jubo,innocent,-2,-6.1,0.196,sip,innocent|chatro,hiding,-28.4,-18.3,0.49,peek,sly|neta,hiding,35.529,-14.924,-1.392,peek,sly # gate;announce;0;28;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # গেটকিপার: গেট আটকায় গেছে!|🔊",
+  "-22.98,0,-12.427,-1.826,-7.039,-1.548,run,calm # 10,1,1,1,7.783,-22.536,-12.175,9.459,44,1 # chatro,caught,-22.08,-12.283,0.104,faint,dizzy|jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,hiding,-28.4,-18.3,0.752,peek,sly|neta,hiding,35,-15,-1.514,peek,sly # gate;announce;0;28;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # গেটকিপার: গেট আটকায় গেছে!|🔊|+10",
+  "-26.336,0,-15.968,-2.999,-1.149,-7.76,run,happy # 10,1,1,1,6.783,-26.214,-15.312,9.438,63,0 # chatro,caught,-22.08,-12.283,0.104,faint,dizzy|jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,running,-28.521,-20.053,2.874,sprint,scared|neta,hiding,35,-15,-1.566,peek,sly|chatro,hiding,-7.028,-10.629,-1.72,peek,sly # gate;announce;0;28;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # গেটকিপার: গেট আটকায় গেছে!|🔊",
+  "-25.975,0,-20.316,-6.013,1.66,7.133,run,calm # 10,1,1,1,5.783,-26.23,-20.742,9.494,92,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,running,-31.673,-24.196,4.194,sprint,scared|neta,hiding,36.4,-14.8,-1.664,peek,sly|chatro,hiding,-6.9,-10.7,-2.042,peek,sly # gate;active;0;27.65;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # তারেক জিয়া: আই হ্যাভ আ প্ল্যান!|🔊",
+  "-26.434,0,-12.621,-5.715,3.963,6.738,run,calm # 10,1,1,1,4.783,-26.601,-13.313,9.469,107,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,running,-34.951,-27.769,3.461,sprint,scared|neta,hiding,36.4,-14.8,-1.56,peek,sly|chatro,hiding,-6.9,-10.7,-1.74,peek,sly # gate;active;0;26.65;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # তারেক জিয়া: আই হ্যাভ আ প্ল্যান!|🔊",
+  "-21.371,0,-8.658,-6.272,0.135,8.283,run,calm # 10,1,1,1,3.783,-21.44,-9.368,9.127,121,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,running,-36.646,-31.494,4.752,sprint,scared|neta,hiding,35,-15,-1.481,peek,sly|chatro,hiding,-7.8,-10.2,-1.546,peek,sly # gate;active;0;25.65;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # ",
+  "-20.847,0,-0.519,-5.333,5.554,4.589,run,calm # 10,1,1,1,2.783,-21.132,-1.142,9.492,136,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,returning,-34.4,-29.446,7.07,tired,sly|neta,hiding,35,-15,-1.343,peek,sly|chatro,hiding,-7.474,-10.381,-1.024,peek,sly # gate;active;0;24.65;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # ",
+  "-18.986,0,0.356,-6.086,0.897,0.001,idle,calm # 10,1,1,1,1.783,-18.995,0.355,9.5,11,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,returning,-31.814,-26.859,7.069,tired,sly|neta,hiding,36.4,-14.8,-1.302,peek,sly|chatro,hiding,-6.9,-10.7,-0.833,peek,sly # gate;active;0;23.65;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # গেটকিপার: সিল মারা হয় নাই!|🔊",
+  "-19.329,0,0.944,-4.748,8.006,0.07,run,calm # 10,1,1,1,7.367,-19.922,0.914,9.5,37,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,returning,-29.227,-24.273,7.069,tired,sly|neta,hiding,36.4,-14.8,-1.301,peek,sly|chatro,hiding,-6.9,-10.7,-0.852,peek,sly # gate;active;1;22.65;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # গেটকিপার: যান, যান!|🔊|1 / 3",
+  "-18.268,0,-0.166,-3.989,5.578,-5.653,run,happy # 100,1,1,1,7.667,-18.651,0.267,9.5,91,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,returning,-26.641,-21.686,7.069,tired,sly|neta,hiding,35,-15,-1.29,peek,sly|chatro,hiding,-7.8,-10.2,-0.796,peek,sly # gate;won;3;21.983;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # গেটকিপার: গেট ঠিক! আমার চাকরি শেষ!|🔊",
+  "-13.108,0.03,-6.087,-3.927,4.683,-5.949,run,calm # 100,1,1,1,6.667,-13.432,-5.539,9.5,110,0 # jubo,innocent,-2,-6.1,0.2,sip,innocent|chatro,returning,-26.296,-18.171,6.283,tired,sly|neta,hiding,35,-15,-1.368,peek,sly|chatro,detected,-7.8,-10.2,-0.891,shock,shock # gate;won;3;21.983;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # গেটকিপার: গেট ঠিক! আমার চাকরি শেষ!|🔊",
+  "-6.962,0,-10.748,1.962,2.046,-0.843,run,angry # 100,1,1,1,7.65,-7.401,-10.586,9.5,132,0 # jubo,innocent,-2,-6.1,-1.324,sip,innocent|chatro,returning,-26.679,-14.672,6.202,tired,sly|neta,hiding,36.165,-14.834,-1.465,peek,sly|chatro,hurt,-6.512,-10.933,-1.192,shock,dizzy # gate;won;3;21.983;গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।;2;gate:-19:0.6;guard,,-17.3,-2.3,0.2,salute,calm|chakhor,,-21.4,3.6,1.6,sip,innocent|neta,,-22.9,3.7,1.6,whistle,innocent # গেটকিপার: গেট ঠিক! আমার চাকরি শেষ!|🔊|১/২",
+  "-1.383,0,-11.042,1.194,7.345,2.537,run,happy # 120,2,2,2,7.2,-2.118,-11.122,9.499,22,0 # jubo,innocent,-2,-6.1,-2.227,sip,innocent|chatro,returning,-25.519,-11.925,7.059,tired,sly|neta,hiding,36.4,-14.8,-1.478,peek,sly|chatro,caught,-6.501,-10.938,-4.64,beg,scared|chatro,hiding,-12.802,-21.724,1.077,peek,sly #  # +20 (x2)"
  ],
  "sounds": {
-  "step": 66,
-  "talk": 21,
-  "gasp": 5,
+  "step": 63,
+  "talk": 8,
+  "gasp": 3,
   "opening:gate": 1,
   "act:creak": 7,
-  "swing": 3,
-  "tag": 4,
+  "swing": 4,
+  "tag": 2,
   "poof": 1,
   "act:bonk": 2,
   "act:pass": 3,
@@ -37,30 +36,20 @@
    "phase": "announce"
   },
   {
-   "t": 1.267,
-   "tag": "neta",
+   "t": 1.717,
+   "tag": "chatro",
    "pts": 10
   },
   {
-   "t": 3.5,
-   "tag": "chamcha",
-   "pts": 20
-  },
-  {
-   "t": 9.617,
+   "t": 9.6,
    "event": "gate",
    "phase": "won",
    "pts": 90
   },
   {
-   "t": 12.033,
-   "tag": "chamcha",
-   "pts": 30
-  },
-  {
-   "t": 12.35,
-   "tag": "chakhor",
-   "pts": 40
+   "t": 12.017,
+   "tag": "chatro",
+   "pts": 20
   }
  ]
 }

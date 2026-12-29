@@ -4,9 +4,10 @@ import { CLIPS, withoutBroom } from './clips';
 import type { Figure } from './Figure';
 import { figureGeometry } from './figureGeometry';
 import { ghostPlayer, ghostRunner, inkMat, skinMat } from './materials';
+import { nameTag } from './nameTag';
 
 /** Room above the head for a horn or a wave of hair. */
-const HEADROOM: Partial<Record<CharacterKind, number>> = { mic: 1.75, selfie: 1.4 };
+const HEADROOM: Partial<Record<CharacterKind, number>> = { mic: 1.4 };
 
 /** A figure put together from simple shapes, with stiff limbs. It needs no file. */
 export function simpleFigure(kind: CharacterKind, shadows: boolean): Figure {
@@ -41,7 +42,11 @@ export function simpleFigure(kind: CharacterKind, shadows: boolean): Figure {
   const hips = joint('hips', base);
   skin(g.torso, joint('torso', hips));
   const head = joint('head', hips, 0, s.neck, 0);
-  skin(g.head, head);
+  // Inside the joint, so that the clips that tip the head carry the whole face with it.
+  const face = joint('face', head);
+  face.scale.setScalar(s.headScale ?? 1);
+  skin(g.head, face);
+  skin(g.detail, face, { ink: false, shadow: false });
   const [shoulderX, shoulderY] = s.shoulder;
   skin(g.armL, joint('armL', hips, shoulderX, shoulderY, 0));
   skin(g.legL, joint('legL', base, 0.17, 0, 0));
@@ -52,16 +57,22 @@ export function simpleFigure(kind: CharacterKind, shadows: boolean): Figure {
   const eyes = [1, -1].map((side) => {
     const group = new THREE.Group();
     group.position.set(side * s.eye * 1.12, s.eyeY, s.eyeZ);
-    head.add(group);
-    skin(g.eyeWhite, group, { shadow: false });
-    const pupil = skin(g.pupil, group, { ink: false, shadow: false });
+    face.add(group);
+    // The moods scale the group, so the lasting size is on a holder inside it.
+    const ballOfEye = new THREE.Group();
+    ballOfEye.scale.setScalar(s.eyeScale ?? 1);
+    group.add(ballOfEye);
+    skin(g.eyeWhite, ballOfEye, { shadow: false });
+    const pupil = skin(g.pupil, ballOfEye, { ink: false, shadow: false });
     pupil.position.z = s.eye * 0.72;
-    const brow = skin(g.brow, head, { ink: false, shadow: false });
+    const brow = skin(g.brow, face, { ink: false, shadow: false });
     brow.position.set(side * s.eye * 1.2, s.eyeY + s.eye * 1.35, s.eyeZ + 0.06);
     return { group, pupil, brow, side, browY: brow.position.y };
   });
-  const mouth = skin(g.mouth, head, { ink: false, shadow: false });
-  mouth.position.set(0, s.mouthY, s.eyeZ + 0.07);
+  // Its own holder, so that the moods can still open and close the mouth.
+  const lips = joint('lips', face, 0, s.mouthY, s.eyeZ + 0.07);
+  lips.scale.setScalar(s.mouthScale ?? 1);
+  const mouth = skin(g.mouth, lips, { ink: false, shadow: false });
 
   let broom: THREE.Object3D | null = null;
   if (g.broom) {
@@ -74,10 +85,16 @@ export function simpleFigure(kind: CharacterKind, shadows: boolean): Figure {
   ghost.renderOrder = 1;
   ghost.visible = false;
   root.add(ghost);
+  const height = cast.leg + s.neck + (HEADROOM[kind] ?? 1.1) * (s.headScale ?? 1);
+  const tag = cast.tagged ? nameTag(cast.name, cast.bubble ?? '#ffffff') : null;
+  if (tag) {
+    tag.position.y = height + 0.2;
+    root.add(tag);
+  }
   return {
     ...{ root, eyes, mouth, ghost, broom, blends: false },
     clips: (name) => (broom ? CLIPS[name] : withoutBroom(CLIPS[name])),
-    height: cast.leg + s.neck + (HEADROOM[kind] ?? 1.1),
+    height,
     // The shapes are shared by everybody of this kind.
     dispose: () => {},
   };

@@ -22,7 +22,7 @@ interface State {
 export const leaderCall = defineEvent<State>({
   id: 'leaderCall',
   title: 'নেতা কল দিছে!',
-  task: 'Catch the phone and hit it to answer. 3 calls!',
+  task: 'ফোনটা ধরে বাড়ি দিন। ৩টা কল!',
   limit: 26,
   need: 3,
   setup(e) {

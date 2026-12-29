@@ -1,0 +1,78 @@
+/* The television clip before the chase. */
+.intro {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.tv-mark {
+  position: absolute;
+  left: max(1em, env(safe-area-inset-left));
+  top: max(1em, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 1.15em;
+}
+.tv-mark b,
+.tv-mark span {
+  padding: 0.25em 0.7em;
+  border-radius: 0.3em;
+  background: rgb(36 17 38 / 88%);
+  color: #fff;
+  font-weight: 900;
+}
+.tv-mark span {
+  background: var(--red);
+  animation: on-air 1.2s steps(2, start) infinite;
+}
+@keyframes on-air {
+  to {
+    visibility: hidden;
+  }
+}
+.tv-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 5.6em;
+  transform: translateX(-50%);
+  width: min(34em, 94vw);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  background: #fff;
+  border: 0.15em solid var(--ink);
+  overflow: hidden;
+}
+.tv-banner strong {
+  padding: 0.3em 0.8em;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.35em;
+  font-weight: 900;
+}
+.tv-banner small {
+  align-self: center;
+  padding: 0 0.8em;
+  color: var(--ink);
+  font-weight: 700;
+}
+.tv-skip {
+  position: absolute;
+  right: max(1em, env(safe-area-inset-right));
+  top: max(1em, env(safe-area-inset-top));
+  pointer-events: auto;
+}
+@media (pointer: coarse) {
+  .tv-mark {
+    font-size: 0.95em;
+  }
+  .tv-banner {
+    bottom: max(1em, env(safe-area-inset-bottom));
+  }
+  .tv-skip {
+    top: auto;
+    bottom: 6.5em;
+  }
+}

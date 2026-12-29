@@ -9,7 +9,7 @@ export function ComboMeter({ combo }: { combo: number }) {
   });
   return (
     <div className="combo panel">
-      <b>Combo x{combo}</b>
+      <b>কম্বো x{combo}</b>
       <i className="time-bar">
         <span ref={bar} />
       </i>

@@ -39,7 +39,7 @@ const headingYaw = (side: number) => (side > 0 ? 0 : Math.PI);
 export const newsVan = defineEvent<State>({
   id: 'newsVan',
   title: 'ব্রেকিং নিউজ গাড়ি',
-  task: 'Run after the van and grab 6 papers.',
+  task: 'ভ্যানের পিছে দৌড়ে ৬টা কাগজ ধরুন।',
   limit: 30,
   need: 6,
   setup(e) {

@@ -18,8 +18,8 @@ const look = (page: Page) =>
 
 const STARTS: Record<string, (page: Page) => Promise<void>> = {
   key: (page) => page.keyboard.press('Enter'),
-  click: (page) => page.getByRole('button', { name: 'Start Game' }).click(),
-  tap: (page) => page.getByRole('button', { name: 'Start Game' }).tap(),
+  click: (page) => page.getByRole('button', { name: 'খেলা শুরু করুন' }).click(),
+  tap: (page) => page.getByRole('button', { name: 'খেলা শুরু করুন' }).tap(),
 };
 
 for (const [name, start] of Object.entries(STARTS)) {
@@ -31,6 +31,7 @@ for (const [name, start] of Object.entries(STARTS)) {
       await page.goto('/?debug=1&render=cheap&seed=1');
       await page.waitForFunction(() => window.game !== undefined, null, { timeout: 15_000 });
       await start(page);
+      await page.getByRole('button', { name: 'সরাসরি খেলুন' }).click();
       await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
 
       const before = await look(page);
@@ -48,20 +49,20 @@ for (const [name, start] of Object.entries(STARTS)) {
       await expect.poll(async () => (await look(page)).frames).toBeGreaterThan(before.frames + 5);
 
       await page.keyboard.press('KeyP');
-      await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'খেলা থামানো' })).toBeVisible();
       const paused = await look(page);
       await page.waitForTimeout(500);
       expect((await look(page)).beat).toBe(paused.beat);
       expect((await look(page)).x).toBe(paused.x);
 
-      await page.getByRole('slider', { name: 'Music' }).fill('0.2');
+      await page.getByRole('slider', { name: 'বাজনা' }).fill('0.2');
       expect((await look(page)).musicVolume).toBeCloseTo(0.2);
-      await page.getByRole('button', { name: 'Sound: on' }).click();
+      await page.getByRole('button', { name: 'শব্দ: চালু' }).click();
       expect((await look(page)).muted).toBe(true);
-      await page.getByRole('button', { name: 'Sound: off' }).click();
+      await page.getByRole('button', { name: 'শব্দ: বন্ধ' }).click();
       expect((await look(page)).muted).toBe(false);
 
-      await page.getByRole('button', { name: 'Keep chasing' }).click();
+      await page.getByRole('button', { name: 'আবার দৌড়ান' }).click();
       await expect.poll(async () => (await look(page)).beat).toBeGreaterThan(paused.beat);
       noErrors();
     });
@@ -74,7 +75,8 @@ test.describe('on a phone', () => {
   test('the thumb stick runs and the broom button swings', async ({ page }) => {
     const noErrors = watchErrors(page);
     await page.goto('/?debug=1&render=cheap&seed=1');
-    await page.getByRole('button', { name: 'Start Game' }).tap();
+    await page.getByRole('button', { name: 'খেলা শুরু করুন' }).tap();
+    await page.getByRole('button', { name: 'সরাসরি খেলুন' }).tap();
     const broom = page.getByRole('button', { name: 'Swing the broom' });
     await expect(broom).toBeVisible();
 
@@ -103,18 +105,20 @@ test.describe('on a phone', () => {
 
 test('the best score, the mute and the volumes are still there after a reload', async ({ page }) => {
   await page.goto('/?debug=1&render=cheap&seed=1');
-  await page.getByRole('button', { name: 'Sound: on' }).click();
-  await page.getByRole('button', { name: 'Start Game' }).click();
+  await page.getByRole('button', { name: 'শব্দ: চালু' }).click();
+  await page.getByRole('button', { name: 'খেলা শুরু করুন' }).click();
+  await page.getByRole('button', { name: 'সরাসরি খেলুন' }).click();
   await page.evaluate(() => window.game!.game.addScore(70));
   // The game holds the mouse now, so a key pauses.
   await page.keyboard.press('KeyP');
-  await page.getByRole('slider', { name: 'Voices' }).fill('0.35');
+  await page.getByRole('slider', { name: 'কথা' }).fill('0.35');
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Sound: off' })).toBeVisible();
-  await page.getByRole('button', { name: 'Start Game' }).click();
+  await expect(page.getByRole('button', { name: 'শব্দ: বন্ধ' })).toBeVisible();
+  await page.getByRole('button', { name: 'খেলা শুরু করুন' }).click();
+  await page.getByRole('button', { name: 'সরাসরি খেলুন' }).click();
   await expect(page.locator('.score-board .best b')).toHaveText('70');
   await page.keyboard.press('KeyP');
-  await expect(page.getByRole('slider', { name: 'Voices' })).toHaveValue('0.35');
+  await expect(page.getByRole('slider', { name: 'কথা' })).toHaveValue('0.35');
 });
 
 test('a browser without 3D graphics gets a message, not a blank page', async ({ page }) => {
@@ -141,7 +145,7 @@ test('when the graphics card drops the picture the game waits, and draws again a
   });
   await expect.poll(async () => (await state()).scene).toBe('pause');
   await page.waitForTimeout(600);
-  await page.getByRole('button', { name: 'Keep chasing' }).click();
+  await page.getByRole('button', { name: 'আবার দৌড়ান' }).click();
   await expect.poll(async () => (await state()).calls).toBeGreaterThan(20);
   expect((await state()).scene).toBe('play');
   noErrors();

@@ -5,19 +5,24 @@ import { MuteButton } from '../common/MuteButton';
 import { PaintedBand } from '../common/PaintedBand';
 
 const KEYS = [
-  ['WASD / Arrows', 'Run'],
-  ['Mouse', 'Look around'],
-  ['Left click, F or J', 'Light attack'],
-  ['Hold right click', 'Charge, let go to bat'],
-  ['Shift', 'Sprint'],
-  ['Space', 'Jump'],
-  ['P or Esc', 'Pause'],
-  ['M', 'Sound on or off'],
+  ['WASD / তীর', 'দৌড়ান'],
+  ['মাউস', 'এদিক ওদিক দেখুন'],
+  ['বাম ক্লিক, F / J', 'ঝাড়ুর বাড়ি'],
+  ['ডান ক্লিক ধরে রাখুন', 'ছক্কা মার'],
+  ['Shift / Space', 'জোরে দৌড় / লাফ'],
+  ['P / M', 'থামান / শব্দ'],
 ] as const;
 const TAPS = [
-  ['Drag', 'Run'],
-  ['Second finger', 'Look around'],
-  ['Broom button', 'Swing when you are near'],
+  ['আঙুল টানুন', 'দৌড়ান'],
+  ['আরেক আঙুল', 'এদিক ওদিক দেখুন'],
+  ['ঝাড়ু বাটন', 'কাছে গিয়ে বাড়ি দিন'],
+] as const;
+/** What there is to do, in the order one comes upon it. */
+const GOALS = [
+  '🧹 ছাত্রলীগ-যুবলীগ তাড়ান, ২ বাড়িতেই কাত',
+  '🔍 লুকানো বড় নেতা: ৩-৪ বাড়ি, ৩ গুণ পয়েন্ট',
+  '💳 পরিবার দেখলে কাছে যান, ফ্যামিলি কার্ড দিন',
+  '📢 মঞ্চের কাছে ভাষণ শুনুন, বর্ডারে আপাকে দেখুন',
 ] as const;
 
 export function TitleScreen() {
@@ -33,8 +38,13 @@ export function TitleScreen() {
         <PaintedBand />
         <h1>APA ASHBE!</h1>
         <p className="tagline">আপা আসবে!</p>
-        <button type="button" className="go" aria-busy={loading} onClick={() => game.start()}>
-          {loading ? 'Loading…' : 'Start Game'}
+        <ul className="goals">
+          {GOALS.map((goal) => (
+            <li key={goal}>{goal}</li>
+          ))}
+        </ul>
+        <button type="button" className="go" aria-busy={loading} onClick={() => game.broadcast()}>
+          {loading ? 'লোড হচ্ছে…' : 'খেলা শুরু করুন'}
         </button>
         <div className="row">
           <MuteButton />

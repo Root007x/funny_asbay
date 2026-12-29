@@ -30,6 +30,7 @@ export class PlayScene implements GameScene {
       return;
     }
     particles.step(dt);
+    game.sandals.step(dt);
     bubbles.step(dt);
     feedback.step(dt);
     player.listen();
@@ -46,6 +47,8 @@ export class PlayScene implements GameScene {
     this.blockers.solids = events.solids;
     cameraRig.step(player, this.blockers, game.stage.wide, dt);
     crowd.step(dt);
+    game.rallies.step(dt);
+    game.families.step(dt);
     this.announceNewcomers();
     this.startRequestedEvent();
     events.update(dt);
@@ -73,10 +76,7 @@ export class PlayScene implements GameScene {
 
   private announceNewcomers(): void {
     const { run, feedback, sound } = this.game;
-    const newcomers: [CharacterKind, number][] = [
-      ['mic', tune.mic_at],
-      ['selfie', tune.selfie_at],
-    ];
+    const newcomers: [CharacterKind, number][] = [['selfie', tune.selfie_at]];
     for (const [kind, at] of newcomers) {
       if (run.met.has(kind) || run.t <= at) continue;
       run.met.add(kind);

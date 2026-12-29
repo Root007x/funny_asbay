@@ -5,7 +5,7 @@ export function MuteButton() {
   const muted = useGameState((s) => s.muted);
   return (
     <button type="button" onClick={() => game.toggleMute()}>
-      {muted ? 'Sound: off' : 'Sound: on'}
+      {muted ? 'শব্দ: বন্ধ' : 'শব্দ: চালু'}
     </button>
   );
 }

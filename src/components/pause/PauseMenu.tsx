@@ -9,20 +9,20 @@ export function PauseMenu() {
     <div className="menu pause-menu">
       <div className="card panel">
         <PaintedBand />
-        <h2>Paused</h2>
+        <h2>খেলা থামানো</h2>
         <button type="button" className="go" onClick={() => game.resume()}>
-          Keep chasing
+          আবার দৌড়ান
         </button>
         <div className="row">
-          <button type="button" onClick={() => game.start()}>
-            Restart score
+          <button type="button" onClick={() => game.broadcast()}>
+            নতুন করে শুরু
           </button>
           <MuteButton />
         </div>
         <div className="levels">
-          <VolumeSlider label="Music" volume="music_volume" />
-          <VolumeSlider label="Effects" volume="effects_volume" />
-          <VolumeSlider label="Voices" volume="voice_volume" />
+          <VolumeSlider label="বাজনা" volume="music_volume" />
+          <VolumeSlider label="আওয়াজ" volume="effects_volume" />
+          <VolumeSlider label="কথা" volume="voice_volume" />
         </div>
       </div>
     </div>

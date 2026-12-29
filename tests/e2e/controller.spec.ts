@@ -246,8 +246,11 @@ test.describe('the player controller', () => {
 test('the first touch during a run started by keyboard brings up the stick', async ({ page }) => {
   const noErrors = watchErrors(page);
   await openManual(page, 'scene=title');
-  await page.keyboard.press('Enter');
-  await page.evaluate(() => window.game!.step(1));
+  // Once for the television clip, and once to get past it.
+  for (let i = 0; i < 2; i++) {
+    await page.keyboard.press('Enter');
+    await page.evaluate(() => window.game!.step(1));
+  }
   await expect(page.locator('.hud')).toBeVisible();
   await page.dispatchEvent('.game-canvas', 'pointerdown', { ...thumb, clientX: 200, clientY: 200 });
   await expect(page.locator('.stick')).toBeVisible();

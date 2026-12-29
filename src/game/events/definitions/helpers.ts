@@ -3,7 +3,7 @@ import type { CharacterKind } from '../../characters/cast';
 import type { Speaker } from '../../effects/SpeechBubbles';
 
 /** A number in Bengali digits. */
-export const bengaliDigits = (n: number): string => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+export { toBengali as bengaliDigits } from '../../core/math';
 
 /** Gives a mouth to a thing, with the voice of one of the cast. */
 export const mouthAt = (x: number, y: number, z: number, kind: CharacterKind): Speaker => ({

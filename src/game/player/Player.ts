@@ -49,6 +49,8 @@ export class Player implements PlayerBody {
   glad = 0;
 
   private body: Person | null = null;
+  /** The number of the current swing, so that one swing lands only once on each. */
+  private swings = 0;
   /** Seconds for which the last press still counts. */
   private jumpWish = 0;
   private stride = 0;
@@ -179,11 +181,11 @@ export class Player implements PlayerBody {
     this.attack.step(dt);
     if (this.batting > 0) {
       this.batting -= dt;
-      this.caught += this.game.crowd.bat(this, tune.heavy_attack_reach, this.attack.power);
+      this.caught += this.game.crowd.bat(this, tune.heavy_attack_reach, this.attack.power, this.swings);
     }
     const { swing } = this;
     if (swing < 0 || swing >= tune.light_attack_time * TAG_WINDOW) return;
-    this.caught += this.game.crowd.tagAround(this, tune.tag_radius);
+    this.caught += this.game.crowd.tagAround(this, tune.tag_radius, this.swings);
   }
 
   private onAttack(phase: AttackPhase, kind: AttackKind): void {
@@ -192,7 +194,10 @@ export class Player implements PlayerBody {
       else this.glad = 0.2;
     }
     if (kind === 'HEAVY_ATTACK') this.onHeavy(phase);
-    else if (phase === 'start') this.startLight();
+    else if (phase === 'start') {
+      this.startLight();
+      this.game.rallies.throwShoe();
+    }
   }
 
   /**
@@ -226,6 +231,7 @@ export class Player implements PlayerBody {
         sound.batKnock(attack.power);
         this.sparks(aheadX, aheadZ, attack.power);
         this.batting = BAT_WINDOW;
+        this.swings++;
         events.swing();
         this.startleActors(tune.heavy_attack_reach);
         break;
@@ -266,6 +272,7 @@ export class Player implements PlayerBody {
   private startLight(): void {
     const { crowd, events, sound } = this.game;
     this.caught = 0;
+    this.swings++;
     this.person.mood('angry');
     const near = crowd.nearest();
     if (near && near.distance < tune.tag_radius * 1.8) {

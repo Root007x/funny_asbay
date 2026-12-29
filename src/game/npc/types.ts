@@ -13,8 +13,14 @@ export type NpcMode =
   /** Has seen the player: a moment of shock. */
   | 'detected'
   | 'running'
+  /** Hit by the broom, but not down yet: stumbles, then runs on. */
+  | 'hurt'
   /** Got away and walks to a new hiding place. */
   | 'returning'
+  /** Makes for the border. */
+  | 'border'
+  /** Stands at the barrier and begs to be taken along. */
+  | 'pleading'
   | 'caught';
 
 /** Somebody with a body on the street. */
@@ -41,6 +47,8 @@ export interface Npc extends Actor {
   think: number;
   /** Seconds to the next line. */
   talk: number;
+  /** How often they have cried out while running. */
+  cries: number;
   /** Seconds spent running. */
   run: number;
   /** Seconds spent out of the player's sight. */
@@ -60,6 +68,9 @@ export interface Npc extends Actor {
   plift: number;
   vy: number;
   excused: boolean;
+  /** Broom hits taken so far, and the number of the last swing that landed. */
+  hits: number;
+  struck: number;
   /** Ready to leave the street. */
   gone: boolean;
 }

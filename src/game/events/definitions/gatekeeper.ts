@@ -49,7 +49,7 @@ function ask(e: Pick<EventRun, 'world' | 'task'>, bag: Riddle[], pads: Pad[]) {
 export const gatekeeper = defineEvent<State>({
   id: 'gatekeeper',
   title: 'গেটকিপারের ধাঁধা',
-  task: 'Stand on the right answer. 2 correct!',
+  task: 'সঠিক উত্তরের উপর দাঁড়ান। ২টা ঠিক চাই!',
   limit: 34,
   need: 2,
   setup(e) {

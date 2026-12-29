@@ -50,6 +50,14 @@ button.go {
 .row button {
   flex: 1;
 }
+.goals {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.7em;
+  text-align: left;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
 .card dl {
   display: grid;
   grid-template-columns: auto 1fr;

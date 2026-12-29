@@ -77,13 +77,15 @@ export function buildMainStreet(s: StreetBuilder): void {
   hole.put(box(0.34, 0.3, 0.02), '#e2283c', 0.4, 1.55, 0.12, { rz: 0.1, small: true });
   hole.blockRound(0, 0, 0.35);
 
-  // Both ends of the street are closed for works, as announced, until further notice.
+  // The west end of the street is closed for works, as announced, until further notice. The east end is the border
+  // (see rallies.ts), with the road beyond it left clear for who walks off along it.
   for (const side of [-1, 1]) {
-    const end = s.at(side * 39.3, 0, 2, (-side * Math.PI) / 2);
-    for (const x of [-3.4, 0, 3.4]) barrier(end.at(x, 0, (x % 2) * 0.12), 3.1);
     // The pavements too, up to the garden walls.
     guardRail(s.at(side * 39, 0, -4.03, Math.PI / 2), 2.2);
     guardRail(s.at(side * 39, 0, 7.55, Math.PI / 2), 1.3);
+    if (side > 0) continue;
+    const end = s.at(side * 39.3, 0, 2, (-side * Math.PI) / 2);
+    for (const x of [-3.4, 0, 3.4]) barrier(end.at(x, 0, (x % 2) * 0.12), 3.1);
     for (const x of [-4.6, 4.6]) rod(end.put, [x, 0, -0.5], [x, 3.3, -0.5], 0.07, '#a88a4f', { view: false });
     for (const y of [2.2, 3.1]) rod(end.put, [-4.8, y, -0.5], [4.8, y, -0.5], 0.06, '#a88a4f', { view: false });
     end.sign(

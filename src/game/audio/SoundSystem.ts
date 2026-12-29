@@ -3,6 +3,7 @@ import type { EventId } from '../events/types';
 import { ACTION_SOUNDS, type ActionSound } from './actionSounds';
 import { EVENT_OPENINGS } from './eventSounds';
 import { beatLength, playBeat, TUNE_LENGTH } from './music';
+import { VoiceBank } from './VoiceBank';
 
 export type Bus = 'music' | 'effects' | 'voice';
 /** [frequency, or the two ends of a slide; start; length], in seconds. */
@@ -29,18 +30,10 @@ interface Output {
   noise: AudioBuffer;
 }
 
-const VOWELS = [
-  [780, 1250],
-  [400, 2100],
-  [320, 850],
-  [520, 1800],
-  [480, 950],
-] as const;
-
 const newContext = (): BaseAudioContext | null => (typeof AudioContext === 'undefined' ? null : new AudioContext());
 
 /**
- * All sound is made here with Web Audio: effects, a bouncy tune and gibberish voices.
+ * All sound is made or played here with Web Audio: effects, a bouncy tune and the recorded voices.
  * start() needs a key or a tap first; the levels follow the tuning live.
  */
 export class SoundSystem implements Synth {
@@ -51,6 +44,11 @@ export class SoundSystem implements Synth {
   beat = 0;
 
   private output: Output | null = null;
+  private readonly voices = new VoiceBank();
+  /** Stops the one line that is being said. */
+  private cut = () => {};
+  /** Between the voices and their bus: quieter the farther the speaker. */
+  private voiceGate: GainNode | null = null;
   private nextBeatAt = 0;
   private seed = 7;
 
@@ -58,7 +56,12 @@ export class SoundSystem implements Synth {
 
   /** Opens the sound. Browsers allow it only from a key press or a tap. */
   start(): void {
-    this.output ??= this.open();
+    if (!this.output) {
+      this.output = this.open();
+      // Only for the real speakers; a recording made for a test has no need of them.
+      const opened = this.output?.context;
+      if (typeof AudioContext !== 'undefined' && opened instanceof AudioContext) this.voices.load(opened);
+    }
     const context = this.output?.context;
     if (context instanceof AudioContext && context.state === 'suspended') void context.resume();
   }
@@ -90,6 +93,7 @@ export class SoundSystem implements Synth {
   dispose(): void {
     const context = this.output?.context;
     this.output = null;
+    this.voiceGate = null;
     if (context instanceof AudioContext) void context.close();
   }
 
@@ -250,35 +254,36 @@ export class SoundSystem implements Synth {
 
   // ---- Voices and music
 
-  /** Gibberish speech: a buzzing voice through two moving vowel filters, one syllable per few letters. */
-  talk(words: string, pitch: number, panic: boolean): void {
+  /** Seconds a line takes to say, as far as it is known. */
+  lineLength(words: string, who?: string): number {
+    return this.voices.lengthOf(words, who);
+  }
+
+  /** Stops whoever is talking. */
+  hush(): void {
+    this.cut();
+    this.cut = () => {};
+  }
+
+  /** How loud the line being said is, 0 to 1. */
+  nearness(level: number): void {
+    if (this.voiceGate) this.voiceGate.gain.value = level;
+  }
+
+  /**
+   * Says a line aloud. One without a clip stays silent: a voice saying anything but the written words would mislead.
+   */
+  talk(words: string, pitch: number, who?: string): void {
     if (!this.output) return;
     const { context, buses } = this.output;
-    const syllables = Math.min(8, Math.max(2, Math.round(words.length / 4)));
-    const length = panic ? 0.1 : 0.13;
-    for (let i = 0; i < syllables; i++) {
-      const t = this.now(i * (length + 0.018));
-      const last = i === syllables - 1;
-      const oscillator = context.createOscillator();
-      const vowel = VOWELS[Math.floor(this.rand() * VOWELS.length)];
-      const f = 165 * pitch * (panic ? 1.35 : 1) * (0.86 + this.rand() * 0.34);
-      oscillator.type = 'sawtooth';
-      oscillator.frequency.setValueAtTime(f, t);
-      oscillator.frequency.linearRampToValueAtTime(f * (last ? 1.5 : 0.92), t + length);
-      vowel.forEach((formant, k) => {
-        const filter = context.createBiquadFilter();
-        const gain = context.createGain();
-        filter.type = 'bandpass';
-        filter.Q.value = 7;
-        filter.frequency.value = formant * (0.9 + pitch * 0.12);
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.linearRampToValueAtTime(k === 0 ? 0.9 : 0.5, t + 0.02);
-        gain.gain.linearRampToValueAtTime(0.0001, t + length);
-        oscillator.connect(filter).connect(gain).connect(buses.voice);
-      });
-      oscillator.start(t);
-      oscillator.stop(t + length + 0.01);
+    // Never two at once.
+    this.hush();
+    if (!this.voiceGate) {
+      this.voiceGate = context.createGain();
+      this.voiceGate.connect(buses.voice);
     }
+    const clip = this.voices.say(context, this.voiceGate, words, pitch, who);
+    if (clip) this.cut = () => clip.stop();
   }
 
   /** Keeps the tune a moment ahead of the clock; call once a drawn frame. */

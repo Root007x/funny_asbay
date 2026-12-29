@@ -1,4 +1,4 @@
-/** Everything the street says during the chase. All people, parties and places here are made up. */
+/** Everything the street says during the chase. A political satire: the lines are written for the game. */
 export const LINES = {
   shout: 'আপা আসবে! আপা আসবে!',
   leader: 'ভাই, আমাকে বাঁচান!',
@@ -18,7 +18,12 @@ export const LINES = {
     'ছবিটা এডিট করা!',
     'আমি বাসের হেলপার!',
   ],
+  /** Those of the league who make for the border, and what they cry there. */
+  border: ['আপা, আমি আসতেছি!', 'বর্ডার কোন দিকে ভাই!', 'আপার কাছে যামু!'],
+  plead: ['আপা, আমারে নিয়া যান!', 'আপা, আমাদের ফালায় যাইয়েন না!', 'ভাই, গেটটা একটু খোলেন!'],
+  hurt: ['উফ!', 'আহ! মারেন ক্যান!', 'ওরে মা রে!', 'জয় বাংলা!'],
   run: [
+    'জয় বাংলা!',
     'আপা আসবে! আপা আসবে!',
     'ঝাড়ু! ঝাড়ু!',
     'ওরে বাবা রে!',
@@ -28,6 +33,8 @@ export const LINES = {
     'ভাই, ফোনটা ধরেন!',
     'আজকে আর মিটিং করব না!',
   ],
+  /** The league's cries as it runs. */
+  cry: ['জয় বাংলা!', 'আপা আসবে! আপা আসবে!', 'আপা আসবে!', 'জয় বাংলা! জয় বঙ্গবন্ধু!', 'আপা আইতেছে!'],
   notice: ['অ্যাঁ!', 'খাইছে!', 'ওরে বাবা!', 'সর্বনাশ!'],
   hide: ['শশশ... চুপ!', 'আমি এখানে নাই!', 'আমি একটা গাছ!', 'কেউ দেখে নাই তো?'],
   innocent: [

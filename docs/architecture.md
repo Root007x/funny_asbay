@@ -20,7 +20,9 @@ React would add work to each frame and make replays harder to keep exact.
    element directly.
 4. `useLayoutReport` goes the other way: it tells the game where cards are, so speech bubbles keep clear of them.
 
-Speech bubbles are page elements that the game moves itself, for the same reason.
+Speech bubbles are page elements that the game moves itself, for the same reason. What is said goes through
+`dialogue/Speech.ts`: one line at a time, written at the foot of the screen with the speaker's name, marked over their
+head and played aloud together. It is cut off when the speaker is left behind.
 
 ## Inside `src/game`
 
@@ -28,7 +30,7 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | --- | --- |
 | `Game.ts` | Builds the systems, owns the scenes and the loop |
 | `core` | Loop, camera, renderer, seeded chance, save data, `GameContext` |
-| `scenes` | Title, play, pause, and `figures` for looking at the models |
+| `scenes` | Title, the television clip, play, pause, and `figures` for looking at the models |
 | `input`, `player`, `npc` | The keys and stick, the player, everybody who runs away |
 | `world` | The street by district, walls, path finding: [street.md](street.md) |
 | `debug` | The views of the collision shapes, of the population, of their minds, senses, movement and personalities, and the test area for street characters; loaded only when asked for |
@@ -40,7 +42,7 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | `events/engine` | One random event at a time: choice, phases, lines, rewards |
 | `events/definitions` | The twelve events, one file each |
 | `events/props` | The things that events bring |
-| `effects`, `audio`, `dialogue` | Puffs and bubbles, sound made in code, all spoken lines |
+| `effects`, `audio`, `dialogue` | Puffs and bubbles, effects made in code and recorded voices, all spoken lines |
 | `config/tuning.ts` | Every number that changes how the game feels |
 | `config/population.ts`, `config/npcAi.ts`, `config/npcSenses.ts`, `config/npcMovement.ts`, `config/npcPersonality.ts` | The numbers of the population, their minds, senses, movement and personalities |
 

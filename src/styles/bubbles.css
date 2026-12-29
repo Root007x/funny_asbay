@@ -80,3 +80,48 @@
     monospace;
   text-align: left;
 }
+
+/* The line being spoken: at the foot of the screen, where it hides no face. */
+.subtitle {
+  position: fixed;
+  left: 50%;
+  bottom: max(0.9em, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(32em, 92vw);
+  padding: 0.4em 1.1em;
+  background: rgb(36 17 38 / 88%);
+  color: #fff;
+  border: 0.15em solid var(--c, #fff);
+  border-radius: 0.8em;
+  font-weight: 700;
+  font-size: 1.25em;
+  line-height: 1.35;
+  text-align: center;
+}
+.subtitle b {
+  color: var(--c, #fff);
+  font-weight: 900;
+}
+/* Over the head of whoever is speaking. */
+.talking {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.9em;
+  height: 1.9em;
+  line-height: 1.7em;
+  text-align: center;
+  background: var(--c, #fff);
+  border: 0.14em solid var(--ink);
+  border-radius: 50%;
+  will-change: transform;
+}
+/* Fingers are at the foot of a touch screen: the words go up. */
+@media (pointer: coarse) {
+  .subtitle {
+    bottom: auto;
+    top: 8.4em;
+    font-size: 1.05em;
+  }
+}

@@ -18,7 +18,7 @@ interface State {
 export const returnDate = defineEvent<State>({
   id: 'returnDate',
   title: 'ফেরার তারিখ মেশিন',
-  task: 'Hit the machine 3 times to stop the date.',
+  task: 'তারিখ থামাতে মেশিনে ৩ বার বাড়ি দিন।',
   limit: 20,
   need: 3,
   setup(e) {

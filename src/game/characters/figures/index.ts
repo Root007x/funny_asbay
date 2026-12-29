@@ -1,12 +1,24 @@
 import type { CharacterKind } from '../cast';
 import type { FigureSpec } from '../types';
-import { buildChakhor } from './chakhor';
-import { buildChamcha } from './chamcha';
 import { buildGuard } from './guard';
-import { buildMic } from './mic';
-import { buildNeta } from './neta';
+import {
+  buildAbba,
+  buildAmma,
+  buildApa,
+  buildChakhor,
+  buildChamcha,
+  buildChatro,
+  buildFakhrul,
+  buildHasnat,
+  buildJamaat,
+  buildJubo,
+  buildKhoka,
+  buildMic,
+  buildNeta,
+  buildPatwari,
+  buildSelfie,
+} from './leaders';
 import { buildPlayer } from './player';
-import { buildSelfie } from './selfie';
 
 export const FIGURES: Record<CharacterKind, (p: FigureSpec) => void> = {
   player: buildPlayer,
@@ -16,4 +28,14 @@ export const FIGURES: Record<CharacterKind, (p: FigureSpec) => void> = {
   mic: buildMic,
   selfie: buildSelfie,
   guard: buildGuard,
+  patwari: buildPatwari,
+  hasnat: buildHasnat,
+  jamaat: buildJamaat,
+  apa: buildApa,
+  fakhrul: buildFakhrul,
+  chatro: buildChatro,
+  jubo: buildJubo,
+  abba: buildAbba,
+  amma: buildAmma,
+  khoka: buildKhoka,
 };

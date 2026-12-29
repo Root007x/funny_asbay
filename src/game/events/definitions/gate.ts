@@ -25,7 +25,7 @@ interface State {
 export const gate = defineEvent<State>({
   id: 'gate',
   title: 'বেনাপোল গেট সমস্যা',
-  task: 'Run through the gate 3 times while the bar is UP.',
+  task: 'গেটের বাঁশ উপরে থাকতে ৩ বার দৌড়ে পার হন।',
   limit: 28,
   need: 3,
   setup(e) {

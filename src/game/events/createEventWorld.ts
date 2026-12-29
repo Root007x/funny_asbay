@@ -1,3 +1,4 @@
+import { RANK } from '../dialogue/Speech';
 import * as THREE from 'three';
 import { tune } from '../config/tuning';
 import type { GameContext } from '../core/context';
@@ -7,6 +8,9 @@ import type { EventWorld } from './engine/EventWorld';
 import type { PropStock } from './props/PropKit';
 
 /** Lends the street, its people and its props to the random events. */
+/** From how far an event is heard, and that it matters. */
+const EVENT = { rank: RANK.important, range: 24 };
+
 export function createEventWorld(game: GameContext, props: PropStock): EventWorld {
   const { random, nav, particles, sound, people, bubbles, feedback, player, input } = game;
   return {
@@ -19,7 +23,8 @@ export function createEventWorld(game: GameContext, props: PropStock): EventWorl
     blocked: (x, z) => nav.blocked(x, z),
     open: (hw, hd, options) => findOpenGround(nav, random.next, player, hw, hd, options),
     puff: (...args) => particles.puff(...args),
-    say: (...args) => game.say(...args),
+    // What an event says is part of its rules, and carries farther than talk in the street.
+    say: (who, words, life) => game.say(who, words, life, EVENT),
     sound: (name) => sound.act(name),
 
     takeProp: (name) => props.take(name),

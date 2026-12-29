@@ -11,6 +11,7 @@ import { buildGround } from './districts/ground';
 import { buildLane } from './districts/lane';
 import { buildMainStreet } from './districts/mainStreet';
 import { buildMarket } from './districts/market';
+import { buildRallies } from './districts/rallies';
 import { buildResidential } from './districts/residential';
 import { buildFlags, buildTown, buildTrees } from './districts/scenery';
 import { buildSouthSide } from './districts/southSide';
@@ -55,6 +56,7 @@ export function buildStreet(scene: THREE.Scene, shadows: boolean, rand: Rng): St
   buildTown(s);
   buildFlags(s);
   const cow = buildCow(s);
+  buildRallies(s);
   s.finish();
   const viewBoxes = withoutInnerBoxes(s.viewBoxes);
   return {

@@ -43,11 +43,11 @@ export class TitleScene implements GameScene {
     });
     if (run.t % SHOUT_EVERY < dt) {
       const speaker = crowd.npcs[Math.floor(run.t / SHOUT_EVERY) % crowd.npcs.length];
-      bubbles.hideAll();
-      this.game.say(speaker, random.pick(LINES.run), 1.9, '', true);
+      this.game.speech.stop();
+      this.game.say(speaker, random.pick(LINES.run), 1.9, { range: Infinity });
     }
     bubbles.step(dt);
-    if (input.pressed('start')) this.game.start();
+    if (input.pressed('start')) this.game.broadcast();
   }
 
   aimCamera(): void {
