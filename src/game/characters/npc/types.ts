@@ -1,3 +1,5 @@
+import type { Manner } from '../../config/npcPersonality';
+
 /** Every clip a street character can bring, by its name in the model file. */
 export type NpcClip = 'idle' | 'walk' | 'run' | 'panic' | 'lookBack' | 'reaction' | 'hide';
 
@@ -6,11 +8,13 @@ export type NpcState = 'IDLE' | 'WALK' | 'RUN' | 'PANIC' | 'LOOK_BACK' | 'REACTI
 
 export type NpcId = 'nervous' | 'overconfident' | 'lazy' | 'dramatic' | 'confused' | 'runner';
 
-/** What drives a character. The way they move is already in their clips; later behaviour can go by this. */
-export type Personality = 'nervous' | 'overconfident' | 'lazy' | 'dramatic' | 'confused' | 'athletic';
+/** What drives a character. config/npcPersonality.ts says what each of them means. */
+export type Personality = 'nervous' | 'overconfident' | 'lazy' | 'dramatic' | 'confused' | 'fastRunner';
 
 /** Faces, each on top of the one that is sculpted into the model. */
-export type NpcMood = 'plain' | 'worried' | 'terrified' | 'smug' | 'sleepy' | 'theatrical' | 'puzzled' | 'eager';
+export type NpcMood =
+  | ('plain' | 'worried' | 'terrified' | 'smug' | 'sleepy')
+  | ('theatrical' | 'puzzled' | 'eager' | 'startled' | 'relieved');
 
 /** Multiplies the size. 1 is as modelled. */
 export interface Proportions {
@@ -39,6 +43,8 @@ export interface NpcDefinition {
   readonly model: string;
   readonly displayName: string;
   readonly personality: Personality;
+  /** Where this character differs from others of the same personality. */
+  readonly manner?: Manner;
   /** Of the whole figure. */
   readonly scale: number;
   /** Up to the top of the head, hair not counted, before any scaling. */

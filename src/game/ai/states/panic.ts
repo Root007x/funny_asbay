@@ -1,5 +1,5 @@
 import type { NpcAiState } from '../types';
-import { show } from './show';
+import { facePlayer, show } from './show';
 
 /** Seconds before the end at which they work out where to run, and turn there. */
 const TURN = 0.3;
@@ -11,6 +11,8 @@ export const panic: NpcAiState = {
     show(context, 'PANIC');
     context.left = context.data.PANIC.duration ?? panicMin + context.random() * (panicMax - panicMin);
     if (context.left <= TURN) context.escape.prepare(context.data.PANIC);
+    // Somebody of whom one can expect it turns to the player first. There is always time left to turn round.
+    else if (context.senses.attentive && context.manners.errs()) facePlayer(context);
   },
   update(context, dt) {
     const { senses, escape, data } = context;

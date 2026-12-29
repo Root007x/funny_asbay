@@ -28,6 +28,9 @@ export interface PopulationConfig {
   protection: number;
   /** Farther away than this, people are drawn without their ink line: half the triangles. */
   detailWithin: number;
+  /** Beyond that their figures are moved only in one of so many steps, and in fewer where the camera does not look. */
+  farSteps: number;
+  unseenSteps: number;
   /** Between two looks at who is far away. */
   sweepEvery: number;
   /** The same seed gives the same people in the same places. null: other ones in every run. */
@@ -50,12 +53,20 @@ export const POPULATION: Readonly<PopulationConfig> = {
   despawnAt: 52,
   protection: 5,
   detailWithin: 20,
+  farSteps: 2,
+  unseenSteps: 4,
   sweepEvery: 0.5,
   seed: null,
 };
 
-const COUNTS = ['minimum', 'target', 'maximum', 'initial', 'perVariant', 'perStep', 'attempts'] as const;
-const POSITIVE = ['perVariant', 'perStep', 'attempts', 'interval', 'sweepEvery', 'reach', 'despawnAt'] as const;
+const COUNTS = [
+  ...(['minimum', 'target', 'maximum', 'initial', 'perVariant', 'perStep'] as const),
+  ...(['attempts', 'farSteps', 'unseenSteps'] as const),
+];
+const POSITIVE = [
+  ...(['perVariant', 'perStep', 'attempts', 'interval', 'sweepEvery', 'reach', 'despawnAt'] as const),
+  ...(['farSteps', 'unseenSteps'] as const),
+];
 const AMOUNTS = [
   'interval',
   'gap',

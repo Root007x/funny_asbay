@@ -30,9 +30,11 @@ cannot be tagged.
 | `appearance.ts` | `variedAppearance(definition, random)`: other looks out of what a definition allows |
 | `NpcAssets.ts` | Loads, checks, makes, takes back and counts. `game.npcAssets` |
 | `NpcLooks.ts` | The shapes of a look, shared by all who wear it |
-| `NpcCharacter.ts` | One character: `root`, `enter(state)`, `mood`, `lookX`, `update(dt)` |
+| `NpcCharacter.ts` | One character: `root`, `enter(state)`, `expression`, `mood`, `lookX`, `body`, `update(dt)` |
 | `NpcAnimation.ts` | Which clip shows a state; the pace of the steps |
 | `PoseBlend.ts` | Goes from any pose over to the next clip |
+| `BodyLanguage.ts`, `gestures.ts` | What the body does besides the clip: [see below](#the-personalities) |
+| `faces.ts` | The faces, which of them goes with a state, and the six expressions |
 
 `debug/NpcTestArea.ts` is the group above. It is loaded only when asked for.
 
@@ -139,9 +141,9 @@ asks each once in every step. Nothing else does.
 | --- | --- | --- | --- | --- |
 | `IDLE` | Stands | `idle` | After 4 to 11 seconds in `PATROL`, if there is a route | `PATROL`, `ALERT`, `REACT` |
 | `PATROL` | Walks its route | `walk` | At the end of the route, or when something is in the way: `IDLE` | `IDLE`, `ALERT`, `REACT` |
-| `ALERT` | Stops, startled | `reaction` | Once calm again, but not before the clip: `alertNext` (`IDLE`) | `PANIC`, `FLEE`, `IDLE` |
+| `ALERT` | Stops. After a `delay` that depends on the person they start | `idle`, then `reaction` | Once calm again, but not before the clip: `alertNext` (`IDLE`) | `PANIC`, `FLEE`, `IDLE` |
 | `PANIC` | Panics on the spot, and turns to where they will run | `panic` | After `panicMin` to `panicMax`: `FLEE` | `FLEE`, `HIDE`, `REACT` |
-| `FLEE` | Runs away from the player: [see below](#moving-and-escaping) | `run`, `walk` when slow, `idle` when waiting, `panic` in a corner | Far enough away and calm again: `IDLE` | `HIDE`, `PANIC`, `REACT`, `IDLE` |
+| `FLEE` | Runs away from the player: [see below](#moving-and-escaping) | `run`, now and then `lookBack` or `panic`, `walk` when slow, `idle` when waiting, `panic` in a corner | Far enough away and calm again: `IDLE` | `HIDE`, `PANIC`, `REACT`, `IDLE` |
 | `HIDE` | Crouches | `hide` | When told | `ALERT`, `FLEE`, `IDLE` |
 | `REACT` | A short start | `reaction` | With the clip, in the state before if the table allows it, else `IDLE` | `IDLE`, `PANIC`, `FLEE` |
 
@@ -149,7 +151,7 @@ asks each once in every step. Nothing else does.
 `REACT` wait** for hiding places and hits:
 
 ```ts
-npc.brain.request('ALERT', { next: 'PANIC' }); // false if the table or the cooldown is against it
+npc.brain.request('ALERT', { next: 'PANIC' }); // at once, or after { delay }; false if the table or the cooldown is against it
 npc.brain.request('FLEE', { target: { x, z }, next: 'HIDE' }); // or { direction }; without either, a way of their own
 npc.brain.direct({ target: other }); // a new order for the state they are in
 npc.brain.request('HIDE', { spot: { x, z } });
@@ -252,7 +254,7 @@ sooner than a third of a second after the last.
 | --- | --- |
 | nervous | Off at once, changes the way all the time, unsteady |
 | overconfident | Waits before running, turns in wide curves |
-| lazy | Slow to start, slowest, stops soonest |
+| lazy | Slow to start, slowest, stops for breath on the way, and stops soonest |
 | dramatic | Swerves widely |
 | confused | Often stops to wonder, and does not mind much where away is |
 | runner | Quick to start, fastest, looks and runs farthest |
@@ -265,6 +267,73 @@ npcAiConfig({ movementOf: { lazy: { topSpeed: 9 } } }); // other settings for a 
 
 **To look at it,** open `?moves=1`: yellow is the way, the pink ring its end, the white one the next corner, blue the
 direction and speed, green and red the feelers. Over each head is what they do. **G** hides the view.
+
+## The personalities
+
+What somebody sees and how they run is in the two chapters above. Everything else that makes them who they are is in
+their `PersonalityProfile`. It chooses clips, gestures, faces and pauses. It never changes a state by itself, so it can
+hold nobody in one.
+
+| File | What it does |
+| --- | --- |
+| `config/npcPersonality.ts` | `PERSONALITIES`: the six profiles, checked by `personalityConfig()` |
+| `ai/Manners.ts` | The manners of one person: what they do when, by their profile |
+| `characters/npc/BodyLanguage.ts` | Breathing, swaying, trembling, leaning, looks and gestures, laid over the clip |
+| `characters/npc/gestures.ts` | `GESTURES`: twelve small acts in code. The model files have no clips for them |
+| `debug/PersonalityDebug.ts` | The view with `?manners=1` |
+
+| Personality | Starts after | Standing about | On the run |
+| --- | --- | --- | --- |
+| `nervous` | 0 to 0.12 s | Looks about all the time, bites nails | Arms up at once whenever the player is near |
+| `overconfident` | 0.9 to 1.5 s, first "come on then" | Spreads the arms, waves it all away | Smiles back at the player; arms up only after about 3.5 s |
+| `lazy` | 0.9 to 1.6 s | Stretches, shifts weight, everything slower | Hardly looks back, rarely panics, stops for breath |
+| `dramatic` | 0.15 to 0.4 s | Back of the hand on the forehead | The wildest panic, leans far into every turn |
+| `confused` | 0.7 to 1.4 s, first a tilt of the head | Scratches and tilts the head, shrugs | Sometimes turns the wrong way first, stops to wonder |
+| `fastRunner` | 0.05 to 0.25 s | Runs with the arms alone | Fastest, and looks back most often |
+
+The parts of a profile:
+
+- `reactionDelay`, `noticeGesture`: from noticing the player to the start, and what they do meanwhile. Awareness brings
+  nobody to a `PANIC` before that. Whoever is told to be alert by `request()` starts at once.
+- `panicIntensity`, `composure`: how near the player must be for arms in the air on the run, how long that lasts and
+  how soon it comes again; and for how long they keep their countenance.
+- `idleGestures` with weights, `gestures`, `glances`, `lookBacks` (each so many times a minute), `lookBackTime`,
+  `headTilt`, and `whims`, the chance of a gesture that is not one of their own.
+- `idleSpeed`, `walkSpeed`, `runSpeed`: the last two change how fast they get on as well, so that the feet do not slide.
+- `turning`: how far they lean over, the chance of a wrong turn, and whether they turn to the player when they notice.
+- `variation`: how far two of a kind differ in their speeds. `faces`: the expression for each occasion.
+
+```ts
+npcAiConfig({ personalityOf: { lazy: { gestures: 9 } } }); // for a population
+const definition = { ...NPC_DEFINITIONS.lazy, manner: { composure: 7 } }; // for one character
+npc.brain.context.manners.profile; // with all changes; also pace, this person's own speeds
+npc.character.body.perform('shrug'); // false while they make another gesture
+npc.character.body.look(0.8); // to their left; null gives the head back to the clip
+npc.character.expression = 'RELIEVED'; // null: the face that goes with the state
+```
+
+**Expressions.** `NPC_EXPRESSIONS` has six, each with a Bengali name for later: `FRIGHTENED` (ভয় পাওয়া), `SURPRISED`
+(অবাক), `CONFUSED` (বিভ্রান্ত), `CONFIDENT` (আত্মবিশ্বাসী), `DRAMATIC` (নাটকীয়) and `RELIEVED` (স্বস্তি). A `mood` goes
+before an `expression`, and that before the face of the state.
+
+**Clip and body language do not fight.** In each update the offsets are taken off, the mixer moves on, `PoseBlend`
+fades the last pose out, and the offsets of this moment are laid on top. Nothing adds up, the legs and hips are never
+touched, and each works on the joints of one character only. A joint that a model lacks is left out. Without `lookBack`
+the head turns by itself, and without `panic` they just run.
+
+**Chance.** Every person has two generators from one seed: one for where they run, one for their manners. A gesture can
+therefore never change a way, and with the same seed all of it repeats. Speeds, pauses and lengths are drawn anew each
+time, so nobody moves in step with anybody else.
+
+**Far away.** Beyond `detailWithin` figures are moved in every second step only, and where the camera does not look in
+every fourth, for the time of all of them (`farSteps`, `unseenSteps` in `config/population.ts`). Their minds go on in
+every step.
+
+**To look at it,** open `?manners=1`: over each head are number, personality, state, clip and its speed, speed over the
+ground, face and gesture. **T** puts the next of the six before the player: they stand about for six seconds and only
+then notice who is there. **H** hides the view.
+
+**To add a personality,** add its name to `Personality` and a profile to `PERSONALITIES`, and give it to a definition.
 
 ## Changing or adding one
 
@@ -302,11 +371,16 @@ come after everything that is always worn.
   the people of the chase.
   Things of an event may be put down where somebody stands.
 - One ray to the chest decides whether the player is seen: a head over a wall is not noticed, and a gap in between can be.
-- Nobody turns toward the player, and nobody looks for a hiding place yet.
+- Nobody looks for a hiding place yet.
 - Whoever runs away knows where the player is, even behind a corner.
 - They know events by their solid things only as they are now, and do not guess where those will drive.
 - In a lane too narrow to pass the player they stay cornered. The player is faster than all of them.
 - Clothes follow the joints and are not simulated. In the deepest crouches a hem or knee presses a little into the
   ground.
-- Faces are moved by scale and position; there are no lip movements.
+- Faces are moved by scale and position of the eyes, pupils, brows and mouth. The models have no morph targets, so
+  there are no lip movements, eyelids or wrinkles.
+- There is one clip of each kind for each character. Gestures are worked out in code and move only head, trunk and
+  arms: hands and fingers stay as the clip has them, and nobody shifts their hips or feet for one.
+- `lookBack` always looks over the left shoulder, whichever side the player is on.
+- A gesture that does not belong to a character, which `whims` allows, can bring an arm close to wide clothes or hair.
 - Skin tones are part of the model and cannot be varied yet.

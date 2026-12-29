@@ -99,7 +99,7 @@ const flee = (page: Page, scenes: Scene[], seconds: number, pace: number) =>
           const speeds = npcs.map((n) => n.brain.context.mover.speed);
           const wanted = npcs.map((n) => n.brain.context.mover.wantsToMove);
           step(1, false);
-          npcs.forEach(({ body: b, character }, k) => {
+          npcs.forEach(({ body: b, character, brain }, k) => {
             if (collision.solidAt(b.x, b.z, 0.48)) out.inside++;
             if (nav.cellOf(b.x, b.z) < 0) out.outside++;
             out.step = Math.max(out.step, Math.hypot(b.x - b.px, b.z - b.pz));
@@ -108,7 +108,9 @@ const flee = (page: Page, scenes: Scene[], seconds: number, pace: number) =>
             out.gained[k] = Math.max(out.gained[k], away(b) - start[k]);
             const speed = speeds[k];
             if (speed > 4 && !['RUN', 'PANIC', 'LOOK_BACK'].includes(character.state!)) out.odd++;
-            if (!speed && character.state === 'RUN' && !wanted[k]) out.odd++;
+            // Who sets off in this very step may show it already.
+            const going = wanted[k] || brain.context.mover.wantsToMove;
+            if (!speed && character.state === 'RUN' && !going) out.odd++;
             // The heading four times a second.
             if (i % 15 === 0) yaws[k].push(b.yaw);
           });

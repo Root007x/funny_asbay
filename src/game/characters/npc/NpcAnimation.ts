@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { Model } from '../../assets/ModelLoader';
 import { Animator } from '../Animator';
+import { BodyLanguage } from './BodyLanguage';
 import { PoseBlend } from './PoseBlend';
 import type { NpcClip, NpcState } from './types';
 
@@ -33,6 +34,10 @@ const notesOf = (clip: THREE.AnimationClip) => clip.userData as { loop?: boolean
 export class NpcAnimation {
   /** The states this model has a clip for. */
   readonly available: readonly NpcState[];
+  /** What they do besides the clip. */
+  readonly body: BodyLanguage;
+  /** How fast the clips play that stay in their place, over and over; 1 as they were drawn. */
+  readonly tempo: Partial<Record<NpcState, number>> = {};
 
   private readonly animator: Animator<NpcClip>;
   private readonly blend: PoseBlend;
@@ -55,12 +60,18 @@ export class NpcAnimation {
     const joints: THREE.Object3D[] = [];
     root.traverse((o) => o instanceof THREE.Bone && !FACE.test(o.name) && joints.push(o));
     this.blend = new PoseBlend(joints);
+    this.body = new BodyLanguage(root);
     this.available = NPC_STATES.filter((state) => clips.has(CLIP_OF[state]));
   }
 
   /** The state that shows now, or null before the first. */
   get state(): NpcState | null {
     return this.shown;
+  }
+
+  /** How fast the clip plays now, 1 as it was drawn. */
+  get playback(): number {
+    return this.shown ? this.animator.action(CLIP_OF[this.shown]).timeScale : 0;
   }
 
   /**
@@ -80,7 +91,10 @@ export class NpcAnimation {
       this.then = then;
       this.left = clip.duration - fade;
     } else this.left = Infinity;
+    // What the body does besides is no part of the difference between the two clips.
+    this.body.lift();
     this.blend.begin(shown ? fade : 0);
+    this.body.lay();
     animator.play(CLIP_OF[state], 0, once);
     if (shown && SAME_STEPS.includes(shown) && SAME_STEPS.includes(state))
       animator.action(CLIP_OF[state]).time = share * clip.duration;
@@ -114,6 +128,7 @@ export class NpcAnimation {
     this.blend.undo();
     this.animator.update(dt);
     this.blend.apply(dt);
+    this.body.update(dt);
   }
 
   dispose(): void {
@@ -125,6 +140,7 @@ export class NpcAnimation {
     const { shown, speed } = this;
     if (!shown) return;
     const drawn = this.speedOf(shown);
-    this.animator.action(CLIP_OF[shown]).timeScale = drawn && speed !== null ? speed / drawn : 1;
+    const own = this.left === Infinity ? (this.tempo[shown] ?? 1) : 1;
+    this.animator.action(CLIP_OF[shown]).timeScale = drawn && speed !== null ? speed / drawn : own;
   }
 }

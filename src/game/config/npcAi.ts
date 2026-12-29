@@ -1,5 +1,6 @@
-import type { NpcId, NpcState } from '../characters/npc/types';
+import type { NpcId, NpcState, Personality } from '../characters/npc/types';
 import { MOVEMENT_OF, movementConfig, type MovementConfig } from './npcMovement';
+import { PERSONALITY_IDS, personalityConfig, type Manner } from './npcPersonality';
 import { FULL, SENSES_OF, sensesConfig, type SensesConfig } from './npcSenses';
 
 /** What can be on the mind of a street character. The states of its body, NpcState, are the clips that show them. */
@@ -46,6 +47,8 @@ export interface NpcAiConfig {
   sensesOf: Readonly<Partial<Record<NpcId, Partial<SensesConfig>>>>;
   /** How each character moves, compared with NPC_MOVEMENT. */
   movementOf: Readonly<Partial<Record<NpcId, Partial<MovementConfig>>>>;
+  /** Changes to PERSONALITIES, on top of those of a character's definition. */
+  personalityOf: Readonly<Partial<Record<Personality, Manner>>>;
 }
 
 export const NPC_AI: Readonly<NpcAiConfig> = {
@@ -86,6 +89,7 @@ export const NPC_AI: Readonly<NpcAiConfig> = {
   calmAt: 10,
   sensesOf: SENSES_OF,
   movementOf: MOVEMENT_OF,
+  personalityOf: {},
 };
 
 const AMOUNTS = [
@@ -105,6 +109,7 @@ export function npcAiConfig(changes: Partial<NpcAiConfig> = {}): NpcAiConfig {
   const { transitions, alertNext } = c;
   for (const senses of Object.values(c.sensesOf)) sensesConfig(senses);
   for (const movement of Object.values(c.movementOf)) movementConfig(movement);
+  for (const id of PERSONALITY_IDS) personalityConfig(id, c.personalityOf[id]);
   const notices = Object.entries(c.notices) as [AiState, Notice][];
   const wrong = [
     ...AI_STATES.flatMap((from) => [

@@ -159,7 +159,8 @@ export class Escape {
     if (this.troubleLeft <= 0) this.trouble = null;
     this.waver(dt);
     if (this.status === 'hesitating') {
-      this.pause -= dt;
+      // First they have to come to a stand.
+      if (!mover.speed) this.pause -= dt;
       if (this.pause > 0) return;
       this.status = 'running';
       this.think = 0;
@@ -253,8 +254,12 @@ export class Escape {
       return;
     }
     this.order = NO_ORDER;
-    if (this.safe) this.rest();
-    else this.setOff();
+    if (this.safe) {
+      this.rest();
+      return;
+    }
+    this.setOff();
+    this.maybeHesitate();
   }
 
   /** Stands, but not for long if the player comes. */

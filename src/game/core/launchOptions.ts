@@ -18,11 +18,16 @@ export interface LaunchOptions {
   senses: boolean;
   /** ?moves=1 shows how they move and where they run; see MovementDebug. */
   moves: boolean;
+  /** ?manners=1 shows their personalities, clips and faces; see PersonalityDebug. */
+  manners: boolean;
   /** ?render=cheap draws small and without shadows, for headless runs. */
   cheap: boolean;
   /** ?seed=<n> replays the same chances. */
   seed: number | null;
-  /** ?scene=play|figures opens there instead of on the title. ?npcs, ?spawns, ?ai, ?senses and ?moves go to the street by themselves. */
+  /**
+   * ?scene=play|figures opens there instead of on the title. ?npcs, ?spawns, ?ai, ?senses, ?moves and ?manners go to the street by
+   * themselves.
+   */
   scene: string | null;
   /** ?event=<id> starts that random event first. */
   event: string | null;
@@ -37,6 +42,7 @@ export function readLaunchOptions(search: string): LaunchOptions {
   const ai = params.get('ai') === '1';
   const senses = params.get('senses') === '1';
   const moves = params.get('moves') === '1';
+  const manners = params.get('manners') === '1';
   const people = params.get('population');
   return {
     manual: params.get('manual') === '1',
@@ -49,9 +55,10 @@ export function readLaunchOptions(search: string): LaunchOptions {
     ai,
     senses,
     moves,
+    manners,
     cheap: params.get('render') === 'cheap',
     seed: Number(params.get('seed')) || null,
-    scene: params.get('scene') ?? (npcs || spawns || ai || senses || moves ? 'play' : null),
+    scene: params.get('scene') ?? (npcs || spawns || ai || senses || moves || manners ? 'play' : null),
     event: params.get('event'),
     touch: params.has('touch'),
   };

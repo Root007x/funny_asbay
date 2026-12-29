@@ -62,17 +62,20 @@ export class NpcFactory {
     try {
       const { x, y, z, yaw } = place;
       const body = { x, y, z, yaw, px: x, py: y, pz: z, pyaw: yaw };
-      const chances = mulberry(Math.floor(random() * 2 ** 32));
+      const seed = Math.floor(random() * 2 ** 32);
       const brain = new NpcBrain({
         ...around,
         id,
         character,
         body,
         spawn: place,
-        random: chances,
+        random: mulberry(seed),
+        // Another series from the same seed.
+        whim: mulberry(seed ^ 0x5bd1e995),
         stagger: (this.made * GOLDEN) % 1,
       });
       const npc = new StreetNpc(id, character, place, body, brain);
+      npc.turn = this.made;
       npc.draw(1);
       brain.start();
       character.update(random() * HEAD_START);

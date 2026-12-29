@@ -85,7 +85,7 @@ export const NPC_DEFINITIONS: Readonly<Record<NpcId, NpcDefinition>> = {
     defaultAppearance: look('puzzled', 'question', 'backpack'),
   },
   runner: {
-    ...{ id: 'runner', model: 'models/npc/runner.glb', displayName: 'দৌড় ভাই', personality: 'athletic' },
+    ...{ id: 'runner', model: 'models/npc/runner.glb', displayName: 'দৌড় ভাই', personality: 'fastRunner' },
     ...{ scale: 1, height: 2.1, clips: ALL_CLIPS },
     hairstyles: ['swept', 'crop'],
     accessories: ['headband', 'medal'],

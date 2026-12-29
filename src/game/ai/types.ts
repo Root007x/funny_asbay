@@ -1,10 +1,12 @@
 import type { NpcCharacter } from '../characters/npc/NpcCharacter';
+import type { NpcState } from '../characters/npc/types';
 import type { AiState, NpcAiConfig } from '../config/npcAi';
 import type { MovementConfig } from '../config/npcMovement';
 import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
 import type { SpawnPlace } from '../population/SpawnPlaces';
 import type { Escape } from './Escape';
+import type { Manners } from './Manners';
 import type { NpcBody, NpcMover } from './NpcMover';
 import type { NpcSenses, PlayerPlace } from './NpcSenses';
 import type { State } from './StateMachine';
@@ -13,6 +15,8 @@ import type { State } from './StateMachine';
 export interface NpcOrder {
   /** ALERT, PANIC, REACT: seconds, instead of the usual time. */
   readonly duration?: number;
+  /** ALERT: seconds before they start. The duration counts from there. */
+  readonly delay?: number;
   /** ALERT: what comes after it, instead of the usual. FLEE with a target: what comes once they are there. */
   readonly next?: AiState;
   /** FLEE: where to, or roughly in which direction. Without either they find a way themselves. */
@@ -48,6 +52,8 @@ export interface NpcAiContext {
   readonly spawn: SpawnPlace;
   /** The one player there is, or null while they are not on the street. */
   readonly player: () => Readonly<PlayerPlace> | null;
+  /** How they carry themselves, by their personality. */
+  readonly manners: Manners;
   /** What they have noticed of the player. */
   readonly senses: NpcSenses;
   /** Their own chances. */
@@ -57,8 +63,11 @@ export interface NpcAiContext {
   readonly data: Record<AiState, NpcOrder>;
   /** Seconds until the current state is over. States that end by themselves set it when they begin. */
   left: number;
-  /** FLEE: the state whose clips are showing. */
+  /** ALERT: seconds until they start. Before that no awareness brings them to a PANIC. */
+  wait: number;
+  /** FLEE: the state whose clips are showing, and at a run which of them. */
   gait: AiState;
+  style: NpcState | null;
   readonly state: AiState | null;
   readonly previous: AiState | null;
 }

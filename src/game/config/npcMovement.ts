@@ -94,8 +94,10 @@ export const MOVEMENT_OF: Readonly<Record<NpcId, Partial<MovementConfig>>> = {
     ...{ whim: 0.6, wanderEvery: 1.1, safe: 15 },
     weights: { ...WEIGHTS, wander: 0.55, separation: 0.6 },
   },
+  // Has to stop for breath now and then.
   lazy: {
     ...{ topSpeed: 4.4, acceleration: 5, braking: 14, turnRate: 4.5, panicMin: 0.9, panicMax: 1.4 },
+    ...{ hesitate: 0.35, hesitateTime: 0.7 },
     ...{ replanMin: 4, replanMax: 6, reachMin: 6, reachMax: 12, safe: 13 },
     weights: { ...WEIGHTS, wander: 0.05 },
   },

@@ -1,6 +1,7 @@
 import type { NpcCharacter } from '../characters/npc/NpcCharacter';
 import { AI_STATES, type AiState, type NpcAiConfig } from '../config/npcAi';
 import { movementConfig } from '../config/npcMovement';
+import { personalityConfig } from '../config/npcPersonality';
 import { sensesConfig } from '../config/npcSenses';
 import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
@@ -8,6 +9,7 @@ import type { SpawnPlace } from '../population/SpawnPlaces';
 import type { CollisionWorld } from '../world/collision/CollisionWorld';
 import { Escape } from './Escape';
 import type { EscapePlanner } from './EscapePlanner';
+import { Manners } from './Manners';
 import { NpcMover, type NpcBody } from './NpcMover';
 import type { LineOfSight } from './LineOfSight';
 import { NpcSenses, type PlayerPlace, type SenseEvent } from './NpcSenses';
@@ -29,6 +31,8 @@ export interface BrainParts {
   config: Readonly<NpcAiConfig>;
   collision: CollisionWorld;
   random: Rng;
+  /** Other chances, for how they carry themselves. */
+  whim: Rng;
   /** null while there is no player on the street. */
   player: () => Readonly<PlayerPlace> | null;
   sight: LineOfSight;
@@ -46,7 +50,7 @@ export interface BrainParts {
   sensed(event: SenseEvent): void;
 }
 
-/** The mind of one street character: its state machine, its senses, its movement, and what the states work with. */
+/** The mind of one street character: its state machine, its senses, its movement, its manners, and what the states work with. */
 export class NpcBrain {
   readonly context: NpcAiContext;
   private readonly machine: StateMachine<AiState, NpcAiContext>;
@@ -55,25 +59,31 @@ export class NpcBrain {
 
   constructor(parts: BrainParts) {
     const { id, character, body, spawn, config, random, player, collision, planner } = parts;
-    const movement = movementConfig(config.movementOf[character.definition.id]);
+    const { personality, manner, id: kind } = character.definition;
+    const profile = personalityConfig(personality, manner, config.personalityOf[personality]);
+    const manners = new Manners({ character, profile, random: parts.whim });
+    const usual = movementConfig(config.movementOf[kind]);
+    const movement = movementConfig(usual, { topSpeed: usual.topSpeed * manners.pace.run });
     const neighbours = (within: number, into: Readonly<Point>[]) => parts.neighbours(body, within, into);
     const inTheWay = () => parts.inTheWay(body);
     const mover = new NpcMover(body, character.animation, collision, movement, inTheWay, neighbours);
     const state = () => this.state;
     const previous = () => this.previous;
     this.context = {
-      ...{ id, character, body, spawn, config, movement, random, player, mover },
+      ...{ id, character, body, spawn, config, movement, random, player, mover, manners },
       escape: new Escape({ body, mover, planner, collision, config: movement, player, random, neighbours }),
       senses: new NpcSenses({
         ...{ id, body, player, state, eyes: character.height * EYES },
         ...{ sight: parts.sight, clock: parts.clock, stagger: parts.stagger },
-        config: sensesConfig(config.sensesOf[character.definition.id]),
+        config: sensesConfig(config.sensesOf[kind]),
         tell: (event) => parts.sensed(event),
       }),
       patrol: { stops: [], next: 0, way: 1 },
       data: Object.fromEntries(AI_STATES.map((name) => [name, NOTHING])) as Record<AiState, NpcOrder>,
       left: 0,
+      wait: 0,
       gait: 'IDLE',
+      style: null,
       get state() {
         return state();
       },
@@ -143,7 +153,9 @@ export class NpcBrain {
     this.context.senses.update(dt);
     this.notice();
     this.machine.update(dt);
-    if (this.state) this.context.mover.update(dt);
+    if (!this.state) return;
+    this.context.mover.update(dt);
+    this.context.manners.update(dt, this.context);
   }
 
   /** Ends it for good: no update and no request does anything afterwards. */
@@ -156,10 +168,12 @@ export class NpcBrain {
   /** Goes on to what their awareness of the player leads to, if the table and the cooldown allow it. */
   private notice(): void {
     const { state, context } = this;
-    const { senses, config } = context;
+    const { senses, config, manners, wait } = context;
     const notice = state && config.notices[state];
     if (!notice || !senses.attentive || senses.awareness < notice.at) return;
+    // It has not sunk in yet.
+    if (state === 'ALERT' && wait > 0) return;
     // Asking first keeps what is not allowed yet from being reported in every step.
-    if (this.can(notice.to)) this.request(notice.to);
+    if (this.can(notice.to)) this.request(notice.to, notice.to === 'ALERT' ? { delay: manners.delay() } : null);
   }
 }

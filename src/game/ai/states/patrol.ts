@@ -2,9 +2,9 @@ import type { NpcAiContext, NpcAiState } from '../types';
 import { show } from './show';
 
 /** Sets out for the next point. False if there is none. */
-function setOut({ patrol, mover, character }: NpcAiContext): boolean {
+function setOut({ patrol, mover, character, manners }: NpcAiContext): boolean {
   if (patrol.stops.length < 2) return false;
-  mover.goTo(patrol.stops[patrol.next], character.animation.speedOf('WALK'));
+  mover.goTo(patrol.stops[patrol.next], character.animation.speedOf('WALK') * manners.pace.walk);
   return true;
 }
 
@@ -13,7 +13,8 @@ export const patrol: NpcAiState = {
   enter(context) {
     if (setOut(context)) show(context, 'PATROL');
   },
-  update({ patrol, mover, character }) {
+  update(context) {
+    const { patrol, mover } = context;
     // Of the step before: the mover comes after the mind.
     const { progress } = mover;
     if (progress === 'going') return null;
@@ -24,7 +25,7 @@ export const patrol: NpcAiState = {
     if (progress === 'stuck' || end) patrol.way = patrol.way === 1 ? -1 : 1;
     patrol.next = last + patrol.way;
     if (progress === 'stuck' || end) return 'IDLE';
-    mover.goTo(patrol.stops[patrol.next], character.animation.speedOf('WALK'));
+    setOut(context);
     return null;
   },
   exit({ mover }) {

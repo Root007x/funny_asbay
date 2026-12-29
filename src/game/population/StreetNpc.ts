@@ -1,6 +1,7 @@
 import type { NpcBrain } from '../ai/NpcBrain';
 import type { NpcBody } from '../ai/NpcMover';
 import type { NpcCharacter } from '../characters/npc/NpcCharacter';
+import type { NpcState } from '../characters/npc/types';
 import { lerp, lerpAngle, markPrevious } from '../core/math';
 import type { SpawnPlace } from './SpawnPlaces';
 
@@ -12,6 +13,13 @@ export type NpcLife = (typeof NPC_LIFE)[number];
 export class StreetNpc {
   /** Seconds since they came out. */
   age = 0;
+  /** The figure is moved in one of so many steps, then for the time of all of them. */
+  every = 1;
+  /** Counts the steps. It begins differently for each, so that not all are moved in the same one. */
+  turn = 0;
+  /** Seconds that the figure is behind, and the clip it showed then. */
+  private owed = 0;
+  private shown: NpcState | null = null;
   private stage: NpcLife = 'CREATED';
 
   constructor(
@@ -47,7 +55,16 @@ export class StreetNpc {
     body.pyaw = body.yaw;
     // The clips first: one that ends in this step and the state that lasts as long then change together. The mind last,
     // because somebody who hears of a change may send them home.
-    this.character.update(dt);
+    const { character } = this;
+    // What a clip that is over is owed is not the time of the next one: that would end too soon.
+    if (character.state !== this.shown) this.owed = 0;
+    this.shown = character.state;
+    this.owed += dt;
+    if (++this.turn % this.every === 0) {
+      character.update(this.owed);
+      this.owed = 0;
+      this.shown = character.state;
+    }
     this.brain.update(dt);
   }
 

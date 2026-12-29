@@ -277,14 +277,23 @@ export class NpcPopulation {
   }
 
   private sweep(): void {
-    const { despawnAt, protection, detailWithin } = this.config;
+    const { despawnAt, protection } = this.config;
     const player = this.host.player();
     for (const npc of this.people.values()) {
       const { x, z } = npc.body;
       const distance = Math.hypot(x - player.x, z - player.z);
-      npc.character.outlined = distance < detailWithin;
+      this.detail(npc, distance);
       if (distance > despawnAt && npc.age >= protection && !this.host.sees({ x, z })) this.sendHome(npc, 'far');
     }
+  }
+
+  /** How much is spent on somebody so far away. */
+  private detail(npc: StreetNpc, distance: number): void {
+    const { detailWithin, farSteps, unseenSteps } = this.config;
+    const near = distance < detailWithin;
+    npc.character.outlined = near;
+    // Close behind the camera their shadows may still be in the picture.
+    npc.every = near ? 1 : this.host.sees(npc.body) ? farSteps : unseenSteps;
   }
 
   /** unseen: only where the player does not look. */
@@ -312,7 +321,7 @@ export class NpcPopulation {
     let npc: StreetNpc | null = null;
     try {
       npc = factory.make(chosen, place, random, this.around);
-      npc.character.outlined = Math.hypot(place.x - player.x, place.z - player.z) < config.detailWithin;
+      this.detail(npc, Math.hypot(place.x - player.x, place.z - player.z));
       host.scene.add(npc.character.root);
     } catch (error) {
       if (npc) factory.takeBack(npc);

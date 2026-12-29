@@ -455,7 +455,7 @@ describe('a patrol', () => {
         const step = distance(before, n.body);
         expect(collision.solidAt(x, z, 0.49)).toBe(false);
         expect(Math.abs(x) <= 15.01 && Math.abs(z) <= 12.01).toBe(true);
-        const fastest = n.character.animation.speedOf('WALK') * DT;
+        const fastest = n.character.animation.speedOf('WALK') * n.brain.context.manners.pace.walk * DT;
         expect(step).toBeLessThan(fastest * 1.01 + 1e-9);
         if (n.brain.state !== 'PATROL') expect(step).toBe(0);
         walked.set(n.id, (walked.get(n.id) ?? 0) + step);

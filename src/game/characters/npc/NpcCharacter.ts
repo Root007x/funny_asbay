@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import type { Model } from '../../assets/ModelLoader';
 import { Expression } from '../Expression';
 import { modelBody, type ModelBody } from '../modelBody';
-import { MOOD_OF, NPC_FACES } from './faces';
+import type { BodyLanguage } from './BodyLanguage';
+import { MOOD_OF, NPC_EXPRESSIONS, NPC_FACES, type NpcExpression } from './faces';
 import { NpcAnimation } from './NpcAnimation';
 import type { Look } from './NpcLooks';
 import type { NpcAppearance, NpcDefinition, NpcMood, NpcState } from './types';
@@ -24,9 +25,11 @@ export class NpcCharacter {
   readonly height: number;
   /** Keeps a face whatever happens, until told null. */
   mood: NpcMood | null = null;
+  /** What they show for the moment, instead of the face that goes with their state. null: nothing in particular. */
+  expression: NpcExpression | null = null;
 
   private readonly figure: ModelBody;
-  private readonly expression: Expression;
+  private readonly features: Expression;
 
   constructor(
     readonly definition: NpcDefinition,
@@ -54,7 +57,7 @@ export class NpcCharacter {
     this.root.name = definition.id;
     this.root.add(figure.root);
     this.animation = new NpcAnimation(figure.root, model.clips, scale * width);
-    this.expression = new Expression(NPC_FACES[appearance.mood]);
+    this.features = new Expression(NPC_FACES[appearance.mood]);
     // At once, so that nobody ever sees it in the pose it was modelled in.
     this.enter('IDLE', 0);
     this.animation.update(0);
@@ -62,6 +65,19 @@ export class NpcCharacter {
 
   get state(): NpcState | null {
     return this.animation.state;
+  }
+
+  /** What they do with head, trunk and arms besides the clip. */
+  get body(): BodyLanguage {
+    return this.animation.body;
+  }
+
+  /** The face they make, or are about to. */
+  get face(): NpcMood {
+    const { mood, expression, animation, appearance } = this;
+    if (mood) return mood;
+    if (expression) return NPC_EXPRESSIONS[expression].mood;
+    return (animation.state && MOOD_OF[animation.state]) ?? appearance.mood;
   }
 
   /**
@@ -74,7 +90,7 @@ export class NpcCharacter {
 
   /** Where the pupils look, -1 to 1. */
   set lookX(x: number) {
-    this.expression.lookX = x;
+    this.features.lookX = x;
   }
 
   /** Whether it has its dark edge. From afar nobody misses it, and without it half the triangles are saved. */
@@ -86,11 +102,10 @@ export class NpcCharacter {
   }
 
   update(dt: number): void {
-    const { animation, expression, appearance, root } = this;
+    const { animation, features, root } = this;
     animation.update(dt);
-    const natural = (animation.state && MOOD_OF[animation.state]) ?? appearance.mood;
-    expression.want = NPC_FACES[this.mood ?? natural];
-    expression.update(dt, this.figure, root.position.x + root.position.z);
+    features.want = NPC_FACES[this.face];
+    features.update(dt, this.figure, root.position.x + root.position.z);
   }
 
   /** Frees what only this one uses. Call NpcAssets.release() instead: it also gives back the shapes. */

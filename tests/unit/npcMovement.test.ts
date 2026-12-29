@@ -3,6 +3,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { EscapePlanner, type EscapeRequest } from '../../src/game/ai/EscapePlanner';
 import { Escape } from '../../src/game/ai/Escape';
 import { LineOfSight } from '../../src/game/ai/LineOfSight';
+import { flee as fleeing } from '../../src/game/ai/states/flee';
 import { NpcMover } from '../../src/game/ai/NpcMover';
 import type { PlayerPlace } from '../../src/game/ai/NpcSenses';
 import type { NpcOrder } from '../../src/game/ai/types';
@@ -491,8 +492,22 @@ describe('running away', () => {
   /** Never through anything, never out of the square, always on the ground, no jumps, no sideways slides. */
   function watch(npc: StreetNpc) {
     let last = { ...npc.body };
-    const seen = { length: 0, fastest: 0, turn: 0, clips: 0, clip: npc.character.state };
+    const seen = {
+      length: 0,
+      fastest: 0,
+      turn: 0,
+      clips: 0,
+      clip: npc.character.state,
+      held: 1,
+      briefest: 9,
+      strolls: 0,
+      hasty: 0,
+    };
+    let speed = 0;
     const look = () => {
+      // The clip follows the pace one step later.
+      if (speed > 4 && (npc.character.state === 'WALK' || npc.character.state === 'IDLE')) seen.strolls++;
+      speed = npc.brain.context.mover.speed;
       const { x, z, y, yaw } = npc.body;
       expect(collision.solidAt(x, z, 0.49)).toBe(false);
       expect(Math.max(Math.abs(x), Math.abs(z))).toBeLessThan(29.6);
@@ -504,7 +519,17 @@ describe('running away', () => {
       seen.length += step;
       seen.turn += turn;
       seen.fastest = Math.max(seen.fastest, step / DT);
-      if (npc.character.state !== seen.clip) seen.clips++;
+      if (npc.character.state !== seen.clip) {
+        seen.clips++;
+        // Who stops, stops, whatever they were just about to do, and sets off again when they must.
+        if (npc.character.state !== 'IDLE' && seen.clip !== 'IDLE') seen.briefest = Math.min(seen.briefest, seen.held);
+        // Every clip of the run gets its time, also the first.
+        const { state } = npc.character;
+        if (state === 'WALK' && (seen.clip === 'IDLE' || seen.held < 0.34)) seen.hasty++;
+        if (state === 'PANIC' && seen.clip === 'RUN' && npc.brain.elapsed < 0.4) seen.hasty++;
+        seen.held = 0;
+      }
+      seen.held += DT;
       seen.clip = npc.character.state;
       last = { ...npc.body };
     };
@@ -564,11 +589,44 @@ describe('running away', () => {
       expect(caught * DT).toBeLessThan(6);
       // Not spinning, and no flicker of clips.
       expect(seen.turn / 40).toBeLessThan(2.6);
-      expect(seen.clips).toBeLessThan(40);
+      expect(seen.clips).toBeLessThan(60);
+      expect(seen.briefest).toBeGreaterThan(0.2);
+      // Nor does anybody stroll at a run.
+      expect(seen.strolls).toBe(0);
+      expect(seen.hasty).toBe(0);
       expect(events.filter((e) => e.type === 'refused')).toEqual([]);
     },
     20_000,
   );
+
+  it('gives the run its time after a look back, also when they have just become slow', async () => {
+    const { put, scare } = await street();
+    const npc = put('runner', { x: 8, z: 6 });
+    threat(4, 6);
+    scare(npc);
+    const { context } = npc.brain;
+    // Only the state, with a pace and a look back of our own.
+    const manners = { style: 'LOOK_BACK' };
+    const escape = { orders: context.data.FLEE, update: () => {}, underOrders: true, status: 'running' };
+    const mover = { speed: 6, wantsToMove: true };
+    const alone = { ...context, manners, escape, mover } as unknown as typeof context;
+    const clips: string[] = [];
+    const go = (seconds: number) => {
+      for (let i = 0; i < Math.round(seconds / DT); i++) {
+        fleeing.update(alone, DT);
+        clips.push(npc.character.state!);
+      }
+    };
+    go(0.5);
+    mover.speed = 1;
+    go(0.25);
+    manners.style = 'RUN';
+    go(0.3);
+    expect(clips.at(-1)).toBe('RUN');
+    go(0.2);
+    expect(clips.at(-1)).toBe('WALK');
+    expect(clips.filter((clip, i) => clip !== clips[i - 1])).toEqual(['LOOK_BACK', 'RUN', 'WALK']);
+  });
 
   it('gets out of a yard, round a house and through a lane', async () => {
     const { run, put, scare } = await street();

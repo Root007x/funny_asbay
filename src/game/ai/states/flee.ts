@@ -23,17 +23,27 @@ export const flee: NpcAiState = {
     context.escape.begin(context.data.FLEE);
     // Here: for how long they have been slow.
     context.left = 0;
+    context.gait = 'IDLE';
     context.gait = gait(context);
+    context.style = null;
     show(context, context.gait);
   },
   update(context, dt) {
-    const { escape, senses, config, data, mover, character } = context;
+    const { escape, senses, config, data, mover, character, manners } = context;
     if (escape.orders !== data.FLEE) escape.begin(data.FLEE);
     escape.update(dt);
-    context.left = mover.speed < character.animation.speedOf('WALK') * WALKING ? context.left + dt : 0;
+    // Standing is not slow: who sets off, sets off at a run.
+    const slow = mover.speed > 0 && mover.speed < character.animation.speedOf('WALK') * WALKING;
+    context.left = slow ? context.left + dt : 0;
     // Only changes: some clips would begin again.
     const now = gait(context);
-    if (now !== context.gait) show(context, (context.gait = now));
+    const style = now === 'FLEE' ? manners.style : null;
+    if (now !== context.gait || style !== context.style) {
+      Object.assign(context, { gait: now, style });
+      // Every clip gets its time, or it would flicker.
+      context.left = 0;
+      show(context, now, style);
+    }
     if (escape.status === 'there' && data.FLEE.next) return data.FLEE.next;
     if (!senses.attentive || escape.underOrders || !escape.safe || senses.awareness > config.calmAt) return null;
     escape.rest();
