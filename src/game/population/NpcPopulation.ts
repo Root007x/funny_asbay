@@ -1,5 +1,6 @@
 import type * as THREE from 'three';
 import { EscapePlanner } from '../ai/EscapePlanner';
+import { HidingPlanner } from '../ai/HidingPlanner';
 import type { LineOfSight } from '../ai/LineOfSight';
 import type { NpcBody } from '../ai/NpcMover';
 import type { PlayerPlace, SenseEvent } from '../ai/NpcSenses';
@@ -9,6 +10,7 @@ import { npcAiConfig, type AiState, type NpcAiConfig } from '../config/npcAi';
 import type { PopulationConfig } from '../config/population';
 import type { Point } from '../core/math';
 import { mulberry, type Rng } from '../core/random';
+import { CoverRegistry } from '../world/cover/CoverRegistry';
 import type { NpcFactory, Surroundings } from './NpcFactory';
 import type { Misses, SpawnPlaces } from './SpawnPlaces';
 import type { StreetNpc } from './StreetNpc';
@@ -22,6 +24,8 @@ export interface PopulationHost {
   target(): Readonly<PlayerPlace> | null;
   /** What people cannot see through. */
   readonly sight: LineOfSight;
+  /** What they can hide behind. Without it nobody hides. */
+  readonly covers?: CoverRegistry;
   /** Other people it must not stand on. */
   others(): readonly Point[];
   /** Whether the player might see what happens at a place. */
@@ -62,6 +66,9 @@ export class NpcPopulation {
   private readonly senseListeners = new Set<(event: SenseEvent) => void>();
   /** Works out ways to escape, for everybody. */
   readonly planner: EscapePlanner;
+  /** What they can hide behind, who hides where, and what chooses for them. */
+  readonly covers: CoverRegistry;
+  readonly hider: HidingPlanner;
   private readonly around: Surroundings;
   /** Where people who are not of the population stand, in this step. */
   private strangers: readonly Point[] = [];
@@ -86,10 +93,12 @@ export class NpcPopulation {
     readonly ai: Readonly<NpcAiConfig> = npcAiConfig(),
   ) {
     this.planner = new EscapePlanner(places.ground);
+    this.covers = host.covers ?? new CoverRegistry();
+    this.hider = new HidingPlanner(this.covers, this.planner, host.sight, ai.hiding);
     this.around = {
       config: ai,
       collision: places.ground.collision,
-      planner: this.planner,
+      ...{ planner: this.planner, covers: this.covers, hider: this.hider },
       player: () => host.target(),
       sight: host.sight,
       clock: () => this.clock,

@@ -8,6 +8,8 @@ async function openStreet(page: Page, population: number, query = 'scene=play&se
   await page.evaluate(() => {
     const { population } = window.game!.game;
     window.game!.step(20);
+    // This is about running: nobody finds anything to hide behind. hiding.spec.ts is about that.
+    window.game!.game.covers.clear();
     Object.assign(population.config, { despawnAt: 9999 });
     population.npcs.forEach((n) => n.brain.followRoute([]));
   });

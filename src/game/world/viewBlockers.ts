@@ -22,7 +22,7 @@ const LOWEST_TOP = 0.7;
 /** Event things narrower than this never fill the view. */
 const SOLID_RADIUS = 1;
 /** Event things have no height of their own; this suits the van, the cars and the stages. */
-const SOLID_HEIGHT = 2.4;
+export const SOLID_HEIGHT = 2.4;
 
 /** The box of a shape that is large enough to block the view, or null. */
 export function toViewBox({ min, max }: THREE.Box3): ViewBox | null {

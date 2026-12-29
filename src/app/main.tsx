@@ -41,6 +41,10 @@ function createGame(): Game | null {
       void import('../game/debug/PersonalityDebug').then((m) =>
         m.installPersonalityDebug(game, element('bubbles'), options.manners),
       );
+    if (options.hiding || options.debug)
+      void import('../game/debug/HidingDebug').then((m) =>
+        m.installHidingDebug(game, element('bubbles'), options.hiding),
+      );
     if (options.npcs)
       void import('../game/debug/NpcTestArea').then((m) => m.installNpcTestArea(game, element('bubbles')));
     return game;

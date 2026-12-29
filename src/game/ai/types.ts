@@ -6,6 +6,7 @@ import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
 import type { SpawnPlace } from '../population/SpawnPlaces';
 import type { Escape } from './Escape';
+import type { Hideout } from './Hideout';
 import type { Manners } from './Manners';
 import type { NpcBody, NpcMover } from './NpcMover';
 import type { NpcSenses, PlayerPlace } from './NpcSenses';
@@ -22,7 +23,9 @@ export interface NpcOrder {
   /** FLEE: where to, or roughly in which direction. Without either they find a way themselves. */
   readonly target?: Readonly<Point>;
   readonly direction?: Readonly<Point>;
-  /** HIDE: the hiding place. Nobody looks for one yet. */
+  /** With a target: stay clear of the player on the way there, and do not go at all if that is impossible. */
+  readonly wary?: boolean;
+  /** HIDE: where. Without it, the place they chose themselves, or else right where they are. */
   readonly spot?: Readonly<Point>;
 }
 
@@ -45,6 +48,8 @@ export interface NpcAiContext {
   readonly mover: NpcMover;
   /** Finds ways to escape and steers the mover along them. */
   readonly escape: Escape;
+  /** Finds hiding places, and knows how it goes there. */
+  readonly hideout: Hideout;
   readonly config: Readonly<NpcAiConfig>;
   /** How they move. */
   readonly movement: Readonly<MovementConfig>;
@@ -65,7 +70,9 @@ export interface NpcAiContext {
   left: number;
   /** ALERT: seconds until they start. Before that no awareness brings them to a PANIC. */
   wait: number;
-  /** FLEE: the state whose clips are showing, and at a run which of them. */
+  /** What the state that ends now tells the next one. */
+  handover: NpcOrder | null;
+  /** On the run: the state whose clips are showing, and which of them. */
   gait: AiState;
   style: NpcState | null;
   readonly state: AiState | null;

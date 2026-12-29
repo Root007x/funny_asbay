@@ -36,11 +36,21 @@ export interface SenseEvent {
   at: number;
 }
 
+/** How somebody holds themselves who does not simply stand. */
+export interface Posture {
+  /** From where on their body there may be a line to the player: one that is free is enough. The first are the eyes. */
+  readonly heights: readonly number[];
+  /** Whether they mind every side alike. */
+  readonly allRound: boolean;
+}
+
 export interface SensesParts {
   id: string;
   body: Readonly<Point & { y: number; yaw: number }>;
   /** How high the eyes are above the feet. */
   eyes: number;
+  /** null: they stand upright and look ahead. */
+  posture?: () => Posture | null;
   config: Readonly<SensesConfig>;
   sight: LineOfSight;
   /** null while there is no player. */
@@ -53,7 +63,7 @@ export interface SensesParts {
 }
 
 /** What others look for is the chest: a low wall does not hide it. */
-const CHEST = PLAYER_HEIGHT * 0.62;
+export const PLAYER_CHEST = PLAYER_HEIGHT * 0.62;
 /** Faster than a sprinting player and a walker come together. Units a second. */
 const CLOSING_SPEED = 14;
 /** Who is close stays close up to this much farther away. */
@@ -165,13 +175,19 @@ export class NpcSenses {
 
     // The share of the way to the player that leads straight ahead is the cosine of the angle between the two.
     const ahead = dx * Math.sin(yaw) + dz * Math.cos(yaw);
-    const inVision = distance <= closeRange || (distance <= reach && ahead >= distance * this.cosine);
+    const posture = parts.posture?.() ?? null;
+    const facing = posture?.allRound || ahead >= distance * this.cosine;
+    const inVision = distance <= closeRange || (distance <= reach && facing);
     let visible = false;
     if (inVision) {
       now.ray = true;
-      Object.assign(this.eye, { x, y: y + parts.eyes, z });
-      Object.assign(this.chest, { x: player.x, y: player.y + CHEST, z: player.z });
-      visible = parts.sight.clear(this.eye, this.chest);
+      Object.assign(this.chest, { x: player.x, y: player.y + PLAYER_CHEST, z: player.z });
+      // What sees them they see: whoever crouches behind something looks out for their knees as well.
+      for (const height of posture?.heights ?? [parts.eyes]) {
+        Object.assign(this.eye, { x, y: y + height, z });
+        visible = parts.sight.clear(this.eye, this.chest);
+        if (visible) break;
+      }
     }
     this.notice(inVision, visible, visible && distance <= closeRange * (now.close ? STILL_CLOSE : 1));
   }

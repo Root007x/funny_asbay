@@ -52,6 +52,7 @@ describe('readLaunchOptions', () => {
         senses: false,
         moves: false,
         manners: false,
+        hiding: false,
       },
       ...{ cheap: false, touch: false, seed: null, scene: null, event: null, population: null },
     });
@@ -74,6 +75,7 @@ describe('readLaunchOptions', () => {
     expect(readLaunchOptions('?senses=1')).toMatchObject({ senses: true, scene: 'play', population: null });
     expect(readLaunchOptions('?moves=1')).toMatchObject({ moves: true, scene: 'play', population: null });
     expect(readLaunchOptions('?manners=1')).toMatchObject({ manners: true, scene: 'play', population: null });
+    expect(readLaunchOptions('?hiding=1')).toMatchObject({ hiding: true, scene: 'play', population: null });
   });
   it('goes to the street to show the street characters, unless told where', () => {
     expect(readLaunchOptions('?npcs=1')).toMatchObject({ npcs: true, scene: 'play' });

@@ -30,6 +30,10 @@ const KEEP_ON = 0.35;
 const CROWD_COST = 0.4;
 /** Every part of the town is within this walk. */
 const ANYWHERE = 400;
+/** Nobody goes farther than this to a place where they have to be careful. A little more than any `reach` to hide. */
+const WARY_REACH = 45;
+/** Whoever is told a target and is careful must get this near to it. */
+const AT_IT = 0.8;
 
 export interface EscapeRequest {
   from: Readonly<Point & { yaw: number }>;
@@ -40,7 +44,7 @@ export interface EscapeRequest {
   /** Where they got stuck a moment ago. */
   trouble: Readonly<Point> | null;
   /** A place or a direction that somebody asked for. */
-  order: Pick<NpcOrder, 'target' | 'direction'>;
+  order: Pick<NpcOrder, 'target' | 'direction' | 'wary'>;
   config: Readonly<MovementConfig>;
   random: Rng;
 }
@@ -90,9 +94,24 @@ export class EscapePlanner {
     return corner;
   }
 
+  /**
+   * Looks at everything within a walk of somebody that keeps clear of the player. The result tells how far each square
+   * is; it counts until anybody asks this planner for anything else.
+   */
+  reachable(request: Omit<EscapeRequest, 'order'>, reach: number): WayFinder {
+    this.finder.explore(request.from, reach, this.closedFor(request, this.berth(request)));
+    return this.finder;
+  }
+
   /** Whether the straight line between two places is free of everything, for people who are on their way. */
   straight(a: Readonly<Point>, b: Readonly<Point>): boolean {
     return this.finder.straight(a, b) && !this.collision.dynamic.some((s) => distanceToLine(s, a, b) < s.r + RADIUS);
+  }
+
+  /** How far from the player a careful way stays. */
+  private berth({ from, threat }: Pick<EscapeRequest, 'from' | 'threat'>): number {
+    const { most, share } = BERTHS[0];
+    return threat ? Math.min(most, Math.hypot(threat.x - from.x, threat.z - from.z) * share) : 0;
   }
 
   private planTo(cell: number, desperate: boolean): EscapePlan {
@@ -103,7 +122,9 @@ export class EscapePlanner {
   /** The way to one place, or to the nearest one that can be walked to. */
   private wayTo(target: Readonly<Point>, request: EscapeRequest): EscapePlan | null {
     const { finder } = this;
-    const count = finder.explore(request.from, ANYWHERE, this.closedFor(request, 0));
+    const { wary } = request.order;
+    const berth = wary ? this.berth(request) : 0;
+    const count = finder.explore(request.from, wary ? WARY_REACH : ANYWHERE, this.closedFor(request, berth));
     let best = -1;
     let least = Infinity;
     for (let i = 0; i < count; i++) {
@@ -111,7 +132,8 @@ export class EscapePlanner {
       const distance = Math.hypot(x - target.x, z - target.z);
       if (distance < least) [best, least] = [finder.cell(i), distance];
     }
-    return best < 0 ? null : this.planTo(best, false);
+    if (best < 0 || (wary && least > AT_IT)) return null;
+    return this.planTo(best, false);
   }
 
   /** Compares some of the places that were found. -1: none is an escape. */
@@ -143,7 +165,10 @@ export class EscapePlanner {
   }
 
   /** What is closed besides walls: the ground round the player, round where they got stuck, and what moves. */
-  private closedFor({ threat, trouble }: EscapeRequest, berth: number): (x: number, z: number) => boolean {
+  private closedFor(
+    { threat, trouble }: Pick<EscapeRequest, 'threat' | 'trouble'>,
+    berth: number,
+  ): (x: number, z: number) => boolean {
     const { dynamic } = this.collision;
     return (x, z) => {
       if (threat && Math.hypot(threat.x - x, threat.z - z) < berth) return true;
@@ -154,7 +179,8 @@ export class EscapePlanner {
   }
 }
 
-function distanceToLine({ x, z }: Readonly<Point>, a: Readonly<Point>, b: Readonly<Point>): number {
+/** How far a point is from the line between two others. */
+export function distanceToLine({ x, z }: Readonly<Point>, a: Readonly<Point>, b: Readonly<Point>): number {
   const [dx, dz] = [b.x - a.x, b.z - a.z];
   const along = ((x - a.x) * dx + (z - a.z) * dz) / Math.max(dx * dx + dz * dz, 1e-9);
   const k = Math.min(1, Math.max(0, along));

@@ -39,6 +39,7 @@ stall.many('basket', -1, 0, 1, { color: '#4f8fd0' }); // instanced
 stall.sign({ words: 'ফলের দোকান', bg: '#7a1f4d' }, 0, 2, 1.1, 2.3, 0.44); // painted
 stall.block(0, 0, 3.1, 1.7, { as: 'stall' }); // solid for people
 stall.block(3, 0, 2, 0.5, { top: 0.59 }); // a bench: solid from the side, can be jumped onto
+stall.blockSight({ x0: -1.5, x1: 1.5, y0: 0, y1: 1.3, z0: -0.7, z1: 0.65 }); // nobody sees through these heaps
 stall.blockRound(2, 2, 0.2, { as: 'pole' });
 stall.floor(0, 1.5, 3, 0.6, 0.15); // a step, 0.15 high
 stall.hide(2, -1, 0.8, 0); // a hiding place, and which way to lean out

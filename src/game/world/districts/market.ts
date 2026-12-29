@@ -31,7 +31,7 @@ interface Stall {
 
 /** A stall 3 wide and 1.4 deep, open to +z: a sloping counter, a striped awning, heaps of goods, scales. */
 function stall(p: Place, { awning, heaps, words, price }: Stall): void {
-  const { put, many, sign, block, rand } = p;
+  const { put, many, sign, block, blockSight, rand } = p;
   const small = { small: true } as const;
   put(box(3, 0.72, 1.3), '#96602f', 0, 0.36, -0.05, { of: 'wood' });
   put(box(3.05, 0.08, 1.5), '#b47a40', 0, 0.82, 0.02, { of: 'wood', rx: 0.16, view: false });
@@ -75,6 +75,8 @@ function stall(p: Place, { awning, heaps, words, price }: Stall): void {
   many('basket', -1.0, 0, -1.05, { color: '#4f8fd0' });
   if (rand() < 0.6) many('basket', 0.2, 0, -1.05, { color: '#e2283c' });
   block(0, 0.05, 3.1, 1.9, { as: 'stall' });
+  // The counter with the heaps on it: too low to hide who stands behind it, but not who crouches there.
+  blockSight({ x0: -1.5, x1: 1.5, y0: 0, y1: 1.3, z0: -0.7, z1: 0.65 });
 }
 
 /** Sacks of rice and pulses, open at the top. */

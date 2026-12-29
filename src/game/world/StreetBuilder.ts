@@ -66,6 +66,8 @@ export interface Place {
   floor: (x: number, z: number, w: number, d: number, y: number) => void;
   /** Something that neither the camera nor people look through, for shapes that do not go through put(). */
   blockView: (box: ViewBox) => void;
+  /** Something that people cannot look through although its shapes are small, such as heaps of goods. The camera may. */
+  blockSight: (box: ViewBox) => void;
   /** A hiding place at x, z; whoever is there leans out by px, pz to look. */
   hide: (x: number, z: number, px: number, pz: number) => void;
   /** Another place, seen from this one. ry: a turn to the left, in radians. */
@@ -139,6 +141,13 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
     return { x0: min.x, x1: max.x, y0: min.y, y1: max.y, z0: min.z, z1: max.z };
   };
 
+  const hideBehind = ({ x0, x1, y0, y1, z0, z1 }: ViewBox) => {
+    const size = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0);
+    const shape = new THREE.BoxGeometry(size.x, size.y, size.z);
+    const blocker = sightBlocker(shape.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), size);
+    if (blocker) sightBlockers.push(blocker);
+  };
+
   const placeAt = (frame: THREE.Matrix4): Place => ({
     rand,
     put(shape, color, x, y, z, o = {}) {
@@ -192,11 +201,9 @@ export function createStreetBuilder(scene: THREE.Scene, shadows: boolean, rand: 
     blockView(box) {
       const { x0, x1, y0, y1, z0, z1 } = turned(frame, box);
       viewBoxes.push({ x0, x1, y0, y1, z0, z1 });
-      const size = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0);
-      const shape = new THREE.BoxGeometry(size.x, size.y, size.z);
-      const blocker = sightBlocker(shape.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), size);
-      if (blocker) sightBlockers.push(blocker);
+      hideBehind({ x0, x1, y0, y1, z0, z1 });
     },
+    blockSight: (box) => hideBehind(turned(frame, box)),
     hide(x, z, px, pz) {
       const spot = new THREE.Vector3(x, 0, z).applyMatrix4(frame);
       const lean = new THREE.Vector3(x + px, 0, z + pz).applyMatrix4(frame).sub(spot);

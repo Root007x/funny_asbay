@@ -2,7 +2,7 @@ import type { MovementConfig } from '../config/npcMovement';
 import { clamp, type Point } from '../core/math';
 import type { Rng } from '../core/random';
 import type { CollisionWorld } from '../world/collision/CollisionWorld';
-import type { EscapePlan, EscapePlanner } from './EscapePlanner';
+import { distanceToLine, type EscapePlan, type EscapePlanner } from './EscapePlanner';
 import type { NpcBody, NpcMover } from './NpcMover';
 import type { PlayerPlace } from './NpcSenses';
 import { avoid, clearAhead, flee, seek, separate, wander, type Feelers } from './steering';
@@ -32,6 +32,8 @@ const TRY_AGAIN = 0.5;
 const UNEASY = 0.8;
 /** A corner of the way this near to the player is no good any more. */
 const SPOILT = 3;
+/** Whoever is wary cuts no corner so that it brings them nearer to the player than this. */
+const WIDE = 3.8;
 /** The feelers to the sides point this far from the one ahead. */
 export const FAN = 0.6;
 /** Nobody runs in a direction that is not free for this far, if the way itself is. */
@@ -230,7 +232,7 @@ export class Escape {
     if (!current) return;
     const { way } = current;
     const last = way.length - 1;
-    while (this.next < last && (distance(body, way[this.next]) < REACHED || planner.straight(body, way[this.next + 1])))
+    while (this.next < last && (distance(body, way[this.next]) < REACHED || this.canCut(way[this.next + 1])))
       this.next++;
     if (this.next === last && distance(body, way[last]) < REACHED) {
       this.arrive();
@@ -245,6 +247,14 @@ export class Escape {
     } else if (spoilt || !planner.straight(body, corner)) this.setOff();
     // A change of mind: the old way will do if there is no other.
     else if (this.replanIn <= 0 && this.makePlan()) this.maybeHesitate();
+  }
+
+  /** Whether they can go straight to a corner after the next. Whoever is wary does not cut a way round the player short. */
+  private canCut(corner: Readonly<Point>): boolean {
+    const { body, planner, player } = this.parts;
+    if (!planner.straight(body, corner)) return false;
+    const threat = this.order.wary ? player() : null;
+    return !threat || distanceToLine(threat, body, corner) >= Math.min(WIDE, distance(threat, body));
   }
 
   private arrive(): void {

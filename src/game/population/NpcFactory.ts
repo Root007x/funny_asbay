@@ -15,7 +15,7 @@ const GOLDEN = 0.618034;
 /** What the minds of people need from around them. */
 export type Surroundings = Pick<
   BrainParts,
-  | ('config' | 'collision' | 'planner' | 'player' | 'sight' | 'clock' | 'inTheWay' | 'neighbours')
+  | ('config' | 'collision' | 'planner' | 'covers' | 'hider' | 'player' | 'sight' | 'clock' | 'inTheWay' | 'neighbours')
   | ('changed' | 'refused' | 'sensed')
 >;
 

@@ -1,4 +1,5 @@
 import type { NpcId, NpcState, Personality } from '../characters/npc/types';
+import { HIDING, hidingConfig, type HidingConfig } from './hiding';
 import { MOVEMENT_OF, movementConfig, type MovementConfig } from './npcMovement';
 import { PERSONALITY_IDS, personalityConfig, type Manner } from './npcPersonality';
 import { FULL, SENSES_OF, sensesConfig, type SensesConfig } from './npcSenses';
@@ -49,6 +50,8 @@ export interface NpcAiConfig {
   movementOf: Readonly<Partial<Record<NpcId, Partial<MovementConfig>>>>;
   /** Changes to PERSONALITIES, on top of those of a character's definition. */
   personalityOf: Readonly<Partial<Record<Personality, Manner>>>;
+  /** How they look for hiding places and are found there. */
+  hiding: Readonly<HidingConfig>;
 }
 
 export const NPC_AI: Readonly<NpcAiConfig> = {
@@ -90,6 +93,7 @@ export const NPC_AI: Readonly<NpcAiConfig> = {
   sensesOf: SENSES_OF,
   movementOf: MOVEMENT_OF,
   personalityOf: {},
+  hiding: HIDING,
 };
 
 const AMOUNTS = [
@@ -110,6 +114,7 @@ export function npcAiConfig(changes: Partial<NpcAiConfig> = {}): NpcAiConfig {
   for (const senses of Object.values(c.sensesOf)) sensesConfig(senses);
   for (const movement of Object.values(c.movementOf)) movementConfig(movement);
   for (const id of PERSONALITY_IDS) personalityConfig(id, c.personalityOf[id]);
+  hidingConfig(c.hiding);
   const notices = Object.entries(c.notices) as [AiState, Notice][];
   const wrong = [
     ...AI_STATES.flatMap((from) => [

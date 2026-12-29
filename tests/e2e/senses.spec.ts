@@ -145,8 +145,10 @@ test.describe('noticing the player', () => {
   test('costs few rays, and none for those who are gone', async ({ page }) => {
     await openStreet(page, 12);
     const found = await page.evaluate(() => {
-      const { player, population, sight } = window.game!.game;
+      const { player, population, sight, covers } = window.game!.game;
       const { npcs } = population;
+      // Whoever chooses a hiding place looks for that as well; hiding.spec.ts counts it.
+      covers.clear();
       // The worst there is: everybody around the player and looking at them.
       const stand = () =>
         npcs.forEach((n, i) => {

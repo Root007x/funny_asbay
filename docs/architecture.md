@@ -76,11 +76,12 @@ last two steps. `core/disposeTree.ts` frees whatever a tree of objects keeps in 
 | `?senses=1` | Shows what they see of the player and how aware they are; also in the console. V hides it |
 | `?moves=1` | Shows how they move, where they run and what they feel ahead. G hides it |
 | `?manners=1` | Shows their personalities, clips, speeds and faces. T: the next of the six before the player, H hides it |
+| `?hiding=1` | Shows what they can hide behind, who hides where, and why there. K hides it |
 | `?event=<id>` | That event comes first |
 | `?seed=<n>` | The same chances every time |
 | `?touch=1` | Phone controls anywhere |
 | `?render=cheap` | Small and without shadows |
-| `?debug=1` | `window.game` for the console; C shows the collision shapes, Z the spawn zones, B the minds, V the senses, G the movement, H and T the personalities |
+| `?debug=1` | `window.game` for the console; C shows the collision shapes, Z the spawn zones, B the minds, V the senses, G the movement, H and T the personalities, K the hiding places |
 | `?collision=1` | The same, with the collision shapes shown from the start |
 | `?manual=1` | The loop stands still; `window.game.step(n)` moves it |
 

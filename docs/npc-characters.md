@@ -144,17 +144,17 @@ asks each once in every step. Nothing else does.
 | `ALERT` | Stops. After a `delay` that depends on the person they start | `idle`, then `reaction` | Once calm again, but not before the clip: `alertNext` (`IDLE`) | `PANIC`, `FLEE`, `IDLE` |
 | `PANIC` | Panics on the spot, and turns to where they will run | `panic` | After `panicMin` to `panicMax`: `FLEE` | `FLEE`, `HIDE`, `REACT` |
 | `FLEE` | Runs away from the player: [see below](#moving-and-escaping) | `run`, now and then `lookBack` or `panic`, `walk` when slow, `idle` when waiting, `panic` in a corner | Far enough away and calm again: `IDLE` | `HIDE`, `PANIC`, `REACT`, `IDLE` |
-| `HIDE` | Crouches | `hide` | When told | `ALERT`, `FLEE`, `IDLE` |
+| `HIDE` | Runs to a hiding place and crouches there: [see below](#hiding) | as in `FLEE` on the way, then `hide` | Found: `ALERT`, then `FLEE`. The place is no good: `FLEE`. Long enough: `IDLE`, or `FLEE` if the player is near | `ALERT`, `FLEE`, `IDLE` |
 | `REACT` | A short start | `reaction` | With the clip, in the state before if the table allows it, else `IDLE` | `IDLE`, `PANIC`, `FLEE` |
 
-`IDLE` and `PATROL` come about by themselves, `ALERT`, `PANIC` and `FLEE` when they notice the player. **`HIDE` and
-`REACT` wait** for hiding places and hits:
+`IDLE` and `PATROL` come about by themselves, `ALERT`, `PANIC` and `FLEE` when they notice the player, and `HIDE` when
+they find a place while they run. **`REACT` waits** for hits. Each can also be asked for:
 
 ```ts
 npc.brain.request('ALERT', { next: 'PANIC' }); // at once, or after { delay }; false if the table or the cooldown is against it
 npc.brain.request('FLEE', { target: { x, z }, next: 'HIDE' }); // or { direction }; without either, a way of their own
 npc.brain.direct({ target: other }); // a new order for the state they are in
-npc.brain.request('HIDE', { spot: { x, z } });
+npc.brain.request('HIDE', { spot }); // a HidingPlace, which is then reserved, or any { x, z }; without, where they are
 npc.brain.followRoute([a, b, c]); // the points of the next walks
 const stop = game.population.onState((e) => e.type === 'change' && e.to === 'PANIC' && scream(e.id));
 ```
@@ -268,6 +268,68 @@ npcAiConfig({ movementOf: { lazy: { topSpeed: 9 } } }); // other settings for a 
 **To look at it,** open `?moves=1`: yellow is the way, the pink ring its end, the white one the next corner, blue the
 direction and speed, green and red the feelers. Over each head is what they do. **G** hides the view.
 
+## Hiding
+
+Whoever runs away looks for something to hide behind, every 0.6 seconds, and goes there if that is better than running on.
+
+| File | What it does |
+| --- | --- |
+| `config/hiding.ts` | `COVER`: what can be a cover, and how places lie round it. `HIDING`: how places are weighed and people found |
+| `world/SpotBook.ts` | Who has which place. Knows nothing of hiding, so other things to do at a place can use it as well |
+| `world/cover/findCovers.ts` | Finds the covers and their places, once, when the street is built |
+| `world/cover/coverPoints.ts` | Places by hand |
+| `world/cover/CoverRegistry.ts` | `game.covers`: all covers, what is free, and who hides where |
+| `world/cover/VisitingCovers.ts` | Makes covers of the large things of an event while they stand still |
+| `world/cover/shield.ts` | How much of a body an outline hides from somebody, without a ray |
+| `ai/HidingPlanner.ts` | Compares the places near somebody. One for everybody |
+| `ai/Hideout.ts` | How one person hides: search, way, crouching, looking out, being found |
+| `debug/HidingDebug.ts` | The view with `?hiding=1` |
+
+**What counts as a cover** is worked out from the obstacles and from the shapes that block the view, so nothing is
+built twice. Buses, rickshaws, stalls, walls, houses and large furniture count, if they are at least 1.5 long, 1.25 high
+and too high to jump over. Poles, trees, the cow and house fronts do not. Along each side there is a place every
+1.6 units. It stays only if there is room for a body, a way there, somebody could stand on the other side, it is no place
+of the chase, and rays from the other side hit the cover at the height of the face and the knees. If something new should
+be a cover, `block` it with the right kind and let its shapes block the view; `blockSight` does that for things made of
+many small shapes, such as heaps of fruit. For anything else, add a point to `COVER_POINTS`.
+
+**Which place.** Only free ones within their `reach`, at least 5 units from the player, and with the cover between the two.
+One search for ways then tells how far each is without passing the player. The rest is a sum with the `weights` in
+`HIDING`: a short or a long walk (`near`), far from the player, not toward them, well covered, there before the player, near
+the end of the cover (`open`), some chance, and not beside somebody else. The best three are checked with rays. If none
+reaches `picky`, they run on.
+
+**On the way** they run with the same `Escape` and `NpcMover` as always. The place is reserved from `enter` to `exit` of
+`HIDE`, so it is free again whatever happens to them. Three times a second they check that the player has not come near or
+round the cover; then they choose another place, once, or run on.
+
+**Found.** Hidden people keep their `NpcSenses`, with another `posture`: they are seen when a line from the player reaches
+their eyes or knees as they crouch, or their head and trunk while they stand up to look. After `nerve` seconds of that, or
+at once within 1.7 units, they start, give up the place and run. A short glimpse is forgotten again.
+
+| Character | How they hide |
+| --- | --- |
+| nervous | At the first chance, straight out of the panic. Looks out all the time, runs as soon as they are seen |
+| overconfident | Late, near the end of the cover. Waves it off first, and stands up to look. Slow to believe they are seen |
+| lazy | Only close by, and stays longest |
+| dramatic | Despairs beside the cover before crouching, if nobody sees it |
+| confused | Looks around first, and is not sure when |
+| runner | Far away, and soon off again |
+
+All of it is in `hiding` of their profile. There are no clips for looking out: the head and trunk turn to the nearer end
+of the cover, and for standing up the `idle` clip is played.
+
+```ts
+game.covers.reserve(place, npc.id); // false if somebody has it. release(id) gives it back
+const leave = game.covers.add(cover); // for something large that is put down later; leave() takes it away
+npcAiConfig({ hiding: hidingConfig({ enabled: false }) }); // a population that never hides
+npc.brain.context.hideout.status; // none, going, arriving, hidden; also place, peek, exposed, considered
+```
+
+**To look at it,** open `?hiding=1`: blue are the covers, green the free places, red the taken ones, grey those behind a
+cover that is full. For whoever hides, yellow is the way, pink the place, violet what else was weighed, and the line to
+the player is red while they are seen. Over each head are the place and its score. **K** hides the view.
+
 ## The personalities
 
 What somebody sees and how they run is in the two chapters above. Everything else that makes them who they are is in
@@ -371,7 +433,10 @@ come after everything that is always worn.
   the people of the chase.
   Things of an event may be put down where somebody stands.
 - One ray to the chest decides whether the player is seen: a head over a wall is not noticed, and a gap in between can be.
-- Nobody looks for a hiding place yet.
+- Hiding places lie 1.25 from their cover, because the hiding clip leans that far forward. In narrow lanes there is
+  no room for that. At the market stalls people hide only at the ends: over the goods one would see their faces.
+- Hair may show over a low cover. The senses look for the eyes and the knees.
+- Signs and hoardings on posts hide nobody: one sees the legs below.
 - Whoever runs away knows where the player is, even behind a corner.
 - They know events by their solid things only as they are now, and do not guess where those will drive.
 - In a lane too narrow to pass the player they stay cornered. The player is faster than all of them.

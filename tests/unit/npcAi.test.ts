@@ -734,8 +734,11 @@ describe('noticing the player', () => {
     for (let i = 0; i < 600 && brain.state !== 'PANIC'; i++) way(DT);
     way(0.2);
     expect(brain.request('HIDE')).toBe(true);
-    way(3);
+    way(0.1);
     expect(brain.state).toBe('HIDE');
+    // The player looks straight at them, so it does not help for long; but nothing was refused on the way.
+    way(2);
+    expect(brain.history.map(({ from, to }) => `${from}>${to}`)).toContain('HIDE>ALERT');
     expect(events.filter((e) => e.type === 'refused')).toEqual([]);
   });
 

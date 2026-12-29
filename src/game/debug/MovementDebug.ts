@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { FAN } from '../ai/Escape';
-import type { Point } from '../core/math';
 import { disposeTree } from '../core/disposeTree';
 import type { Game } from '../Game';
 import type { StreetNpc } from '../population/StreetNpc';
+import { drawLine, line, mark, put } from './drawing';
 import { NpcTags } from './NpcTags';
 
 /** Shows or hides the view. Works only where installMovementDebug() was called. */
@@ -21,24 +21,6 @@ const COLORS = {
   free: '#2fd36b',
   blocked: '#ff3b30',
 } as const;
-
-const line = (points: number, color: THREE.ColorRepresentation, pairs = false) => {
-  const shape = new THREE.BufferGeometry();
-  shape.setAttribute('position', new THREE.Float32BufferAttribute(points * 3, 3));
-  const paint = new THREE.LineBasicMaterial({ color, fog: false, depthTest: false });
-  const drawn = pairs ? new THREE.LineSegments(shape, paint) : new THREE.Line(shape, paint);
-  drawn.frustumCulled = false;
-  drawn.renderOrder = 5;
-  return drawn;
-};
-
-const mark = (radius: number, color: THREE.ColorRepresentation) => {
-  const ring = new THREE.RingGeometry(radius * 0.7, radius, 20).rotateX(-Math.PI / 2);
-  const paint = new THREE.MeshBasicMaterial({ color, fog: false, depthTest: false, side: THREE.DoubleSide });
-  const drawn = new THREE.Mesh(ring, paint);
-  drawn.renderOrder = 5;
-  return drawn;
-};
 
 /** How one person moves: the way, its end, the next corner, how fast and where to, and what they feel ahead. */
 class Trail {
@@ -61,9 +43,9 @@ class Trail {
     const corners = plan ? plan.way.slice(plan.way.indexOf(waypoint ?? plan.to), CORNERS) : [];
     const goal = plan?.to ?? mover.target;
     this.way.visible = goal !== null;
-    if (goal) this.draw(this.way, y, [at, ...(corners.length ? corners : [goal])]);
-    this.put(this.goal, y, goal);
-    this.put(this.waypoint, y, waypoint);
+    if (goal) drawLine(this.way, y, [at, ...(corners.length ? corners : [goal])]);
+    put(this.goal, y, goal);
+    put(this.waypoint, y, waypoint);
 
     // As long as the way of half a second.
     const ahead = (yaw: number, length: number) => ({
@@ -71,12 +53,12 @@ class Trail {
       z: at.z + Math.cos(yaw) * length,
     });
     this.velocity.visible = mover.speed > 0;
-    this.draw(this.velocity, y, [at, ahead(rotation.y, mover.speed / 2)]);
+    drawLine(this.velocity, y, [at, ahead(rotation.y, mover.speed / 2)]);
     const looks = [[feelers.left, FAN], [feelers.ahead, 0], [feelers.right, -FAN]]; // prettier-ignore
     this.feelers.forEach((feeler, i) => {
       const [free, aside] = looks[i];
       feeler.visible = escape.status === 'running';
-      this.draw(feeler, y, [at, ahead(escape.heading + aside, Math.max(0.2, free * movement.lookAhead))]);
+      drawLine(feeler, y, [at, ahead(escape.heading + aside, Math.max(0.2, free * movement.lookAhead))]);
       feeler.material.color.set(free < 1 ? COLORS.blocked : COLORS.free);
     });
   }
@@ -84,18 +66,6 @@ class Trail {
   dispose(): void {
     this.group.removeFromParent();
     disposeTree(this.group);
-  }
-
-  private put(o: THREE.Object3D, y: number, at: Readonly<Point> | null): void {
-    o.visible = at !== null;
-    if (at) o.position.set(at.x, y, at.z);
-  }
-
-  private draw({ geometry }: THREE.Line, y: number, points: readonly Readonly<Point>[]): void {
-    const { position } = geometry.attributes;
-    points.forEach(({ x, z }, i) => position.setXYZ(i, x, y, z));
-    position.needsUpdate = true;
-    geometry.setDrawRange(0, points.length);
   }
 }
 

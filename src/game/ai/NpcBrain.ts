@@ -7,8 +7,11 @@ import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
 import type { SpawnPlace } from '../population/SpawnPlaces';
 import type { CollisionWorld } from '../world/collision/CollisionWorld';
+import type { CoverRegistry } from '../world/cover/CoverRegistry';
 import { Escape } from './Escape';
 import type { EscapePlanner } from './EscapePlanner';
+import { Hideout } from './Hideout';
+import type { HidingPlanner } from './HidingPlanner';
 import { Manners } from './Manners';
 import { NpcMover, type NpcBody } from './NpcMover';
 import type { LineOfSight } from './LineOfSight';
@@ -45,6 +48,9 @@ export interface BrainParts {
   neighbours(body: NpcBody, within: number, into: Readonly<Point>[]): void;
   /** Works out ways to escape, for everybody. */
   planner: EscapePlanner;
+  /** What one can hide behind, who hides where, and how to choose. */
+  covers: CoverRegistry;
+  hider: HidingPlanner;
   changed(id: string, change: Change<AiState>): void;
   refused(id: string, refusal: Refusal<AiState>): void;
   sensed(event: SenseEvent): void;
@@ -69,15 +75,20 @@ export class NpcBrain {
     const mover = new NpcMover(body, character.animation, collision, movement, inTheWay, neighbours);
     const state = () => this.state;
     const previous = () => this.previous;
+    const escape = new Escape({ body, mover, planner, collision, config: movement, player, random, neighbours });
+    const senses = new NpcSenses({
+      ...{ id, body, player, state, eyes: character.height * EYES, posture: () => hideout.posture },
+      ...{ sight: parts.sight, clock: parts.clock, stagger: parts.stagger },
+      config: sensesConfig(config.sensesOf[kind]),
+      tell: (event) => parts.sensed(event),
+    });
+    const hideout: Hideout = new Hideout({
+      ...{ id, body, height: character.height, mover, escape, senses, movement, player, random, neighbours },
+      ...{ planner: parts.hider, covers: parts.covers, config: config.hiding, manner: profile.hiding },
+    });
     this.context = {
       ...{ id, character, body, spawn, config, movement, random, player, mover, manners },
-      escape: new Escape({ body, mover, planner, collision, config: movement, player, random, neighbours }),
-      senses: new NpcSenses({
-        ...{ id, body, player, state, eyes: character.height * EYES },
-        ...{ sight: parts.sight, clock: parts.clock, stagger: parts.stagger },
-        config: sensesConfig(config.sensesOf[kind]),
-        tell: (event) => parts.sensed(event),
-      }),
+      ...{ escape, senses, hideout, handover: null },
       patrol: { stops: [], next: 0, way: 1 },
       data: Object.fromEntries(AI_STATES.map((name) => [name, NOTHING])) as Record<AiState, NpcOrder>,
       left: 0,
@@ -95,7 +106,9 @@ export class NpcBrain {
       cooldown: config.cooldown,
       preparing: (from, to) => {
         // After a start they go on with what they were told before.
-        if (this.order || from !== 'REACT') this.context.data[to] = this.order ?? NOTHING;
+        const { data, handover } = this.context;
+        if (this.order || from !== 'REACT') data[to] = this.order ?? handover ?? NOTHING;
+        this.context.handover = null;
       },
       changed: (change) => parts.changed(id, change),
       refused: (refusal) => parts.refused(id, refusal),
@@ -151,6 +164,7 @@ export class NpcBrain {
   /** Only StreetNpc calls it, once in every step. */
   update(dt: number): void {
     this.context.senses.update(dt);
+    this.context.hideout.pass(dt);
     this.notice();
     this.machine.update(dt);
     if (!this.state) return;
@@ -171,8 +185,8 @@ export class NpcBrain {
     const { senses, config, manners, wait } = context;
     const notice = state && config.notices[state];
     if (!notice || !senses.attentive || senses.awareness < notice.at) return;
-    // It has not sunk in yet.
-    if (state === 'ALERT' && wait > 0) return;
+    // It has not sunk in yet, or they know already what comes next.
+    if (state === 'ALERT' && (wait > 0 || context.data.ALERT.next)) return;
     // Asking first keeps what is not allowed yet from being reported in every step.
     if (this.can(notice.to)) this.request(notice.to, notice.to === 'ALERT' ? { delay: manners.delay() } : null);
   }

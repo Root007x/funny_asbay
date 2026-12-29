@@ -46,6 +46,10 @@ import { buildStreet, type Street } from './world/buildStreet';
 import { FONT_FAMILY } from './world/fonts';
 import { NavGrid } from './world/NavGrid';
 import { AREAS, hullOf } from './world/areas';
+import { CoverRegistry } from './world/cover/CoverRegistry';
+import { COVER_POINTS } from './world/cover/coverPoints';
+import { findCovers, type CoverSource } from './world/cover/findCovers';
+import { VisitingCovers } from './world/cover/VisitingCovers';
 import { EventBlockers } from './world/sightBlockers';
 import { SPAWN_ZONES } from './world/spawnZones';
 import { createGameStore, type FrameValues, type GameStore } from '../store/gameStore';
@@ -84,6 +88,9 @@ export class Game implements GameContext {
   readonly nav: NavGrid;
   /** What the street characters can see past, and what not. */
   readonly sight = new LineOfSight();
+  /** What the people who stand about can hide behind. */
+  readonly covers: CoverRegistry;
+  private readonly visitingCovers: VisitingCovers;
   readonly input: InputController;
   readonly people: PersonPool;
   readonly models = new ModelLoader();
@@ -134,6 +141,9 @@ export class Game implements GameContext {
     this.nav = new NavGrid(hullOf(AREAS), (x, z) => collision.solidAt(x, z, PLAYER_RADIUS));
     this.nav.seal(PLAYER_START);
     this.nav.settle([...this.street.spots, this.street.tea], PLAYER_START);
+    const coverSource = this.coverSource();
+    this.covers = new CoverRegistry(findCovers(coverSource));
+    this.visitingCovers = new VisitingCovers(this.covers, coverSource);
     this.particles = new Particles(scene, decor);
     this.sweep = new BroomSweep(scene);
     this.trail = new BroomTrail(scene);
@@ -312,6 +322,7 @@ export class Game implements GameContext {
   step(dt = STEP): void {
     if (this.input.pressed('mute')) this.toggleMute();
     this.street.collision.dynamic = this.events.solids;
+    this.visitingCovers.update(dt, this.events.solids);
     this.scenes[this.scene].update(dt);
     this.input.endStep();
   }
@@ -419,6 +430,12 @@ export class Game implements GameContext {
     else void this.population.preload();
   }
 
+  private coverSource(): CoverSource {
+    const { street, nav } = this;
+    const { collision, sightBlockers: shapes, spots, tea, cow } = street;
+    return { collision, nav, shapes, keepClear: [...spots, tea, cow], points: COVER_POINTS };
+  }
+
   /** The people who stand about. They see the player and cannot change the chase. */
   private settlePeople(): NpcPopulation {
     const { street, nav, options } = this;
@@ -428,7 +445,7 @@ export class Game implements GameContext {
         scene: this.stage.scene,
         player: () => this.player,
         target: () => (this.player.onStreet ? this.player : null),
-        sight: this.sight,
+        ...{ sight: this.sight, covers: this.covers },
         others: () => [...this.crowd.npcs, ...this.events.actors],
         sees: (at) => inSight(this.player, this.cameraRig.heading, at),
       },
