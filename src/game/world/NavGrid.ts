@@ -48,6 +48,11 @@ export class NavGrid {
     return c < 0 || this.walled[c] === 1;
   }
 
+  /** The same for a cell. */
+  walledAt(cell: number): boolean {
+    return cell < 0 || cell >= this.walled.length || this.walled[cell] === 1;
+  }
+
   /** Steps from every open cell to x, z, -1 where there is no way: a runner walks downhill to get there. */
   flowTo(x: number, z: number): Int32Array {
     const { cols, walled } = this;

@@ -16,11 +16,13 @@ export interface LaunchOptions {
   ai: boolean;
   /** ?senses=1 shows what they see and how aware they are of the player; see SensesDebug. */
   senses: boolean;
+  /** ?moves=1 shows how they move and where they run; see MovementDebug. */
+  moves: boolean;
   /** ?render=cheap draws small and without shadows, for headless runs. */
   cheap: boolean;
   /** ?seed=<n> replays the same chances. */
   seed: number | null;
-  /** ?scene=play|figures opens there instead of on the title. ?npcs, ?spawns, ?ai and ?senses go to the street by themselves. */
+  /** ?scene=play|figures opens there instead of on the title. ?npcs, ?spawns, ?ai, ?senses and ?moves go to the street by themselves. */
   scene: string | null;
   /** ?event=<id> starts that random event first. */
   event: string | null;
@@ -34,6 +36,7 @@ export function readLaunchOptions(search: string): LaunchOptions {
   const spawns = params.get('spawns') === '1';
   const ai = params.get('ai') === '1';
   const senses = params.get('senses') === '1';
+  const moves = params.get('moves') === '1';
   const people = params.get('population');
   return {
     manual: params.get('manual') === '1',
@@ -45,9 +48,10 @@ export function readLaunchOptions(search: string): LaunchOptions {
     spawns,
     ai,
     senses,
+    moves,
     cheap: params.get('render') === 'cheap',
     seed: Number(params.get('seed')) || null,
-    scene: params.get('scene') ?? (npcs || spawns || ai || senses ? 'play' : null),
+    scene: params.get('scene') ?? (npcs || spawns || ai || senses || moves ? 'play' : null),
     event: params.get('event'),
     touch: params.has('touch'),
   };

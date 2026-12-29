@@ -13,8 +13,9 @@ export const patrol: NpcAiState = {
   enter(context) {
     if (setOut(context)) show(context, 'PATROL');
   },
-  update({ patrol, mover, character }, dt) {
-    const progress = mover.update(dt);
+  update({ patrol, mover, character }) {
+    // Of the step before: the mover comes after the mind.
+    const { progress } = mover;
     if (progress === 'going') return null;
     if (progress === 'still') return 'IDLE';
     const last = patrol.next;

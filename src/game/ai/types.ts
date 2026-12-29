@@ -1,19 +1,21 @@
 import type { NpcCharacter } from '../characters/npc/NpcCharacter';
 import type { AiState, NpcAiConfig } from '../config/npcAi';
+import type { MovementConfig } from '../config/npcMovement';
 import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
 import type { SpawnPlace } from '../population/SpawnPlaces';
+import type { Escape } from './Escape';
 import type { NpcBody, NpcMover } from './NpcMover';
 import type { NpcSenses, PlayerPlace } from './NpcSenses';
 import type { State } from './StateMachine';
 
 /** What goes with a state for this one time. Each state reads only what concerns it. */
 export interface NpcOrder {
-  /** ALERT, REACT: seconds, instead of the usual time. */
+  /** ALERT, PANIC, REACT: seconds, instead of the usual time. */
   readonly duration?: number;
-  /** ALERT: what comes after it, instead of the usual. */
+  /** ALERT: what comes after it, instead of the usual. FLEE with a target: what comes once they are there. */
   readonly next?: AiState;
-  /** FLEE: where to, or in which direction. Nobody goes there yet: that needs a way to escape. */
+  /** FLEE: where to, or roughly in which direction. Without either they find a way themselves. */
   readonly target?: Readonly<Point>;
   readonly direction?: Readonly<Point>;
   /** HIDE: the hiding place. Nobody looks for one yet. */
@@ -35,8 +37,13 @@ export interface NpcAiContext {
   /** The figure: `root` is the scene object, `animation` its clips, `definition` who they are. */
   readonly character: NpcCharacter;
   readonly body: NpcBody;
+  /** The only thing that moves the body. */
   readonly mover: NpcMover;
+  /** Finds ways to escape and steers the mover along them. */
+  readonly escape: Escape;
   readonly config: Readonly<NpcAiConfig>;
+  /** How they move. */
+  readonly movement: Readonly<MovementConfig>;
   /** Where they appeared, and in which zone. */
   readonly spawn: SpawnPlace;
   /** The one player there is, or null while they are not on the street. */
@@ -50,6 +57,8 @@ export interface NpcAiContext {
   readonly data: Record<AiState, NpcOrder>;
   /** Seconds until the current state is over. States that end by themselves set it when they begin. */
   left: number;
+  /** FLEE: the state whose clips are showing. */
+  gait: AiState;
   readonly state: AiState | null;
   readonly previous: AiState | null;
 }

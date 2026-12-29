@@ -133,7 +133,6 @@ asks each once in every step. Nothing else does.
 | `ai/states/*.ts` | One file for each state: `enter`, `update`, `exit` |
 | `ai/types.ts` | `NpcAiContext`, what the states may use, and `NpcOrder`, what goes with a change |
 | `ai/NpcBrain.ts` | Builds the context and the machine of one person |
-| `ai/NpcMover.ts` | Walks straight to a point, with the collision of the player |
 | `debug/AiDebug.ts` | The view with `?ai=1` |
 
 | State | What happens | Clip | Ends | May go on to |
@@ -141,17 +140,17 @@ asks each once in every step. Nothing else does.
 | `IDLE` | Stands | `idle` | After 4 to 11 seconds in `PATROL`, if there is a route | `PATROL`, `ALERT`, `REACT` |
 | `PATROL` | Walks its route | `walk` | At the end of the route, or when something is in the way: `IDLE` | `IDLE`, `ALERT`, `REACT` |
 | `ALERT` | Stops, startled | `reaction` | Once calm again, but not before the clip: `alertNext` (`IDLE`) | `PANIC`, `FLEE`, `IDLE` |
-| `PANIC` | Panics on the spot | `panic` | When told | `FLEE`, `HIDE`, `REACT` |
-| `FLEE` | Runs on the spot | `run` | When told | `HIDE`, `PANIC`, `REACT`, `IDLE` |
+| `PANIC` | Panics on the spot, and turns to where they will run | `panic` | After `panicMin` to `panicMax`: `FLEE` | `FLEE`, `HIDE`, `REACT` |
+| `FLEE` | Runs away from the player: [see below](#moving-and-escaping) | `run`, `walk` when slow, `idle` when waiting, `panic` in a corner | Far enough away and calm again: `IDLE` | `HIDE`, `PANIC`, `REACT`, `IDLE` |
 | `HIDE` | Crouches | `hide` | When told | `ALERT`, `FLEE`, `IDLE` |
 | `REACT` | A short start | `reaction` | With the clip, in the state before if the table allows it, else `IDLE` | `IDLE`, `PANIC`, `FLEE` |
 
-`IDLE` and `PATROL` come about by themselves, `ALERT` and `PANIC` when they notice the player. **The others wait** for
-ways to escape, hiding places and hits:
+`IDLE` and `PATROL` come about by themselves, `ALERT`, `PANIC` and `FLEE` when they notice the player. **`HIDE` and
+`REACT` wait** for hiding places and hits:
 
 ```ts
 npc.brain.request('ALERT', { next: 'PANIC' }); // false if the table or the cooldown is against it
-npc.brain.request('FLEE', { target: { x, z } }); // or { direction }; states/flee.ts does not use it yet
+npc.brain.request('FLEE', { target: { x, z }, next: 'HIDE' }); // or { direction }; without either, a way of their own
 npc.brain.direct({ target: other }); // a new order for the state they are in
 npc.brain.request('HIDE', { spot: { x, z } });
 npc.brain.followRoute([a, b, c]); // the points of the next walks
@@ -163,7 +162,8 @@ const stop = game.population.onState((e) => e.type === 'change' && e.to === 'PAN
 - If a model lacks a clip, the next one in `shows` is played, and without any the figure goes on as before.
 - `context.player()` tells where the player is, or `null` between two runs. `context.senses` is what they noticed.
 - A route is made when somebody appears: up to three points in their zone, in straight lines over free ground. Where
-  there is no room for one, they stay where they are. This finds no ways round anything.
+  there is no room for one, they stay where they are. Whoever has run away gets a new one, from where they are then.
+- With `context.senses.attentive = false` nobody minds the player: `PANIC` and `FLEE` then last until told otherwise.
 - The mind of somebody who is about to go is stopped at once, and answers every request with `false`.
 
 **To add a state,** add its name to `AI_STATES`; the compiler then asks for its changes, its clips and its file.
@@ -214,10 +214,57 @@ const letThrough = game.sight.block(mesh); // one more thing that blocks the vie
   `AWARENESS_LEVEL_CHANGED` tell the rest. Each comes once, when something changes.
 - Everything large that goes through `put()` blocks the view with its true shape. The camera's `viewBoxes` are not used:
   the camera may pass through much that is solid. Small things and those from `many()` never block it.
-- Nobody calms down from `PANIC`: the table has no way from there to `IDLE`, and leaving it is up to the escape.
+- Nobody calms down from `PANIC` itself. They run first, and calm down where they end up.
 
 **To look at it,** open `?senses=1`: the cone is blue without the player in it, orange when something is in between, green
 when the player is seen. The ring is `closeRange`. **V** hides the view.
+
+## Moving and escaping
+
+`NpcMover` is the only thing that moves a body, for walks as well as for running away. The brain updates it once in
+every step, after the state. It knows no states and no player.
+
+| File | What it does |
+| --- | --- |
+| `config/npcMovement.ts` | All numbers: `NPC_MOVEMENT` for everybody, `MOVEMENT_OF` for what differs by character |
+| `ai/NpcMover.ts` | Speed, turning, collision, the ground, and the pace of the steps |
+| `ai/Escape.ts` | The escape of one person: follows a plan, steers, and says when a new plan is needed |
+| `ai/EscapePlanner.ts` | Compares places to run to. One for everybody |
+| `ai/steering.ts` | `seek`, `flee`, `avoid`, `separate`, `wander`, and `clearAhead`, the feeler |
+| `world/WayFinder.ts` | Ways on the `NavGrid`, only near a place |
+| `debug/MovementDebug.ts` | The view with `?moves=1` |
+
+**Where to.** The planner looks at every square within a walk of `reachMax`. Closed are walls, the ground round the
+player, things of events, and where they got stuck a moment ago. Of `candidates` places at least `reachMin` away it takes
+the best: far from the player, straight away from them (`straightness`), ahead rather than behind, not beside others, and
+a little by chance (`whim`). So a place never lies behind a wall or outside the world. If there is none and the player is
+near, they try to slip past them. If that is not possible either, they are `cornered` and stay.
+
+**Which way.** Ten times a second the parts of the steering are added up by their `weights`: to the next corner of the
+way, away from the player, away from others, to and fro, and to the freer side of three feelers. If the sum points into
+something, they go straight along the way instead.
+
+**A new plan** is made when the old one is `replanMin` to `replanMax` old, when the next corner cannot be reached in a
+straight line any more or the player is there, when they are stuck, and at the end if the player is still near. Never
+sooner than a third of a second after the last.
+
+| Character | What is different |
+| --- | --- |
+| nervous | Off at once, changes the way all the time, unsteady |
+| overconfident | Waits before running, turns in wide curves |
+| lazy | Slow to start, slowest, stops soonest |
+| dramatic | Swerves widely |
+| confused | Often stops to wonder, and does not mind much where away is |
+| runner | Quick to start, fastest, looks and runs farthest |
+
+```ts
+npc.brain.context.mover.speed; // units a second; also progress, target
+npc.brain.context.escape.status; // running, hesitating, waiting, cornered, there; also plan, waypoint, plans, blocked
+npcAiConfig({ movementOf: { lazy: { topSpeed: 9 } } }); // other settings for a population
+```
+
+**To look at it,** open `?moves=1`: yellow is the way, the pink ring its end, the white one the next corner, blue the
+direction and speed, green and red the feelers. Over each head is what they do. **G** hides the view.
 
 ## Changing or adding one
 
@@ -251,10 +298,14 @@ come after everything that is always worn.
   `NpcFactory.takeBack` keep those that left and `make` use them again.
 - With 8 people the heaviest view has 430,000 to 470,000 triangles, 325,000 without. Beyond 20 units they lose their ink
   line, which is half of theirs. Raise `maximum` only with lighter versions for the distance.
-- One can walk through them, and so can the people of the chase. They stop only for each other.
+- One can walk through them, and so can the people of the chase. They keep apart only from each other and, on the run, from
+  the people of the chase.
   Things of an event may be put down where somebody stands.
 - One ray to the chest decides whether the player is seen: a head over a wall is not noticed, and a gap in between can be.
-- Nobody turns toward the player, and fleeing, hiding and calming down from a panic are still to come.
+- Nobody turns toward the player, and nobody looks for a hiding place yet.
+- Whoever runs away knows where the player is, even behind a corner.
+- They know events by their solid things only as they are now, and do not guess where those will drive.
+- In a lane too narrow to pass the player they stay cornered. The player is faster than all of them.
 - Clothes follow the joints and are not simulated. In the deepest crouches a hem or knee presses a little into the
   ground.
 - Faces are moved by scale and position; there are no lip movements.

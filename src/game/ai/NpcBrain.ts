@@ -1,10 +1,13 @@
 import type { NpcCharacter } from '../characters/npc/NpcCharacter';
 import { AI_STATES, type AiState, type NpcAiConfig } from '../config/npcAi';
+import { movementConfig } from '../config/npcMovement';
 import { sensesConfig } from '../config/npcSenses';
 import type { Point } from '../core/math';
 import type { Rng } from '../core/random';
 import type { SpawnPlace } from '../population/SpawnPlaces';
 import type { CollisionWorld } from '../world/collision/CollisionWorld';
+import { Escape } from './Escape';
+import type { EscapePlanner } from './EscapePlanner';
 import { NpcMover, type NpcBody } from './NpcMover';
 import type { LineOfSight } from './LineOfSight';
 import { NpcSenses, type PlayerPlace, type SenseEvent } from './NpcSenses';
@@ -34,12 +37,16 @@ export interface BrainParts {
   stagger: number;
   /** Whether somebody stands right ahead of this body. */
   inTheWay(body: NpcBody): boolean;
+  /** Fills a list with everybody else who is within a distance of this body. */
+  neighbours(body: NpcBody, within: number, into: Readonly<Point>[]): void;
+  /** Works out ways to escape, for everybody. */
+  planner: EscapePlanner;
   changed(id: string, change: Change<AiState>): void;
   refused(id: string, refusal: Refusal<AiState>): void;
   sensed(event: SenseEvent): void;
 }
 
-/** The mind of one street character: its state machine, its senses, and what the states have to work with. */
+/** The mind of one street character: its state machine, its senses, its movement, and what the states work with. */
 export class NpcBrain {
   readonly context: NpcAiContext;
   private readonly machine: StateMachine<AiState, NpcAiContext>;
@@ -47,21 +54,26 @@ export class NpcBrain {
   private order: NpcOrder | null = null;
 
   constructor(parts: BrainParts) {
-    const { id, character, body, spawn, config, random, player } = parts;
+    const { id, character, body, spawn, config, random, player, collision, planner } = parts;
+    const movement = movementConfig(config.movementOf[character.definition.id]);
+    const neighbours = (within: number, into: Readonly<Point>[]) => parts.neighbours(body, within, into);
+    const inTheWay = () => parts.inTheWay(body);
+    const mover = new NpcMover(body, character.animation, collision, movement, inTheWay, neighbours);
     const state = () => this.state;
     const previous = () => this.previous;
     this.context = {
-      ...{ id, character, body, spawn, config, random, player },
+      ...{ id, character, body, spawn, config, movement, random, player, mover },
+      escape: new Escape({ body, mover, planner, collision, config: movement, player, random, neighbours }),
       senses: new NpcSenses({
         ...{ id, body, player, state, eyes: character.height * EYES },
         ...{ sight: parts.sight, clock: parts.clock, stagger: parts.stagger },
         config: sensesConfig(config.sensesOf[character.definition.id]),
         tell: (event) => parts.sensed(event),
       }),
-      mover: new NpcMover(body, character.animation, parts.collision, () => parts.inTheWay(body)),
       patrol: { stops: [], next: 0, way: 1 },
       data: Object.fromEntries(AI_STATES.map((name) => [name, NOTHING])) as Record<AiState, NpcOrder>,
       left: 0,
+      gait: 'IDLE',
       get state() {
         return state();
       },
@@ -131,12 +143,14 @@ export class NpcBrain {
     this.context.senses.update(dt);
     this.notice();
     this.machine.update(dt);
+    if (this.state) this.context.mover.update(dt);
   }
 
   /** Ends it for good: no update and no request does anything afterwards. */
   stop(): void {
     this.context.senses.stop();
     this.machine.stop();
+    this.context.mover.stop();
   }
 
   /** Goes on to what their awareness of the player leads to, if the table and the cooldown allow it. */

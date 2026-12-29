@@ -15,7 +15,8 @@ const GOLDEN = 0.618034;
 /** What the minds of people need from around them. */
 export type Surroundings = Pick<
   BrainParts,
-  'config' | 'collision' | 'player' | 'sight' | 'clock' | 'inTheWay' | 'changed' | 'refused' | 'sensed'
+  | ('config' | 'collision' | 'planner' | 'player' | 'sight' | 'clock' | 'inTheWay' | 'neighbours')
+  | ('changed' | 'refused' | 'sensed')
 >;
 
 /** Puts people together out of what NpcAssets has: chooses who, dresses them and stands them in their place. */

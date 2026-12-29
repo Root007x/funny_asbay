@@ -31,18 +31,18 @@ Speech bubbles are page elements that the game moves itself, for the same reason
 | `scenes` | Title, play, pause, and `figures` for looking at the models |
 | `input`, `player`, `npc` | The keys and stick, the player, everybody who runs away |
 | `world` | The street by district, walls, path finding: [street.md](street.md) |
-| `debug` | The views of the collision shapes, of the population, of their minds and senses, and the test area for street characters; loaded only when asked for |
+| `debug` | The views of the collision shapes, of the population, of their minds, senses and movement, and the test area for street characters; loaded only when asked for |
 | `assets` | Loads models from files |
 | `characters` | The cast, their bodies, faces and animation clips. The player's comes from a file: [player-model.md](player-model.md) |
 | `characters/npc` | Six street characters from files: [npc-characters.md](npc-characters.md) |
-| `ai` | What is on the minds of the street characters: [the same page](npc-characters.md#the-mind) |
+| `ai` | What is on the minds of the street characters, and how they move and escape: [the same page](npc-characters.md#the-mind) |
 | `population` | How many of them stand about, where they come and when they go: [the same page](npc-characters.md#the-population) |
 | `events/engine` | One random event at a time: choice, phases, lines, rewards |
 | `events/definitions` | The twelve events, one file each |
 | `events/props` | The things that events bring |
 | `effects`, `audio`, `dialogue` | Puffs and bubbles, sound made in code, all spoken lines |
 | `config/tuning.ts` | Every number that changes how the game feels |
-| `config/population.ts`, `config/npcAi.ts`, `config/npcSenses.ts` | The numbers of the population, their minds and senses |
+| `config/population.ts`, `config/npcAi.ts`, `config/npcSenses.ts`, `config/npcMovement.ts` | The numbers of the population, their minds, senses and movement |
 
 A system gets the others through `GameContext`. Events see only `EventWorld`, a smaller set.
 
@@ -74,11 +74,12 @@ last two steps. `core/disposeTree.ts` frees whatever a tree of objects keeps in 
 | `?spawns=1` | Shows where they appear, their numbers and what happens; also in the console. Z hides it |
 | `?ai=1` | Shows what is on their minds; also in the console. X: all states in turn, B hides it |
 | `?senses=1` | Shows what they see of the player and how aware they are; also in the console. V hides it |
+| `?moves=1` | Shows how they move, where they run and what they feel ahead. G hides it |
 | `?event=<id>` | That event comes first |
 | `?seed=<n>` | The same chances every time |
 | `?touch=1` | Phone controls anywhere |
 | `?render=cheap` | Small and without shadows |
-| `?debug=1` | `window.game` for the console; C shows the collision shapes, Z the spawn zones, B the minds, V the senses |
+| `?debug=1` | `window.game` for the console; C shows the collision shapes, Z the spawn zones, B the minds, V the senses, G the movement |
 | `?collision=1` | The same, with the collision shapes shown from the start |
 | `?manual=1` | The loop stands still; `window.game.step(n)` moves it |
 

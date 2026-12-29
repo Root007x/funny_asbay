@@ -151,11 +151,13 @@ export class SpawnPlaces {
 
   /**
    * Points to walk between within a zone, beginning at a place, each in a straight line and with free ground from the
-   * last. Fewer than two where there is no room for that.
+   * last. Fewer than two where there is no room for that. Whoever is outside their zone goes to the one next to them.
    */
   route(from: SpawnPlace, { patrolStops, legMin, legMax }: NpcAiConfig, random: Rng): Point[] {
     const stops: Point[] = [{ x: from.x, z: from.z }];
-    const squares = this.prepared.find(({ zone }) => zone.name === from.zone)?.squares ?? [];
+    const own = this.prepared.find(({ zone }) => zone.name === from.zone);
+    const home = own && range(own.zone, from)[0] <= 0 ? own : this.nearest(from);
+    const squares = home?.squares ?? [];
     for (let i = 0; i < LEG_TRIES && squares.length && stops.length <= patrolStops; i++) {
       const last = stops[stops.length - 1];
       const next = squares[Math.floor(random() * squares.length)];
@@ -163,6 +165,14 @@ export class SpawnPlaces {
       if (leg >= legMin && leg <= legMax && this.freeBetween(last, next, leg)) stops.push(next);
     }
     return stops;
+  }
+
+  private nearest(at: Point): Prepared | undefined {
+    const away = ({ zone }: Prepared) => range(zone, at)[0];
+    return this.prepared.reduce<Prepared | undefined>(
+      (best, p) => (best && away(best) <= away(p) ? best : p),
+      undefined,
+    );
   }
 
   private freeBetween(a: Point, b: Point, length: number): boolean {

@@ -103,7 +103,7 @@ test.describe('noticing the player', () => {
     expect(missed).toEqual([]);
   });
 
-  test('turns into an alert and a panic, with events in order, and leaves the player alone', async ({ page }) => {
+  test('turns into an alert, a panic and an escape, with events in order', async ({ page }) => {
     const noErrors = watchErrors(page);
     await openStreet(page, 1);
     const found = await page.evaluate(() => {
@@ -122,17 +122,22 @@ test.describe('noticing the player', () => {
       window.game!.step(75, false);
       window.game!.hold('KeyW', false);
       const ran = player.x;
-      window.game!.step(300);
-      const { x, z } = npc.body;
-      return { said, ran, state: npc.brain.state, clip: npc.character.state, moved: Math.hypot(x + 8, z) };
+      // On the spot until the panic is over.
+      let moved = 0;
+      for (let i = 0; i < 300 && npc.brain.state !== 'FLEE'; i++) {
+        window.game!.step(1, false);
+        moved = Math.hypot(npc.body.px + 8, npc.body.pz);
+      }
+      return { said, ran, state: npc.brain.state, moved };
     });
     expect(found.ran).toBeGreaterThan(-14);
-    expect(found).toMatchObject({ state: 'PANIC', clip: 'PANIC', moved: 0 });
+    expect(found).toMatchObject({ state: 'FLEE', moved: 0 });
     const said = found.said.filter((s) => s !== 'AWARENESS_INCREASED' && s !== 'PLAYER_CLOSE');
-    expect(said.slice(0, 7)).toEqual([
+    expect(said.slice(0, 8)).toEqual([
       ...['PLAYER_ENTERED_VISION', 'PLAYER_VISIBLE'],
       ...['AWARENESS_LEVEL_CHANGED SUSPICIOUS', 'IDLE > ALERT'],
       ...['AWARENESS_LEVEL_CHANGED ALERT', 'AWARENESS_LEVEL_CHANGED FULLY_AWARE', 'ALERT > PANIC'],
+      'PANIC > FLEE',
     ]);
     noErrors();
   });

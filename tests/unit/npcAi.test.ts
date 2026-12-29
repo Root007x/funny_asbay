@@ -80,10 +80,11 @@ const run = (population: NpcPopulation, seconds: number, dt = DT, each?: () => v
     each?.();
   }
 };
-/** One person who stays where they are until told. */
+/** One person who stays where they are until told, and in each state until told, for they do not mind the player. */
 async function one(kind: NpcId = 'nervous', ai: Partial<NpcAiConfig> = {}) {
   const population = await open({ patrol: false, ...ai }, { initial: 0, target: 0, minimum: 0 });
   const npc = population.spawn(kind)!;
+  npc.brain.context.senses.attentive = false;
   run(population, MOMENT);
   const go = (...states: AiState[]) =>
     states.forEach((to) => {
@@ -92,6 +93,8 @@ async function one(kind: NpcId = 'nervous', ai: Partial<NpcAiConfig> = {}) {
     });
   return { population, npc, brain: npc.brain, go };
 }
+/** Puts the player beside somebody, for whom that is a reason to run. */
+const beside = ({ x, z }: Point) => (target = { x: x + 3, y: 0, z, yaw: 0 });
 /** The way to each state from IDLE. */
 const WAY: Readonly<Record<AiState, readonly AiState[]>> = {
   IDLE: [],
@@ -253,6 +256,7 @@ describe('the clips of the states', () => {
     })) {
       const { population, npc, brain, go } = await one(id);
       brain.followRoute([npc.body, { x: npc.body.x + 8, z: npc.body.z }]);
+      beside(npc.body);
       go(...WAY[state as AiState]);
       expect([brain.state, npc.character.state]).toEqual([state, clip]);
       population.dispose();
@@ -270,6 +274,7 @@ describe('the clips of the states', () => {
 
   it('are replaced by the next best when the model lacks them, and by nothing when it has none', async () => {
     const { npc, brain, go } = await one('lazy');
+    beside(npc.body);
     const { animation } = npc.character;
     const real = animation.enter.bind(animation);
     const has = (...clips: string[]) =>
@@ -326,6 +331,7 @@ describe('the times of the states', () => {
 
   it.each([1 / 30, 1 / 60, 1 / 144])('end with the clip, never showing another in between, at %f', async (dt) => {
     const { population, npc, brain, go } = await one('dramatic');
+    beside(npc.body);
     go('ALERT', 'FLEE');
     brain.request('REACT');
     const shown = new Set<string>();
@@ -401,19 +407,37 @@ describe('a reaction', () => {
   });
 });
 
-describe('what later steps will use', () => {
-  it('holds where to flee and where to hide, and moves nobody yet', async () => {
+describe('orders for an escape', () => {
+  it('can change on the way, and a place to hide is kept for later', async () => {
     const { population, npc, brain, go } = await one();
-    const at = { ...npc.body };
+    Object.assign(npc.body, { x: 12, z: -10, px: 12, pz: -10 });
     go('ALERT');
-    brain.request('FLEE', { target: { x: 1, z: 2 } });
-    brain.direct({ direction: { x: 0, z: 1 } });
-    expect(brain.context.data.FLEE).toEqual({ direction: { x: 0, z: 1 } });
-    run(population, 2);
-    brain.request('HIDE', { spot: { x: 5, z: 6 } });
+    brain.request('FLEE', { target: { x: 12, z: 0 } });
+    brain.direct({ target: { x: 0, z: -10 }, next: 'HIDE' });
+    expect(brain.context.data.FLEE).toEqual({ target: { x: 0, z: -10 }, next: 'HIDE' });
+    run(population, 6);
+    expect(brain.state).toBe('HIDE');
+    expect(distance(npc.body, { x: 0, z: -10 })).toBeLessThan(1.5);
+    const at = { ...npc.body };
+    brain.direct({ spot: { x: 5, z: 6 } });
     run(population, 30);
     expect(brain.context.data.HIDE).toEqual({ spot: { x: 5, z: 6 } });
     expect([brain.state, distance(npc.body, at)]).toEqual(['HIDE', 0]);
+  });
+
+  it('are not needed: without a reason to run, nobody runs', async () => {
+    const { population, npc, brain, go } = await one();
+    const at = { ...npc.body };
+    go('ALERT', 'PANIC');
+    run(population, 3);
+    expect(brain.state).toBe('PANIC');
+    go('FLEE');
+    run(population, 3);
+    expect([brain.state, npc.character.state, distance(npc.body, at)]).toEqual(['FLEE', 'IDLE', 0]);
+    // Whoever minds the player again finds nobody there, and calms down.
+    brain.context.senses.attentive = true;
+    run(population, 0.5);
+    expect(brain.state).toBe('IDLE');
   });
 });
 
@@ -557,6 +581,7 @@ describe('noticing the player', () => {
   /** Somebody in the open who looks along +z, with nothing in the way until something is registered. */
   async function watcher(kind: NpcId = 'nervous', ai: Partial<NpcAiConfig> = {}) {
     const found = await one(kind, ai);
+    found.brain.context.senses.attentive = true;
     Object.assign(found.npc.body, { x: 12, z: -10, px: 12, pz: -10, y: 0, yaw: 0, pyaw: 0 });
     const see = (distance: number, side = 0) => (target = { x: 12 + side, y: 0, z: -10 + distance, yaw: 0 });
     /** The states they go through, with the awareness at each change. */
@@ -574,19 +599,20 @@ describe('noticing the player', () => {
   it('leads from IDLE to an alert and on to a panic, each at its threshold', async () => {
     const { see, way, brain, npc } = await watcher();
     see(9);
-    const seen = way(6);
+    const seen = way(1);
+    for (let i = 0; i < 300 && brain.state !== 'PANIC'; i++)
+      seen.push(...way(DT).filter(([state]) => state !== seen.at(-1)![0]));
     expect(seen.map(([state]) => state)).toEqual(['IDLE', 'ALERT', 'PANIC']);
     expect(seen[1][1]).toBeGreaterThanOrEqual(NPC_AI.notices.IDLE!.at);
     expect(seen[1][1]).toBeLessThan(NPC_AI.notices.IDLE!.at + 4);
     expect(seen[2][1]).toBeGreaterThanOrEqual(NPC_AI.notices.ALERT!.at);
     expect(npc.character.state).toBe('PANIC');
-    // It is up to later steps what comes after that.
+    // They run all the same, for they do not know that nobody is there any more, and then calm down.
     target = null;
-    way(20);
-    expect(brain.state).toBe('PANIC');
+    expect(way(20).map(([state]) => state)).toEqual(['PANIC', 'FLEE', 'IDLE']);
     expect(brain.context.senses.awareness).toBe(0);
     expect(events.filter((e) => e.type === 'refused')).toEqual([]);
-    expect(events).toHaveLength(2);
+    expect(events).toHaveLength(4);
   });
 
   it('stops a walk', async () => {
@@ -642,8 +668,7 @@ describe('noticing the player', () => {
     expect(brain.context.senses.awareness).toBe(0);
     see(9);
     letGo();
-    way(4);
-    expect(brain.state).toBe('PANIC');
+    expect(way(4).map(([state]) => state)).toContain('PANIC');
   });
 
   it('is quicker for some than for others', async () => {
@@ -663,7 +688,7 @@ describe('noticing the player', () => {
     const { see, way, brain } = await watcher();
     brain.context.senses.configure({ rise: 9000 });
     see(5);
-    expect(way(1).map(([state]) => state)).toEqual(['IDLE', 'ALERT', 'PANIC']);
+    expect(way(0.4).map(([state]) => state)).toEqual(['IDLE', 'ALERT', 'PANIC']);
     expect(brain.history.at(-1)!.after).toBeGreaterThanOrEqual(NPC_AI.cooldown);
     expect(events.map((e) => e.type)).toEqual(['change', 'change']);
   });
@@ -677,7 +702,9 @@ describe('noticing the player', () => {
     Object.assign(c.body, { x: 10, z: 4, yaw: 0 });
     target = { x: 12, y: 0, z: -2, yaw: 0 };
     run(population, 8);
-    expect([a, b, c].map((n) => n.brain.state)).toEqual(['PANIC', 'PANIC', 'IDLE']);
+    const panicked = events.filter((e) => e.type === 'change' && e.to === 'PANIC').map((e) => e.id);
+    expect(new Set(panicked)).toEqual(new Set([a.id, b.id]));
+    expect(c.brain.history).toEqual([]);
     expect(new Set(sensed.map((e) => e.id))).toEqual(new Set([a.id, b.id]));
   });
 
@@ -696,16 +723,17 @@ describe('noticing the player', () => {
   });
 
   it('leaves alone who is told not to look, and whoever asks for states by hand', async () => {
-    const { see, way, brain, go } = await watcher();
+    const { see, way, brain, npc, go } = await watcher();
     see(5);
     brain.context.senses.attentive = false;
     way(3);
     go('ALERT', 'FLEE', 'HIDE', 'IDLE');
     expect(sensed).toEqual([]);
+    Object.assign(npc.body, { x: 12, z: -10, yaw: 0 });
     brain.context.senses.attentive = true;
-    way(5);
-    expect(brain.state).toBe('PANIC');
-    go('FLEE', 'HIDE');
+    for (let i = 0; i < 600 && brain.state !== 'PANIC'; i++) way(DT);
+    way(0.2);
+    expect(brain.request('HIDE')).toBe(true);
     way(3);
     expect(brain.state).toBe('HIDE');
     expect(events.filter((e) => e.type === 'refused')).toEqual([]);

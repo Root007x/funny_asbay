@@ -69,6 +69,8 @@ test.describe('the minds of the street characters', () => {
     await page.keyboard.press('KeyX');
     const ways = await page.evaluate(() => {
       const { population } = window.game!.game;
+      // They really run now. Nobody is sent home for having got far.
+      Object.assign(population.config, { despawnAt: 9999 });
       const ways = new Map<string, string[]>(population.npcs.map((n) => [n.id, []]));
       // Until the last of them is through: a reaction of 2 seconds, and eight times 1.
       for (let i = 0; i < 14 * 12; i++) {

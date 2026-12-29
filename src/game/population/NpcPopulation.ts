@@ -1,4 +1,5 @@
 import type * as THREE from 'three';
+import { EscapePlanner } from '../ai/EscapePlanner';
 import type { LineOfSight } from '../ai/LineOfSight';
 import type { NpcBody } from '../ai/NpcMover';
 import type { PlayerPlace, SenseEvent } from '../ai/NpcSenses';
@@ -59,7 +60,11 @@ export class NpcPopulation {
   private readonly listeners = new Set<(event: PopulationEvent) => void>();
   private readonly stateListeners = new Set<(event: AiEvent) => void>();
   private readonly senseListeners = new Set<(event: SenseEvent) => void>();
+  /** Works out ways to escape, for everybody. */
+  readonly planner: EscapePlanner;
   private readonly around: Surroundings;
+  /** Where people who are not of the population stand, in this step. */
+  private strangers: readonly Point[] = [];
   private random: Rng = mulberry(0);
   /** Counts the starts, so that one that was called off is recognised. */
   private session = 0;
@@ -80,14 +85,20 @@ export class NpcPopulation {
     /** How the minds work. */
     readonly ai: Readonly<NpcAiConfig> = npcAiConfig(),
   ) {
+    this.planner = new EscapePlanner(places.ground);
     this.around = {
       config: ai,
       collision: places.ground.collision,
+      planner: this.planner,
       player: () => host.target(),
       sight: host.sight,
       clock: () => this.clock,
       inTheWay: (body) => this.inTheWay(body),
-      changed: (id, change) => this.tellState({ type: 'change', id, ...change }),
+      neighbours: (body, within, into) => this.neighbours(body, within, into),
+      changed: (id, change) => {
+        this.settle(id, change);
+        this.tellState({ type: 'change', id, ...change });
+      },
       refused: (id, refusal) => this.tellState({ type: 'refused', id, ...refusal }),
       sensed: (event) => this.tellSense(event),
     };
@@ -179,6 +190,7 @@ export class NpcPopulation {
   update(dt: number): void {
     if (!this.opened) return;
     this.clock += dt;
+    this.strangers = this.host.others();
     for (const npc of this.people.values()) {
       if (npc.life === 'DESPAWNING') this.finish(npc);
       else npc.update(dt);
@@ -356,6 +368,22 @@ export class NpcPopulation {
       if (distance < this.ai.personalSpace && dx * aheadX + dz * aheadZ > distance * 0.5) return true;
     }
     return false;
+  }
+
+  /** Fills a list with everybody else, of the chase as well, who is within a distance of a body. */
+  private neighbours(body: NpcBody, within: number, into: Readonly<Point>[]): void {
+    into.length = 0;
+    const note = (o: Readonly<Point>) => Math.hypot(o.x - body.x, o.z - body.z) < within && into.push(o);
+    for (const { body: other } of this.people.values()) if (other !== body) note(other);
+    for (const stranger of this.strangers) note(stranger);
+  }
+
+  /** Whoever has run away goes for walks where they are now. The old ways may be on the other side of a house. */
+  private settle(id: string, { from, to }: Change<AiState>): void {
+    const npc = this.people.get(id);
+    if (to !== 'IDLE' || !npc || (from !== 'FLEE' && from !== 'HIDE')) return;
+    const { body, place, brain } = npc;
+    brain.followRoute(this.places.route({ ...place, x: body.x, z: body.z }, this.ai, brain.context.random));
   }
 
   /** Who is where. Those about to go still take up their place. */

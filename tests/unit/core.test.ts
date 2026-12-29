@@ -42,7 +42,16 @@ describe('tuning', () => {
 describe('readLaunchOptions', () => {
   it('asks for nothing special by default', () => {
     expect(readLaunchOptions('')).toEqual({
-      ...{ manual: false, debug: false, collision: false, npcs: false, spawns: false, ai: false, senses: false },
+      ...{
+        manual: false,
+        debug: false,
+        collision: false,
+        npcs: false,
+        spawns: false,
+        ai: false,
+        senses: false,
+        moves: false,
+      },
       ...{ cheap: false, touch: false, seed: null, scene: null, event: null, population: null },
     });
   });
@@ -62,6 +71,7 @@ describe('readLaunchOptions', () => {
     expect(readLaunchOptions('?spawns=1')).toMatchObject({ spawns: true, scene: 'play', population: null });
     expect(readLaunchOptions('?ai=1')).toMatchObject({ ai: true, scene: 'play', population: null });
     expect(readLaunchOptions('?senses=1')).toMatchObject({ senses: true, scene: 'play', population: null });
+    expect(readLaunchOptions('?moves=1')).toMatchObject({ moves: true, scene: 'play', population: null });
   });
   it('goes to the street to show the street characters, unless told where', () => {
     expect(readLaunchOptions('?npcs=1')).toMatchObject({ npcs: true, scene: 'play' });
