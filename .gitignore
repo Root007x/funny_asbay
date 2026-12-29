@@ -1,7 +1,27 @@
+# Installed and built
 node_modules/
 dist/
 *.tsbuildinfo
+
+# Tests
 test-results/
 playwright-report/
+blob-report/
+coverage/
+
+# Secrets and settings of one computer
 .env*
+!.env.example
+*.local
+.claude/settings.local.json
+
+# Logs and caches of tools
+*.log
+.ae/
+
+# Editors and systems
+.vscode/
+.idea/
+*.swp
 .DS_Store
+Thumbs.db

@@ -41,8 +41,9 @@ On a phone: drag anywhere to run, drag with a second finger to look around, tap 
 npm run check      # everything below, in one go
 npm run typecheck
 npm run lint
+npm run format:check # npm run format puts it right
 npm test           # unit tests
-npm run test:e2e   # browser tests; needs Google Chrome
+npm run test:e2e   # browser tests; needs Google Chrome and takes several minutes
 ```
 
 `tests/e2e/replay.spec.ts` replays recorded runs and compares them second by second. After a **wanted** change to
@@ -61,7 +62,33 @@ movement or rules it fails by design: look at the change, then run `npm run test
 | `tools/character`        | Makes the models of the player and the street characters  |
 | `tests`                  | `unit` and `e2e`                                          |
 
-[docs/architecture.md](docs/architecture.md) explains how the parts work together, and
-[docs/player-model.md](docs/player-model.md) the player's model and how to replace it.
-[docs/npc-characters.md](docs/npc-characters.md) is about the street characters; open `?npcs=1` to see
-them side by side, and `?spawns=1` to see where they appear in the street.
+## The street characters
+
+Six people of their own stand and walk about in the street: a nervous one, an overconfident one, a lazy one, a dramatic
+one, a confused one and a runner. They notice the player, panic and run away, each in their own way. On the run they
+hide behind buses, stalls, walls and houses, look out now and then, and run on when they are found. They have no part in
+the chase yet: they cannot be tagged and give no points.
+
+Add these to the address to see how it works. All but the last two go straight to the street; for those, add
+`&scene=play`. The key shows and hides the view:
+
+| Address        | Shows                                          | Key |
+| -------------- | ---------------------------------------------- | --- |
+| `?npcs=1`      | The six side by side                           |     |
+| `?spawns=1`    | Where they appear                              | Z   |
+| `?ai=1`        | What is on their minds                         | B   |
+| `?senses=1`    | What they see of the player                    | V   |
+| `?moves=1`     | How they move and where they run               | G   |
+| `?manners=1`   | Their personalities; T brings the next one     | H   |
+| `?hiding=1`    | What they can hide behind, and who hides where | K   |
+| `?collision=1` | What people bump into                          | C   |
+| `?debug=1`     | Nothing at first, but all the keys above work  |     |
+
+`?population=<n>` sets how many are out, from 0 to 12. [docs/architecture.md](docs/architecture.md) lists all addresses.
+
+## Read more
+
+- [docs/architecture.md](docs/architecture.md): how the parts work together, and how to add a random event
+- [docs/street.md](docs/street.md): building the districts
+- [docs/player-model.md](docs/player-model.md): the player's model and how to replace it
+- [docs/npc-characters.md](docs/npc-characters.md): the street characters, their minds, and how to add one
